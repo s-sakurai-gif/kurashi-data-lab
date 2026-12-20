@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 DATA, DIST = ROOT / "data", ROOT / "dist"
-BASE = "https://REPLACE-ME.pages.dev"  # manual step: replace after Cloudflare Pages setup
+BASE = "https://kurashi-data-lab.pages.dev"
 
 CSS = ("body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#222}"
        "header,footer{font-size:.85rem;color:#555}table{border-collapse:collapse;width:100%}"
@@ -229,6 +229,16 @@ def main():
         print(f"built {site['slug']}: {len(urls)} pages")
     if not built:
         return 1
+    hub_site = {"slug": "", "name": "くらしデータラボ",
+                "source": "各サイトのページ内に表示", "licence": "各サイトのページ内に表示",
+                "note": "暮らしに役立つデータと計算ツールを公開しています。"}
+    links = "".join(f'<li><a href="{slug}/">{slug}</a></li>' for slug in built)
+    body = ("<h1>くらしデータラボ</h1><p>暮らしに役立つデータと計算ツールのサイト集です。</p>"
+            f"<ul>{links}</ul>")
+    hub = page(hub_site, "くらしデータラボ", "暮らしのデータと計算ツール集", body, "")
+    hub = hub.replace(f"{BASE}//", f"{BASE}/")
+    (DIST / "index.html").write_text(hub, encoding="utf-8")
+    print("built hub index.html")
     return 0
 
 
