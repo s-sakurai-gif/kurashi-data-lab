@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kurashi-data-lab.pages.dev/bikeshare/sitemap.xml
+Sitemap: https://kurashidatalab.com/bikeshare/sitemap.xml

@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 DATA, DIST = ROOT / "data", ROOT / "dist"
-BASE = "https://kurashi-data-lab.pages.dev"
+BASE = "https://kurashidatalab.com"
 
 CSS = ("body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#222}"
        "header,footer{font-size:.85rem;color:#555}table{border-collapse:collapse;width:100%}"
