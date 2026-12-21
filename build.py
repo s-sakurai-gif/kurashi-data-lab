@@ -32,6 +32,36 @@ def esc(x):
     return html.escape(str(x), quote=True)
 
 
+# A8.net affiliate links (partnered 2026-12-21, site: くらしデータラボ)
+AFFILIATE = {
+ "moving-calc": [("ハコブ引っ越しサービス", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C3TEOI+4HN6+TS3OI", "引っ越し業者の見積もり・予約サービス")],
+ "bousai-calc": [("Jackery ポータブル電源", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI", "停電・防災用のポータブル電源"),
+                 ("非常食のアルファー食品", "https://px.a8.net/svt/ejp?a8mat=4BIW04+CHIDLE+50BY+5YRHE", "長期保存できる非常食")],
+ "diy-calc": [("俺の合鍵", "https://px.a8.net/svt/ejp?a8mat=4BIW04+CJAOEQ+39BC+5YJRM", "合鍵の作成サービス"),
+              ("BRIGHT DIY", "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM", "DIY用品の通販")],
+ "ski-snow": [("スキー・スノボツアーのビッグホリデー", "https://px.a8.net/svt/ejp?a8mat=4BIW04+D1R45U+57BW+BWVTE", "リフト券付きスキーツアー"),
+              ("スキーツアーのニーズツアー", "https://px.a8.net/svt/ejp?a8mat=4BIW04+CR1B9U+AD2+3MZSIQ", "スキーツアーの予約")],
+ "tide": [("ナチュラム", "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY", "釣り・アウトドア用品の通販")],
+ "books": [("復刊ドットコム", "https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM", "絶版本・品切れ本の復刊リクエスト"),
+           ("Fujisan.co.jp 雑誌定期購読", "https://px.a8.net/svt/ejp?a8mat=4BIW04+AMTTUA+13X8+5ZMCI", "雑誌の定期購読サービス")],
+ "manner": [("シャディギフトモール", "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM", "お祝い・お返しのギフト通販"),
+            ("電報のVERY CARD", "https://px.a8.net/svt/ejp?a8mat=4BIW04+CXL2XE+32Q4+5YJRM", "祝電・弔電の申し込み")],
+ "star-sky": [("トラベリスト", "https://px.a8.net/svt/ejp?a8mat=4BIW04+D740LU+4XZI+BWVTE", "宿泊予約サービス")],
+}
+
+def affiliate_block(slug):
+    items = AFFILIATE.get(slug)
+    if not items:
+        return ""
+    lis = ""
+    for label, url, desc in items:
+        mat = url.split("a8mat=")[-1]
+        lis += (f'<li><a href="{esc(url)}" rel="nofollow sponsored" target="_blank">{esc(label)}</a>'
+                f' — {esc(desc)}<img border="0" width="1" height="1" '
+                f'src="https://www10.a8.net/0.gif?a8mat={esc(mat)}" alt=""></li>')
+    return f'<h2>関連サービス</h2><ul>{lis}</ul>'
+
+
 def page(site, title, desc, body, path, jsonld=None):
     url = f"{BASE}/{site['slug']}/{path}"
     ld = json.dumps(jsonld or {"@context": "https://schema.org", "@type": "WebSite",
@@ -52,7 +82,7 @@ def page(site, title, desc, body, path, jsonld=None):
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
 <header><p class="pr">広告・PRを含みます</p><p><a href="./">{esc(site['name'])}</a></p></header>
-<main>{body}</main>
+<main>{body}{affiliate_block(site['slug']) if not path else ''}</main>
 <footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
