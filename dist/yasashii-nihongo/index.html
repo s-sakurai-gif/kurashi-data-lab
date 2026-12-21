@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文章をやさしい日本語に直す下書き | やさしい日本語に直す</title>
+<meta name="description" content="辞書の言い換え・西暦変換と、長い文や受身などの指摘でやさしい日本語の下書きを作る">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="文章をやさしい日本語に直す下書き | やさしい日本語に直す">
+<meta property="og:description" content="辞書の言い換え・西暦変換と、長い文や受身などの指摘でやさしい日本語の下書きを作る">
+<meta property="og:url" content="https://kurashidatalab.com/yasashii-nihongo/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/yasashii-nihongo/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "やさしい日本語に直す", "url": "https://kurashidatalab.com/yasashii-nihongo/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "文章をやさしい日本語に直す下書き | やさしい日本語に直す", "description": "辞書の言い換え・西暦変換と、長い文や受身などの指摘でやさしい日本語の下書きを作る", "url": "https://kurashidatalab.com/yasashii-nihongo/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "やさしい日本語に直す"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "辞書の言い換え・西暦変換と、長い文や受身などの指摘でやさしい日本語の下書きを作る"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "やさしい日本語に直す", "item": "https://kurashidatalab.com/yasashii-nihongo/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">やさしい日本語に直す</a></nav></header>
+<main><article><p class="summary">辞書の言い換え・西暦変換と、長い文や受身などの指摘でやさしい日本語の下書きを作る</p><h1>やさしい日本語に直す</h1><p>文章を貼ると、言い換え辞書で自動で直し、自動では直せない所（長い文・受身・二重否定など）に直し方を示します。直す前後の数字も比べられます。</p><p><label for="text">日本語の文章（5,000字まで）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">来年度のスケジュールに関して、メリットとデメリットを速やかに把握してください。手続きは窓口において行われます。</textarea></p><p><label for="desu"><input id="desu" type="checkbox" checked> 「である」「だ」を「です」に直す</label></p><p><button onclick="runYasashii()">やさしい日本語に直す</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の文では「スケジュール→予定」「メリット→良いところ」「に関して→について」などに置き換わり、「行われます」は受身の指摘として出ます。</p><h2>前提・出典・できないこと</h2><ul><li>考え方は文化庁・出入国在留管理庁「在留支援のためのやさしい日本語ガイドライン」（2020年8月）によります。辞書の一部は運営者の案で、公開前に見直しが必要です。</li><li>文の意味を理解して書き換えるものではありません。受身の見落とし・誤検出がありえます。直した文章は人が読んで確かめてください。</li><li>文章は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const Y_DICT=[['スキーム','計画'],['コンセンサス','合意'],['デリバリー','配達'],['健診','健康診断'],
+ ['メリット','良いところ'],['デメリット','悪いところ'],['トラブル','問題'],['キャンセル','取り消し'],
+ ['スケジュール','予定'],['ルール','決まり'],['ミス','間違い'],['ガイドライン','手引き'],
+ ['メンテナンス','点検'],['概ね','だいたい'],['既に','すでに'],['但し','ただし'],['又は','または'],
+ ['速やかに','早く'],['即座に','すぐに'],['に関して','について'],['において','で'],
+ ['となっております','です'],['となります','です'],['随時','いつでも']];
+const Y_CAND=[['以降','あと','その日を含むかが変わることがあります。日付をはっきり書きましょう。'],
+ ['以前','前','その日を含むかが変わることがあります。日付をはっきり書きましょう。'],
+ ['婚姻','結婚','「婚姻届」など役所の用語は、そのまま使ってください。'],
+ ['ポイント','大切なところ',''],['アクセス','行き方',''],['ケア','世話',''],
+ ['サポート','手助け',''],['コスト','かかるお金',''],['リスク','危険','']];
+const KATA_OK=new Set(['テレビ','メール','ホテル','ニュース','インターネット','パソコン','スマホ',
+ 'スマートフォン','アプリ','ボタン','ページ','ホームページ','トイレ','コンビニ','スーパー',
+ 'レストラン','タクシー','コピー','アパート','マンション']);
+let yOut='';
+function yStats(t){const chars=[...t.replace(/[\s　]/g,'')].length;
+ const sents=sentences(t);const kanji=(t.match(/[一-鿿々〆]/g)||[]).length;
+ return{chars,sents:sents.length,avg:sents.length?(chars/sents.length).toFixed(1):'0',
+  kanji:chars?(kanji/chars*100).toFixed(1):'0',kata:(t.match(/[ァ-ヴー]{3,}/g)||[]).length};}
+function runYasashii(){let t=$('text').value.replace(/\r\n?/g,'\n');
+ if(!t.trim()){$('r').textContent='文章を入力してください。';return;}
+ if([...t].length>5000){$('r').textContent='5,000字を超えています（現在 '+[...t].length+'字）。分けてください。';return;}
+ const before=yStats(t);const changes=[];let out=t;
+ const eraMap={令和:2018,平成:1988,昭和:1925,大正:1911,明治:1867};
+ out=out.replace(/(令和|平成|昭和|大正|明治)(元|\d+)年/g,(m,e,n)=>{
+  const y=eraMap[e]+(n==='元'?1:+n);changes.push([m,y+'年','元号を西暦に']);return y+'年';});
+ for(const[a,b]of Y_DICT){if(out.includes(a)){const n=out.split(a).length-1;
+  out=out.split(a).join(b);changes.push([a+' ×'+n,b,'言い換え辞書']);}}
+ if($('desu').checked){out=out.replace(/である(?=[。\n]|$)/g,()=>{changes.push(['である','です','です・ます体に']);return'です';});
+  out=out.replace(/だ(?=[。\n]|$)/g,()=>{changes.push(['だ','です','です・ます体に']);return'です';});}
+ const findings=[];
+ for(const s of sentences(out)){const core=s.replace(/[。！？!?]$/,'');
+  if([...core].length>=41)findings.push([s,'長い文です。言いたいことが1つになるように2文に分けましょう。']);
+  if((s.match(/、/g)||[]).length>=3)findings.push([s,'「、」が多い文です。3つ以上のことを並べているなら、箇条書きにしましょう。']);
+  if(/(られる|られた|られます|られました|される|された|されます|されました|されて|されている)/.test(s))
+   findings.push([s,'受身かもしれません。「だれが」する文に直せないか見てください。（できる・敬語の意味なら、そのままで構いません）']);
+  if(/ない(こと|わけ)(は|では)(ない|ありません)|なくはない/.test(s))
+   findings.push([s,'二重否定です。「〜してください」のように言い切りましょう。']);
+  if(/おそらく|ようです|ではないでしょうか|可能性があります|おそれがあります/.test(s))
+   findings.push([s,'推測の言い方です。言い切れるなら言い切り、言い切れないときは「たぶん〜です」「〜かもしれません」にしましょう。']);
+  if(/いただ|いらっしゃ|おっしゃ|ご覧|申し上げ|拝見|お越し/.test(s))
+   findings.push([s,'敬語です。「です・ます」だけの言い方にしましょう。']);
+  if(/ごろ|くらい|ぐらい|など|なるべく/.test(s))
+   findings.push([s,'あいまいな言い方です。時間や数を、はっきり書けますか。']);
+  if(/年度/.test(s))findings.push([s,'「年度」は、いつからいつまでかを書くか、初めに説明しましょう。']);
+  const kata=[...s.matchAll(/[ァ-ヴー]{3,}/g)].map(m=>m[0])
+   .filter(w=>!KATA_OK.has(w)&&!Y_CAND.some(c=>c[0]===w));
+  if(kata.length)findings.push([s,'カタカナ語です（'+[...new Set(kata)].join('、')+'）。読み手に通じるか確かめてください。ほかの言い方があれば直しましょう。']);}
+ for(const[a,b,note]of Y_CAND)if(out.includes(a))
+  findings.push(['「'+a+'」','「'+a+'」は「'+b+'」に言い換えられます。'+note]);
+ const after=yStats(out);yOut=out;
+ const statRow=(label,a,b)=>'<tr><td>'+label+'</td><td>'+a+'</td><td>'+b+'</td></tr>';
+ $('r').innerHTML='<h2>直した文章</h2><pre style="white-space:pre-wrap">'+eh(out)+'</pre>'
+  +'<p><button onclick="copyText(yOut,this)">直した文章をコピー</button> '
+  +'<button onclick="dlText(\'yasashii.txt\',yOut)">TXTで保存</button></p>'
+  +'<h2>自動で直した所（'+changes.length+'件）</h2>'
+  +(changes.length?'<ul>'+changes.map(c=>'<li>'+eh(c[0])+' → '+eh(c[1])+'（'+eh(c[2])+'）</li>').join('')+'</ul>':'<p>ありませんでした。</p>')
+  +'<h2>自分で直す所（'+findings.length+'件）</h2>'
+  +(findings.length?'<ul>'+findings.map(f=>'<li>'+eh(f[0])+'<br>→ '+eh(f[1])+'</li>').join('')+'</ul>':'<p>見つかりませんでした。</p>')
+  +'<h2>数字の比較</h2><div class="twrap"><table><tr><th>項目</th><th>前</th><th>後</th></tr>'
+  +statRow('文字数（空白・改行を除く）',before.chars,after.chars)
+  +statRow('文の数',before.sents,after.sents)
+  +statRow('1文の平均字数',before.avg,after.avg)
+  +statRow('漢字の割合（%）',before.kanji,after.kanji)
+  +statRow('カタカナ語の数',before.kata,after.kata)+'</table></div>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: やさしい日本語ガイドライン（文化庁等）を参考にした辞書（前提条件をページ内に表示）</p>
+<p>意味を理解した書き換えはしません。</p></footer>
+</body></html>

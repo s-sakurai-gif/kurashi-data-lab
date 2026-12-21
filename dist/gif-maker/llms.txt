@@ -1,0 +1,7 @@
+# GIF作成
+
+> 固定パレットの簡易符号化です。
+
+- URL: https://kurashidatalab.com/gif-maker/
+- データ出典: 自前のGIF符号化ロジック（Canvas）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

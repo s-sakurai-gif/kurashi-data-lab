@@ -1,0 +1,7 @@
+# スライドのデザイン直し
+
+> 文字サイズのみ整形します。
+
+- URL: https://kurashidatalab.com/slide-layout-fixer/
+- データ出典: 自前のZIP/XML処理（端末内）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

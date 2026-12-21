@@ -1,0 +1,7 @@
+# 解約理由の整理
+
+> 原因の断定はしません。
+
+- URL: https://kurashidatalab.com/cancel-reason-ranking/
+- データ出典: 自前の分類辞書・優先スコア（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

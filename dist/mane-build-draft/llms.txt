@@ -1,0 +1,7 @@
+# 「まねして作る」総合窓口
+
+> 文章の貼り付けのみ対応の縮小版です。
+
+- URL: https://kurashidatalab.com/mane-build-draft/
+- データ出典: 自前の種別判定・構成抽出ルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

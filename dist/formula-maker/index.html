@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>やりたいことから表計算の関数を作る | 関数メーカー</title>
+<meta name="description" content="定型レシピと範囲・条件を選ぶと、シートに貼れる関数と読み方を表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="やりたいことから表計算の関数を作る | 関数メーカー">
+<meta property="og:description" content="定型レシピと範囲・条件を選ぶと、シートに貼れる関数と読み方を表示">
+<meta property="og:url" content="https://kurashidatalab.com/formula-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/formula-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "関数メーカー", "url": "https://kurashidatalab.com/formula-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "やりたいことから表計算の関数を作る | 関数メーカー", "description": "定型レシピと範囲・条件を選ぶと、シートに貼れる関数と読み方を表示", "url": "https://kurashidatalab.com/formula-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "関数メーカー"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "定型レシピと範囲・条件を選ぶと、シートに貼れる関数と読み方を表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "関数メーカー", "item": "https://kurashidatalab.com/formula-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">関数メーカー</a></nav></header>
+<main><article><p class="summary">定型レシピと範囲・条件を選ぶと、シートに貼れる関数と読み方を表示</p><h1>関数メーカー</h1><p>「条件に合う金額だけ合計したい」のような定型のやりたいことを選び、範囲と条件を入れると、Excel・Googleスプレッドシートに貼れる関数1本と、その読み方を返します。自由な文章から関数を作る機能はこのページにはありません。定型レシピ12件からの選択式です。</p><p><label for="recipe">やりたいこと（定型レシピ）</label> <select id="recipe"><option value="sumif" selected>条件に合う金額だけ合計する（SUMIF）</option><option value="countif">条件に合う件数を数える（COUNTIF）</option><option value="averageif">条件に合うものだけ平均する（AVERAGEIF）</option><option value="sumifs">2つの条件に合う金額だけ合計する（SUMIFS）</option><option value="countifs">2つの条件に合う件数を数える（COUNTIFS）</option><option value="vlookup">コードから名前などを引く（VLOOKUP）</option><option value="xlookup">コードから名前などを引く（XLOOKUP）</option><option value="indexmatch">コードから名前などを引く（INDEX＋MATCH）</option><option value="if">条件で表示を分ける（IF）</option><option value="iferror">エラーなら空欄にする（IFERROR）</option><option value="textdate">日付を指定の書式の文字にする（TEXT）</option><option value="unique">重複を取り除いた一覧を作る（UNIQUE）</option></select></p><p><label for="rng1">範囲1（条件を見る範囲／探す表／対象セル）</label> <input id="rng1" type="text" value="A:A" size="24"></p><p><label for="cond">条件・探す値（文字はそのまま、セル参照も可）</label> <input id="cond" type="text" value="東京" size="24"></p><p><label for="rng2">範囲2（合計・平均する範囲／返す列の範囲）</label> <input id="rng2" type="text" value="B:B" size="24"></p><p><label for="cond2">2つ目の条件（SUMIFS・COUNTIFS用）</label> <input id="cond2" type="text" value="完了" size="24"></p><p><label for="rng3">範囲3（2つ目の条件を見る範囲）</label> <input id="rng3" type="text" value="C:C" size="24"></p><p><label for="app">使うアプリ</label> <select id="app"><option value="excel" selected>Excel</option><option value="sheets">Googleスプレッドシート</option></select></p><p><button type="button" onclick="run56()">関数を作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示（SUMIF、範囲1=A:A、条件=東京、範囲2=B:B）では =SUMIF(A:A,"東京",B:B) が作られ、A列が「東京」の行のB列の合計を意味します。</p><h2>前提と出典</h2><ul><li>条件が文字の場合は自動で引用符を付けます。セル参照（A2など）や数値はそのまま使います。</li><li>「>=1000」のような比較の条件も入れられます。</li><li>生成した関数が目的に合うかは、自分の表の数件で確かめてください。このページは正しさを保証しません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function condArg(v){
+  v=v.trim();
+  if(/^(\$?[A-Za-z]{1,3}\$?\d+|\d+(\.\d+)?|TRUE|FALSE)$/i.test(v))return v;
+  if(/^[<>=]/.test(v))return '"'+v.replace(/"/g,'""')+'"';
+  return '"'+v.replace(/"/g,'""')+'"';}
+function run56(){
+  const r1=$('rng1').value.trim()||'A:A',r2=$('rng2').value.trim()||'B:B',
+        r3=$('rng3').value.trim()||'C:C',c=condArg($('cond').value||'条件'),
+        c2=condArg($('cond2').value||'条件2'),kind=$('recipe').value;
+  let f='',read='',caution='貼った後は、自分の表の数件で結果が合うか確かめてください。';
+  if(kind==='sumif'){f='=SUMIF('+r1+','+c+','+r2+')';
+    read=r1+' が '+c+' に合う行について、'+r2+' を合計します。';}
+  else if(kind==='countif'){f='=COUNTIF('+r1+','+c+')';
+    read=r1+' の中で '+c+' に合うセルの個数を数えます。';}
+  else if(kind==='averageif'){f='=AVERAGEIF('+r1+','+c+','+r2+')';
+    read=r1+' が '+c+' に合う行について、'+r2+' を平均します。合う行がないとエラーになります。';}
+  else if(kind==='sumifs'){f='=SUMIFS('+r2+','+r1+','+c+','+r3+','+c2+')';
+    read=r1+' が '+c+'、かつ '+r3+' が '+c2+' の行について、'+r2+' を合計します。';}
+  else if(kind==='countifs'){f='=COUNTIFS('+r1+','+c+','+r3+','+c2+')';
+    read=r1+' が '+c+'、かつ '+r3+' が '+c2+' の行の件数を数えます。';}
+  else if(kind==='vlookup'){f='=VLOOKUP('+c+','+r1+':'+r2+',2,FALSE)';
+    read='表 '+r1+':'+r2+' の左端の列で '+c+' を探し、同じ行の2列目の値を返します。';
+    caution='範囲1には表の左端の列、範囲2には返したい列を指定してください。探す列は表の左端にある必要があります。';}
+  else if(kind==='xlookup'){f='=XLOOKUP('+c+','+r1+','+r2+',"見つかりません")';
+    read=r1+' で '+c+' を探し、同じ位置の '+r2+' の値を返します。見つからない場合は「見つかりません」と表示します。';
+    caution='XLOOKUPは新しい版のExcelとGoogleスプレッドシートで使えます。古いExcelではエラーになるため、その場合はVLOOKUPかINDEX＋MATCHを使ってください。';}
+  else if(kind==='indexmatch'){f='=INDEX('+r2+',MATCH('+c+','+r1+',0))';
+    read=r1+' で '+c+' が何番目にあるかを求め、'+r2+' の同じ位置の値を返します。';}
+  else if(kind==='if'){f='=IF('+r1+'='+c+',"一致","不一致")';
+    read=r1+' が '+c+' と同じなら「一致」、違うなら「不一致」と表示します。表示する文字は書き換えてください。';}
+  else if(kind==='iferror'){f='=IFERROR('+r1+',"")';
+    read='範囲1に元の数式（先頭の = を除く）を入れると、エラーになったとき空欄を表示します。';}
+  else if(kind==='textdate'){f='=TEXT('+r1+',"yyyy/mm/dd")';
+    read=r1+' の日付を 2026/01/02 のような文字列にします。結果は文字になるため、日付としての計算には使えません。';}
+  else if(kind==='unique'){f='=UNIQUE('+r1+')';
+    read=r1+' から重複を取り除いた一覧を、下のセルへ広げて表示します。';
+    caution='UNIQUEは新しい版のExcelとGoogleスプレッドシートで使えます。広がる先のセルが空いている必要があります。';}
+  $('r').innerHTML=outBox('out56','作った関数（シートに貼れます）',f,2)
+    +'<p>読み方：'+escH(read)+'</p><p>注意：'+escH(caution)+'</p>';
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の定型レシピ12件（前提条件をページ内に表示）</p>
+<p>自由文からの生成はありません。選択式です。</p></footer>
+</body></html>

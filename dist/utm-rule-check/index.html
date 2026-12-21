@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UTM付きURLの書き方のばらつきをチェックする | UTM規則チェック</title>
+<meta name="description" content="URL一覧を貼ると、必須項目の欠け・大文字・区切り文字のばらつきを一覧にする">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UTM付きURLの書き方のばらつきをチェックする | UTM規則チェック">
+<meta property="og:description" content="URL一覧を貼ると、必須項目の欠け・大文字・区切り文字のばらつきを一覧にする">
+<meta property="og:url" content="https://kurashidatalab.com/utm-rule-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/utm-rule-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "UTM規則チェック", "url": "https://kurashidatalab.com/utm-rule-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "UTM付きURLの書き方のばらつきをチェックする | UTM規則チェック", "description": "URL一覧を貼ると、必須項目の欠け・大文字・区切り文字のばらつきを一覧にする", "url": "https://kurashidatalab.com/utm-rule-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "UTM規則チェック"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "URL一覧を貼ると、必須項目の欠け・大文字・区切り文字のばらつきを一覧にする"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "UTM規則チェック", "item": "https://kurashidatalab.com/utm-rule-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">UTM規則チェック</a></nav></header>
+<main><article><p class="summary">URL一覧を貼ると、必須項目の欠け・大文字・区切り文字のばらつきを一覧にする</p><h1>UTM規則チェック</h1><p>運用中のUTM付きURLを貼ると、書き方のばらつき（大文字小文字、区切り文字、必須項目の欠け、書式の誤り）を見つけて一覧にします。直し方の候補（最も多い書き方への統一案）も出します。URLの実在確認や、GA4での実際の分類の再現はしません。</p><p><label for="src">UTM付きURLを貼り付け（1行に1URL）</label><br><textarea id="src" rows="7" style="width:100%;box-sizing:border-box">https://example.com/lp?utm_source=Google&amp;utm_medium=cpc&amp;utm_campaign=Spring Sale
+https://example.com/lp?utm_source=google&amp;utm_medium=CPC&amp;utm_campaign=spring-sale
+https://example.com/lp?utm_source=newsletter
+https://example.com/lp</textarea></p><p><button type="button" onclick="run66()">規則をチェックする</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の4行では、1行目に大文字と空白、2行目に大文字とハイフン、3行目にutm_mediumとutm_campaignの欠けが指摘され、4行目はUTMなしとして数えられます。</p><h2>前提と出典</h2><ul><li>同じ意味とみなす判定：小文字にし、空白とハイフンをアンダースコアにそろえた形が同じものをまとめます。</li><li>直したURLには機械で直せる分（小文字化・区切りの置き換え）だけを反映します。意味の判断が要る統一は自動では行いません。</li><li>出典：UTMパラメータの必須・任意の扱いはGoogle アナリティクス ヘルプの仕様によります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run66(){
+  const lines=$('src').value.split('\n').map(l=>l.trim()).filter(l=>l!=='');
+  if(!lines.length){$('r').textContent='URLを貼ってください。';return;}
+  if(lines.length>5000){$('r').textContent='5,000行を超えています。分けて貼ってください。';return;}
+  const PARAMS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  const issues=[],fixed=[],variants={};
+  PARAMS.forEach(p=>variants[p]=new Map());
+  let withUtm=0,withoutUtm=0,notUrl=0;
+  lines.forEach((line,idx)=>{
+    let u;try{u=new URL(line);}catch(e){notUrl++;
+      issues.push([String(idx+1),'重大','URLの形ではありません','http:// か https:// で始まるURLにしてください']);
+      fixed.push(line);return;}
+    const has=PARAMS.some(p=>u.searchParams.has(p));
+    if(has)withUtm++;else withoutUtm++;
+    for(const p of ['utm_source','utm_medium','utm_campaign']){
+      if(has&&!u.searchParams.get(p))
+        issues.push([String(idx+1),'要修正',p+' がありません','計測の集計で (not set) になる場合があります']);}
+    for(const p of PARAMS){
+      const v=u.searchParams.get(p);if(v===null)continue;
+      const key=v.toLowerCase().replace(/[\s\-]+/g,'_');
+      if(!variants[p].has(key))variants[p].set(key,new Map());
+      const m=variants[p].get(key);m.set(v,(m.get(v)||0)+1);
+      if(v==='')issues.push([String(idx+1),'要修正',p+' が空です','値を入れるか、パラメータ自体を外してください']);
+      if(/[A-Z]/.test(v))issues.push([String(idx+1),'注意',p+' に大文字が含まれます（'+v+'）','小文字にそろえると集計が分かれません']);
+      if(/\s/.test(v)||/%20/i.test(line))issues.push([String(idx+1),'注意',p+' に空白が含まれます','アンダースコアに置き換えるのが一般的です']);
+      if(/[^\x00-\x7F]/.test(v))issues.push([String(idx+1),'注意',p+' に日本語などが含まれます（'+v+'）','英数字とアンダースコアにそろえると扱いやすくなります']);}
+    const seen=new Set();
+    for(const [k] of u.searchParams){if(seen.has(k)&&k.startsWith('utm_'))
+      issues.push([String(idx+1),'要修正',k+' が重複しています','1つに絞ってください']);seen.add(k);}
+    for(const p of ['utm_source','utm_medium','utm_campaign','utm_content']){
+      const v=u.searchParams.get(p);
+      if(v)u.searchParams.set(p,v.trim().toLowerCase().replace(/[\s\-]+/g,'_'));}
+    fixed.push(u.toString());});
+  const varRows=[];
+  for(const p of PARAMS)for(const [key,m] of variants[p])if(m.size>1){
+    const sorted=[...m.entries()].sort((a,b)=>b[1]-a[1]);
+    varRows.push([p,escH(sorted.map(([v,c])=>v+'（'+c+'件）').join(' / ')),
+      escH(sorted[0][0].toLowerCase().replace(/[\s\-]+/g,'_'))]);}
+  $('r').innerHTML='<p>'+lines.length+'行のうち、UTMつき '+withUtm+'行／UTMなし '+withoutUtm
+    +'行／URLでない行 '+notUrl+'行。指摘は '+issues.length+'件です。</p>'
+    +(varRows.length?'<h3>書き方のばらつき</h3>'
+      +tbl(['パラメータ','同じ意味とみなした書き方','統一案'],varRows):'')
+    +(issues.length?'<h3>行ごとの指摘</h3>'
+      +tbl(['行','重さ','指摘','直し方'],issues.map(r=>r.map(escH)))
+      :'<p>指摘はありませんでした。</p>')
+    +outBox('out66','機械で直せる分だけ直したURL（小文字化・空白とハイフンの置き換え）',
+      fixed.join('\n'),7);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のルール表（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>GA4での実際の分類は再現しません。</p></footer>
+</body></html>

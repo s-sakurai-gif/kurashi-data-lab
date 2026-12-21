@@ -1,0 +1,7 @@
+# 薬機法・景表法チェック
+
+> 適法・違法の判定ではありません。
+
+- URL: https://kurashidatalab.com/yakkiho-keihyoho-check/
+- データ出典: 自前の辞書ルール（23件）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

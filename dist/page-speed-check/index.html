@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ページ表示速度の原因を見立てる | ページ表示速度の診断</title>
+<meta name="description" content="PageSpeed Insightsへの案内と結果の日常語への言い換え">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ページ表示速度の原因を見立てる | ページ表示速度の診断">
+<meta property="og:description" content="PageSpeed Insightsへの案内と結果の日常語への言い換え">
+<meta property="og:url" content="https://kurashidatalab.com/page-speed-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/page-speed-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ページ表示速度の診断", "url": "https://kurashidatalab.com/page-speed-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "ページ表示速度の原因を見立てる | ページ表示速度の診断", "description": "PageSpeed Insightsへの案内と結果の日常語への言い換え", "url": "https://kurashidatalab.com/page-speed-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ページ表示速度の診断"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "PageSpeed Insightsへの案内と結果の日常語への言い換え"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "ページ表示速度の診断", "item": "https://kurashidatalab.com/page-speed-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">ページ表示速度の診断</a></nav></header>
+<main><article><p class="summary">PageSpeed Insightsへの案内と結果の日常語への言い換え</p><h1>ページ表示速度の診断</h1><p>URLを入れるとGoogleのPageSpeed Insights（別タブ）で計測でき、その結果JSONを貼ると、遅い原因の上位を専門語を使わずに表示します。容量などの数値だけでも、原因の見立てを表示できます。このページ自体は計測を行いません。</p><p><label for="url">診断したいページのURL</label> <input id="url" type="url" value="https://example.com" > </p><p><label for="strategy">端末</label> <select id="strategy"><option value="mobile" selected>スマホ</option><option value="desktop">パソコン</option></select></p><p><button type="button" onclick="open014()">PageSpeed Insightsで計測する（別タブ）</button></p><p><label for="json">PageSpeed Insightsの結果JSONを貼り付け（任意）</label><br><textarea id="json" rows="6" style="width:100%;box-sizing:border-box;font-size:1rem"></textarea></p><p><label for="weight">ページの総容量（KB、分かる場合）</label> <input id="weight" type="number" value="2500" > </p><p><label for="requests">リクエスト数（分かる場合）</label> <input id="requests" type="number" value="60" > </p><p><label for="jskb">JavaScriptの容量（KB、分かる場合）</label> <input id="jskb" type="number" value="800" > </p><p><label for="imgkb">画像の容量（KB、分かる場合）</label> <input id="imgkb" type="number" value="1200" > </p><p><button type="button" onclick="run014()">原因の見立てを表示する</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>初期表示の数値（総容量2500KB・画像1200KB・JavaScript800KB）では、ページ全体の重さ、画像、JavaScriptが原因の上位として表示されます。</p><h2>前提・出典・できないこと</h2><ul><li>ログイン後のページや公開されていないページは計測できません。サイト全体の診断や、実際の利用者の体感の保証も行いません。</li><li>計測はGoogleのサーバーから1回測った結果で、時刻・回線で揺れます。</li><li>原因の言い換えは固定の対応表によるものです。同じ入力では同じ説明が出ます。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+function open014(){let u=$('url').value.trim();if(!u){$('r').innerHTML='<p>URLを入力してください。</p>';return;}
+ if(!/^https?:\/\//.test(u))u='https://'+u;
+ const psi='https://pagespeed.web.dev/analysis?url='+encodeURIComponent(u)
+  +'&form_factor='+$('strategy').value;
+ window.open(psi,'_blank','noopener');
+ $('r').innerHTML='<p>GoogleのPageSpeed Insightsを別タブで開きました。計測はGoogle側で行われます。'
+  +'結果の数値を下の欄に入力するか、結果JSONを貼ると、原因の見立てを日常語で表示します。</p>';}
+const AUDITS014={'unused-javascript':'使っていないJavaScriptが多い',
+ 'unused-css-rules':'使っていないCSSが多い','render-blocking-resources':'表示を止める読み込みがある',
+ 'uses-optimized-images':'画像の圧縮で軽くできる','uses-responsive-images':'画像サイズが表示より大きい',
+ 'offscreen-images':'画面外の画像を先に読み込んでいる','unminified-javascript':'JavaScriptが圧縮されていない',
+ 'unminified-css':'CSSが圧縮されていない','server-response-time':'サーバーの応答が遅い',
+ 'total-byte-weight':'ページ全体が重い','dom-size':'ページの要素数が多い',
+ 'uses-text-compression':'テキスト圧縮が効いていない','efficient-animated-content':'動画・GIFが重い',
+ 'largest-contentful-paint-element':'一番大きな表示要素が遅い','font-display':'フォント表示で文字が遅れる'};
+function run014(){const causes=[];
+ const src=$('json').value.trim();
+ if(src){try{const data=JSON.parse(src);
+   const audits=(data.lighthouseResult&&data.lighthouseResult.audits)||data.audits||{};
+   const score=data.lighthouseResult&&data.lighthouseResult.categories
+    &&data.lighthouseResult.categories.performance
+    &&data.lighthouseResult.categories.performance.score;
+   for(const key of Object.keys(AUDITS014)){const a=audits[key];
+    if(a&&typeof a.score==='number'&&a.score<0.9)
+     causes.push({label:AUDITS014[key],detail:(a.displayValue||a.title||''),score:a.score});}
+   causes.sort((a,b)=>a.score-b.score);
+   let t='';
+   if(typeof score==='number')t+='<p>パフォーマンススコア: '+Math.round(score*100)+'点（'
+    +(score>=0.9?'速い':score>=0.5?'ふつう':'遅い')+'の目安）</p>';
+   if(causes.length){t+='<h2>原因の上位</h2><ol>'
+     +causes.slice(0,3).map(c=>'<li>'+escH(c.label)+(c.detail?'（'+escH(c.detail)+'）':'')+'</li>').join('')
+     +'</ol>';}
+   else t+='<p>貼り付けたJSONからは、目立つ原因が読み取れませんでした。</p>';
+   $('r').innerHTML=t+'<p>計測はGoogleのサーバーから1回測った結果で、時刻や回線で揺れます。</p>';
+   return;
+  }catch(e){$('r').innerHTML='<p>JSONを読み取れませんでした。PageSpeed Insightsの結果全体を貼り付けてください。</p>';return;}}
+ const weight=parseFloat($('weight').value)||0,req=parseFloat($('requests').value)||0;
+ const jskb=parseFloat($('jskb').value)||0,imgkb=parseFloat($('imgkb').value)||0;
+ if(weight>1500)causes.push('ページ全体が重い（'+weight+'KB）。画像やスクリプトの削減を検討してください。');
+ if(imgkb>600)causes.push('画像が重い（'+imgkb+'KB）。表示サイズに合わせた縮小と圧縮、遅延読み込みが効きます。');
+ if(jskb>300)causes.push('JavaScriptが多い（'+jskb+'KB）。使っていないスクリプトの削減や遅延読み込みを検討してください。');
+ if(req>50)causes.push('リクエスト数が多い（'+req+'件）。ファイルの統合や不要な外部読み込みの削減を検討してください。');
+ if(!causes.length)causes.push('入力値の範囲では、大きな原因は見当たりません。実際の計測はPageSpeed Insightsで確認してください。');
+ $('r').innerHTML='<h2>原因の見立て（入力値からの目安）</h2><ol>'
+  +causes.slice(0,3).map(c=>'<li>'+escH(c)+'</li>').join('')+'</ol>'
+  +'<p>これは入力した容量などからの見立てで、実測ではありません。'
+  +'正確な計測は上のボタンからPageSpeed Insightsで行ってください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: Google PageSpeed Insightsへのリンク、自前の対応表（前提条件をページ内に表示）</p>
+<p>このページ自体は計測を行いません。</p></footer>
+</body></html>

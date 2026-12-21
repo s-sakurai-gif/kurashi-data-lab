@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表の形に合うグラフを選んで描く | グラフ自動選び</title>
+<meta name="description" content="表を貼ると、棒・折れ線・円・散布図から合うグラフを理由つきで描く">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="表の形に合うグラフを選んで描く | グラフ自動選び">
+<meta property="og:description" content="表を貼ると、棒・折れ線・円・散布図から合うグラフを理由つきで描く">
+<meta property="og:url" content="https://kurashidatalab.com/graph-chooser/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/graph-chooser/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "グラフ自動選び", "url": "https://kurashidatalab.com/graph-chooser/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "表の形に合うグラフを選んで描く | グラフ自動選び", "description": "表を貼ると、棒・折れ線・円・散布図から合うグラフを理由つきで描く", "url": "https://kurashidatalab.com/graph-chooser/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "グラフ自動選び"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "表を貼ると、棒・折れ線・円・散布図から合うグラフを理由つきで描く"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "グラフ自動選び", "item": "https://kurashidatalab.com/graph-chooser/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">グラフ自動選び</a></nav></header>
+<main><article><p class="summary">表を貼ると、棒・折れ線・円・散布図から合うグラフを理由つきで描く</p><h1>グラフ自動選び</h1><p>表を貼ると、列の形と「何を伝えたいか」から、伝わりやすいグラフの候補を理由つきで描きます。候補は1つだけ出すため、目的に合わない場合は「何を伝えたいか」を変えて描き直してください。</p><p><label for="src">表を貼り付け（見出し行つき。1列目=項目・日付、2列目=数値）</label><br><textarea id="src" rows="7" style="width:100%;box-sizing:border-box">月	売上
+1月	80
+2月	85
+3月	110
+4月	100
+5月	95
+6月	120</textarea></p><p><label for="purpose">何を伝えたいか</label> <select id="purpose"><option value="auto" selected>おまかせ</option><option value="trend">推移を見せたい</option><option value="compare">大きさを比べたい</option><option value="share">割合を見せたい</option><option value="relation">関係を見たい（2列とも数値）</option></select></p><p><button type="button" onclick="run59()">グラフを選んで描く</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の月別売上（1月80〜6月120）は、1列目が月のため折れ線グラフが選ばれます。「割合を見せたい」を選ぶと円グラフに切り替わります。</p><h2>前提と出典</h2><ul><li>判定の目安：日付・月の列は折れ線、項目の比較は棒、合計が100前後で6項目以下は円、2列とも数値で関係を見たい場合は散布図。</li><li>数値の列は2列目だけを使います。複数系列の積み上げ棒や2軸グラフはこのページでは描きません。</li><li>グラフは自前のSVG描画です。画像として保存したい場合は画面のスクリーンショットを使ってください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function svgBars59(labels,vals,color){
+  const W=640,H=320,pad=50,max=Math.max(...vals,0),min=Math.min(...vals,0);
+  const bw=(W-pad*2)/vals.length,zeroY=pad+(H-pad*2)*(max/(max-min||1));
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px" role="img">';
+  s+='<line x1="'+pad+'" y1="'+zeroY+'" x2="'+(W-pad)+'" y2="'+zeroY+'" stroke="#888"/>';
+  vals.forEach((v,i)=>{const h=(H-pad*2)*Math.abs(v)/(max-min||1);
+    const y=v>=0?zeroY-h:zeroY;
+    s+='<rect x="'+(pad+i*bw+4)+'" y="'+y+'" width="'+(bw-8)+'" height="'+h+'" fill="'+color+'"/>'
+      +'<text x="'+(pad+i*bw+bw/2)+'" y="'+(H-18)+'" text-anchor="middle" font-size="12">'+escH(labels[i])+'</text>'
+      +'<text x="'+(pad+i*bw+bw/2)+'" y="'+(v>=0?y-4:y+h+14)+'" text-anchor="middle" font-size="12">'+fmt(v)+'</text>';});
+  return s+'</svg>';}
+function svgLine59(labels,vals){
+  const W=640,H=320,pad=50,max=Math.max(...vals),min=Math.min(...vals);
+  const span=(max-min)||1,x=i=>pad+i*(W-pad*2)/Math.max(vals.length-1,1),
+        y=v=>pad+(H-pad*2)*(1-(v-min)/span);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px" role="img">';
+  s+='<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="'
+    +vals.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+  vals.forEach((v,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="#2563eb"/>'
+    +'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" font-size="12">'+escH(labels[i])+'</text>'
+    +'<text x="'+x(i)+'" y="'+(y(v)-10)+'" text-anchor="middle" font-size="12">'+fmt(v)+'</text>';});
+  return s+'</svg>';}
+function svgPie59(labels,vals){
+  const total=vals.reduce((a,b)=>a+b,0),colors=['#2563eb','#f59e0b','#10b981','#ef4444','#8b5cf6','#06b6d4','#f97316','#84cc16'];
+  let ang=-Math.PI/2,s='<svg viewBox="0 0 640 320" style="width:100%;max-width:640px" role="img">';
+  vals.forEach((v,i)=>{const a2=ang+v/total*Math.PI*2,cx=170,cy=160,r=130;
+    const x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    s+='<path d="M'+cx+','+cy+' L'+x1+','+y1+' A'+r+','+r+' 0 '+(a2-ang>Math.PI?1:0)+' 1 '+x2+','+y2+' Z" fill="'+colors[i%8]+'"/>'
+      +'<text x="340" y="'+(50+i*28)+'" font-size="14" fill="'+colors[i%8]+'">■</text>'
+      +'<text x="362" y="'+(50+i*28)+'" font-size="14">'+escH(labels[i])+' '+fmt(v/total*100,1)+'%</text>';
+    ang=a2;});
+  return s+'</svg>';}
+function svgScatter59(xs,ys){
+  const W=640,H=320,pad=50,xmax=Math.max(...xs),xmin=Math.min(...xs),
+        ymax=Math.max(...ys),ymin=Math.min(...ys);
+  const X=v=>pad+(W-pad*2)*(v-xmin)/((xmax-xmin)||1),
+        Y=v=>H-pad-(H-pad*2)*(v-ymin)/((ymax-ymin)||1);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px" role="img">'
+    +'<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#888"/>'
+    +'<line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(H-pad)+'" stroke="#888"/>';
+  xs.forEach((v,i)=>{s+='<circle cx="'+X(v)+'" cy="'+Y(ys[i])+'" r="5" fill="#2563eb" fill-opacity="0.7"/>';});
+  return s+'</svg>';}
+function run59(){
+  const rows=parseTable($('src').value);
+  if(rows.length<3){$('r').textContent='見出し行と2行以上のデータを貼ってください。';return;}
+  const data=rows.slice(1,201),purpose=$('purpose').value;
+  const labels=data.map(r=>r[0]||''),vals=data.map(r=>parseFloat(normNFKC(r[1]||'').replace(/[,，]/g,'')));
+  const xs=data.map(r=>parseFloat(normNFKC(r[0]||'').replace(/[,，]/g,'')));
+  if(vals.some(v=>!isFinite(v))){$('r').textContent='2列目に数値でない値があります。数値の列を2列目にしてください。';return;}
+  const dateLike=labels.every(l=>/^\d{4}[-/]\d{1,2}([-/]\d{1,2})?$|^\d{1,2}月$/.test(l.trim()));
+  let kind,reason,warn='';
+  if(purpose==='relation'&&xs.every(v=>isFinite(v))){kind='scatter';
+    reason='2つの数値の関係を見るため、散布図を選びました。';}
+  else if(purpose==='share'||(purpose==='auto'&&vals.every(v=>v>=0)&&labels.length<=6
+      &&Math.abs(vals.reduce((a,b)=>a+b,0)-100)<1)){kind='pie';
+    reason='全体に対する割合を見せるため、円グラフを選びました。';
+    if(labels.length>6)warn='項目が7つ以上ある円グラフは比べにくくなります。棒グラフも検討してください。';
+    if(vals.some(v=>v<0)){kind='bar';reason='負の値があるため円グラフは使えず、棒グラフを選びました。';}}
+  else if(purpose==='trend'||(purpose==='auto'&&dateLike)){kind='line';
+    reason='時間の流れに沿った推移を見せるため、折れ線グラフを選びました。';}
+  else{kind='bar';reason='項目ごとの大きさを比べるため、棒グラフを選びました。';}
+  const name={bar:'棒グラフ',line:'折れ線グラフ',pie:'円グラフ',scatter:'散布図'}[kind];
+  const svg=kind==='bar'?svgBars59(labels,vals,'#2563eb')
+    :kind==='line'?svgLine59(labels,vals)
+    :kind==='pie'?svgPie59(labels,vals):svgScatter59(xs,vals);
+  $('r').innerHTML='<p>第1候補は<strong>'+name+'</strong>です。'+escH(reason)+'</p>'
+    +(warn?'<p>'+escH(warn)+'</p>':'')+svg
+    +tbl([escH(rows[0][0]||'項目'),escH(rows[0][1]||'値')],
+      data.map((r,i)=>[escH(labels[i]),fmt(vals[i])]));
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定ルールとSVG描画（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>候補は1つだけ表示します。目的を変えて切り替えられます。</p></footer>
+</body></html>

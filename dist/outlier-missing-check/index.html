@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表の欠け・外れ値・表記ゆれを探す | データのクセ発見</title>
+<meta name="description" content="表を貼ると、欠け・外れ値・表記ゆれ・重複を場所つきで一覧にする">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="表の欠け・外れ値・表記ゆれを探す | データのクセ発見">
+<meta property="og:description" content="表を貼ると、欠け・外れ値・表記ゆれ・重複を場所つきで一覧にする">
+<meta property="og:url" content="https://kurashidatalab.com/outlier-missing-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/outlier-missing-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "データのクセ発見", "url": "https://kurashidatalab.com/outlier-missing-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "表の欠け・外れ値・表記ゆれを探す | データのクセ発見", "description": "表を貼ると、欠け・外れ値・表記ゆれ・重複を場所つきで一覧にする", "url": "https://kurashidatalab.com/outlier-missing-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "データのクセ発見"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "表を貼ると、欠け・外れ値・表記ゆれ・重複を場所つきで一覧にする"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "データのクセ発見", "item": "https://kurashidatalab.com/outlier-missing-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">データのクセ発見</a></nav></header>
+<main><article><p class="summary">表を貼ると、欠け・外れ値・表記ゆれ・重複を場所つきで一覧にする</p><h1>データのクセ発見</h1><p>コピーした表やCSVを貼ると、欠け（空欄・「なし」など）、数値の外れ値、数値の列に混ざった文字、表記ゆれ、重複行を探して場所つきで一覧にします。判定は「疑わしい」までで、間違いとは断定しません。</p><p><label for="src">表を貼り付け（見出し行つき。CSV・タブ区切り）</label><br><textarea id="src" rows="8" style="width:100%;box-sizing:border-box">商品	売上	担当
+りんご	10	佐藤
+みかん	11	鈴木
+ぶどう	12	佐藤
+もも	13	
+梨	12	高橋
+かき	11	鈴木
+すいか	100	佐藤
+メロン	なし	高橋</textarea></p><p><label for="strict">外れ値のきびしさ</label> <select id="strict"><option value="1.5" selected>ふつう（四分位範囲の1.5倍）</option><option value="3">ゆるい（四分位範囲の3倍）</option></select></p><p><button type="button" onclick="run58()">クセを探す</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の売上列（10,11,12,13,12,11,100）は第1四分位11・第3四分位12.5で、目安の上限は12.5＋1.5×1.5＝14.75のため、100が外れ値の候補になります。欠けは担当列1件と売上列1件です。</p><h2>前提と出典</h2><ul><li>外れ値の式：目安の範囲は「第1四分位−k×四分位範囲」から「第3四分位＋k×四分位範囲」まで（kは選んだきびしさ）。範囲の外を候補として出します。</li><li>欠けとみなす値：空欄、-、N/A、なし、不明、null。</li><li>日付の不正や、列数がずれた行の検査はこのページでは行いません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run58(){
+  const rows=parseTable($('src').value);
+  if(rows.length<2){$('r').textContent='見出し行とデータ行を貼ってください。';return;}
+  const head=rows[0],data=rows.slice(1),k=parseFloat($('strict').value);
+  const MISSING=new Set(['','-','―','N/A','n/a','なし','不明','null','NULL']);
+  const colRows=[],issues=[];
+  head.forEach((h,c)=>{
+    const vals=data.map(r=>r[c]||'');
+    const missing=vals.filter(v=>MISSING.has(v.trim())).length;
+    const nums=[],nonNum=[];
+    vals.forEach((v,i)=>{if(MISSING.has(v.trim()))return;
+      const n=parseFloat(normNFKC(v).replace(/[,，円%]/g,''));
+      if(isFinite(n)&&/^[-+0-9.,，円%\s]+$/.test(normNFKC(v)))nums.push([i,n]);
+      else nonNum.push([i,v]);});
+    const isNumCol=nums.length>0&&nums.length>=nonNum.length;
+    let stats='—';
+    if(isNumCol){const a=nums.map(x=>x[1]);
+      stats='最小 '+fmt(Math.min(...a))+'／中央値 '+fmt(median(a))+'／最大 '+fmt(Math.max(...a));
+      const q1=quantile(a,0.25),q3=quantile(a,0.75),iqr=q3-q1;
+      if(iqr>0)for(const [i,n] of nums)
+        if(n<q1-k*iqr||n>q3+k*iqr)
+          issues.push(['外れ値の候補',escH(h),String(i+2)+'行目',escH(String(n)),
+            '目安の範囲 '+fmt(q1-k*iqr)+'〜'+fmt(q3+k*iqr)+' の外です']);
+      for(const [i,v] of nonNum)
+        issues.push(['数値の列に文字',escH(h),String(i+2)+'行目',escH(v),'数値として読めません']);}
+    if(missing)issues.push(['欠け',escH(h),'—',missing+'件',
+      '空欄・「なし」など（'+fmt(missing/data.length*100,1)+'%）']);
+    const variant=new Map();
+    vals.forEach(v=>{const key=normNFKC(v).trim().toLowerCase();
+      if(!variant.has(key))variant.set(key,new Set());variant.get(key).add(v);});
+    for(const [key,set] of variant)if(set.size>1&&key!=='')
+      issues.push(['表記ゆれ',escH(h),'—',escH([...set].join(' / ')),'全角半角・空白・大小の違い']);
+    colRows.push([escH(h),isNumCol?'数値':'文字',String(missing),
+      String(new Set(vals).size),stats]);});
+  const seen=new Map();let dup=0;
+  data.forEach((r,i)=>{const key=r.join('\t');
+    if(seen.has(key)){dup++;issues.push(['重複行','—',String(i+2)+'行目',
+      escH(r.join(' / ')),(seen.get(key)+2)+'行目と同じ内容です']);}
+    else seen.set(key,i);});
+  $('r').innerHTML='<p>'+data.length+'行×'+head.length+'列を調べ、気になる点 '+issues.length
+    +'件が見つかりました。直すツールではなく、見つけて知らせるツールです。元データは書き換えません。</p>'
+    +'<h3>列ごとの様子</h3>'+tbl(['列名','種類','欠け件数','異なる値の数','最小／中央値／最大'],colRows)
+    +'<h3>気になる点</h3>'+(issues.length?tbl(['種類','列名','場所','値','理由'],issues)
+      :'<p>気になる点は見つかりませんでした。</p>');
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の統計判定（四分位範囲の式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>疑わしい点の提示までで、間違いとは断定しません。</p></footer>
+</body></html>

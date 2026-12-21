@@ -1,0 +1,7 @@
+# ステップ配信の見える化
+
+> LINEとは連携しません。
+
+- URL: https://kurashidatalab.com/step-delivery-timeline/
+- データ出典: 自前の解析・描画ロジック（書式をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

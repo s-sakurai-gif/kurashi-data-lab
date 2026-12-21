@@ -1,0 +1,7 @@
+# 表の画像化
+
+> 長い文字は省略表示します。
+
+- URL: https://kurashidatalab.com/table-to-image/
+- データ出典: 自前の描画ロジック（Canvas）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

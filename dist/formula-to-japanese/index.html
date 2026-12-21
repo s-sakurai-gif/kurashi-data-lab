@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel・スプレッドシートの数式を日本語で読み解く | 関数の翻訳</title>
+<meta name="description" content="数式を貼ると、全体の意味・入れ子の構造・各引数の役割を日本語で表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Excel・スプレッドシートの数式を日本語で読み解く | 関数の翻訳">
+<meta property="og:description" content="数式を貼ると、全体の意味・入れ子の構造・各引数の役割を日本語で表示">
+<meta property="og:url" content="https://kurashidatalab.com/formula-to-japanese/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/formula-to-japanese/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "関数の翻訳", "url": "https://kurashidatalab.com/formula-to-japanese/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "Excel・スプレッドシートの数式を日本語で読み解く | 関数の翻訳", "description": "数式を貼ると、全体の意味・入れ子の構造・各引数の役割を日本語で表示", "url": "https://kurashidatalab.com/formula-to-japanese/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "関数の翻訳"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "数式を貼ると、全体の意味・入れ子の構造・各引数の役割を日本語で表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "関数の翻訳", "item": "https://kurashidatalab.com/formula-to-japanese/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">関数の翻訳</a></nav></header>
+<main><article><p class="summary">数式を貼ると、全体の意味・入れ子の構造・各引数の役割を日本語で表示</p><h1>関数の翻訳</h1><p>他人のシートの数式や、拾ってきた数式の意味を確認するためのページです。数式の計算や修正は行わず、意味の説明だけをします。辞書にない関数は「未対応」と表示し、推測で説明しません。</p><p><label for="src">数式（先頭の = はあってもなくても可）</label><br><textarea id="src" rows="3" style="width:100%;box-sizing:border-box">=IFERROR(VLOOKUP(A2,Data!A:C,3,FALSE),&quot;&quot;)</textarea></p><p><button type="button" onclick="run55()">読み解く</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の =IFERROR(VLOOKUP(A2,Data!A:C,3,FALSE),"") は、「DataシートのA:CでA2を探し、3列目の値を返し、見つからなければ空文字にする」式として読み解かれます。</p><h2>前提と出典</h2><ul><li>対応関数は辞書に登録した約50件です。配列定数 {1,2} や構造化参照を含む数式は正しく読めない場合があります。</li><li>引数の区切りはカンマとセミコロンの両方を受け付けます。</li><li>出典：各関数の意味は一般的な表計算ソフトの関数仕様によります。版による違いは公式ヘルプを確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+const DICT55={
+ IF:['条件で結果を分ける','条件','条件が成り立つときの値','成り立たないときの値'],
+ IFERROR:['エラーになったら代わりの値を出す','試す式','エラーのときの代わりの値'],
+ VLOOKUP:['表の左端の列で探し、同じ行の別の列の値を返す','探す値','探す表','返す列の番号（左から数える）','FALSEは完全一致'],
+ HLOOKUP:['表の上端の行で探し、同じ列の別の行の値を返す','探す値','探す表','返す行の番号','FALSEは完全一致'],
+ INDEX:['範囲の中で指定した位置の値を返す','範囲','行の番号','列の番号'],
+ MATCH:['探す値が範囲の何番目にあるかを返す','探す値','探す範囲','0は完全一致'],
+ XLOOKUP:['探す値に合う行の、別の範囲の値を返す','探す値','探す範囲','返す範囲','見つからないときの値'],
+ SUM:['合計する','足す範囲・値'],SUMIF:['条件に合うものだけ合計する','条件を見る範囲','条件','合計する範囲'],
+ SUMIFS:['複数の条件に合うものだけ合計する','合計する範囲','条件を見る範囲1','条件1','条件を見る範囲2','条件2'],
+ COUNT:['数値の個数を数える','数える範囲'],COUNTA:['空でないセルの個数を数える','数える範囲'],
+ COUNTIF:['条件に合う個数を数える','条件を見る範囲','条件'],
+ COUNTIFS:['複数の条件に合う個数を数える','条件を見る範囲1','条件1','条件を見る範囲2','条件2'],
+ AVERAGE:['平均する','平均する範囲'],AVERAGEIF:['条件に合うものだけ平均する','条件を見る範囲','条件','平均する範囲'],
+ MAX:['一番大きい値を返す','範囲'],MIN:['一番小さい値を返す','範囲'],
+ ROUND:['四捨五入する','数値','小数点以下の桁数'],ROUNDDOWN:['切り捨てる','数値','桁数'],
+ ROUNDUP:['切り上げる','数値','桁数'],INT:['小数点以下を切り捨てて整数にする','数値'],
+ ABS:['絶対値を返す','数値'],LEN:['文字数を数える','文字列'],
+ LEFT:['左から指定した文字数を取り出す','文字列','文字数'],
+ RIGHT:['右から指定した文字数を取り出す','文字列','文字数'],
+ MID:['途中から指定した文字数を取り出す','文字列','開始位置','文字数'],
+ TEXT:['数値を指定した書式の文字列にする','数値','書式'],
+ VALUE:['文字列を数値に直す','文字列'],TRIM:['余分な空白を取り除く','文字列'],
+ CONCAT:['文字列をつなげる','つなげる文字列'],CONCATENATE:['文字列をつなげる','つなげる文字列'],
+ TEXTJOIN:['区切り文字をはさんで文字列をつなげる','区切り文字','空を無視するか','つなげる範囲'],
+ TODAY:['今日の日付を返す'],NOW:['現在の日時を返す'],
+ DATE:['年・月・日から日付を作る','年','月','日'],
+ YEAR:['日付から年を取り出す','日付'],MONTH:['日付から月を取り出す','日付'],DAY:['日付から日を取り出す','日付'],
+ EDATE:['指定した月数だけ前後の日付を返す','日付','月数'],
+ DATEDIF:['2つの日付の差を返す','開始日','終了日','単位（Y・M・Dなど）'],
+ AND:['すべての条件が成り立つかを返す','条件'],OR:['どれかの条件が成り立つかを返す','条件'],
+ NOT:['真偽を反転する','条件'],ISERROR:['エラーかどうかを返す','調べる式'],
+ ISBLANK:['空かどうかを返す','調べるセル'],UNIQUE:['重複を取り除いた一覧を返す','範囲'],
+ SORT:['並べ替えた一覧を返す','範囲','並べ替えの列','昇順か降順か'],
+ FILTER:['条件に合う行だけの一覧を返す','範囲','条件'],ROW:['行番号を返す','セル'],
+ COLUMN:['列番号を返す','セル'],SUBSTITUTE:['文字列の一部を置き換える','文字列','探す文字','置き換える文字'],
+ FIND:['文字列の中で探す文字の位置を返す','探す文字','文字列'],SEARCH:['文字列の中で探す文字の位置を返す（大小を区別しない）','探す文字','文字列'],
+};
+function parse55(s){
+  let i=0;
+  function parseExpr(){
+    let left=parseTerm();
+    while(i<s.length&&'+-*/^&=<>'.includes(s[i])){
+      let op=s[i++];if((op==='<'||op==='>')&&s[i]==='=')op+=s[i++];
+      if(op==='<'&&s[i]==='>')op+=s[i++];
+      left={type:'op',op:op,args:[left,parseTerm()]};}
+    return left;}
+  function parseTerm(){
+    while(s[i]===' ')i++;
+    if(s[i]==='('){i++;const e=parseExpr();if(s[i]===')')i++;return e;}
+    if(s[i]==='"'){let j=i+1,out='';while(j<s.length){if(s[j]==='"'){if(s[j+1]==='"'){out+='"';j+=2;}else break;}else out+=s[j++];}
+      i=j+1;return{type:'str',value:out};}
+    const rest=s.slice(i);
+    let m=rest.match(/^([A-Za-z_][A-Za-z0-9_.]*)\s*\(/);
+    if(m){const name=m[1].toUpperCase();i+=m[0].length;const args=[];
+      if(s[i]!==')'){args.push(parseExpr());
+        while(s[i]===','||s[i]===';'){i++;args.push(s[i]===','||s[i]===';'||s[i]===')'?{type:'empty'}:parseExpr());}}
+      if(s[i]===')')i++;return{type:'func',name:name,args:args};}
+    m=rest.match(/^(?:'[^']+'|[A-Za-z0-9_]+)!(?:\$?[A-Za-z]{1,3}\$?\d*(?::\$?[A-Za-z]{1,3}\$?\d*)?|\$?\d+:\$?\d+)|^\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d*)?|^\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|^-?\d+(?:\.\d+)?%?|^(?:TRUE|FALSE)\b/i);
+    if(m){i+=m[0].length;return{type:'atom',value:m[0]};}
+    i++;return{type:'atom',value:rest[0]||''};}
+  const tree=parseExpr();return tree;
+}
+function show55(n){
+  if(n.type==='func')return n.name+'('+n.args.map(show55).join(', ')+')';
+  if(n.type==='op')return show55(n.args[0])+' '+n.op+' '+show55(n.args[1]);
+  if(n.type==='str')return '"'+n.value+'"';
+  if(n.type==='empty')return '（空）';
+  return n.value;}
+function run55(){
+  let s=normNFKC($('src').value).trim().replace(/^=/,'').replace(/[“”]/g,'"');
+  if(!s){$('r').textContent='数式を貼ってください。';return;}
+  if(s.length>2000){$('r').textContent='数式が長すぎます。2,000字以内にしてください。';return;}
+  const tree=parse55(s),funcs=[],unknown=[];
+  (function walk(n){if(n.type==='func'){funcs.push(n);
+      if(!DICT55[n.name])unknown.push(n.name);n.args.forEach(walk);}
+    else if(n.type==='op')n.args.forEach(walk);})(tree);
+  let summary;
+  if(tree.type==='func'&&DICT55[tree.name])
+    summary='この数式は「'+tree.name+'」で、'+DICT55[tree.name][0]+'式です。';
+  else if(tree.type==='op')summary='この数式は「'+tree.op+'」の演算で組み立てられています。';
+  else summary='関数を含まない数式です。';
+  const treeLines=[];
+  (function draw(n,depth){const pad='　'.repeat(depth);
+    if(n.type==='func'){treeLines.push(pad+n.name+'（'+(DICT55[n.name]?DICT55[n.name][0]:'未対応の関数')+'）');
+      n.args.forEach(a=>draw(a,depth+1));}
+    else if(n.type==='op'){treeLines.push(pad+'演算 '+n.op);n.args.forEach(a=>draw(a,depth+1));}
+    else treeLines.push(pad+show55(n));})(tree,0);
+  const argRows=[];
+  for(const f of funcs){const d=DICT55[f.name];
+    f.args.forEach((a,idx)=>argRows.push([escH(f.name),String(idx+1),
+      escH(d&&d[idx+1]?d[idx+1]:'（辞書に説明がありません）'),escH(show55(a))]));}
+  $('r').innerHTML='<p>'+escH(summary)+'</p><h3>構造</h3><pre>'+escH(treeLines.join('\n'))+'</pre>'
+    +(argRows.length?'<h3>引数の意味</h3>'+tbl(['関数','何番目','役割','入力値'],argRows):'')
+    +(unknown.length?'<p>未対応の関数：'+escH([...new Set(unknown)].join('、'))
+      +'（意味は推測せず表示しません）</p>':'');
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の関数辞書と構文解析（前提条件をページ内に表示）</p>
+<p>辞書にない関数は未対応と表示します。</p></footer>
+</body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ばらばらの日付表記を1つの形式にそろえる | 日付形式そろえ</title>
+<meta name="description" content="西暦・和暦・全角数字などの日付を貼ると、選んだ形式にそろえて判定つきで表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ばらばらの日付表記を1つの形式にそろえる | 日付形式そろえ">
+<meta property="og:description" content="西暦・和暦・全角数字などの日付を貼ると、選んだ形式にそろえて判定つきで表示">
+<meta property="og:url" content="https://kurashidatalab.com/date-format-unify/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/date-format-unify/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "日付形式そろえ", "url": "https://kurashidatalab.com/date-format-unify/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "ばらばらの日付表記を1つの形式にそろえる | 日付形式そろえ", "description": "西暦・和暦・全角数字などの日付を貼ると、選んだ形式にそろえて判定つきで表示", "url": "https://kurashidatalab.com/date-format-unify/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "日付形式そろえ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "西暦・和暦・全角数字などの日付を貼ると、選んだ形式にそろえて判定つきで表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "日付形式そろえ", "item": "https://kurashidatalab.com/date-format-unify/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">日付形式そろえ</a></nav></header>
+<main><article><p class="summary">西暦・和暦・全角数字などの日付を貼ると、選んだ形式にそろえて判定つきで表示</p><h1>日付形式そろえ</h1><p>「2026/1/2」「令和8年1月2日」「R8.1.2」など、ばらばらの日付を1つの書き方にそろえます。文章の途中にある日付は変換せず、セル全体が日付のときだけ変換します。旧暦の期間の和暦は換算せず要確認にします。</p><p><label for="src">日付を貼り付け（1行に1つ。タブ区切りの表も可）</label><br><textarea id="src" rows="8" style="width:100%;box-sizing:border-box">2026/1/2
+令和8年1月2日
+R8.1.2
+２０２６年１月２日
+平成31年5月1日
+1/2/2026
+メモ</textarea></p><p><label for="fmt">そろえる形式</label> <select id="fmt"><option value="iso" selected>2026-01-02</option><option value="slash">2026/01/02</option><option value="jp">2026年1月2日</option><option value="wareki">令和8年1月2日</option><option value="compact">20260102</option></select></p><p><label for="amb">順番があいまいな日付（1/2/2026 など）</label> <select id="amb"><option value="review" selected>変換せず要確認にする</option><option value="mdy">月/日/年として読む</option><option value="dmy">日/月/年として読む</option></select></p><p><label for="serial"><input id="serial" type="checkbox"> 5桁の数字をExcelの日付の通し番号として読む</label></p><p><button type="button" onclick="run51()">そろえる</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の7行を「2026-01-02」形式でそろえると、先頭4行はすべて2026-01-02、「平成31年5月1日」は元号の期間と合わないためエラー、「1/2/2026」は要確認、「メモ」は日付ではない、となります。</p><h2>前提と出典</h2><ul><li>元号の境目は明治1868-09-08、大正1912-07-30、昭和1926-12-25、平成1989-01-08、令和2019-05-01として検査します。</li><li>時刻つき・曜日つきは時刻と曜日を取り除き、日付だけにします。</li><li>Excelの通し番号は1899-12-30を0日目として換算します。1900年2月末付近のずれは補正しません。</li><li>出典：元号の改元日は一般に知られた日付表によります。手続きに使う場合は提出先の案内を確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+const ERAS51=[['令和','R','2019-05-01',2018],['平成','H','1989-01-08',2018-30],
+ ['昭和','S','1926-12-25',1925],['大正','T','1912-07-30',1911],['明治','M','1868-09-08',1867]];
+function validDate(y,m,d){const t=new Date(Date.UTC(y,m-1,d));
+  return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d;}
+function eraOf(y,m,d){const key=y*10000+m*100+d;
+  for(const e of ERAS51){const s=e[2].split('-').map(Number);
+    if(key>=s[0]*10000+s[1]*100+s[2])return{name:e[0],year:y-e[3]};}return null;}
+function format51(y,m,d,f){const p=n=>String(n).padStart(2,'0');
+  if(f==='slash')return y+'/'+p(m)+'/'+p(d);
+  if(f==='jp')return y+'年'+m+'月'+d+'日';
+  if(f==='compact')return ''+y+p(m)+p(d);
+  if(f==='wareki'){const e=eraOf(y,m,d);if(!e)return null;
+    return e.name+(e.year===1?'元':e.year)+'年'+m+'月'+d+'日';}
+  return y+'-'+p(m)+'-'+p(d);}
+function parse51(raw){
+  let s=normNFKC(raw).trim().replace(/\s*[（(][日月火水木金土]曜?日?[）)]\s*$/,'')
+    .replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/,'');
+  if(!s)return{status:'skip',note:'空欄'};
+  let m=s.match(/^(明治|大正|昭和|平成|令和)(元|\d{1,2})[年.\/-](\d{1,2})[月.\/-](\d{1,2})日?$/)
+       ||s.match(/^([MTSHR])(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{1,2})$/i);
+  if(m){const era=ERAS51.find(e=>e[0]===m[1]||e[1]===m[1].toUpperCase());
+    const ey=m[2]==='元'?1:+m[2],y=era[3]+ey,mo=+m[3],d=+m[4];
+    if(!validDate(y,mo,d))return{status:'error',note:'存在しない日付です'};
+    if(y<1873)return{status:'review',note:'旧暦の期間のため換算しません'};
+    const got=eraOf(y,mo,d);
+    if(!got||got.name!==era[0]||got.year!==ey)
+      return{status:'error',note:'元号の期間と合いません（その日は'+(got?got.name+got.year+'年':'元号の範囲外')+'）'};
+    return{status:'ok',y:y,m:mo,d:d,note:'和暦として読み取り'};}
+  m=s.match(/^(\d{4})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})日?$/);
+  if(m){const y=+m[1],mo=+m[2],d=+m[3];
+    if(!validDate(y,mo,d))return{status:'error',note:'存在しない日付です'};
+    return{status:'ok',y:y,m:mo,d:d,note:y<=1872?'西暦として読み取り（旧暦の可能性に注意）':'西暦として読み取り'};}
+  m=s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if(m){const y=+m[1],mo=+m[2],d=+m[3];
+    if(!validDate(y,mo,d))return{status:'error',note:'存在しない日付です'};
+    return{status:'ok',y:y,m:mo,d:d,note:'8桁の数字として読み取り'};}
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m){const mode=$('amb').value;
+    if(mode==='review')return{status:'review',note:'月と日の順番があいまいなため変換しません'};
+    const mo=mode==='mdy'?+m[1]:+m[2],d=mode==='mdy'?+m[2]:+m[1],y=+m[3];
+    if(!validDate(y,mo,d))return{status:'error',note:'存在しない日付です'};
+    return{status:'ok',y:y,m:mo,d:d,note:(mode==='mdy'?'月/日/年':'日/月/年')+'として読み取り'};}
+  if(/^\d{5}$/.test(s)&&$('serial').checked){
+    const t=new Date(Date.UTC(1899,11,30)+(+s)*86400000);
+    return{status:'ok',y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),
+      note:'Excelの通し番号として読み取り（1900年のうるう日ずれは未補正）'};}
+  return{status:'skip',note:'日付の形ではありません'};
+}
+function run51(){
+  const lines=$('src').value.replace(/\r\n?/g,'\n').split('\n');
+  if(lines.length>5000){$('r').textContent='5,000行を超えています。分けて貼り付けてください。';return;}
+  const f=$('fmt').value,rows=[],outLines=[];const cnt={ok:0,review:0,skip:0,error:0};
+  const label={ok:'変換済み',review:'要確認',skip:'日付ではない',error:'エラー'};
+  for(const line of lines){const cells=line.split('\t'),outCells=[];
+    for(const cell of cells){if(cell.trim()===''){outCells.push(cell);continue;}
+      const p=parse51(cell);let out=cell,status=p.status,note=p.note;
+      if(p.status==='ok'){const v=format51(p.y,p.m,p.d,f);
+        if(v===null){status='error';note='この日付は和暦に直せません';}
+        else out=v;}
+      cnt[status]++;outCells.push(out);
+      rows.push([escH(cell),escH(out),label[status],escH(note)]);}
+    outLines.push(outCells.join('\t'));}
+  $('r').innerHTML='<p>結果：変換 '+cnt.ok+'件／要確認 '+cnt.review+'件／日付ではない '
+    +cnt.skip+'件／エラー '+cnt.error+'件。変換結果は目で確認してください。</p>'
+    +tbl(['元の文字','変換後','判定','理由'],rows)
+    +outBox('out51','変換後（元の並びのまま。貼り戻し用）',outLines.join('\n'),8);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定ロジック（元号の境目表をページ内に表示）（前提条件をページ内に表示）</p>
+<p>あいまいな日付は変換せず要確認にします。</p></footer>
+</body></html>

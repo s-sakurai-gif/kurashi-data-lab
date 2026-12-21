@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色指定で背景を消して透明PNGにする | 背景削除</title>
+<meta name="description" content="背景色に近い部分を透過する簡易背景削除ツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="色指定で背景を消して透明PNGにする | 背景削除">
+<meta property="og:description" content="背景色に近い部分を透過する簡易背景削除ツール">
+<meta property="og:url" content="https://kurashidatalab.com/remove-background/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/remove-background/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "背景削除", "url": "https://kurashidatalab.com/remove-background/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "色指定で背景を消して透明PNGにする | 背景削除", "description": "背景色に近い部分を透過する簡易背景削除ツール", "url": "https://kurashidatalab.com/remove-background/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "背景削除"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "背景色に近い部分を透過する簡易背景削除ツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "背景削除", "item": "https://kurashidatalab.com/remove-background/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">背景削除</a></nav></header>
+<main><article><p class="summary">背景色に近い部分を透過する簡易背景削除ツール</p><h1>背景削除</h1><p>商品写真の背景色（四隅の平均、または指定色）に近い部分を消して、透明PNGまたは白・指定色背景の画像にします。AIによる被写体認識ではなく、色の近さで消す簡易方式です。</p><p><label for="f">商品写真など1枚（20MBまで）</label> <input id="f" type="file" accept="image/png,image/jpeg,image/webp"></p><p>選ぶだけではアップロードされません。処理はこの端末の中で行います。</p><p><label for="pick">消す色の決め方</label> <select id="pick"><option value="corner" selected>四隅の平均色を背景とみなす</option><option value="manual">色を指定する</option></select></p><p><label for="keycolor">指定する背景色</label> <input id="keycolor" type="color" value="#ffffff"></p><p><label for="tol">許容範囲（0〜200、大きいほど広く消える）</label> <input id="tol" type="number" value="60" > </p><p><label for="feather">境界のやわらかさ（0〜100）</label> <input id="feather" type="number" value="30" > </p><p><label for="bgmode">出力の背景</label> <select id="bgmode"><option value="transparent" selected>透明</option><option value="white">白</option><option value="color">色を選ぶ</option></select></p><p><label for="bgcolor">出力の背景色</label> <input id="bgcolor" type="color" value="#ffffff"></p><p><button type="button" onclick="run017()">背景を消す</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>白い壁の前で撮った商品写真では、四隅の平均色を背景とみなす設定のまま実行すると、背景が透過されます。白い商品まで消える場合は許容範囲を下げてください。</p><h2>前提・出典・できないこと</h2><ul><li>髪の毛、半透明の物、背景と同系色の被写体、複雑な背景ではきれいに消えません。その場合は撮影背景を単色にするか、専用ソフトをご検討ください。</li><li>処理後サイズは長辺最大2048pxです。写真は端末内で処理し、送信しません。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+async function run017(){const f=$('f').files[0];if(!f){$('r').innerHTML='<p>画像を選んでください。</p>';return;}
+ if(f.size>20*1024*1024){$('r').innerHTML='<p>20MBを超えています。</p>';return;}
+ try{const im=await loadImgFile(f);
+ const scale=Math.min(1,2048/Math.max(im.naturalWidth,im.naturalHeight));
+ const w=Math.round(im.naturalWidth*scale),h=Math.round(im.naturalHeight*scale);
+ const c=cv(w,h),x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+ const img=x.getImageData(0,0,w,h),d=img.data;
+ let kr,kg,kb;
+ if($('pick').value==='manual'){const hex=$('keycolor').value;
+  kr=parseInt(hex.slice(1,3),16);kg=parseInt(hex.slice(3,5),16);kb=parseInt(hex.slice(5,7),16);}
+ else{const pts=[[2,2],[w-3,2],[2,h-3],[w-3,h-3]];let sr=0,sg=0,sb=0;
+  for(const p of pts){const i=(p[1]*w+p[0])*4;sr+=d[i];sg+=d[i+1];sb+=d[i+2];}
+  kr=sr/4;kg=sg/4;kb=sb/4;}
+ const tol=parseFloat($('tol').value)||60,feather=Math.max(1,parseFloat($('feather').value)||30);
+ for(let i=0;i<d.length;i+=4){const dist=Math.sqrt((d[i]-kr)**2+(d[i+1]-kg)**2+(d[i+2]-kb)**2);
+  if(dist<=tol)d[i+3]=0;
+  else if(dist<tol+feather)d[i+3]=Math.round(255*(dist-tol)/feather);}
+ const out=cv(w,h),ox=out.getContext('2d');
+ const bgmode=$('bgmode').value;
+ if(bgmode!=='transparent'){ox.fillStyle=bgmode==='white'?'#ffffff':$('bgcolor').value;
+  ox.fillRect(0,0,w,h);}
+ const tmp=cv(w,h);tmp.getContext('2d').putImageData(img,0,0);
+ ox.drawImage(tmp,0,0);
+ const png=await canvasBlob(out,'image/png');
+ const jpg=await canvasBlob(out,'image/jpeg',0.92);
+ window._png017=png;window._jpg017=jpg;
+ $('r').innerHTML='<p>背景色 '+rgbHex(kr,kg,kb)+' に近い部分を消しました（'+w+'×'+h+'px）。'
+  +'商品自体に背景と近い色があると、その部分も消える場合があります。許容範囲を下げて調整してください。</p>'
+  +'<p style="background:repeating-conic-gradient(#dddddd 0% 25%,#ffffff 0% 50%) 0 0/24px 24px;display:inline-block">'
+  +'<img alt="背景を消した結果" style="max-width:100%" src="'+URL.createObjectURL(png)+'"></p>'
+  +'<p><button type="button" onclick="dlBlob(window._png017,\'removed-background.png\')">PNGで保存</button> '
+  +'<button type="button" onclick="dlBlob(window._jpg017,\'removed-background.jpg\')">JPEGで保存</button></p>';
+ }catch(e){$('r').innerHTML='<p>'+escH(e.message)+'</p>';}}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のCanvas処理（前提条件をページ内に表示）</p>
+<p>AI認識ではなく色指定方式です。</p></footer>
+</body></html>

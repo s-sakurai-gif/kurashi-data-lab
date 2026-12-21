@@ -1,0 +1,7 @@
+# スクショ→サイト化
+
+> 文字認識は行わず、文言は利用者が入力する下書きです。
+
+- URL: https://kurashidatalab.com/screenshot-to-html/
+- データ出典: 自前の画像解析ロジック（ページ内に前提を表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

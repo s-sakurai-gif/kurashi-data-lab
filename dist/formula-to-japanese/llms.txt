@@ -1,0 +1,7 @@
+# 関数の翻訳
+
+> 辞書にない関数は未対応と表示します。
+
+- URL: https://kurashidatalab.com/formula-to-japanese/
+- データ出典: 自前の関数辞書と構文解析（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

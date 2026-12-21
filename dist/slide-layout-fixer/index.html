@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pptxの文字サイズのばらつきを点検・整形 | スライドのデザイン直し</title>
+<meta name="description" content=".pptxを端末内で開き文字サイズのばらつきを点検し最頻値に整形">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="pptxの文字サイズのばらつきを点検・整形 | スライドのデザイン直し">
+<meta property="og:description" content=".pptxを端末内で開き文字サイズのばらつきを点検し最頻値に整形">
+<meta property="og:url" content="https://kurashidatalab.com/slide-layout-fixer/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/slide-layout-fixer/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "スライドのデザイン直し", "url": "https://kurashidatalab.com/slide-layout-fixer/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "pptxの文字サイズのばらつきを点検・整形 | スライドのデザイン直し", "description": ".pptxを端末内で開き文字サイズのばらつきを点検し最頻値に整形", "url": "https://kurashidatalab.com/slide-layout-fixer/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "スライドのデザイン直し"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": ".pptxを端末内で開き文字サイズのばらつきを点検し最頻値に整形"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "スライドのデザイン直し", "item": "https://kurashidatalab.com/slide-layout-fixer/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">スライドのデザイン直し</a></nav></header>
+<main><article><p class="summary">.pptxを端末内で開き文字サイズのばらつきを点検し最頻値に整形</p><h1>スライドのデザイン直し</h1><p>崩れたスライドの「文字サイズのばらつき」を、.pptxの中の数値を直接そろえて直します。ファイルは端末の中だけで処理し、送信しません。レイアウト全体の作り直しはしません。</p><p><label for="file">.pptxファイル（選んだだけではアップロードされません）</label> <input id="file" type="file" accept=".pptx"></p><p><label for="mode">直し方</label> <select id="mode"><option value="median" selected>文字サイズを最頻値にそろえる</option><option value="report">点検だけ（変更しない）</option></select></p><p><button onclick="calcPptx()">点検・整形する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例: 文字サイズ指定が「18pt×12、14pt×3、20pt×1」のファイルでは最頻値18ptにそろえ、4か所の変更として整形後のファイルをダウンロードできます。</p><h2>前提と出典</h2><ul><li>スライドXMLの文字サイズ（sz属性）だけを書き換えます。左端のずれ・余白の自動調整は行いません。</li><li>整形後は無圧縮ZIPとして書き出すため、ファイルサイズが大きくなる場合があります。元のファイルは上書きされません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);
+ let eocd=-1;for(let i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)throw new Error('zipとして読めません');
+ const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const files=[];
+ for(let n=0;n<count;n++){if(dv.getUint32(off,true)!==0x02014b50)break;
+  const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),
+   nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),
+   lho=dv.getUint32(off+42,true);
+  const name=new TextDecoder().decode(u8.slice(off+46,off+46+nlen));
+  const lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+  const data=u8.slice(lho+30+lnlen+lelen,lho+30+lnlen+lelen+csize);
+  let raw;
+  if(method===0)raw=data;
+  else{const ds=new DecompressionStream('deflate-raw');
+   raw=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer());}
+  files.push({name,data:raw});off+=46+nlen+elen+clen;}
+ return files;}
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;
+ for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(const b of u8)c=CRC_TABLE[(c^b)&0xFF]^(c>>>8);
+ return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){const enc=new TextEncoder();let offset=0;const parts=[],central=[];
+ files.forEach(f=>{const name=enc.encode(f.name),crc=crc32(f.data);
+  const lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(8,0x0800,true);
+  lh.setUint32(14,crc,true);lh.setUint32(18,f.data.length,true);lh.setUint32(22,f.data.length,true);
+  lh.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(lh.buffer),name,f.data);
+  const ch=new DataView(new ArrayBuffer(46));
+  ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(12,0x0800,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,f.data.length,true);ch.setUint32(24,f.data.length,true);
+  ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),name);
+  offset+=30+name.length+f.data.length;});
+ const cdSize=central.reduce((s,p)=>s+p.length,0);
+ const eo=new DataView(new ArrayBuffer(22));
+ eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,cdSize,true);eo.setUint32(16,offset,true);
+ return new Blob([...parts,...central,new Uint8Array(eo.buffer)],
+  {type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});}
+async function calcPptx(){const f=$('file').files[0];
+ if(!f){$('r').textContent='.pptxファイルを選んでください';return;}
+ if(f.size>30*1024*1024){$('r').textContent='30MBを超えるファイルは扱えません';return;}
+ try{const files=await unzip(await f.arrayBuffer());
+  const slides=files.filter(x=>/^ppt\/slides\/slide\d+\.xml$/.test(x.name));
+  if(!slides.length)throw new Error('スライドが見つかりません');
+  const sizes={};let total=0;
+  slides.forEach(s=>{const xml=new TextDecoder().decode(s.data);
+   (xml.match(/sz="(\d+)"/g)||[]).forEach(m=>{const v=m.match(/\d+/)[0];
+    sizes[v]=(sizes[v]||0)+1;total++;});});
+  const sorted=Object.entries(sizes).sort((a,b)=>b[1]-a[1]);
+  const modeSize=sorted.length?sorted[0][0]:null;
+  let html='<p>スライド'+slides.length+'枚 / 文字サイズの指定 '+total+'か所 / 種類 '
+   +sorted.length+'種（'+sorted.map(([s,c])=>(s/100)+'pt×'+c).join('、')+'）</p>';
+  if(val('mode')==='median'&&modeSize){
+   let changed=0;
+   files.forEach(x=>{if(/^ppt\/slides\/slide\d+\.xml$/.test(x.name)){
+    const xml=new TextDecoder().decode(x.data).replace(/sz="(\d+)"/g,(m,v)=>{
+     if(v!==modeSize)changed++;return 'sz="'+modeSize+'"';});
+    x.data=new TextEncoder().encode(xml);}});
+   const blob=zipStore(files);const url=URL.createObjectURL(blob);
+   html+='<p>文字サイズを最頻値 '+(modeSize/100)+'pt にそろえ、'+changed+'か所を変更しました。'
+    +'表紙など意図して大きくした文字もそろうため、保存前に確認してください。</p>'
+    +'<p><a href="'+url+'" download="'+escH(f.name.replace(/\.pptx$/i,''))+'_fixed.pptx">整形後の.pptxをダウンロード</a></p>';
+  }else html+='<p>点検のみ行いました。ファイルは変更していません。</p>';
+  $('r').innerHTML=html;
+ }catch(e){$('r').textContent='読み取れませんでした（'+e.message+'）。別の.pptxファイルでお試しください。';}}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のZIP/XML処理（端末内）（前提条件をページ内に表示）</p>
+<p>文字サイズのみ整形します。</p></footer>
+</body></html>

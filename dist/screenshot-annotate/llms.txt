@@ -1,0 +1,7 @@
+# スクショ注釈ツール
+
+> 長辺1600pxに縮小して描画します。
+
+- URL: https://kurashidatalab.com/screenshot-annotate/
+- データ出典: 自前の描画ロジック（Canvas）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

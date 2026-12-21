@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンクスページのHTMLを作る | サンクスページ作成</title>
+<meta name="description" content="予約・資料請求の完了ページを雛形から生成するツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="サンクスページのHTMLを作る | サンクスページ作成">
+<meta property="og:description" content="予約・資料請求の完了ページを雛形から生成するツール">
+<meta property="og:url" content="https://kurashidatalab.com/thanks-page-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/thanks-page-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "サンクスページ作成", "url": "https://kurashidatalab.com/thanks-page-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "サンクスページのHTMLを作る | サンクスページ作成", "description": "予約・資料請求の完了ページを雛形から生成するツール", "url": "https://kurashidatalab.com/thanks-page-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "サンクスページ作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "予約・資料請求の完了ページを雛形から生成するツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "サンクスページ作成", "item": "https://kurashidatalab.com/thanks-page-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">サンクスページ作成</a></nav></header>
+<main><article><p class="summary">予約・資料請求の完了ページを雛形から生成するツール</p><h1>サンクスページ作成</h1><p>予約・資料請求の申込直後に表示するサンクスページ（完了ページ）を、目的別の雛形に入力を差し込んで作ります。出力はnoindex付き・スマホ対応の1ファイルHTMLです。</p><p><label for="purpose">目的</label> <select id="purpose"><option value="reserve" selected>予約</option><option value="document">資料請求</option></select></p><p><label for="biz">事業者名（必須）</label> <input id="biz" type="text" value="くらし美容室" > </p><p><label for="target">対象名（メニュー名・資料名、任意）</label> <input id="target" type="text" value="カット＋カラー" > </p><p><label for="status">受付の状態（予約の場合）</label> <select id="status"><option value="confirmed" selected>予約確定</option><option value="pending">確認後に確定連絡</option></select></p><p><label for="place">来店かオンラインか（予約確定の場合）</label> <select id="place"><option value="visit" selected>来店</option><option value="online">オンライン</option><option value="none">指定しない</option></select></p><p><label for="mail">確認メールの自動返信（予約確定の場合）</label> <select id="mail"><option value="yes" selected>あり</option><option value="no">なし</option></select></p><p><label for="contact">連絡手段（確認後に確定連絡の場合）</label> <select id="contact"><option value="メール" selected>メール</option><option value="電話">電話</option><option value="LINE">LINE</option></select></p><p><label for="when">連絡の目安</label> <select id="when"><option value="すぐに">すぐ</option><option value="1営業日以内に" selected>1営業日以内</option><option value="2営業日以内に">2営業日以内</option><option value="3営業日以内に">3営業日以内</option></select></p><p><label for="dlurl">資料のダウンロード先URL（資料請求・任意）</label> <input id="dlurl" type="url" value="" > </p><p><label for="tel">問い合わせ先（電話番号など、任意）</label> <input id="tel" type="text" value="" > </p><p><label for="back">戻り先URL（トップページなど、任意）</label> <input id="back" type="url" value="" > </p><p><label for="ga">GA4測定ID（任意。例: G-XXXXXXXXXX）</label> <input id="ga" type="text" value="" > </p><p><button type="button" onclick="run011()">サンクスページを作る</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>事業者名と対象名を入れて実行すると、受付完了・次に起きること・問い合わせ先・次の一歩を含むページがプレビュー表示されます。保存して自サイトに置き、フォームの完了後リダイレクト先に設定してください。</p><h2>前提・出典・できないこと</h2><ul><li>申込フォームとの連携設定、申込内容の表示、メール自動返信文の作成、WordPressなどのビルダーへの直接反映は行いません。</li><li>GA4測定IDを入れると、同じタブでの再読み込みで二重に計上しない簡易対策付きのイベントコードを同梱します。計測の仕様はご自身の環境で確認してください。</li><li>連絡の目安など、実際の運用と異なる文面になっていないか公開前に確認してください。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+function run011(){const biz=$('biz').value.trim();
+ if(!biz){$('r').innerHTML='<p>事業者名を入力してください。</p>';return;}
+ const purpose=$('purpose').value,target=$('target').value.trim();
+ const status=$('status').value,place=$('place').value,mail=$('mail').value;
+ const contact=$('contact').value,when=$('when').value;
+ const dlurl=$('dlurl').value.trim(),tel=$('tel').value.trim(),back=$('back').value.trim();
+ const ga=$('ga').value.trim();
+ let title,lead,steps=[];
+ if(purpose==='reserve'&&status==='confirmed'){title='ご予約ありがとうございます';
+  lead=(target?('「'+target+'」の'):'')+'ご予約を受け付けました。';
+  steps.push(mail==='yes'?'確認メールをお送りしました。内容をご確認ください。'
+   :'確認メールはお送りしていません。この画面の内容をお控えください。');
+  steps.push(place==='visit'?'当日は予約時間の5分前までにお越しください。'
+   :place==='online'?'当日は案内するURLからご参加ください。':'当日の案内をご確認ください。');
+  steps.push('変更・キャンセルはお早めにご連絡ください。');}
+ else if(purpose==='reserve'){title='ご予約を受け付けました';
+  lead=(target?('「'+target+'」の'):'')+'ご予約内容を確認しています。';
+  steps.push(when+contact+'で確定のご連絡をします。');
+  steps.push('連絡が届くまでは予約は確定していません。');
+  steps.push('お急ぎの場合はお問い合わせください。');}
+ else{title='資料請求ありがとうございます';
+  lead=(target?('「'+target+'」の'):'')+'資料請求を受け付けました。';
+  if(dlurl)steps.push('下のボタンから資料をダウンロードできます。');
+  else steps.push(when+'メールで資料をお送りします。');
+  steps.push('メールが届かない場合は、迷惑メールフォルダもご確認ください。');
+  steps.push('ご不明点はお気軽にお問い合わせください。');}
+ let body='<h1>'+escH(title)+'</h1>\n<p>'+escH(lead)+'</p>\n<ol>\n'
+  +steps.map(s=>'  <li>'+escH(s)+'</li>').join('\n')+'\n</ol>\n';
+ if(purpose==='document'&&dlurl)body+='<p><a class="btn" href="'+escH(dlurl)+'">資料をダウンロードする</a></p>\n';
+ if(tel)body+='<p>お問い合わせ: '+escH(tel)+'</p>\n';
+ if(back)body+='<p><a href="'+escH(back)+'">トップページへ戻る</a></p>\n';
+ body+='<p class="biz">'+escH(biz)+'</p>\n';
+ let gaCode='';
+ if(ga){if(!/^G-[A-Z0-9]+$/i.test(ga)){$('r').innerHTML='<p>GA4測定IDの形式を確認してください（例: G-XXXXXXXXXX）。</p>';return;}
+  gaCode='<script async src="https://www.googletagmanager.com/gtag/js?id='+ga+'"><\/script>\n'
+   +'<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+   +'gtag(\'js\',new Date());gtag(\'config\',\''+ga+'\');'
+   +'if(!sessionStorage.getItem(\'thanks_counted\')){sessionStorage.setItem(\'thanks_counted\',\'1\');'
+   +'gtag(\'event\',\'generate_lead\');}<\/script>\n';}
+ const html='<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n'
+  +'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+  +'<meta name="robots" content="noindex">\n<title>'+escH(title)+' | '+escH(biz)+'</title>\n'
+  +'<style>body{font-family:system-ui,sans-serif;line-height:1.8;margin:0;color:#222222}'
+  +'main{max-width:640px;margin:0 auto;padding:32px 16px}'
+  +'.btn{display:inline-block;background:#1a7f37;color:#ffffff;padding:12px 28px;border-radius:8px;text-decoration:none}'
+  +'.biz{color:#666666;margin-top:40px}</style>\n'+gaCode+'</head>\n<body><main>\n'+body+'</main></body></html>';
+ window._html011=html;
+ $('r').innerHTML='<p>プレビュー</p><iframe title="サンクスページのプレビュー" style="width:100%;height:380px;border:1px solid #999" srcdoc="'+escH(html)+'"></iframe>'
+  +'<p><label for="out">生成したHTML</label><br><textarea id="out" rows="12" style="width:100%;box-sizing:border-box">'
+  +escH(html)+'</textarea></p>'
+  +'<p><button type="button" onclick="copyText(window._html011,\'msg\')">HTMLをコピー</button> '
+  +'<button type="button" onclick="dlText(window._html011,\'thanks.html\',\'text/html;charset=utf-8\')">HTMLを保存</button> '
+  +'<span id="msg"></span></p>'
+  +'<h2>公開前チェック</h2><ul><li>申込フォームの完了後にこのページへ移動する設定をしたか</li>'
+  +'<li>連絡の目安や問い合わせ先が実際の運用と合っているか</li>'
+  +'<li>計測タグを入れた場合、テスト送信で1回だけ計上されるか</li></ul>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の雛形（ページ内に前提を表示）（前提条件をページ内に表示）</p>
+<p>フォーム連携設定は利用者側で行います。</p></footer>
+</body></html>

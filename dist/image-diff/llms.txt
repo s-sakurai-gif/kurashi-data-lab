@@ -1,0 +1,7 @@
+# 画像の差分検出
+
+> 最大800pxに縮小して比較します。
+
+- URL: https://kurashidatalab.com/image-diff/
+- データ出典: 自前の画素比較ロジック（Canvas）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

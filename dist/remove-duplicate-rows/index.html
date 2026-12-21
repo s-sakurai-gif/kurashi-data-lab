@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表の重複行を見つけて1行にまとめる | 重複行の削除</title>
+<meta name="description" content="CSVや貼り付けた表の同じ行を見つけ、残す行と消す行を行番号つきで出す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="表の重複行を見つけて1行にまとめる | 重複行の削除">
+<meta property="og:description" content="CSVや貼り付けた表の同じ行を見つけ、残す行と消す行を行番号つきで出す">
+<meta property="og:url" content="https://kurashidatalab.com/remove-duplicate-rows/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/remove-duplicate-rows/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "重複行の削除", "url": "https://kurashidatalab.com/remove-duplicate-rows/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "表の重複行を見つけて1行にまとめる | 重複行の削除", "description": "CSVや貼り付けた表の同じ行を見つけ、残す行と消す行を行番号つきで出す", "url": "https://kurashidatalab.com/remove-duplicate-rows/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "重複行の削除"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "CSVや貼り付けた表の同じ行を見つけ、残す行と消す行を行番号つきで出す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "重複行の削除", "item": "https://kurashidatalab.com/remove-duplicate-rows/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">重複行の削除</a></nav></header>
+<main><article><p class="summary">CSVや貼り付けた表の同じ行を見つけ、残す行と消す行を行番号つきで出す</p><h1>重複行の削除</h1><p>表の中で「同じ行」を見つけ、1行にまとめた表と消した行の一覧を出します。判定の基準（全列／指定した列）と、空白・大文字小文字・全角半角のゆれの許容を選べます。</p><p><label for="text">表を貼り付け（CSV／タブ区切り、1行目が見出し）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">名前,部署,メール
+田中,営業,tanaka@example.com
+佐藤,開発,sato@example.com
+田中,営業,tanaka@example.com</textarea></p><p><label for="file">またはCSV/TSVファイル</label> <input id="file" type="file" value="" accept=".csv,.tsv,.txt"></p><p><label for="header"><input id="header" type="checkbox" checked> 1行目を見出しにする</label></p><p><label for="keycols">判定に使う列（列名をカンマ区切り、空欄なら全列）</label> <input id="keycols" type="text" value="" ></p><p><label for="trimSpace"><input id="trimSpace" type="checkbox" checked> 前後の空白の違いを無視する</label></p><p><label for="ignoreCase"><input id="ignoreCase" type="checkbox"> 英字の大文字小文字の違いを無視する</label></p><p><label for="ignoreWidth"><input id="ignoreWidth" type="checkbox"> 全角半角の違いを無視する</label></p><p><button onclick="runDedupe()">重複行を削除する</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の表では3行目と5行目が重複として見つかり、消す行として行番号つきで表示されます。</p><h2>前提・出典・できないこと</h2><ul><li>行番号は見出しを1行目として数えます。引用符で囲んだ改行がある場合、ファイル上の物理的な行数とは一致しません。</li><li>表は送信されません。名簿などの機密データも端末内で処理します。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let dedupeOut='',dedupeRemoved='';
+function parseDelimited(t){const lines=t.replace(/\r\n?/g,'\n').split('\n');
+ const delim=lines[0]&&lines[0].includes('\t')?'\t':',';
+ const rows=[];let cur=[''],inQ=false,field=0;
+ const pushRow=()=>{rows.push(cur);cur=[''];field=0;};
+ const src=lines.join('\n');
+ for(let i=0;i<src.length;i++){const ch=src[i];
+  if(inQ){if(ch==='"'){if(src[i+1]==='"'){cur[field]+='"';i++;}else inQ=false;}
+   else cur[field]+=ch;}
+  else if(ch==='"'&&cur[field]==='')inQ=true;
+  else if(ch===delim){cur.push('');field++;}
+  else if(ch==='\n')pushRow();
+  else cur[field]+=ch;}
+ if(cur.length>1||cur[0]!=='')pushRow();
+ return{rows,delim};}
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>5*1024*1024){$('r').textContent='5MBを超えています。';return;}
+ const buf=await f.arrayBuffer();
+ try{$('text').value=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+ catch(err){$('text').value=new TextDecoder('shift_jis').decode(buf);}});
+function normalizeCell(s){let v=s;
+ if($('trimSpace').checked)v=v.trim();
+ if($('ignoreCase').checked)v=v.toLowerCase();
+ if($('ignoreWidth').checked)v=v.replace(/[Ａ-Ｚａ-ｚ０-９]/g,
+  c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ');
+ return v;}
+function runDedupe(){const t=$('text').value;
+ if(!t.trim()){$('r').textContent='表を貼り付けてください。';return;}
+ const{rows,delim}=parseDelimited(t);
+ const hasHeader=$('header').checked;
+ const header=hasHeader?rows[0]:rows[0].map((_,i)=>'列'+(i+1));
+ const data=hasHeader?rows.slice(1):rows;
+ if(data.length>100000){$('r').textContent='100,000行を超えています。';return;}
+ const keyNames=$('keycols').value.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
+ let keyIdx=header.map((_,i)=>i);
+ if(keyNames.length){keyIdx=keyNames.map(n=>header.indexOf(n)).filter(i=>i>=0);
+  if(!keyIdx.length){$('r').textContent='指定した列名が見つかりませんでした。見出しを確認してください。';return;}}
+ const seen=new Map();const kept=[],removed=[];
+ data.forEach((row,i)=>{if(row.every(c=>c.trim()===''))return;
+  const key=keyIdx.map(ci=>normalizeCell(row[ci]||'')).join('\u0001');
+  const lineNo=i+(hasHeader?2:1);
+  if(seen.has(key))removed.push({lineNo,row,keptLine:seen.get(key)});
+  else{seen.set(key,lineNo);kept.push({lineNo,row});}});
+ const toCsv=rs=>'\ufeff'+rs.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ dedupeOut=toCsv([header,...kept.map(k=>k.row)]);
+ dedupeRemoved=toCsv([['元の行番号','残した行番号',...header],
+  ...removed.map(r=>[r.lineNo,r.keptLine,...r.row])]);
+ const groups={};removed.forEach(r=>{groups[r.keptLine]=(groups[r.keptLine]||0)+1;});
+ $('r').innerHTML='<p>データ行 '+data.filter(r=>r.some(c=>c.trim())).length+'行 → 残す行 '
+  +kept.length+'行 / 消す行 '+removed.length+'行'
+  +'（判定列: '+keyIdx.map(i=>eh(header[i])).join('、')+'）</p>'
+  +(removed.length?'<h3>消した行（先頭200件）</h3><div class="twrap"><table><tr><th>元の行</th><th>残した行</th><th>内容</th></tr>'
+   +removed.slice(0,200).map(r=>'<tr><td>'+r.lineNo+'</td><td>'+r.keptLine+'</td><td>'
+    +eh(r.row.join(' / '))+'</td></tr>').join('')+'</table></div>'
+   +'<p>重複グループ: '+Object.entries(groups).map(([line,n])=>'行'+line+'に'+n+'件').join('、')+'</p>'
+   :'<p>重複行はありませんでした。</p>')
+  +'<p><button onclick="dlText(\'deduped.csv\',dedupeOut,\'text/csv;charset=utf-8\')">残した表をCSVで保存</button> '
+  +'<button onclick="dlText(\'removed-rows.csv\',dedupeRemoved,\'text/csv;charset=utf-8\')">消した行をCSVで保存</button> '
+  +'<button onclick="copyText(keptTsv,this)">残した表をコピー（タブ区切り）</button></p>';
+ window.keptTsv=[header,...kept.map(k=>k.row)].map(r=>r.join('\t')).join('\n');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の表解析ロジック（前提条件をページ内に表示）</p>
+<p>行番号は見出しを1行目として数えます。</p></footer>
+</body></html>

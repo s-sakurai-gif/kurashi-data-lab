@@ -1,0 +1,7 @@
+# データのクセ発見
+
+> 疑わしい点の提示までで、間違いとは断定しません。
+
+- URL: https://kurashidatalab.com/outlier-missing-check/
+- データ出典: 自前の統計判定（四分位範囲の式をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

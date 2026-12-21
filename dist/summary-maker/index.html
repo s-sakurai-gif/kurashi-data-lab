@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>読む時間に合わせた抜粋型の要約 | 要約メーカー</title>
+<meta name="description" content="長い文章から重要度の高い文を原文のまま選び、指定した読む時間に収まる要約を作る">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="読む時間に合わせた抜粋型の要約 | 要約メーカー">
+<meta property="og:description" content="長い文章から重要度の高い文を原文のまま選び、指定した読む時間に収まる要約を作る">
+<meta property="og:url" content="https://kurashidatalab.com/summary-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/summary-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "要約メーカー", "url": "https://kurashidatalab.com/summary-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "読む時間に合わせた抜粋型の要約 | 要約メーカー", "description": "長い文章から重要度の高い文を原文のまま選び、指定した読む時間に収まる要約を作る", "url": "https://kurashidatalab.com/summary-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "要約メーカー"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "長い文章から重要度の高い文を原文のまま選び、指定した読む時間に収まる要約を作る"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "要約メーカー", "item": "https://kurashidatalab.com/summary-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">要約メーカー</a></nav></header>
+<main><article><p class="summary">長い文章から重要度の高い文を原文のまま選び、指定した読む時間に収まる要約を作る</p><h1>要約メーカー</h1><p>会議メモや報告書を貼ると、「何分で読めるか」を指定した長さに収まる要約を端末内だけで作ります。原文の文を選んで並べる抜粋型なので、入力にない事実は混ざりません。</p><p><label for="text">文章（30,000字まで）</label><br><textarea id="text" rows="8" style="width:100%;box-sizing:border-box"></textarea></p><p><label for="file">または .txt / .md ファイル</label> <input id="file" type="file" value="" accept=".txt,.md,text/plain"></p><p><label for="mins">読む時間</label> <select id="mins"><option value="0.5">30秒</option><option value="1" selected>1分</option><option value="2">2分</option><option value="3">3分</option></select></p><p><label for="speed">読む速さ</label> <select id="speed"><option value="400">ゆっくり（400字/分）</option><option value="500" selected>ふつう（500字/分）</option><option value="650">はやい（650字/分）</option></select></p><p><label for="style">表示形式</label> <select id="style"><option value="bullet" selected>箇条書き</option><option value="para">文章</option></select></p><p><button onclick="runSummary()">要約を作る</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>5,000字の報告書を「1分・ふつう（500字/分）」で実行すると、約500字分の文が原文の順に選ばれて出ます。</p><h2>前提・出典・できないこと</h2><ul><li>読む速さの目安は、大学生の通常読みの平均が653字/分とする報告（小林潤平・川嶋稔夫、映像情報メディア学会誌72巻10号、2018年）などを参考にしています。</li><li>文の重要度は語の出現頻度などによる機械的な判定です。大事な文が漏れる場合があるため、原文と合わせて確認してください。</li><li>文章は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let sumOut='';
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>2*1024*1024){$('r').textContent='ファイルが2MBを超えています。';return;}
+ $('text').value=await f.text();});
+function runSummary(){const t=$('text').value;
+ const totalChars=[...t.replace(/[\s　]/g,'')].length;
+ if(!totalChars){$('r').textContent='文章を入力してください。';return;}
+ if(totalChars>30000){$('r').textContent='30,000字を超えています。分けてください。';return;}
+ const sents=sentences(t).filter(s=>[...s].length>=8);
+ if(sents.length<2){$('r').textContent='文が少なすぎて要約できません。もう少し長い文章を入れてください。';return;}
+ const target=Math.round(+$('mins').value*+$('speed').value);
+ const freq={};
+ for(const w of t.matchAll(/[一-鿿]{2,}|[ァ-ヴー]{3,}|[A-Za-z]{3,}/g))
+  freq[w[0]]=(freq[w[0]]||0)+1;
+ const scored=sents.map((s,i)=>{let score=0;
+  for(const w of s.matchAll(/[一-鿿]{2,}|[ァ-ヴー]{3,}|[A-Za-z]{3,}/g))score+=Math.log(1+(freq[w[0]]||0));
+  score/=Math.sqrt([...s].length);
+  if(i===0)score*=1.4;if(i===sents.length-1)score*=1.2;
+  if(/結論|まとめ|重要|課題|決定|結果/.test(s))score*=1.3;
+  return{s,i,score};});
+ const picked=[];let used=0;
+ for(const c of[...scored].sort((a,b)=>b.score-a.score)){
+  if(used+[...c.s].length>target&&picked.length)continue;
+  picked.push(c);used+=[...c.s].length;if(used>=target)break;}
+ picked.sort((a,b)=>a.i-b.i);
+ sumOut=$('style').value==='bullet'?picked.map(c=>'・'+c.s).join('\n'):picked.map(c=>c.s).join('');
+ $('r').innerHTML='<p>原文 '+totalChars+'字 / '+sents.length+'文 → 要約 '+used+'字 / '
+  +picked.length+'文（目標 約'+target+'字）</p>'
+  +'<pre style="white-space:pre-wrap">'+eh(sumOut)+'</pre>'
+  +'<p><button onclick="copyText(sumOut,this)">要約をコピー</button> '
+  +'<button onclick="dlText(\'summary.txt\',sumOut)">TXTで保存</button></p>'
+  +'<p>原文の文をそのまま選んで並べた抜粋型の要約です。文は書き換えていないため、入力にない事実は混ざりません。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の文選択ロジック（前提条件をページ内に表示）</p>
+<p>抜粋型で文は書き換えません。</p></footer>
+</body></html>

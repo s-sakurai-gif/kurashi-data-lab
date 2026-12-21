@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sitemapからページ構成の図を作る | サイトマップ作成</title>
+<meta name="description" content="sitemap.xmlやURL一覧から階層のツリー図を生成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sitemapからページ構成の図を作る | サイトマップ作成">
+<meta property="og:description" content="sitemap.xmlやURL一覧から階層のツリー図を生成">
+<meta property="og:url" content="https://kurashidatalab.com/sitemap-diagram/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/sitemap-diagram/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "サイトマップ作成", "url": "https://kurashidatalab.com/sitemap-diagram/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "sitemapからページ構成の図を作る | サイトマップ作成", "description": "sitemap.xmlやURL一覧から階層のツリー図を生成", "url": "https://kurashidatalab.com/sitemap-diagram/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "サイトマップ作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "sitemap.xmlやURL一覧から階層のツリー図を生成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "サイトマップ作成", "item": "https://kurashidatalab.com/sitemap-diagram/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">サイトマップ作成</a></nav></header>
+<main><article><p class="summary">sitemap.xmlやURL一覧から階層のツリー図を生成</p><h1>サイトマップ作成</h1><p>sitemap.xmlの中身やURLの一覧を貼り付けると、URLの階層からページ構成のツリー図（テキスト・Mermaid記法・CSV）を作ります。URLからの自動取得はこのページでは行いません。sitemap.xml自体を作るツールではありません。</p><p><label for="url">サイトのURL（参考リンク用。取得はしません）</label> <input id="url" type="url" value="https://example.com" > </p><p><button type="button" onclick="open010()">sitemap.xmlを別タブで開く</button></p><p><label for="src">sitemap.xmlの中身、またはURLの一覧（1行に1つ）</label><br><textarea id="src" rows="9" style="width:100%;box-sizing:border-box;font-size:1rem">https://example.com/
+https://example.com/about/
+https://example.com/service/
+https://example.com/service/price/
+https://example.com/service/faq/
+https://example.com/blog/
+https://example.com/blog/post-1/
+https://example.com/contact/</textarea></p><p><label for="depth">表示する深さ</label> <select id="depth"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></p><p><button type="button" onclick="run010()">構成図を作る</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>初期表示のURL一覧で実行すると、example.com配下の階層がインデント付きで表示されます。sitemap.xmlを開くボタンから中身をコピーして貼る使い方もできます。</p><h2>前提・出典・できないこと</h2><ul><li>ページのタイトルは取得しません。名前はURLの最後の区切りで表示します。</li><li>取得した内容は、ご自身の分析にだけお使いください。</li><li>深さを超える階層は表示を省略します。CSVには全URLが入ります。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+function open010(){let u=$('url').value.trim();if(!u){$('r').innerHTML='<p>URLを入力してください。</p>';return;}
+ if(!/^https?:\/\//.test(u))u='https://'+u;
+ const target=u.endsWith('.xml')?u:u.replace(/\/?$/,'/')+'sitemap.xml';
+ window.open(target,'_blank','noopener');
+ $('r').innerHTML='<p>sitemap.xmlを別タブで開きました。このページでは他サイトを自動取得できないため、'
+  +'中身をコピーして下の欄に貼り付けてください。</p>';}
+function run010(){const src=$('src').value;
+ if(/<sitemapindex/i.test(src)){$('r').innerHTML='<p>これはsitemapの目次です。目次に載っている各sitemapの中身を貼ってください。</p>';return;}
+ let urls=[];
+ const locs=src.match(/<loc>\s*([^<]+?)\s*<\/loc>/g);
+ if(locs)urls=locs.map(s=>s.replace(/<\/?loc>/g,'').trim());
+ else urls=src.split(/\r?\n/).map(s=>s.trim()).filter(s=>/^https?:\/\//.test(s));
+ urls=[...new Set(urls)].slice(0,2000);
+ if(!urls.length){$('r').innerHTML='<p>URLが見つかりませんでした。sitemap.xmlの中身か、1行1URLの一覧を貼ってください。</p>';return;}
+ const maxDepth=parseInt($('depth').value);
+ const root={name:'',children:{},url:''};
+ let host='';
+ for(const u of urls){let parsed;try{parsed=new URL(u);}catch(e){continue;}
+  host=host||parsed.host;const parts=parsed.pathname.split('/').filter(Boolean);
+  let node=root;node.name=parsed.host;
+  parts.forEach((p,i)=>{if(!node.children[p])node.children[p]={name:p,children:{},url:''};
+   node=node.children[p];if(i===parts.length-1)node.url=u;});}
+ const lines=[],mermaid=['graph TD'];let nodeId=0;const ids=new Map();
+ const walk=(node,depth,prefix)=>{const keys=Object.keys(node.children).sort();
+  for(const k of keys){const child=node.children[k];
+   lines.push(prefix+k+(child.url?'':'（ページなし）'));
+   const id='n'+(++nodeId);ids.set(child,id);
+   if(depth<maxDepth)walk(child,depth+1,prefix+'  ');}};
+ walk(root,1,'');
+ const walkM=(node,parentId,depth)=>{for(const k of Object.keys(node.children).sort()){
+   const child=node.children[k];const id=ids.get(child);if(!id)continue;
+   mermaid.push('  '+parentId+' --> '+id+'["'+k.replace(/"/g,'')+'"]');
+   if(depth<maxDepth)walkM(child,id,depth+1);}};
+ walkM(root,'root',1);mermaid.splice(1,0,'  root["'+host+'"]');
+ const text=host+'\n'+lines.map(l=>'  '+l).join('\n');
+ window._text010=text;window._mermaid010=mermaid.join('\n');
+ window._csv010='url,depth\n'+urls.map(u=>{try{return u+','+new URL(u).pathname.split('/').filter(Boolean).length;}
+  catch(e){return u+',0';}}).join('\n');
+ $('r').innerHTML='<p>'+escH(host)+' のページ '+urls.length+'件を、深さ'+maxDepth+'まで表示します。</p>'
+  +'<pre style="overflow-x:auto;border:1px solid #999;padding:12px">'+escH(text)+'</pre>'
+  +'<p><button type="button" onclick="copyText(window._text010,\'msg\')">テキストをコピー</button> '
+  +'<button type="button" onclick="copyText(window._mermaid010,\'msg\')">Mermaid記法をコピー</button> '
+  +'<button type="button" onclick="dlText(window._csv010,\'urls.csv\',\'text/csv;charset=utf-8\')">URL一覧CSVを保存</button> '
+  +'<span id="msg"></span></p>'
+  +'<p>結果はURLの区切りから機械的に作った参考図です。実際のメニューやリンクの関係とは異なることがあります。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のURL階層解析ロジック（前提条件をページ内に表示）</p>
+<p>URL自動取得は行わず、貼り付けで作図します。</p></footer>
+</body></html>

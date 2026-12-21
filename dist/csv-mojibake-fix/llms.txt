@@ -1,0 +1,7 @@
+# CSV文字化け直し
+
+> 失われたバイトは戻せません。
+
+- URL: https://kurashidatalab.com/csv-mojibake-fix/
+- データ出典: ブラウザ標準のTextDecoderと自前変換（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

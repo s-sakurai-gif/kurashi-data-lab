@@ -1,0 +1,7 @@
+# QRコード作成
+
+> URL専用です。ロゴ入りは読み取り確認が必要です。
+
+- URL: https://kurashidatalab.com/qr-code-maker/
+- データ出典: 自前のQR生成ロジック（バイトモード、誤り訂正M・Q）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

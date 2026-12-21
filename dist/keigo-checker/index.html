@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二重敬語・取り違えなどの敬語チェック | 敬語チェッカー</title>
+<meta name="description" content="メール文面から二重敬語・尊敬語と謙譲語の取り違えなどを見つけ、直し案を示す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="二重敬語・取り違えなどの敬語チェック | 敬語チェッカー">
+<meta property="og:description" content="メール文面から二重敬語・尊敬語と謙譲語の取り違えなどを見つけ、直し案を示す">
+<meta property="og:url" content="https://kurashidatalab.com/keigo-checker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/keigo-checker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "敬語チェッカー", "url": "https://kurashidatalab.com/keigo-checker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "二重敬語・取り違えなどの敬語チェック | 敬語チェッカー", "description": "メール文面から二重敬語・尊敬語と謙譲語の取り違えなどを見つけ、直し案を示す", "url": "https://kurashidatalab.com/keigo-checker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "敬語チェッカー"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "メール文面から二重敬語・尊敬語と謙譲語の取り違えなどを見つけ、直し案を示す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "敬語チェッカー", "item": "https://kurashidatalab.com/keigo-checker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">敬語チェッカー</a></nav></header>
+<main><article><p class="summary">メール文面から二重敬語・尊敬語と謙譲語の取り違えなどを見つけ、直し案を示す</p><h1>敬語チェッカー</h1><p>メールの文面を貼ると、二重敬語・尊敬語と謙譲語の取り違え・二重敬称・避けられがちな言い回しを見つけ、理由と直し案を示します。直した文面はコピーできます。</p><p><label for="text">メールの文面（5,000字まで）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">田中様
+お世話になっております。資料をご覧になられましたでしょうか。拝見させていただきますので、ご確認のほどよろしくお願いいたします。</textarea></p><p><button onclick="runKeigo()">敬語をチェックする</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の文では「ご覧になられました」（二重敬語）と「拝見させていただきます」（謙譲の重なり）などが指摘されます。</p><h2>前提・出典・できないこと</h2><ul><li>ルール表19件による簡易チェックです。敬語の正しさは相手や社内の慣習で変わるため、指摘は見直しの手がかりとして使ってください。</li><li>文面は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const KG_RULES=[
+ [/ご覧になられ/g,'must','二重敬語','「ご覧になる」は尊敬語で、「〜られる」を重ねると二重敬語になります。','ご覧になりました'],
+ [/おっしゃられ/g,'must','二重敬語','「おっしゃる」に「〜られる」を重ねると二重敬語になります。','おっしゃいました'],
+ [/いらっしゃられ/g,'must','二重敬語','「いらっしゃる」に「〜られる」を重ねると二重敬語になります。','いらっしゃいました'],
+ [/拝見させていただ/g,'should','謙譲の重なり','「拝見する」は謙譲語で、「させていただく」と重ねるとくどくなります。','拝見いたします'],
+ [/お伺いさせていただ/g,'should','謙譲の重なり','「伺う」は謙譲語です。「お伺いします」で十分です。','お伺いします'],
+ [/ご確認のほど/g,'info','慣用表現','「〜のほど」はあいまいな言い回しとされることがあります。','ご確認を'],
+ [/なるほどですね/g,'should','話し言葉','相づちの言い回しで、ビジネスメールでは避けられがちです。','おっしゃるとおりです'],
+ [/了解しました/g,'should','言い回し','目上の相手には「承知しました」「かしこまりました」が無難です。','承知しました'],
+ [/すみません/g,'info','言い回し','謝罪では「申し訳ありません」、依頼では「恐れ入ります」が伝わりやすくなります。','申し訳ありません'],
+ [/ご苦労様/g,'should','取り違え','「ご苦労様」は目下へのねぎらいとされることがあります。','お疲れ様です'],
+ [/お世話様/g,'info','言い回し','「お世話になっております」が定型です。','お世話になっております'],
+ [/各位様/g,'must','二重敬称','「各位」に「様」を付けると二重敬称になります。','各位'],
+ [/社長様|部長様|課長様/g,'info','二重敬称','役職名に「様」を付けるかどうかは社内の慣習によります。','社長'],
+ [/お名前を頂戴/g,'should','取り違え','名前は「頂戴する」ものではありません。「お名前をお聞かせください」が自然です。','お名前をお聞かせください'],
+ [/させていただきます/g,'info','多用','許可や恩恵の場面でないと、不自然に聞こえる場合があります。','いたします'],
+ [/〜になります|になります。/g,'info','言い回し','変化でない場面では「です」が自然です。','です。'],
+ [/大変恐縮ですが/g,'info','定型','問題ではありませんが、多用すると文が長くなります。','恐れ入りますが'],
+ [/ご査収ください/g,'info','定型','「ご確認ください」の方が伝わりやすい場合があります。','ご確認ください'],
+ [/拝啓|敬具/g,'info','形式','ビジネスメールでは省略されることが多い形式です。','']];
+let kgFixed='';
+function runKeigo(){const t=$('text').value;
+ if(!t.trim()){$('r').textContent='文面を入力してください。';return;}
+ if([...t].length>5000){$('r').textContent='5,000字を超えています。分けてください。';return;}
+ const hits=[];
+ for(const[re,sev,cat,msg,fix]of KG_RULES)
+  for(const m of t.matchAll(new RegExp(re.source,'g')))
+   hits.push({word:m[0],index:m.index,sev,cat,msg,fix});
+ hits.sort((a,b)=>a.index-b.index);
+ const sevName={must:'要修正',should:'おすすめ',info:'参考'};
+ let hl='',pos=0;
+ hits.forEach((h,i)=>{if(h.index<pos)return;
+  hl+=eh(t.slice(pos,h.index))+'<mark><u>'+eh(h.word)+'</u><sup>'+(i+1)+'</sup></mark>';
+  pos=h.index+h.word.length;});
+ hl+=eh(t.slice(pos));
+ kgFixed=t;
+ const sorted=[...hits].filter(h=>h.sev!=='info'&&h.fix).sort((a,b)=>b.index-a.index);
+ for(const h of sorted)kgFixed=kgFixed.slice(0,h.index)+h.fix+kgFixed.slice(h.index+h.word.length);
+ $('r').innerHTML='<p>指摘 '+hits.length+'件（要修正 '+hits.filter(h=>h.sev==='must').length
+  +' / おすすめ '+hits.filter(h=>h.sev==='should').length
+  +' / 参考 '+hits.filter(h=>h.sev==='info').length+'）</p>'
+  +'<pre style="white-space:pre-wrap">'+hl+'</pre>'
+  +(hits.length?'<ol>'+hits.map(h=>'<li>['+sevName[h.sev]+'・'+eh(h.cat)+'] 「'+eh(h.word)+'」 '
+    +eh(h.msg)+(h.fix?' 直し案: 「'+eh(h.fix)+'」':'')+'</li>').join('')+'</ol>'
+   :'<p>ルールに当たる言い回しは見つかりませんでした。</p>')
+  +'<h3>すべて直した文面（要修正・おすすめのみ適用）</h3>'
+  +'<pre style="white-space:pre-wrap">'+eh(kgFixed)+'</pre>'
+  +'<p><button onclick="copyText(kgFixed,this)">直した文面をコピー</button> '
+  +'<button onclick="dlText(\'keigo-fixed.txt\',kgFixed)">TXTで保存</button></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のルール表（19件）（前提条件をページ内に表示）</p>
+<p>慣習で変わるため手がかりとして表示します。</p></footer>
+</body></html>

@@ -1,0 +1,7 @@
+# グラフ自動選び
+
+> 候補は1つだけ表示します。目的を変えて切り替えられます。
+
+- URL: https://kurashidatalab.com/graph-chooser/
+- データ出典: 自前の判定ルールとSVG描画（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

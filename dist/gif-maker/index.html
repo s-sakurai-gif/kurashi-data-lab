@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動画・画面録画からGIFアニメを作る | GIF作成</title>
+<meta name="description" content="動画ファイルや画面録画から、幅・コマ数・色数を選んでGIFを作る（端末内処理）">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="動画・画面録画からGIFアニメを作る | GIF作成">
+<meta property="og:description" content="動画ファイルや画面録画から、幅・コマ数・色数を選んでGIFを作る（端末内処理）">
+<meta property="og:url" content="https://kurashidatalab.com/gif-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/gif-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "GIF作成", "url": "https://kurashidatalab.com/gif-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "動画・画面録画からGIFアニメを作る | GIF作成", "description": "動画ファイルや画面録画から、幅・コマ数・色数を選んでGIFを作る（端末内処理）", "url": "https://kurashidatalab.com/gif-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "GIF作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "動画ファイルや画面録画から、幅・コマ数・色数を選んでGIFを作る（端末内処理）"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "GIF作成", "item": "https://kurashidatalab.com/gif-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">GIF作成</a></nav></header>
+<main><article><p class="summary">動画ファイルや画面録画から、幅・コマ数・色数を選んでGIFを作る（端末内処理）</p><h1>GIF作成</h1><p>動画ファイルを選ぶか画面を録画すると、指定した範囲をGIFアニメに変換します。同じ画面が続くコマはまとめて表示時間を延ばすので、操作画面の説明に向きます。</p><p><label for="file">動画ファイル（mp4/webm/mov、ブラウザで再生できる形式）</label> <input id="file" type="file" value="" accept="video/*"></p><p><button onclick="recordScreen()">画面を録画する（対応ブラウザのみ）</button> <button onclick="stopRecord()" id="stopBtn" disabled>録画を止める</button></p><p><label for="start">開始（秒）</label> <input id="start" type="number" value="0" min="0" step="0.1"></p><p><label for="end">終了（秒、空欄なら最後まで・最長30秒）</label> <input id="end" type="number" value="" min="0" step="0.1"></p><p><label for="width">幅</label> <select id="width"><option value="320">320px</option><option value="480" selected>480px</option><option value="640">640px</option></select></p><p><label for="fps">コマ数</label> <select id="fps"><option value="5">5 fps</option><option value="10" selected>10 fps</option><option value="15">15 fps</option></select></p><p><label for="colors">色数</label> <select id="colors"><option value="64">64色</option><option value="128" selected>128色</option><option value="256">256色</option></select></p><p><label for="loop">繰り返し</label> <select id="loop"><option value="0" selected>ずっと</option><option value="1">1回</option></select></p><p><button onclick="runGif()">GIFを作る</button></p><p><video id="vid" controls style="max-width:100%;display:none"></video></p><p><img id="out" alt="作ったGIFのプレビュー" style="max-width:100%;display:none"></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>10秒の操作動画を幅480px・10fpsで変換すると、最大100コマのGIFになります。止まっている場面が多いほどコマ数が減り、容量も小さくなります。</p><h2>前提・出典・できないこと</h2><ul><li>色は固定パレットに寄せる簡易方式です（縮小実装）。写真のような映像では色が粗く見える場合があります。GIFは動画形式より容量が大きくなりやすい形式です。</li><li>範囲は最長30秒までです。音声は入りません。</li><li>録画・変換は端末内で行い、動画は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let recorder=null,recChunks=[];
+async function recordScreen(){if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){
+  $('r').textContent='このブラウザでは画面録画が使えません。動画ファイルを選んでください。';return;}
+ try{const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+  recChunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>recChunks.push(e.data);
+  recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());
+   const blob=new Blob(recChunks,{type:recorder.mimeType||'video/webm'});
+   loadVideo(URL.createObjectURL(blob));$('stopBtn').disabled=true;};
+  recorder.start();$('stopBtn').disabled=false;$('r').textContent='録画中です。終わったら「録画を止める」を押してください。';
+ }catch(e){$('r').textContent='画面共有が始まりませんでした。動画ファイルでも作れます。';}}
+function stopRecord(){if(recorder&&recorder.state!=='inactive')recorder.stop();}
+function loadVideo(url){const v=$('vid');v.src=url;v.style.display='block';
+ v.onloadedmetadata=()=>{$('r').textContent='動画を読み込みました（約'+v.duration.toFixed(1)+'秒）。範囲と設定を選んで「GIFを作る」を押してください。';};}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadVideo(URL.createObjectURL(f));});
+function seekTo(v,t){return new Promise(res=>{const h=()=>{v.removeEventListener('seeked',h);res();};
+ v.addEventListener('seeked',h);v.currentTime=t;setTimeout(res,800);});}
+// GIF89a encoder with a fixed RGB palette (r/g/b bit split by color count)
+function paletteFor(colors){const bits=colors===64?[2,3,1]:(colors===128?[3,3,1]:[3,3,2]);
+ const pal=[];for(let i=0;i<256;i++){const r=(i>>(8-bits[0]))&((1<<bits[0])-1);
+  const g=(i>>(8-bits[0]-bits[1]))&((1<<bits[1])-1);const b=i&((1<<bits[2])-1);
+  pal.push([Math.round(r*255/((1<<bits[0])-1)),Math.round(g*255/((1<<bits[1])-1)),
+            Math.round(b*255/((1<<bits[2])-1))]);}
+ return{bits,pal};}
+function indexOfPx(r,g,b,bits){const q=(v,n)=>Math.round(v/255*((1<<n)-1));
+ return (q(r,bits[0])<<(8-bits[0]))|(q(g,bits[1])<<(8-bits[0]-bits[1]))|q(b,bits[2]);}
+function lzwEncode(indices,minCode){const out=[];let cur=0,curBits=0;
+ const emit=(code,size)=>{cur|=code<<curBits;curBits+=size;
+  while(curBits>=8){out.push(cur&255);cur>>=8;curBits-=8;}};
+ const clear=1<<minCode,eoi=clear+1;let dict,next,size;
+ const reset=()=>{dict=new Map();next=eoi+1;size=minCode+1;};
+ reset();emit(clear,size);let prefix=[indices[0]];
+ for(let i=1;i<indices.length;i++){const k=indices[i];const key=prefix.join(',')+','+k;
+  if(dict.has(key)){prefix.push(k);continue;}
+  emit(prefix.length===1?prefix[0]:dict.get(prefix.join(',')),size);
+  if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++;}
+  else{emit(clear,size);reset();}
+  prefix=[k];}
+ emit(prefix.length===1?prefix[0]:dict.get(prefix.join(',')),size);emit(eoi,size);
+ if(curBits>0)out.push(cur&255);return out;}
+function encodeGif(frames,W,H,delayCs,loop,colors){const{bits,pal}=paletteFor(colors);
+ const bytes=[];const pushStr=s=>{for(const ch of s)bytes.push(ch.charCodeAt(0));};
+ const push16=v=>{bytes.push(v&255,(v>>8)&255);};
+ pushStr('GIF89a');push16(W);push16(H);bytes.push(0xF7,0,0);
+ for(const p of pal)bytes.push(p[0],p[1],p[2]);
+ pushStr('!\xFF\x0BNETSCAPE2.0\x03\x01');push16(loop);bytes.push(0);
+ for(const fr of frames){pushStr('!\xF9\x04\x00');push16(fr.delay);bytes.push(0,0);
+  bytes.push(0x2C);push16(0);push16(0);push16(W);push16(H);bytes.push(0);
+  const idx=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)idx[i]=indexOfPx(fr.data[i*4],fr.data[i*4+1],fr.data[i*4+2],bits);
+  bytes.push(8);const enc=lzwEncode(idx,8);
+  for(let i=0;i<enc.length;i+=255){const chunk=enc.slice(i,i+255);bytes.push(chunk.length,...chunk);}
+  bytes.push(0);}
+ bytes.push(0x3B);return new Blob([new Uint8Array(bytes)],{type:'image/gif'});}
+async function runGif(){const v=$('vid');if(!v.src){$('r').textContent='動画ファイルを選ぶか、画面を録画してください。';return;}
+ const fps=+$('fps').value,start=Math.max(0,num('start'));
+ let end=$('end').value===''?v.duration:num('end');
+ if(!isFinite(end))end=start+10;end=Math.min(end,start+30,v.duration||end);
+ if(end<=start){$('r').textContent='終了は開始より後にしてください。';return;}
+ const W=Math.min(+$('width').value,v.videoWidth||480);
+ const H=Math.max(1,Math.round(W*(v.videoHeight||270)/(v.videoWidth||480)));
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const frames=[];let prevHash=null,prevDelay=0;
+ const step=1/fps,delayCs=Math.max(2,Math.round(100/fps));
+ for(let t=start;t<end;t+=step){await seekTo(v,t);c.drawImage(v,0,0,W,H);
+  const data=c.getImageData(0,0,W,H).data;
+  let hash=0;for(let i=0;i<data.length;i+=97)hash=(hash*31+data[i])>>>0;
+  if(hash===prevHash&&frames.length){frames[frames.length-1].delay+=delayCs;}
+  else{frames.push({data:new Uint8ClampedArray(data),delay:delayCs});prevHash=hash;}
+  $('r').textContent='コマを取り出しています… '+frames.length+'コマ';}
+ const blob=encodeGif(frames,W,H,delayCs,+$('loop').value,+$('colors').value);
+ const url=URL.createObjectURL(blob);$('out').src=url;$('out').style.display='block';
+ const kb=(blob.size/1024).toFixed(0);
+ $('r').innerHTML='<p>GIFができました: '+W+'×'+H+'px / '+frames.length+'コマ / 約'+kb+'KB</p>'
+  +(blob.size>2*1024*1024?'<p>容量が大きめです。幅・コマ数・色数を下げると軽くなります。</p>':'')
+  +'<p><button onclick="dl(\'gif-maker.gif\',gifBlob)">GIFを保存</button></p>';
+ window.gifBlob=blob;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のGIF符号化ロジック（Canvas）（前提条件をページ内に表示）</p>
+<p>固定パレットの簡易符号化です。</p></footer>
+</body></html>

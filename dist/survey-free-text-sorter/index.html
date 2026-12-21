@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アンケート自由記述をテーマ別に整理 | お客様の声の整理</title>
+<meta name="description" content="自由記述をテーマ別に振り分け、件数・割合・感情の内訳とCSV書き出しを行う">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アンケート自由記述をテーマ別に整理 | お客様の声の整理">
+<meta property="og:description" content="自由記述をテーマ別に振り分け、件数・割合・感情の内訳とCSV書き出しを行う">
+<meta property="og:url" content="https://kurashidatalab.com/survey-free-text-sorter/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/survey-free-text-sorter/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "お客様の声の整理", "url": "https://kurashidatalab.com/survey-free-text-sorter/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "アンケート自由記述をテーマ別に整理 | お客様の声の整理", "description": "自由記述をテーマ別に振り分け、件数・割合・感情の内訳とCSV書き出しを行う", "url": "https://kurashidatalab.com/survey-free-text-sorter/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "お客様の声の整理"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "自由記述をテーマ別に振り分け、件数・割合・感情の内訳とCSV書き出しを行う"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "お客様の声の整理", "item": "https://kurashidatalab.com/survey-free-text-sorter/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">お客様の声の整理</a></nav></header>
+<main><article><p class="summary">自由記述をテーマ別に振り分け、件数・割合・感情の内訳とCSV書き出しを行う</p><h1>お客様の声の整理</h1><p>アンケートの自由記述（1行1回答）を貼るかCSVで読み込むと、テーマ別（価格・接客・配送など8テーマ＋自分のテーマ）に振り分け、件数・割合・ポジティブ／ネガティブの内訳・代表的な声を一覧にします。</p><p><label for="text">自由記述（1行1回答）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">価格が高いと感じた
+スタッフの対応が丁寧で良かった
+配送が遅くて困った
+味はおいしいが値段に見合わない
+また利用したい</textarea></p><p><label for="file">またはCSVファイル</label> <input id="file" type="file" value="" accept=".csv,text/csv"></p><p><label for="col">CSVの回答列（列名または番号、空欄なら1列目）</label> <input id="col" type="text" value="" ></p><p><label for="custom">自分のテーマ（任意、1行に「テーマ名:キーワード,キーワード」）</label><br><textarea id="custom" rows="2" style="width:100%;box-sizing:border-box"></textarea></p><p><label for="mask"><input id="mask" type="checkbox" checked> 個人情報らしき表記を伏せて書き出す</label></p><p><button onclick="runSurvey()">テーマ別に整理する</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の5件では「価格」2件、「接客・対応」1件、「配送・納期」1件などに分かれ、感情の内訳も出ます。</p><h2>前提・出典・できないこと</h2><ul><li>辞書とルールによる分類です。文脈の理解や皮肉の判定、辞書にない言い回しの分類はできません。</li><li>個人情報らしき表記（メール・電話・郵便番号）は、書き出し時に伏せる設定が初期値です。</li><li>回答は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const SURVEY_THEMES=[
+ ['価格',/価格|値段|高い|安い|料金|費用|コスパ/],
+ ['接客・対応',/スタッフ|対応|接客|店員|電話|問い合わせ/],
+ ['配送・納期',/配送|届|納期|遅い|早い|送料/],
+ ['品質',/品質|味|おいしい|美味しい|壊れ|不良|仕上がり/],
+ ['使いやすさ',/使いやすい|使いにくい|分かりやすい|分かりにくい|操作|画面/],
+ ['品揃え・内容',/品揃え|種類|メニュー|内容|量|サイズ/],
+ ['清潔・環境',/清潔|汚い|きれい|店内|雰囲気|混雑/],
+ ['再利用意向',/また|リピート|次回|おすすめ|紹介/]];
+const POS=/良い|よかった|良かった|満足|おいしい|丁寧|早い|便利|うれしい|嬉しい|最高|好き/;
+const NEG=/悪い|不満|高い|遅い|困った|残念|ひどい|使いにくい|分かりにくい|汚い|最悪/;
+let surveyRows=[];
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ const buf=await f.arrayBuffer();let text;
+ try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+ catch(err){text=new TextDecoder('shift_jis').decode(buf);}
+ const lines=text.split(/\r\n?|\n/).filter(l=>l.trim());
+ if(!lines.length)return;
+ const head=lines[0].split(',').map(s=>s.replace(/^"|"$/g,''));
+ let colIdx=0;const col=$('col').value.trim();
+ if(col){const byName=head.indexOf(col);colIdx=byName>=0?byName:Math.max(0,(+col||1)-1);}
+ const answers=lines.slice(1).map(l=>{const cells=l.split(',');
+  return (cells[colIdx]||'').replace(/^"|"$/g,'').trim();}).filter(Boolean);
+ $('text').value=answers.join('\n');
+ $('r').textContent='CSVから'+answers.length+'件の回答を読み込みました（列: '+(head[colIdx]||colIdx+1)+'）。';});
+function maskPii(s){return s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[メール]')
+ .replace(/0\d{1,4}-\d{1,4}-\d{3,4}/g,'[電話]').replace(/\d{3}-\d{4}/g,'[郵便番号]');}
+function runSurvey(){let lines=$('text').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ if(!lines.length){$('r').textContent='回答を入力してください。';return;}
+ let note='';
+ if(lines.length>5000){note='5,000行を超えた分は切り捨てました。';lines=lines.slice(0,5000);}
+ lines=lines.map(l=>l.slice(0,1000));
+ const themes=[...SURVEY_THEMES];
+ for(const line of $('custom').value.split('\n')){const m=line.split(/[:：]/);
+  if(m.length<2||themes.length>=18)continue;
+  const kws=m[1].split(/[,、，]/).map(s=>s.trim()).filter(Boolean).slice(0,20);
+  if(kws.length)themes.push([m[0].trim(),new RegExp(kws.map(k=>
+   k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'))]);}
+ surveyRows=lines.map((text,i)=>{const hit=themes.filter(([,re])=>re.test(text)).map(([n])=>n);
+  const p=POS.test(text),n=NEG.test(text);
+  const senti=p&&n?'混在':(p?'ポジティブ':(n?'ネガティブ':'中立'));
+  return{no:i+1,text,themes:hit.length?hit:['その他'],senti};});
+ const total=surveyRows.length;
+ const tableRows=themes.map(([name])=>name).concat(['その他']).map(name=>{
+  const rows=surveyRows.filter(r=>r.themes.includes(name));
+  const c=s=>rows.filter(r=>r.senti===s).length;
+  return{name,n:rows.length,pct:Math.round(rows.length/total*100),
+   pos:c('ポジティブ'),neg:c('ネガティブ'),mix:c('混在'),neu:c('中立'),rows};});
+ const otherText=surveyRows.filter(r=>r.themes.includes('その他')).map(r=>r.text).join('\n');
+ const freq={};
+ for(const w of otherText.matchAll(/[一-鿿]{2,}|[ァ-ヴー]{3,}/g))freq[w[0]]=(freq[w[0]]||0)+1;
+ const candidates=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ $('r').innerHTML=(note?'<p>'+note+'</p>':'')
+  +'<p>回答 '+total+'件（複数テーマに当たる回答は重複して数えます）</p>'
+  +'<div class="twrap"><table><tr><th>テーマ</th><th>件数</th><th>割合</th><th>ポジティブ</th><th>ネガティブ</th><th>混在</th><th>中立</th></tr>'
+  +tableRows.map(r=>'<tr><td>'+eh(r.name)+'</td><td>'+r.n+'</td><td>'+r.pct+'%</td><td>'+r.pos
+   +'</td><td>'+r.neg+'</td><td>'+r.mix+'</td><td>'+r.neu+'</td></tr>').join('')+'</table></div>'
+  +tableRows.filter(r=>r.n).map(r=>'<details><summary>'+eh(r.name)+'（'+r.n+'件）</summary><ul>'
+   +r.rows.slice(0,50).map(x=>'<li>['+x.senti+'] '+eh(x.text)+'</li>').join('')+'</ul>'
+   +(r.n>50?'<p>残りはCSVで確認してください。</p>':'')+'</details>').join('')
+  +(candidates.length?'<p>「その他」からの頻出語候補: '
+   +candidates.map(([w,n])=>eh(w)+'（'+n+'）').join('、')
+   +'　→ 自分のテーマ欄に足すと振り分けられます。</p>':'')
+  +'<p><button onclick="downloadSurvey()">テーマつきCSVを保存</button></p>';}
+function downloadSurvey(){const mask=$('mask').checked;
+ const rows=[['番号','回答','テーマ','感情']];
+ for(const r of surveyRows)rows.push([r.no,mask?maskPii(r.text):r.text,r.themes.join('/'),r.senti]);
+ dlText('survey-sorted.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),
+  'text/csv;charset=utf-8');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のテーマ・感情辞書（前提条件をページ内に表示）</p>
+<p>辞書による分類です。</p></footer>
+</body></html>

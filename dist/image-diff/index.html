@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2枚の画像の違いを枠で表示 | 画像の差分検出</title>
+<meta name="description" content="修正前・修正後の画像を重ねて比べ、違う場所を枠と一覧で表示する">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2枚の画像の違いを枠で表示 | 画像の差分検出">
+<meta property="og:description" content="修正前・修正後の画像を重ねて比べ、違う場所を枠と一覧で表示する">
+<meta property="og:url" content="https://kurashidatalab.com/image-diff/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/image-diff/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "画像の差分検出", "url": "https://kurashidatalab.com/image-diff/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "2枚の画像の違いを枠で表示 | 画像の差分検出", "description": "修正前・修正後の画像を重ねて比べ、違う場所を枠と一覧で表示する", "url": "https://kurashidatalab.com/image-diff/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "画像の差分検出"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "修正前・修正後の画像を重ねて比べ、違う場所を枠と一覧で表示する"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "画像の差分検出", "item": "https://kurashidatalab.com/image-diff/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">画像の差分検出</a></nav></header>
+<main><article><p class="summary">修正前・修正後の画像を重ねて比べ、違う場所を枠と一覧で表示する</p><h1>画像の差分検出</h1><p>修正前と修正後の2枚の画像を選ぶと、色が違う場所をまとまりごとに枠で囲み、数・割合・位置の一覧を表示します。バナーや画面キャプチャの変更確認に使えます。</p><p><label for="fa">修正前の画像</label> <input id="fa" type="file" value="" accept="image/*"></p><p><label for="fb">修正後の画像</label> <input id="fb" type="file" value="" accept="image/*"></p><p><label for="sens">感度</label> <select id="sens"><option value="30">高（小さな色差も拾う）</option><option value="60" selected>標準</option><option value="120">低（大きな差だけ）</option></select></p><p><label for="ignore"><input id="ignore" type="checkbox"> 細かい違いを無視する（16画素未満のまとまりを除く）</label></p><p><label for="boxcolor">枠の色</label> <select id="boxcolor"><option value="#e53935" selected>赤</option><option value="#f9a825">黄</option><option value="#1565c0">青</option></select></p><p><button onclick="runDiff()">違いを検出する</button></p><p><canvas id="cv" style="max-width:100%"></canvas></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>文字を1か所直したバナーの前後画像を選ぶと、その文字の周りに枠が付き、「違いのまとまり: 1か所」と位置が出ます。</p><h2>前提・出典・できないこと</h2><ul><li>比較は最大800pxに縮小して行います。位置・大きさは縮小後の座標です。</li><li>違いの種類（文字の変更か色の変更か）は判定しません。圧縮ノイズで細かい違いが出る場合は感度を下げるか「細かい違いを無視」を使ってください。</li><li>画像は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let diffRows=[];
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>res(im);im.onerror=rej;im.src=u;});}
+async function runDiff(){const fa=$('fa').files[0],fb=$('fb').files[0];
+ if(!fa||!fb){$('r').textContent='修正前と修正後の画像を両方選んでください。';return;}
+ let ia,ib;try{ia=await loadImg(fa);ib=await loadImg(fb);}catch(e){$('r').textContent='画像を読み込めませんでした。';return;}
+ const scale=Math.min(1,800/Math.max(ib.naturalWidth,ib.naturalHeight));
+ const W=Math.max(1,Math.round(ib.naturalWidth*scale)),H=Math.max(1,Math.round(ib.naturalHeight*scale));
+ const mk=im=>{const c=document.createElement('canvas');c.width=W;c.height=H;
+  c.getContext('2d').drawImage(im,0,0,W,H);return c;};
+ const ca=mk(ia),cb=mk(ib);
+ const da=ca.getContext('2d').getImageData(0,0,W,H).data;
+ const db=cb.getContext('2d').getImageData(0,0,W,H).data;
+ const th=+$('sens').value,mask=new Uint8Array(W*H);let diffPx=0;
+ for(let i=0;i<W*H;i++){const j=i*4;
+  const d=Math.abs(da[j]-db[j])+Math.abs(da[j+1]-db[j+1])+Math.abs(da[j+2]-db[j+2]);
+  if(d>th){mask[i]=1;diffPx++;}}
+ const seen=new Uint8Array(W*H),boxes=[],minArea=$('ignore').checked?16:4;
+ for(let s=0;s<W*H;s++){if(!mask[s]||seen[s])continue;
+  const stack=[s];seen[s]=1;let minx=W,miny=H,maxx=0,maxy=0,area=0;
+  while(stack.length){const p=stack.pop(),x=p%W,y=(p/W)|0;area++;
+   if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;
+   for(const q of[p-1,p+1,p-W,p+W]){if(q<0||q>=W*H||seen[q]||!mask[q])continue;
+    if(Math.abs((q%W)-x)>1)continue;seen[q]=1;stack.push(q);}}
+  if(area>=minArea)boxes.push({x:minx,y:miny,w:maxx-minx+1,h:maxy-miny+1,area});}
+ boxes.sort((a,b)=>a.y-b.y||a.x-b.x);
+ const cv=$('cv');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(cb,0,0);
+ c.strokeStyle=$('boxcolor').value;c.lineWidth=Math.max(2,W/400);c.font='bold '+Math.max(12,W/50)+'px sans-serif';
+ diffRows=boxes.map((b,i)=>[i+1,b.x,b.y,b.w,b.h,b.area]);
+ boxes.forEach((b,i)=>{c.strokeRect(b.x,b.y,b.w,b.h);c.fillStyle=$('boxcolor').value;
+  c.fillText(String(i+1),b.x+2,Math.max(14,b.y-3));});
+ const pct=(diffPx/(W*H)*100).toFixed(1);
+ const sizeNote=(ia.naturalWidth!==ib.naturalWidth||ia.naturalHeight!==ib.naturalHeight)
+  ?'<p>2枚の画像サイズが違うため、修正後のサイズにそろえて比べました。</p>':'';
+ $('r').innerHTML='<p>違いのまとまり: <strong>'+boxes.length+'か所</strong> / 違った画素の割合: <strong>'+pct+'%</strong>'
+  +'（比較サイズ '+W+'×'+H+'）</p>'+sizeNote
+  +(boxes.length?'<div class="twrap"><table><tr><th>番号</th><th>x</th><th>y</th><th>幅</th><th>高さ</th><th>画素数</th></tr>'
+   +diffRows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>設定した感度では違いが見つかりませんでした。</p>')
+  +'<p><button onclick="dl(\'image-diff.png\',dataUrlBlob($(\'cv\')))">枠つき画像をPNGで保存</button> '
+  +'<button onclick="dlText(\'image-diff.csv\',\'番号,x,y,幅,高さ,画素数\\n\'+diffRows.map(r=>r.join(\',\')).join(\'\\n\'),\'text/csv\')">一覧をCSVで保存</button></p>';}
+function dataUrlBlob(cv){const s=atob(cv.toDataURL('image/png').split(',')[1]);
+ const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
+ return new Blob([a],{type:'image/png'});}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の画素比較ロジック（Canvas）（前提条件をページ内に表示）</p>
+<p>最大800pxに縮小して比較します。</p></footer>
+</body></html>

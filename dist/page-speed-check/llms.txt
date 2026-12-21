@@ -1,0 +1,7 @@
+# ページ表示速度の診断
+
+> このページ自体は計測を行いません。
+
+- URL: https://kurashidatalab.com/page-speed-check/
+- データ出典: Google PageSpeed Insightsへのリンク、自前の対応表（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

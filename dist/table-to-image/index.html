@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貼り付けた表を整ったPNG画像にする | 表の画像化</title>
+<meta name="description" content="スプレッドシートからコピーした表を、数字は右寄せで整えたPNG画像にする">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="貼り付けた表を整ったPNG画像にする | 表の画像化">
+<meta property="og:description" content="スプレッドシートからコピーした表を、数字は右寄せで整えたPNG画像にする">
+<meta property="og:url" content="https://kurashidatalab.com/table-to-image/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/table-to-image/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "表の画像化", "url": "https://kurashidatalab.com/table-to-image/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "貼り付けた表を整ったPNG画像にする | 表の画像化", "description": "スプレッドシートからコピーした表を、数字は右寄せで整えたPNG画像にする", "url": "https://kurashidatalab.com/table-to-image/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "表の画像化"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "スプレッドシートからコピーした表を、数字は右寄せで整えたPNG画像にする"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "表の画像化", "item": "https://kurashidatalab.com/table-to-image/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">表の画像化</a></nav></header>
+<main><article><p class="summary">スプレッドシートからコピーした表を、数字は右寄せで整えたPNG画像にする</p><h1>表の画像化</h1><p>GoogleスプレッドシートやExcelで範囲をコピーして貼ると、チャットや資料に貼れる整った表のPNG画像ができます。数字は右寄せ・文字は左寄せに自動でそろえます。</p><p><label for="text">表を貼り付け（タブ区切り／カンマ区切り）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">商品	価格	在庫
+ミルクティー	480	12
+カフェラテ	520	8
+抹茶ラテ	560	0</textarea></p><p><label for="file">または .csv / .tsv / .txt ファイル</label> <input id="file" type="file" value="" accept=".csv,.tsv,.txt"></p><p><label for="header"><input id="header" type="checkbox" checked> 1行目を見出しにする</label></p><p><label for="theme">配色</label> <select id="theme"><option value="simple" selected>シンプル</option><option value="stripe">しま模様</option><option value="mono">モノクロ</option></select></p><p><label for="fontsize">文字サイズ（12〜24px）</label> <input id="fontsize" type="number" value="16" min="12" max="24"></p><p><label for="bg">背景</label> <select id="bg"><option value="white" selected>白</option><option value="transparent">透明</option></select></p><p><label for="scale">書き出し倍率</label> <select id="scale"><option value="1">1倍</option><option value="2" selected>2倍</option><option value="3">3倍</option></select></p><p><label for="title">タイトル（任意）</label> <input id="title" type="text" value="" ></p><p><button onclick="runTableImg()">表の画像を作る</button></p><p><canvas id="cv" style="max-width:100%"></canvas></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の表で実行すると、見出し行が色つき、価格と在庫が右寄せの画像が出ます。配色・文字サイズ・倍率を変えて作り直せます。</p><h2>前提・出典・できないこと</h2><ul><li>表の編集・グラフ化・数式の計算・シートURLからの取得はしません。長い文字は列幅に合わせて省略表示します。</li><li>表の中身は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+function parseTable(t){const lines=t.replace(/\r\n?/g,'\n').split('\n').filter(l=>l.length);
+ const delim=lines[0]&&lines[0].includes('\t')?'\t':',';
+ return lines.map(l=>l.split(delim).map(c=>c.trim()));}
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>100*1024){$('r').textContent='ファイルが100KBを超えています。';return;}
+ $('text').value=await f.text();});
+function runTableImg(){const t=$('text').value;
+ if(!t.trim()){$('r').textContent='表を貼り付けてください。';return;}
+ if(t.length>20000){$('r').textContent='20,000字を超えています。';return;}
+ const rows=parseTable(t);
+ if(rows.length>200||Math.max(...rows.map(r=>r.length))>30){
+  $('r').textContent='200行・30列までです。範囲を小さくしてください。';return;}
+ const cols=Math.max(...rows.map(r=>r.length));
+ const fs=Math.min(24,Math.max(12,num('fontsize')||16));
+ const pad=fs*0.6,rowH=fs*1.9,title=$('title').value.trim().slice(0,40);
+ const meas=document.createElement('canvas').getContext('2d');
+ meas.font=fs+'px sans-serif';
+ const widths=Array.from({length:cols},(_,ci)=>
+  Math.min(360,Math.max(...rows.map(r=>meas.measureText(r[ci]||'').width))+pad*2));
+ const W=Math.ceil(widths.reduce((a,b)=>a+b,0))+2;
+ const titleH=title?fs*2.2:0;
+ const H=Math.ceil(titleH+rows.length*rowH)+2;
+ let scale=+$('scale').value;
+ while(scale>1&&(W*scale>8000||H*scale>8000||W*H*scale*scale>16000000))scale--;
+ const cv=$('cv');cv.width=W*scale;cv.height=H*scale;
+ cv.style.width=W+'px';
+ const c=cv.getContext('2d');c.scale(scale,scale);
+ const theme=$('theme').value;
+ if($('bg').value==='white'){c.fillStyle='#ffffff';c.fillRect(0,0,W,H);}
+ c.textBaseline='middle';
+ if(title){c.fillStyle='#212121';c.font='bold '+fs*1.25+'px sans-serif';
+  c.textAlign='left';c.fillText(title,pad,titleH/2);}
+ const headBg=theme==='mono'?'#424242':'#1565c0';
+ rows.forEach((row,ri)=>{const y=titleH+ri*rowH;const isHead=$('header').checked&&ri===0;
+  if(isHead){c.fillStyle=headBg;c.fillRect(0,y,W,rowH);}
+  else if(theme==='stripe'&&ri%2===0){c.fillStyle='#e3f2fd';c.fillRect(0,y,W,rowH);}
+  c.strokeStyle='#bdbdbd';c.lineWidth=1;c.strokeRect(0.5,y+0.5,W-1,rowH);
+  let x=0;c.font=(isHead?'bold ':'')+fs+'px sans-serif';
+  row.forEach((cell,ci)=>{const numeric=/^-?[\d,]+(\.\d+)?%?$/.test(cell);
+   c.fillStyle=isHead?'#ffffff':'#212121';
+   c.textAlign=numeric&&!isHead?'right':'left';
+   let text=cell;
+   while(text&&c.measureText(text).width>widths[ci]-pad*2)text=text.slice(0,-1);
+   if(text!==cell)text=text.slice(0,-1)+'…';
+   c.fillText(text,numeric&&!isHead?x+widths[ci]-pad:x+pad,y+rowH/2);
+   c.strokeRect(x+0.5,y+0.5,widths[ci],rowH);x+=widths[ci];});});
+ $('r').innerHTML='<p>'+rows.length+'行×'+cols+'列 / 画像 '+cv.width+'×'+cv.height+'px（'+scale+'倍）</p>'
+  +'<p><button onclick="dl(\'table.png\',blobOf($(\'cv\')))">PNGで保存</button> '
+  +'<button onclick="copyTablePng(this)">画像をコピー</button></p>';
+ if(scale<+$('scale').value)$('r').innerHTML+='<p>端末の描画上限のため倍率を下げました。</p>';}
+function blobOf(cv){const s=atob(cv.toDataURL('image/png').split(',')[1]);
+ const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
+ return new Blob([a],{type:'image/png'});}
+async function copyTablePng(btn){try{await navigator.clipboard.write(
+ [new ClipboardItem({'image/png':blobOf($('cv'))})]);btn.textContent='コピーしました';}
+ catch(e){$('r').textContent='このブラウザでは画像コピーが使えませんでした。PNGで保存してください。';}}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の描画ロジック（Canvas）（前提条件をページ内に表示）</p>
+<p>長い文字は省略表示します。</p></footer>
+</body></html>

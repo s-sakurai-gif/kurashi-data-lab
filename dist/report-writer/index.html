@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指標の表から報告文の下書きを作る | レポート文面作成</title>
+<meta name="description" content="今月・前月などの表を貼ると、増減の事実を書いた報告文の下書きを作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="指標の表から報告文の下書きを作る | レポート文面作成">
+<meta property="og:description" content="今月・前月などの表を貼ると、増減の事実を書いた報告文の下書きを作成">
+<meta property="og:url" content="https://kurashidatalab.com/report-writer/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/report-writer/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "レポート文面作成", "url": "https://kurashidatalab.com/report-writer/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "指標の表から報告文の下書きを作る | レポート文面作成", "description": "今月・前月などの表を貼ると、増減の事実を書いた報告文の下書きを作成", "url": "https://kurashidatalab.com/report-writer/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "レポート文面作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "今月・前月などの表を貼ると、増減の事実を書いた報告文の下書きを作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "レポート文面作成", "item": "https://kurashidatalab.com/report-writer/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">レポート文面作成</a></nav></header>
+<main><article><p class="summary">今月・前月などの表を貼ると、増減の事実を書いた報告文の下書きを作成</p><h1>レポート文面作成</h1><p>月次・週次の報告で、指標の表を貼るだけで「増減の事実」を正確に書いた報告文の下書きを出します。要因・今後の見通し・施策の効果は書かず、【要記入】の空欄として残します。</p><p><label for="addressee">宛名（任意）</label> <input id="addressee" type="text" value="" size="32"></p><p><label for="period">期間ラベル</label> <input id="period" type="text" value="12月" size="16"></p><p><label for="src">指標の表を貼り付け（見出し：指標・今月・前月・前年同月・目標）</label><br><textarea id="src" rows="7" style="width:100%;box-sizing:border-box">指標	今月	前月	前年同月	目標
+セッション	12000	10000	9000	11000
+CV	150件	120件	100件	140件
+CV率	1.25%	1.20%	1.11%	1.27%</textarea></p><p><label for="style">文体</label> <select id="style"><option value="std" selected>です・ます（標準）</option><option value="polite">より丁寧（〜となりました）</option></select></p><p><button type="button" onclick="run71()">報告文の下書きを作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示では「セッションは12000でした（前月比+20.0%（前月 10000）、前年同月比+33.3%（前年同月 9000）、目標11000に対して達成率109.1%）。」のような文が指標ごとに作られます。CV率は%同士のためポイント差で書きます。</p><h2>前提と出典</h2><ul><li>式：前月比＝今月÷前月−1。単位が%の指標は、率の差をポイントで書きます。達成率＝今月÷目標です。</li><li>数値は「1,200」「¥1,200」「1.2万」「▲500」のような書き方も読めます。単位が今月と違う比較値は使わず、文から外します。</li><li>見出しは「指標・今月・前月・前年同月・目標」とその別名（項目・当月・先月など）を認識します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function parseNum71(v){
+  const s=normNFKC(v||'').trim().replace(/▲|△/g,'-');
+  const m=s.match(/^([+-]?)\s*[¥$]?\s*([0-9,]+(?:\.[0-9]+)?)\s*(万|億)?\s*([^\d\s,.+\-]{0,8})$/);
+  if(!m)return null;
+  let n=parseFloat(m[2].replace(/,/g,''));
+  if(m[3]==='万')n*=10000;if(m[3]==='億')n*=100000000;
+  if(m[1]==='-')n=-n;
+  return{value:n,unit:m[4]||'',raw:s};}
+function run71(){
+  const rows=parseTable($('src').value);
+  if(rows.length<2){$('r').textContent='見出し行とデータ行を貼ってください。';return;}
+  const head=rows[0].map(h=>normNFKC(h).trim());
+  const col=names=>head.findIndex(h=>names.includes(h));
+  const ci={name:col(['指標','項目','メトリクス','名前']),
+    now:col(['今月','当月','実績','今期','今回']),
+    prev:col(['前月','先月','前回','前期']),
+    year:col(['前年同月','前年','昨年同月']),
+    goal:col(['目標','計画','予算'])};
+  if(ci.name<0||ci.now<0){
+    $('r').textContent='「指標」と「今月」に当たる列が見つかりません。見出しを確認してください。';return;}
+  const polite=$('style').value==='polite';
+  const end=polite?'となりました':'でした';
+  const lines=[];
+  const addr=$('addressee').value.trim(),period=$('period').value.trim()||'今月';
+  if(addr)lines.push(addr);
+  lines.push(period+'の実績をご報告いたします。');
+  const unread=[];
+  for(const row of rows.slice(1)){
+    const name=row[ci.name]||'',now=parseNum71(row[ci.now]);
+    if(!name)continue;
+    if(!now){unread.push(name);continue;}
+    let s=name+'は'+now.raw+end;
+    const parts=[];
+    function compare(idx,label){
+      if(idx<0)return;
+      const other=parseNum71(row[idx]);
+      if(!other||other.unit!==now.unit)return;
+      if(now.unit==='%'){
+        const d=now.value-other.value;
+        parts.push(label+'（'+other.raw+'）から'+(d>=0?'+':'')+fmt(d)+'ポイント');
+      }else if(other.value!==0){
+        const pct=(now.value/other.value-1)*100;
+        parts.push(label+'比'+(pct>=0?'+':'')+fmt(pct,1)+'%（'+label+' '+other.raw+'）');}}
+    compare(ci.prev,'前月');compare(ci.year,'前年同月');
+    if(ci.goal>=0){const g=parseNum71(row[ci.goal]);
+      if(g&&g.unit===now.unit&&g.value!==0)
+        parts.push('目標'+g.raw+'に対して達成率'+fmt(now.value/g.value*100,1)+'%');}
+    if(parts.length)s+='（'+parts.join('、')+'）';
+    lines.push(s+'。');}
+  lines.push('増減の要因：【要記入】');
+  lines.push('今後の見通し・施策：【要記入】');
+  $('r').innerHTML='<p>増減の事実だけを書いた下書きです。要因・見通し・施策の効果は書いていないため、【要記入】の部分を埋めてください。</p>'
+    +outBox('out71','報告文の下書き',lines.join('\n'),10)
+    +(unread.length?'<p>数値として読めなかった指標：'+escH(unread.join('、'))+'</p>':'');
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のルールとテンプレート（式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>要因や見通しは書きません。【要記入】で残します。</p></footer>
+</body></html>

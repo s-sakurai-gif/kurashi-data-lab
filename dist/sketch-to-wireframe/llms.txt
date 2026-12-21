@@ -1,0 +1,7 @@
+# ワイヤーフレーム変換
+
+> 手書き文字は読み取りません。
+
+- URL: https://kurashidatalab.com/sketch-to-wireframe/
+- データ出典: 自前の画像処理ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

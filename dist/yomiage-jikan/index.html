@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原稿の読み上げ時間を速さ別に計算 | 読み上げ時間計測</title>
+<meta name="description" content="原稿の文字数から、ゆっくり・ふつう・はやめの読み上げ時間と目標時間への逆算を出す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="原稿の読み上げ時間を速さ別に計算 | 読み上げ時間計測">
+<meta property="og:description" content="原稿の文字数から、ゆっくり・ふつう・はやめの読み上げ時間と目標時間への逆算を出す">
+<meta property="og:url" content="https://kurashidatalab.com/yomiage-jikan/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/yomiage-jikan/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "読み上げ時間計測", "url": "https://kurashidatalab.com/yomiage-jikan/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "原稿の読み上げ時間を速さ別に計算 | 読み上げ時間計測", "description": "原稿の文字数から、ゆっくり・ふつう・はやめの読み上げ時間と目標時間への逆算を出す", "url": "https://kurashidatalab.com/yomiage-jikan/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "読み上げ時間計測"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "原稿の文字数から、ゆっくり・ふつう・はやめの読み上げ時間と目標時間への逆算を出す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "読み上げ時間計測", "item": "https://kurashidatalab.com/yomiage-jikan/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">読み上げ時間計測</a></nav></header>
+<main><article><p class="summary">原稿の文字数から、ゆっくり・ふつう・はやめの読み上げ時間と目標時間への逆算を出す</p><h1>読み上げ時間計測</h1><p>スピーチ原稿やナレーション原稿を入れると、声に出して読んだときのおおよその時間を3段階の速さで並べて表示します。目標時間から「約何文字入るか」の逆算もできます。</p><p><label for="text">原稿</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">本日はお集まりいただき、ありがとうございます。まず、今年度の取り組みについてご説明します。</textarea></p><p><label for="speed">読む速さ</label> <select id="speed"><option value="250">ゆっくり（250字/分）</option><option value="300" selected>ふつう（300字/分）</option><option value="350">はやめ（350字/分）</option><option value="custom">自分の速さ</option></select></p><p><label for="custom">自分の速さ（文字/分、100〜600）</label> <input id="custom" type="number" value="320" min="100" max="600"></p><p><label for="pause"><input id="pause" type="checkbox"> 間（ま）を加える（句読点・改行の分）</label></p><p><label for="tmin">目標時間・分（任意）</label> <input id="tmin" type="number" value="1" min="0" max="999"></p><p><label for="tsec">目標時間・秒（任意）</label> <input id="tsec" type="number" value="0" min="0" max="59"></p><p><button onclick="runYomi()">読み上げ時間を計算する</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>300字の原稿は、ふつう（300字/分）で約1分、ゆっくり（250字/分）で約1分12秒、はやめ（350字/分）で約51秒です。</p><h2>前提・出典・できないこと</h2><ul><li>速さ（250/300/350字/分）は運営者の目安です。実際の時間は読み手や内容で変わるため、本番前に声に出して測ることをおすすめします。</li><li>間の加算は読点0.3秒・句点0.6秒・改行0.8秒の目安です。</li><li>原稿は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+function fmtTime(sec){sec=Math.round(sec);const m=Math.floor(sec/60),s=sec%60;
+ return m>0?m+'分'+s+'秒':s+'秒';}
+function runYomi(){let t=$('text').value;
+ if(t.length>50000){t=t.slice(0,50000);$('text').value=t;}
+ const chars=[...t.replace(/[\s　]/g,'')].length;
+ if(!chars){$('r').textContent='原稿を入力してください。';return;}
+ const pauses=$('pause').checked
+  ?(t.match(/[、]/g)||[]).length*0.3+(t.match(/[。！？]/g)||[]).length*0.6
+   +(t.match(/\n/g)||[]).length*0.8:0;
+ const custom=Math.min(600,Math.max(100,num('custom')||300));
+ const speeds=[['ゆっくり',250],['ふつう',300],['はやめ',350],['自分の速さ',custom]];
+ const chosen=$('speed').value==='custom'?custom:+$('speed').value;
+ const rows=speeds.map(([label,sp])=>'<tr'+(sp===chosen?' style="font-weight:bold"':'')
+  +'><td>'+label+'（'+sp+'字/分）</td><td>'+fmtTime(chars/sp*60+pauses)+'</td></tr>').join('');
+ const targetSec=num('tmin')*60+num('tsec');let targetHtml='';
+ if(targetSec>0){const fit=Math.floor(chosen*targetSec/60);const diff=fit-chars;
+  targetHtml='<p>目標 '+fmtTime(targetSec)+' に対して（選んだ速さ・間なしで計算）: '
+   +(diff>=0?'あと約'+diff+'字入ります':'約'+(-diff)+'字多いです')
+   +'（目安の文字数 約'+fit+'字）</p>';}
+ $('r').innerHTML='<p>読み上げ文字数（空白・改行を除く）: <strong>'+chars+'字</strong>'
+  +(pauses?' / 間の加算: 約'+pauses.toFixed(1)+'秒':'')+'</p>'
+  +'<div class="twrap"><table><tr><th>速さ</th><th>読み上げ時間</th></tr>'+rows+'</table></div>'
+  +targetHtml
+  +'<p><button onclick="copyText(this.dataset.t,this)" data-t="'+eh('文字数 '+chars+'字 / ふつう(300字/分)で '+fmtTime(chars/300*60+pauses))+'">結果をコピー</button></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（速さの目安をページ内に表示）（前提条件をページ内に表示）</p>
+<p>速さは目安です。</p></footer>
+</body></html>

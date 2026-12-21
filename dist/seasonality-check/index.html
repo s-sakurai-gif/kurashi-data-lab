@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月ごとの数字から季節指数を出す | 季節性チェック</title>
+<meta name="description" content="売上・アクセス数などを貼ると、何月が平均より高い・低いかを指数とグラフで表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="月ごとの数字から季節指数を出す | 季節性チェック">
+<meta property="og:description" content="売上・アクセス数などを貼ると、何月が平均より高い・低いかを指数とグラフで表示">
+<meta property="og:url" content="https://kurashidatalab.com/seasonality-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/seasonality-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "季節性チェック", "url": "https://kurashidatalab.com/seasonality-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "月ごとの数字から季節指数を出す | 季節性チェック", "description": "売上・アクセス数などを貼ると、何月が平均より高い・低いかを指数とグラフで表示", "url": "https://kurashidatalab.com/seasonality-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "季節性チェック"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "売上・アクセス数などを貼ると、何月が平均より高い・低いかを指数とグラフで表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "季節性チェック", "item": "https://kurashidatalab.com/seasonality-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">季節性チェック</a></nav></header>
+<main><article><p class="summary">売上・アクセス数などを貼ると、何月が平均より高い・低いかを指数とグラフで表示</p><h1>季節性チェック</h1><p>過去の月ごとの数字を貼ると、「何月が平均より何割高い・低いか」（季節指数）を表とグラフで返します。繁忙期・閑散期を把握し、広告・仕入れ・投稿の時期を考える材料にできます。</p><p><label for="src">月ごとの数字を貼り付け（1行に「年月,数値」。12か月以上）</label><br><textarea id="src" rows="8" style="width:100%;box-sizing:border-box">2025-01,80
+2025-02,85
+2025-03,110
+2025-04,100
+2025-05,95
+2025-06,90
+2025-07,120
+2025-08,115
+2025-09,100
+2025-10,105
+2025-11,130
+2025-12,140</textarea></p><p><button type="button" onclick="run69()">季節性を調べる</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の12か月（平均105.8）では、12月が指数132.3で最も高く、1月が75.6で最も低くなります。12か月だけのため、単純な月平均÷全体平均の方法で計算しています。</p><h2>前提と出典</h2><ul><li>24か月以上では、各月の値を前後を含む12か月の平均で割る比率を月ごとに平均し、トレンドの影響を取り除きます。指数の平均が100になるようそろえます。</li><li>判定の目安は指数110以上を「高め」、90以下を「低め」とする固定のしきい値です。</li><li>日ごとのデータや、欠けた月のあるデータは正しく計算できません。月ごとに合計してから貼ってください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run69(){
+  const lines=$('src').value.split('\n').map(l=>l.trim()).filter(l=>l!=='');
+  const points=[];
+  for(const line of lines){
+    const m=line.match(/^(\d{4})[-/年](\d{1,2})月?\s*[\t, ]\s*([0-9,]+(?:\.[0-9]+)?)/);
+    if(m)points.push({y:+m[1],mo:+m[2],v:parseFloat(m[3].replace(/,/g,''))});}
+  if(points.length<12){
+    $('r').textContent='「2025-01,80」の形で12か月以上貼ってください（読めたのは'+points.length+'件です）。';return;}
+  points.sort((a,b)=>a.y*100+a.mo-(b.y*100+b.mo));
+  const byMonth=Array.from({length:12},()=>[]);
+  let method;
+  if(points.length>=24){
+    method='年々の伸び・落ち込み（トレンド）を取り除く方法：各月の値を、前後6か月を含む12か月の平均で割った比率を、月ごとに平均しました。';
+    for(let i=6;i<points.length-6;i++){
+      let sum=0;for(let j=i-6;j<i+6;j++)sum+=points[j].v;
+      const ma=sum/12;
+      if(ma>0)byMonth[points[i].mo-1].push(points[i].v/ma*100);}}
+  else{
+    method='12〜23か月のため、単純な方法：月ごとの平均を全体の平均で割って100倍しました。トレンドの影響が残ります。';
+    const avg=points.reduce((a,p)=>a+p.v,0)/points.length;
+    for(const p of points)byMonth[p.mo-1].push(p.v/avg*100);}
+  const idx=byMonth.map(a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN);
+  const meanIdx=idx.filter(isFinite).reduce((a,b)=>a+b,0)/idx.filter(isFinite).length;
+  const norm=idx.map(v=>v/meanIdx*100);
+  const rows=norm.map((v,i)=>[(i+1)+'月',isFinite(v)?fmt(v,1):'データなし',
+    isFinite(v)?(v>=110?'高め':v<=90?'低め':'ふつう'):'—',String(byMonth[i].length)+'年分']);
+  const valid=norm.map((v,i)=>[v,i]).filter(x=>isFinite(x[0]));
+  const hi=valid.reduce((a,b)=>b[0]>a[0]?b:a),lo=valid.reduce((a,b)=>b[0]<a[0]?b:a);
+  const W=640,H=300,pad=44,max=Math.max(...valid.map(x=>x[0]),110);
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px" role="img">';
+  const bw=(W-pad*2)/12,y100=pad+(H-pad*2)*(1-100/max);
+  svg+='<line x1="'+pad+'" y1="'+y100+'" x2="'+(W-pad)+'" y2="'+y100+'" stroke="#888" stroke-dasharray="4"/>';
+  norm.forEach((v,i)=>{if(!isFinite(v))return;
+    const h=(H-pad*2)*v/max,y=H-pad-h;
+    svg+='<rect x="'+(pad+i*bw+3)+'" y="'+y+'" width="'+(bw-6)+'" height="'+h+'" fill="'
+      +(v>=110?'#f59e0b':v<=90?'#06b6d4':'#2563eb')+'"/>'
+      +'<text x="'+(pad+i*bw+bw/2)+'" y="'+(H-16)+'" text-anchor="middle" font-size="12">'+(i+1)+'月</text>'
+      +'<text x="'+(pad+i*bw+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" font-size="11">'+fmt(v,0)+'</text>';});
+  svg+='</svg>';
+  $('r').innerHTML='<p>最も高いのは'+(hi[1]+1)+'月（指数 '+fmt(hi[0],1)+'）、最も低いのは'
+    +(lo[1]+1)+'月（指数 '+fmt(lo[0],1)+'）で、高低の差は約'+fmt(hi[0]/lo[0],2)+'倍です。'
+    +'指数100が平均の水準です。</p>'+svg
+    +tbl(['月','季節指数','判定（±10%目安）','根拠'],rows)
+    +'<p>'+escH(method)+'</p>'
+    +(points.length<36?'<p>毎年同じ向きに動いているかの再現性は、36か月以上のデータで判断するのが目安です（現在'+points.length+'か月）。</p>':'');
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の季節指数計算（式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>欠けた月があると正しく計算できません。</p></footer>
+</body></html>

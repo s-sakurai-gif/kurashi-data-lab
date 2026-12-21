@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2つのシートの差分を表示する | シートの差分表示</title>
+<meta name="description" content="前と後の表を比べて、追加・削除・変更された行とセルを一覧にする">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2つのシートの差分を表示する | シートの差分表示">
+<meta property="og:description" content="前と後の表を比べて、追加・削除・変更された行とセルを一覧にする">
+<meta property="og:url" content="https://kurashidatalab.com/sheet-diff/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/sheet-diff/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "シートの差分表示", "url": "https://kurashidatalab.com/sheet-diff/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "2つのシートの差分を表示する | シートの差分表示", "description": "前と後の表を比べて、追加・削除・変更された行とセルを一覧にする", "url": "https://kurashidatalab.com/sheet-diff/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "シートの差分表示"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "前と後の表を比べて、追加・削除・変更された行とセルを一覧にする"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "シートの差分表示", "item": "https://kurashidatalab.com/sheet-diff/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">シートの差分表示</a></nav></header>
+<main><article><p class="summary">前と後の表を比べて、追加・削除・変更された行とセルを一覧にする</p><h1>シートの差分表示</h1><p>前日と今日のシートなど、2つの表を貼ると「追加された行」「削除された行」「値が変わったセル」「追加・削除された列」を一覧にします。Excelファイルそのものは読めないため、表の範囲をコピーして貼るか、CSVの内容を貼ってください。</p><p><label for="before">前の表（見出し行つき）</label><br><textarea id="before" rows="6" style="width:100%;box-sizing:border-box">ID	名前	在庫
+001	りんご	10
+002	みかん	5
+003	ぶどう	7</textarea></p><p><label for="after">後の表（見出し行つき）</label><br><textarea id="after" rows="6" style="width:100%;box-sizing:border-box">ID	名前	在庫	備考
+001	りんご	8	
+002	みかん	5	
+004	もも	3	新入荷</textarea></p><p><label for="key">行を合わせるキー列の見出し（空欄なら行番号で合わせる）</label> <input id="key" type="text" value="ID" size="16"></p><p><label for="loose"><input id="loose" type="checkbox" checked> 前後の空白と全角半角の違いを無視する</label></p><p><button type="button" onclick="run54()">差分を見る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示では、追加行1件（004 もも）、削除行1件（003 ぶどう）、変更セル1件（001の在庫 10 → 8）、追加列「備考」となります。</p><h2>前提と出典</h2><ul><li>キー列を指定すると、行の順番が変わっても同じキー同士で比べます。キーが重複する表では後の行で上書きされるため、重複のない列を選んでください。</li><li>数値は文字として比べます。「1,000」と「1000」は違う値として出ます。</li><li>できないこと：Excelファイルの直接読み取り、色つきファイルの書き出し、数式そのものの比較。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run54(){
+  const B=parseTable($('before').value),A=parseTable($('after').value);
+  if(B.length<1||A.length<1){$('r').textContent='前と後の表を貼ってください。';return;}
+  const bh=B[0],ah=A[0],loose=$('loose').checked;
+  const norm=v=>{let s=String(v==null?'':v);return loose?normNFKC(s).trim():s;};
+  const addedCols=ah.filter(h=>!bh.includes(h)),removedCols=bh.filter(h=>!ah.includes(h));
+  const keyName=$('key').value.trim();
+  const bk=bh.indexOf(keyName),ak=ah.indexOf(keyName);
+  const useKey=keyName!==''&&bk>=0&&ak>=0;
+  const bMap=new Map(),aMap=new Map();
+  B.slice(1).forEach((r,i)=>bMap.set(useKey?norm(r[bk]):String(i),r));
+  A.slice(1).forEach((r,i)=>aMap.set(useKey?norm(r[ak]):String(i),r));
+  const rows=[];let add=0,del=0,chgCells=0,chgRows=0;
+  for(const [k,ar] of aMap){
+    if(!bMap.has(k)){add++;rows.push(['＋ 追加',escH(k),escH(ar.join(' / '))]);continue;}
+    const br=bMap.get(k),diffs=[];
+    for(const h of ah){if(!bh.includes(h))continue;
+      const bv=br[bh.indexOf(h)]||'',av=ar[ah.indexOf(h)]||'';
+      if(norm(bv)!==norm(av)){diffs.push(h+'：'+bv+' → '+av);chgCells++;}}
+    if(diffs.length){chgRows++;rows.push(['～ 変更',escH(k),escH(diffs.join('；'))]);}}
+  for(const [k,br] of bMap)if(!aMap.has(k)){del++;
+    rows.push(['− 削除',escH(k),escH(br.join(' / '))]);}
+  $('r').innerHTML='<p>追加行 '+add+'件／削除行 '+del+'件／変更セル '+chgCells+'件（変更行 '
+    +chgRows+'件）／追加列：'+escH(addedCols.join('、')||'なし')+'／削除列：'
+    +escH(removedCols.join('、')||'なし')+(useKey?'':'（キー列が使えないため行番号で合わせました）')+'</p>'
+    +(rows.length?tbl(['種別','キー','内容'],rows):'<p>差分はありませんでした。</p>')
+    +outBox('out54','差分一覧（タブ区切り）',
+      '種別\tキー\t内容\n'+rows.map(r=>r.map(c=>c.replace(/<[^>]+>/g,'')).join('\t')).join('\n'),6);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の比較ロジック（前提条件をページ内に表示）</p>
+<p>Excelファイルは直接読めません。貼り付けで使います。</p></footer>
+</body></html>

@@ -1,0 +1,7 @@
+# 投資対効果の試算
+
+> 試算であり、投資の助言ではありません。
+
+- URL: https://kurashidatalab.com/payback-period/
+- データ出典: 自前の計算ロジック（式をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

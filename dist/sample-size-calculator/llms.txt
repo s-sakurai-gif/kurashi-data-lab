@@ -1,0 +1,7 @@
+# 必要人数の計算
+
+> 正規近似による目安です。
+
+- URL: https://kurashidatalab.com/sample-size-calculator/
+- データ出典: 自前の統計計算（式とz値をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

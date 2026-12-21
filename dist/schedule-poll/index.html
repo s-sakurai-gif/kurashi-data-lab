@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候補日を共有リンクで投票・集計 | 日程調整ページ</title>
+<meta name="description" content="候補日入りの共有リンクを作り回答コードを集計して全員参加可を表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="候補日を共有リンクで投票・集計 | 日程調整ページ">
+<meta property="og:description" content="候補日入りの共有リンクを作り回答コードを集計して全員参加可を表示">
+<meta property="og:url" content="https://kurashidatalab.com/schedule-poll/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/schedule-poll/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "日程調整ページ", "url": "https://kurashidatalab.com/schedule-poll/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "候補日を共有リンクで投票・集計 | 日程調整ページ", "description": "候補日入りの共有リンクを作り回答コードを集計して全員参加可を表示", "url": "https://kurashidatalab.com/schedule-poll/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "日程調整ページ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "候補日入りの共有リンクを作り回答コードを集計して全員参加可を表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "日程調整ページ", "item": "https://kurashidatalab.com/schedule-poll/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">日程調整ページ</a></nav></header>
+<main><article><p class="summary">候補日入りの共有リンクを作り回答コードを集計して全員参加可を表示</p><h1>日程調整ページ</h1><p>候補日を入れると共有リンクができ、参加者はリンク先で名前と○△×を入れて回答コードを作ります。主催者は回答コードを貼り付けて集計できます。サーバーには保存されず、情報はリンクとコードの中だけに含まれます。</p><p><label for="title">題名</label> <input id="title" type="text" value="新年会の日程" step="any"> </p><p><label for="cands">候補（1行1件。例: 2027-01-15 19:00-21:00）</label><br><textarea id="cands" rows="4" style="width:100%;max-width:640px">2027-01-15 19:00-21:00
+2027-01-16 19:00-21:00
+2027-01-22 19:00-21:00</textarea></p><p><button onclick="makePoll()">共有リンクを作る</button></p><p><label for="answers">集計用：回答コード（1行1人分を貼り付け）</label><br><textarea id="answers" rows="3" style="width:100%;max-width:640px"></textarea></p><p><button onclick="tallyPoll()">回答を集計する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例の3候補でリンクを作り、2人が「1/15に○○、1/16に○△、1/22に××」と答えたコードを集計すると、1/15が4点で全員参加可、1/16が3点、1/22が0点となります。</p><h2>前提と出典</h2><ul><li>登録・メール送信は行いません。リンクを知る人は誰でも回答できるため、知り合い同士での利用を想定しています。</li><li>候補は2〜20件までです。回答コードは主催者が集めて貼り付けてください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+function makePoll(){const cands=lines('cands').slice(0,20);
+ if(cands.length<2){$('r').textContent='候補を2件以上入れてください';return;}
+ const url=location.href.split('#')[0]+'#poll='+enc({title:val('title'),cands});
+ $('r').innerHTML='<p>このリンクを参加者に送ってください（候補はリンクの中に含まれ、サーバーには保存されません）。</p>'
+  +'<p><input style="width:100%" readonly value="'+escH(url)+'"></p>'
+  +'<p><button onclick="cp(\''+url.replace(/'/g,"\\'")+'\')">リンクをコピー</button></p>';}
+function tallyPoll(){const codes=lines('answers');if(!codes.length){
+  $('r').textContent='回答コードを貼り付けてください';return;}
+ let people=[];try{people=codes.map(c=>dec(c.trim()));}
+ catch(e){$('r').textContent='回答コードを読み取れませんでした';return;}
+ const cands=people[0].cands;
+ const rows=cands.map((c,i)=>{let o=0,t=0,x=0,score=0;
+  people.forEach(p=>{const v=p.votes[i];if(v===2)o++;else if(v===1)t++;else x++;score+=v||0;});
+  return {c,o,t,x,score,all:x===0&&t===0};}).sort((a,b)=>b.score-a.score);
+ $('r').innerHTML='<p>回答'+people.length+'人（'+people.map(p=>escH(p.name)).join('、')+'）</p>'
+  +'<div class="twrap"><table><tr><th>候補</th><th>○</th><th>△</th><th>×</th><th>点数</th><th></th></tr>'
+  +rows.map(r=>'<tr><td>'+escH(r.c)+'</td><td>'+r.o+'</td><td>'+r.t+'</td><td>'+r.x+'</td><td>'+r.score
+   +'</td><td>'+(r.all?'全員参加可':'')+'</td></tr>').join('')+'</table></div>';}
+(function(){const m=location.hash.match(/#poll=([A-Za-z0-9+/=]+)/);if(!m)return;
+ try{const data=dec(m[1]);
+  document.addEventListener('DOMContentLoaded',()=>{
+   const r=$('r');if(!r)return;
+   r.innerHTML='<h3>'+escH(data.title)+' への回答</h3>'
+    +'<p><label for="vname">名前（ニックネーム可）</label> <input id="vname" type="text"></p>'
+    +data.cands.map((c,i)=>'<p>'+escH(c)+' <label><input type="radio" name="v'+i+'" value="2">○</label> '
+     +'<label><input type="radio" name="v'+i+'" value="1">△</label> '
+     +'<label><input type="radio" name="v'+i+'" value="0">×</label></p>').join('')
+    +'<p><button id="vbtn">回答コードを作る</button></p><p id="vout"></p>';
+   $('vbtn').onclick=()=>{const votes=data.cands.map((c,i)=>{
+     const sel=document.querySelector('input[name=v'+i+']:checked');
+     return sel?+sel.value:null;});
+    if(votes.includes(null)||!$('vname').value.trim()){
+     $('vout').textContent='名前と全候補への回答を入れてください';return;}
+    const code=enc({name:$('vname').value.trim(),cands:data.cands,votes});
+    $('vout').innerHTML='この回答コードを主催者に送ってください:<br>'
+     +'<textarea rows="3" style="width:100%" readonly>'+escH(code)+'</textarea>';};
+  });}catch(e){}})();
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のURLパラメータ方式（前提条件をページ内に表示）</p>
+<p>サーバー保存は行いません。</p></footer>
+</body></html>

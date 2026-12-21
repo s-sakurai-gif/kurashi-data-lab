@@ -1,0 +1,7 @@
+# 敬語チェッカー
+
+> 慣習で変わるため手がかりとして表示します。
+
+- URL: https://kurashidatalab.com/keigo-checker/
+- データ出典: 自前のルール表（19件）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

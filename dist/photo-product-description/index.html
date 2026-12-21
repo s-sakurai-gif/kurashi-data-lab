@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写真の色・構図から商品説明の下書きを作る | 写真から商品説明</title>
+<meta name="description" content="商品写真の主な色・明るさ・構図を端末内で解析し、説明文とalt文の下書きを作る">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="写真の色・構図から商品説明の下書きを作る | 写真から商品説明">
+<meta property="og:description" content="商品写真の主な色・明るさ・構図を端末内で解析し、説明文とalt文の下書きを作る">
+<meta property="og:url" content="https://kurashidatalab.com/photo-product-description/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/photo-product-description/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "写真から商品説明", "url": "https://kurashidatalab.com/photo-product-description/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "写真の色・構図から商品説明の下書きを作る | 写真から商品説明", "description": "商品写真の主な色・明るさ・構図を端末内で解析し、説明文とalt文の下書きを作る", "url": "https://kurashidatalab.com/photo-product-description/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "写真から商品説明"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "商品写真の主な色・明るさ・構図を端末内で解析し、説明文とalt文の下書きを作る"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "写真から商品説明", "item": "https://kurashidatalab.com/photo-product-description/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">写真から商品説明</a></nav></header>
+<main><article><p class="summary">商品写真の主な色・明るさ・構図を端末内で解析し、説明文とalt文の下書きを作る</p><h1>写真から商品説明</h1><p>商品写真を選ぶと、主な色の割合・明るさ・縦横の構図・背景の均一さをブラウザ内で測り、フリマ出品やalt文に使える説明文の下書きを作ります。</p><p><label for="file">商品写真（JPEG/PNG/WebP/GIF、20MBまで）</label> <input id="file" type="file" value="" accept="image/*"></p><p><label for="pname">商品名（任意）</label> <input id="pname" type="text" value="手作りトートバッグ" ></p><p><label for="cat">カテゴリ（任意）</label> <select id="cat"><option value="">指定しない</option><option value="衣類・バッグ・靴">衣類・バッグ・靴</option><option value="雑貨・インテリア">雑貨・インテリア</option><option value="食器・キッチン">食器・キッチン</option><option value="家電・ガジェット">家電・ガジェット</option><option value="文具">文具</option><option value="食品・飲料">食品・飲料</option></select></p><p><label for="mat">素材（任意、例: 綿100%）</label> <input id="mat" type="text" value="綿100%" ></p><p><label for="size">サイズ（任意、例: 縦20×横30cm）</label> <input id="size" type="text" value="縦20×横30cm" ></p><p><button onclick="runPhoto()">写真を解析して説明文を作る</button></p><p><img id="prev" alt="選んだ写真のプレビュー" style="max-width:100%;display:none"></p><canvas id="cv" width="160" height="160" style="display:none"></canvas><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>白背景に赤いバッグの写真と商品名「手作りトートバッグ」を入れると、「主な色は白（約60%）、赤（約25%）…」のような文とalt文案が出ます。割合は写真全体の画素の割合です。</p><h2>前提・出典・できないこと</h2><ul><li>物体認識はしません。「バッグです」のような品目の判定はできず、色・明るさ・構図など機械的に測れる特徴だけを文にします（縮小実装）。品目・素材・サイズは入力欄の内容を使います。</li><li>色名は画素の色を大まかな色の名前に寄せた目安で、実物の色味とは異なる場合があります。</li><li>解析は160px幅に縮小した画像で行います。写真は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let photoText='';
+function colorName(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+ if(mx<45)return'黒';if(mn>215)return'白';if(mx-mn<22)return mx>170?'薄いグレー':(mx>95?'グレー':'濃いグレー');
+ let h;if(mx===r)h=((g-b)/(mx-mn)*60+360)%360;else if(mx===g)h=(b-r)/(mx-mn)*60+120;else h=(r-g)/(mx-mn)*60+240;
+ const names=[[15,'赤'],[45,'オレンジ'],[70,'黄'],[160,'緑'],[200,'水色'],[255,'青'],[290,'紫'],[345,'ピンク'],[361,'赤']];
+ let n=names.find(x=>h<x[0])[1];if(mx<110&&n==='オレンジ')n='茶';return n;}
+async function runPhoto(){const f=$('file').files[0];if(!f){$('r').textContent='写真を選んでください。';return;}
+ if(f.size>20*1024*1024){$('r').textContent='ファイルが20MBを超えています。小さい写真を選んでください。';return;}
+ const url=URL.createObjectURL(f);const img=new Image();
+ img.onload=()=>{ $('prev').src=url;$('prev').style.display='block';
+  const W=160,H=Math.max(1,Math.round(160*img.naturalHeight/img.naturalWidth));
+  const cv=$('cv');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.drawImage(img,0,0,W,H);
+  const d=c.getImageData(0,0,W,H).data;const buckets={};let bright=0,edges=0,total=0;
+  const corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]].map(([x,y])=>{const i=(y*W+x)*4;return[d[i],d[i+1],d[i+2]];});
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2];total++;
+   bright+=(r+g+b)/3;const key=[r>>5,g>>5,b>>5].join(',');
+   if(!buckets[key])buckets[key]={n:0,r:0,g:0,b:0};const bk=buckets[key];bk.n++;bk.r+=r;bk.g+=g;bk.b+=b;
+   if(x+1<W){const j=i+4;if(Math.abs(r-d[j])+Math.abs(g-d[j+1])+Math.abs(b-d[j+2])>90)edges++;}}
+  const cols=Object.values(buckets).map(bk=>({share:bk.n/total,r:bk.r/bk.n,g:bk.g/bk.n,b:bk.b/bk.n}))
+   .sort((a,b)=>b.share-a.share);
+  const picked=[];for(const col of cols){const nm=colorName(col.r,col.g,col.b);
+   if(picked.some(p=>p.name===nm)){picked.find(p=>p.name===nm).share+=col.share;continue;}
+   picked.push({name:nm,share:col.share,hex:'#'+[col.r,col.g,col.b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')});
+   if(picked.length>=3)break;}
+  const main=picked.filter(p=>p.share>=0.08);const show=main.length?main:picked.slice(0,1);
+  const bgSpread=Math.max(...corners.flat())-Math.min(...corners.flat());
+  const bgUniform=bgSpread<70;const bgName=colorName(...corners[0]);
+  const ratio=img.naturalWidth/img.naturalHeight;
+  const shape=ratio>1.25?'横長の構図':(ratio<0.8?'縦長の構図':'ほぼ正方形の構図');
+  const pattern=edges/total>0.16?'輪郭や柄の変化が多い写真':(edges/total>0.06?'ほどよい陰影のある写真':'平坦でシンプルな写真');
+  const tone=bright/total>170?'明るい印象':(bright/total>100?'自然な明るさ':'落ち着いた暗めの印象');
+  const name=$('pname').value.trim(),cat=$('cat').value,mat=$('mat').value.trim(),size=$('size').value.trim();
+  const colorTxt=show.map(p=>p.name+'（約'+Math.round(p.share*100)+'%）').join('、');
+  const lines=[];
+  lines.push((name||'商品')+(cat?'（'+cat+'）':'')+'の写真です。');
+  lines.push('主な色は'+colorTxt+'で、'+tone+'です。');
+  lines.push(shape+'で、'+pattern+'です。背景は'+(bgUniform?bgName+'系で均一に見えます':'場所によって色が変わります')+'。');
+  if(mat)lines.push('素材: '+mat+'。');if(size)lines.push('サイズ: '+size+'。');
+  lines.push('色味は撮影環境や画面により実物と異なる場合があります。');
+  const alt=(name||'商品')+'の写真。主な色は'+show.map(p=>p.name).join('と')+'。';
+  photoText=lines.join('\n')+'\n\nalt文の案: '+alt;
+  $('r').innerHTML='<h2>説明文の下書き</h2><pre style="white-space:pre-wrap">'+eh(photoText)+'</pre>'
+   +'<p>画像サイズ: '+img.naturalWidth+'×'+img.naturalHeight+'px / 主な色: '
+   +show.map(p=>'<span style="display:inline-block;width:1em;height:1em;background:'+p.hex+';border:1px solid #888"></span> '+eh(p.name)+' '+p.hex).join('　')+'</p>'
+   +'<p><button onclick="copyText(photoText,this)">説明文をコピー</button> '
+   +'<button onclick="dlText(\'product-description.txt\',photoText)">TXTで保存</button></p>';
+  URL.revokeObjectURL(url);};
+ img.onerror=()=>{$('r').textContent='画像を読み込めませんでした。JPEG/PNG/WebP/GIFを選んでください。';};
+ img.src=url;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の画像解析ロジック（Canvas）（前提条件をページ内に表示）</p>
+<p>物体認識はせず色・構図の特徴のみ文にします。</p></footer>
+</body></html>

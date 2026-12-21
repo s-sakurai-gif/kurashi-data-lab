@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABテストの差が偶然かどうかを判定する | ABテスト判定</title>
+<meta name="description" content="2つの案の人数と成果数を入れると、差が偶然のぶれで説明できるかを表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ABテストの差が偶然かどうかを判定する | ABテスト判定">
+<meta property="og:description" content="2つの案の人数と成果数を入れると、差が偶然のぶれで説明できるかを表示">
+<meta property="og:url" content="https://kurashidatalab.com/ab-test-checker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/ab-test-checker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ABテスト判定", "url": "https://kurashidatalab.com/ab-test-checker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "ABテストの差が偶然かどうかを判定する | ABテスト判定", "description": "2つの案の人数と成果数を入れると、差が偶然のぶれで説明できるかを表示", "url": "https://kurashidatalab.com/ab-test-checker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ABテスト判定"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "2つの案の人数と成果数を入れると、差が偶然のぶれで説明できるかを表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "ABテスト判定", "item": "https://kurashidatalab.com/ab-test-checker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">ABテスト判定</a></nav></header>
+<main><article><p class="summary">2つの案の人数と成果数を入れると、差が偶然のぶれで説明できるかを表示</p><h1>ABテスト判定</h1><p>2つの案の「見た人の数」と「成果の数」を入れると、差が偶然のぶれで説明できる範囲かを、日常の言葉で答えます。判断できないときは、あと何人くらい必要かの目安も出します。</p><p><label for="nameA">案Aの名前（任意）</label> <input id="nameA" type="text" value="案A" size="16"></p><p><label for="nA">案Aを見た人の数</label> <input id="nA" type="number" value="1000" step="any"> 人</p><p><label for="xA">案Aの成果の数</label> <input id="xA" type="number" value="50" step="any"> 件</p><p><label for="nameB">案Bの名前（任意）</label> <input id="nameB" type="text" value="案B" size="16"></p><p><label for="nB">案Bを見た人の数</label> <input id="nB" type="number" value="1000" step="any"> 人</p><p><label for="xB">案Bの成果の数</label> <input id="xB" type="number" value="70" step="any"> 件</p><p><button type="button" onclick="run62()">判定する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>案A 1,000人中50件（5%）、案B 1,000人中70件（7%）の場合、差は+2.00ポイント、p値は約0.06で、「いまの数字だけでは判断できません」となります。</p><h2>前提と出典</h2><ul><li>式：2つの割合の差を、合算した割合から求めた標準誤差で割ってz値を出し、両側のp値を求める正規近似です。z＝(pB−pA)÷√[p(1−p)(1/nA+1/nB)]、p＝(xA+xB)÷(nA+nB)。</li><li>95%信頼区間は (pB−pA) ± 1.96×√[pA(1−pA)/nA＋pB(1−pB)/nB] です。</li><li>成果の数が少ない（目安として各案5件未満）場合は近似の精度が下がります。途中で何度も判定を繰り返すと、偶然の差を差と誤る確率が上がります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function erf62(x){const t=1/(1+0.3275911*Math.abs(x));
+  const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  return x<0?-y:y;}
+function run62(){
+  const nA=Math.round(num('nA')),xA=Math.round(num('xA')),
+        nB=Math.round(num('nB')),xB=Math.round(num('xB'));
+  const nameA=$('nameA').value.trim()||'案A',nameB=$('nameB').value.trim()||'案B';
+  if(nA<1||nB<1||xA<0||xB<0||xA>nA||xB>nB){
+    $('r').textContent='人数と成果の数を確認してください（成果の数は見た人の数以下です）。';return;}
+  const pA=xA/nA,pB=xB/nB,p=(xA+xB)/(nA+nB);
+  const se=Math.sqrt(p*(1-p)*(1/nA+1/nB));
+  const z=se>0?(pB-pA)/se:0;
+  const pval=1-Math.abs(erf62(z/Math.SQRT2));
+  const se2=Math.sqrt(pA*(1-pA)/nA+pB*(1-pB)/nB);
+  const lo=(pB-pA-1.96*se2)*100,hi=(pB-pA+1.96*se2)*100;
+  let verdict;
+  if(pval<0.01)verdict='差がありそうです（偶然だけでは説明しにくい開きです）';
+  else if(pval<0.05)verdict='差があるかもしれません（偶然の可能性は小さめです）';
+  else if(pval<0.20)verdict='いまの数字だけでは判断できません（もう少し人数が要ります）';
+  else verdict='いまの数字では差があるとは言えません';
+  const per100=pval*100;
+  const pText=pval<0.01?'100回中1回未満は、差がなくてもこのくらい開きます'
+    :'100回同じ比較をして約'+Math.max(1,Math.round(per100))+'回は、差がなくてもこのくらい開きます';
+  let extra='';
+  if(pval>=0.05&&Math.abs(pB-pA)>0){
+    const pb=(pA+pB)/2;
+    const need=Math.ceil(Math.pow(1.96*Math.sqrt(2*pb*(1-pb))
+      +0.84*Math.sqrt(pA*(1-pA)+pB*(1-pB)),2)/Math.pow(pB-pA,2));
+    const more=Math.max(0,need-Math.min(nA,nB));
+    extra='<p>いまの差の大きさのままなら、判定の目安として1案あたり約'+need.toLocaleString()
+      +'人（少ない方の案であと約'+more.toLocaleString()+'人）が目安です。</p>';}
+  $('r').innerHTML='<p><strong>'+escH(verdict)+'。</strong></p>'
+    +tbl(['案','見た人の数','成果の数','成果率'],
+      [[escH(nameA),nA.toLocaleString(),xA.toLocaleString(),fmt(pA*100)+' %'],
+       [escH(nameB),nB.toLocaleString(),xB.toLocaleString(),fmt(pB*100)+' %']])
+    +'<p>差は '+(pB>=pA?'+':'')+fmt((pB-pA)*100)+' ポイント'
+    +(pA>0?'（相対では '+(pB>=pA?'+':'')+fmt((pB/pA-1)*100,1)+' %）':'')
+    +'、差の95%信頼区間は '+fmt(lo)+' 〜 '+fmt(hi)+' ポイントです。</p>'
+    +'<p>偶然で起きる確率の目安：'+escH(pText)+'（p値 約'+fmt(pval,3)+'）。</p>'+extra;
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の統計計算（式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>確率での目安で、差の有無を断定しません。</p></footer>
+</body></html>

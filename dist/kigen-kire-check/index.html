@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期限切れ・古い表現を洗い出す | 古い表現チェッカー</title>
+<meta name="description" content="テキストやHTMLから期限切れ表現を行番号付きで一覧化">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="期限切れ・古い表現を洗い出す | 古い表現チェッカー">
+<meta property="og:description" content="テキストやHTMLから期限切れ表現を行番号付きで一覧化">
+<meta property="og:url" content="https://kurashidatalab.com/kigen-kire-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/kigen-kire-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "古い表現チェッカー", "url": "https://kurashidatalab.com/kigen-kire-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "期限切れ・古い表現を洗い出す | 古い表現チェッカー", "description": "テキストやHTMLから期限切れ表現を行番号付きで一覧化", "url": "https://kurashidatalab.com/kigen-kire-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "古い表現チェッカー"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "テキストやHTMLから期限切れ表現を行番号付きで一覧化"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "古い表現チェッカー", "item": "https://kurashidatalab.com/kigen-kire-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">古い表現チェッカー</a></nav></header>
+<main><article><p class="summary">テキストやHTMLから期限切れ表現を行番号付きで一覧化</p><h1>古い表現チェッカー</h1><p>サイト内に残った「期間限定」「今だけ」「○月○日まで」「2024年版」など、期限が切れた・古くなった可能性のある表現を、ファイル名と行番号つきで一覧にします。URLを入れて自動巡回はしません。自分のサイトのHTMLやテキストを貼るか、ファイルを選んでください。</p><p><label for="base">基準日</label> <input id="base" type="date" value="2026-12-22" > </p><p><label for="src">調べたいテキスト・HTMLを貼り付け</label><br><textarea id="src" rows="10" style="width:100%;box-sizing:border-box;font-size:1rem">春のキャンペーン実施中！2025年3月31日まで
+期間限定セール（今だけ）
+2024年版カタログはこちら
+申込期限: 11月30日
+© 2023 Example Inc.
+通常価格で販売中です</textarea></p><p><label for="f">またはファイルを選ぶ（HTML・テキスト、複数可）</label> <input id="f" type="file" accept=".html,.htm,.xhtml,.php,.txt,.md,.xml" multiple></p><p>選ぶだけではアップロードされません。処理はこの端末の中で行います。</p><p><button type="button" onclick="run015()">古い表現を探す</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>基準日2026-12-22で初期表示の見本を実行すると、2025年3月31日までのキャンペーン（高）、期間限定・2024年版・11月30日締切（中）、2023年のコピーライト（低）が見つかります。</p><h2>前提・出典・できないこと</h2><ul><li>重大度は、高=日付つきで期限が過ぎている、中=古い年・期限語・年なしの期限、低=相対表現・コピーライト、という自前の分け方です。</li><li>表現が実際に誤りかどうかは判定しません。終了した企画の記録として残す場合などは、文脈をご自身で確認してください。</li><li>ファイルは端末内で読み取り、送信しません。1ファイル5MBまで、100ファイルまで読みます。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+function scan015(name,text,base,out){
+ const lines=text.split(/\r?\n/);
+ const toHalf=s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+ lines.forEach((line,idx)=>{
+  const ln=toHalf(line);const push=(sev,kind,reason)=>out.push({sev,file:name,line:idx+1,
+   excerpt:line.trim().slice(0,60),kind,reason});
+  let m;
+  const dateRe=/(20\d{2})[年\/-](\d{1,2})[月\/-](\d{1,2})日?/g;
+  while((m=dateRe.exec(ln))){const d=new Date(+m[1],+m[2]-1,+m[3]);
+   if(d<base&&/まで|期限|終了|締切|申込|キャンペーン|セール|限定/.test(ln))
+    push('高','期限切れの日付',m[0]+' は基準日より前です');}
+  const yearRe=/(20\d{2})年版/g;
+  while((m=yearRe.exec(ln))){if(+m[1]<base.getFullYear())
+   push('中','古い年版表記',m[0]+' は基準日の年より前です');}
+  if(/期間限定|今だけ|本日限り|数量限定/.test(ln))
+   push('中','期限をうたう表現','期間の根拠と終了後の表示を確認してください');
+  if(!/20\d{2}年/.test(ln)){const mdRe=/(\d{1,2})月(\d{1,2})日(まで|締切|期限)|(?:期限|締切)[^0-9]{0,4}(\d{1,2})月(\d{1,2})日/g;
+  while((m=mdRe.exec(ln))){const mo=+(m[1]||m[4]),da=+(m[2]||m[5]);
+   const d=new Date(base.getFullYear(),mo-1,da);
+   if(d<base)push('中','年なしの期限',m[0]+' は今年の同じ日付が基準日より前です');}}
+  if(/近日公開|Coming Soon|準備中/i.test(ln))
+   push('低','相対的な表現','公開済みでないか確認してください');
+  const copyRe=/(?:©|Copyright|\(c\))\s*(20\d{2})/i.exec(ln);
+  if(copyRe&&+copyRe[1]<base.getFullYear())
+   push('低','コピーライトの年',copyRe[1]+'年の表記です。更新要否を確認してください');
+ });}
+async function run015(){const baseVal=$('base').value;
+ const base=baseVal?new Date(baseVal+'T00:00:00'):new Date();
+ const out=[];
+ if($('src').value.trim())scan015('貼り付けテキスト',$('src').value,base,out);
+ const files=[...$('f').files].slice(0,100);
+ for(const f of files){if(f.size>5*1024*1024)continue;
+  scan015(f.name,await f.text(),base,out);}
+ if(!out.length){$('r').innerHTML='<p>指摘は見つかりませんでした。テキストやファイルを確認してください。</p>';return;}
+ const order={'高':0,'中':1,'低':2};
+ out.sort((a,b)=>order[a.sev]-order[b.sev]||a.file.localeCompare(b.file)||a.line-b.line);
+ const counts={};for(const o of out)counts[o.sev]=(counts[o.sev]||0)+1;
+ let t='<p>指摘 '+out.length+'件（高 '+(counts['高']||0)+'件・中 '+(counts['中']||0)
+  +'件・低 '+(counts['低']||0)+'件）です。</p>'
+  +'<div class="twrap"><table><tr><th>重大度</th><th>ファイル</th><th>行</th><th>抜粋</th><th>種別</th><th>理由</th></tr>';
+ for(const o of out)t+='<tr><td>'+o.sev+'</td><td>'+escH(o.file)+'</td><td>'+o.line+'</td><td>'
+  +escH(o.excerpt)+'</td><td>'+escH(o.kind)+'</td><td>'+escH(o.reason)+'</td></tr>';
+ t+='</table></div>';
+ window._csv015='重大度,ファイル,行,抜粋,種別,理由\n'+out.map(o=>[o.sev,o.file,o.line,
+  '"'+o.excerpt.replace(/"/g,'""')+'"',o.kind,'"'+o.reason.replace(/"/g,'""')+'"'].join(',')).join('\n');
+ t+='<p><button type="button" onclick="dlText(window._csv015,\'kigen-check.csv\',\'text/csv;charset=utf-8\')">CSVを保存</button> '
+  +'<button type="button" onclick="copyText(window._csv015,\'msg\')">一覧をコピー</button> <span id="msg"></span></p>';
+ $('r').innerHTML=t;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定規則（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>URL自動巡回は行いません。</p></footer>
+</body></html>

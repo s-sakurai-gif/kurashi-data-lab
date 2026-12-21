@@ -1,0 +1,7 @@
+# 診断コンテンツ作成
+
+> LINEへの登録・送信は行いません。
+
+- URL: https://kurashidatalab.com/line-shindan-scenario/
+- データ出典: 自前のシナリオ生成・点検ルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

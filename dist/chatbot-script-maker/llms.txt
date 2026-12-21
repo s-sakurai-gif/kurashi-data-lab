@@ -1,0 +1,7 @@
+# チャットボット台本作成
+
+> 製品への直接取り込みは行いません。
+
+- URL: https://kurashidatalab.com/chatbot-script-maker/
+- データ出典: 自前のカテゴリ分け表・短縮ルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

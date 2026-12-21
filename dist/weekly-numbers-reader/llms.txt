@@ -1,0 +1,7 @@
+# 数字の読み解き
+
+> 原因の断定はしません。AIによる文章生成はありません。
+
+- URL: https://kurashidatalab.com/weekly-numbers-reader/
+- データ出典: 自前の判定ルールと式（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

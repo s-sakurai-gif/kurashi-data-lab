@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投資の回収期間とROIを試算する | 投資対効果の試算</title>
+<meta name="description" content="初期費用と月々の効果・費用から、回収期間・ROI・累計損益を試算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="投資の回収期間とROIを試算する | 投資対効果の試算">
+<meta property="og:description" content="初期費用と月々の効果・費用から、回収期間・ROI・累計損益を試算">
+<meta property="og:url" content="https://kurashidatalab.com/payback-period/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/payback-period/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "投資対効果の試算", "url": "https://kurashidatalab.com/payback-period/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "投資の回収期間とROIを試算する | 投資対効果の試算", "description": "初期費用と月々の効果・費用から、回収期間・ROI・累計損益を試算", "url": "https://kurashidatalab.com/payback-period/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "投資対効果の試算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "初期費用と月々の効果・費用から、回収期間・ROI・累計損益を試算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "投資対効果の試算", "item": "https://kurashidatalab.com/payback-period/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">投資対効果の試算</a></nav></header>
+<main><article><p class="summary">初期費用と月々の効果・費用から、回収期間・ROI・累計損益を試算</p><h1>投資対効果の試算</h1><p>費用と見込みの数字を入れると、「何か月で元が取れるか」「一定期間でいくら得か」「累計の損益がどう動くか」を出します。設備購入、広告出稿、ツール導入などの目安づくりに使えます。この試算は投資の助言ではありません。</p><p><label for="initial">初期費用</label> <input id="initial" type="number" value="600000" step="any"> 円</p><p><label for="gain">月あたりの見込み効果（売上の増加・削減できる費用）</label> <input id="gain" type="number" value="80000" step="any"> 円/月</p><p><label for="running">月あたりの継続費用</label> <input id="running" type="number" value="20000" step="any"> 円/月</p><p><label for="delay">効果が出始めるまで</label> <input id="delay" type="number" value="1" step="any"> か月</p><p><label for="horizon">見る期間</label> <select id="horizon"><option value="12">12か月</option><option value="24">24か月</option><option value="36" selected>36か月</option><option value="60">60か月</option></select></p><p><label for="rate">割引率（年。0なら割引なし）</label> <input id="rate" type="number" value="0" step="any"> %</p><p><button type="button" onclick="run70()">試算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期費用600,000円、月あたりの効果80,000円、継続費用20,000円、効果の遅れ1か月の場合、回収期間は約12か月、36か月時点の累計損益は1,480,000円です。</p><h2>前提と出典</h2><ul><li>式：月ごとの損益＝（遅れの期間を過ぎたら効果）−継続費用。累計損益が0以上になった月を回収期間とします。</li><li>割引率を入れた場合のNPVは、各月の損益を (1＋年率÷12)^月数 で割り引いて合計したものです。</li><li>税金・減価償却・資金調達の費用は含みません。見込みの数字が前提のため、結果は前提次第で大きく変わります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run70(){
+  const initial=num('initial'),gain=num('gain'),running=num('running'),
+        delay=Math.max(0,Math.round(num('delay'))),
+        horizon=parseInt($('horizon').value,10),rate=num('rate')/100;
+  if(initial<=0){$('r').textContent='初期費用を入力してください。';return;}
+  const monthlyRate=rate/12;
+  let cum=-initial,npv=-initial,payback=null,discountedPayback=null,cumDisc=-initial;
+  const points=[[0,cum]];
+  for(let m=1;m<=horizon;m++){
+    const net=(m>delay?gain:0)-running;
+    cum+=net;npv+=net/Math.pow(1+monthlyRate,m);
+    cumDisc+=net/Math.pow(1+monthlyRate,m);
+    if(payback===null&&cum>=0)payback=m;
+    if(discountedPayback===null&&cumDisc>=0)discountedPayback=m;
+    points.push([m,cum]);}
+  const roi=cum/initial*100;
+  const W=640,H=300,pad=56;
+  const maxV=Math.max(...points.map(p=>p[1]),0),minV=Math.min(...points.map(p=>p[1]),0);
+  const X=m=>pad+(W-pad*2)*m/horizon,
+        Y=v=>pad+(H-pad*2)*(1-(v-minV)/((maxV-minV)||1));
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:640px" role="img">'
+    +'<line x1="'+pad+'" y1="'+Y(0)+'" x2="'+(W-pad)+'" y2="'+Y(0)+'" stroke="#888"/>'
+    +'<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="'
+    +points.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'"/>'
+    +'<text x="'+pad+'" y="'+(H-14)+'" font-size="12">0か月</text>'
+    +'<text x="'+(W-pad-40)+'" y="'+(H-14)+'" font-size="12">'+horizon+'か月</text></svg>';
+  const tableRows=points.filter(p=>p[0]%6===0||p[0]===horizon)
+    .map(p=>[p[0]+'か月後',Math.round(p[1]).toLocaleString()+'円']);
+  $('r').innerHTML='<p>回収期間は '+(payback===null?horizon+'か月以内には回収できません'
+      :'<strong>約'+payback+'か月</strong>')+'、'+horizon+'か月時点の累計損益は '
+    +Math.round(cum).toLocaleString()+'円（初期費用に対する割合 '+fmt(roi,1)+' %）です。</p>'
+    +(rate>0?'<p>割引率 年'+fmt(rate*100,1)+'%では、正味現在価値（NPV）は約'
+      +Math.round(npv).toLocaleString()+'円、割引後の回収期間は '
+      +(discountedPayback===null?horizon+'か月以内には回収できません':'約'+discountedPayback+'か月')
+      +'です。</p>':'')
+    +svg+tbl(['時点','累計損益'],tableRows);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>試算であり、投資の助言ではありません。</p></footer>
+</body></html>

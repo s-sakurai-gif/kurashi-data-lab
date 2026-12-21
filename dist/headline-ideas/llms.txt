@@ -1,0 +1,7 @@
+# 見出し案100本
+
+> テンプレート差し込み方式です。
+
+- URL: https://kurashidatalab.com/headline-ideas/
+- データ出典: 自前の見出しテンプレート集（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

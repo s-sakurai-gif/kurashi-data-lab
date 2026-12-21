@@ -1,0 +1,7 @@
+# セグメント案出し
+
+> 顧客データ本体は入力しないでください。
+
+- URL: https://kurashidatalab.com/segment-ideas/
+- データ出典: 自前の項目名→切り口ルール表（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案件履歴から引き継ぎ資料を作成 | 引き継ぎ資料作成</title>
+<meta name="description" content="履歴を貼ると注意点・未完了・決定事項に振り分けた引き継ぎ資料を作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="案件履歴から引き継ぎ資料を作成 | 引き継ぎ資料作成">
+<meta property="og:description" content="履歴を貼ると注意点・未完了・決定事項に振り分けた引き継ぎ資料を作成">
+<meta property="og:url" content="https://kurashidatalab.com/handover-sheet/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/handover-sheet/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "引き継ぎ資料作成", "url": "https://kurashidatalab.com/handover-sheet/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "案件履歴から引き継ぎ資料を作成 | 引き継ぎ資料作成", "description": "履歴を貼ると注意点・未完了・決定事項に振り分けた引き継ぎ資料を作成", "url": "https://kurashidatalab.com/handover-sheet/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "引き継ぎ資料作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "履歴を貼ると注意点・未完了・決定事項に振り分けた引き継ぎ資料を作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "引き継ぎ資料作成", "item": "https://kurashidatalab.com/handover-sheet/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">引き継ぎ資料作成</a></nav></header>
+<main><article><p class="summary">履歴を貼ると注意点・未完了・決定事項に振り分けた引き継ぎ資料を作成</p><h1>引き継ぎ資料作成</h1><p>案件の履歴（チャットやメモをコピーしたテキスト）を貼ると、「注意点／未完了・期限／決定事項／その他の経緯」に振り分けた引き継ぎ資料ができます。印刷・コピー・テキスト保存が可能です。</p><p><label for="case">案件名</label> <input id="case" type="text" value="○○様 LINE運用" step="any"> </p><p><label for="from">前任者</label> <input id="from" type="text" value="" step="any"> </p><p><label for="to">後任者</label> <input id="to" type="text" value="" step="any"> </p><p><label for="hist">案件の履歴（1行1件。日付を先頭に付けるとそのまま残ります）</label><br><textarea id="hist" rows="7" style="width:100%;max-width:640px">2026-12-01 配信設計を決定した
+2026-12-10 見積書を送付済み、返答待ち
+注意: 先方は金曜が定休日
+2026-12-20 レポート提出が未完了、期限は12月25日
+連絡先は tanaka@example.co.jp</textarea></p><p><button onclick="calcHand()">引き継ぎ資料を作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では「注意: 先方は金曜が定休日」が注意点、「レポート提出が未完了」が未完了・期限、「配信設計を決定した」が決定事項に入り、メールアドレスは伏せ字になります。</p><h2>前提と出典</h2><ul><li>振り分けはキーワード規則によるものです。完了報告と未完了の突き合わせはしません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcHand(){const items=lines('hist');if(!items.length){$('r').textContent='履歴を貼り付けてください';return;}
+ const mask=s=>s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'【メール伏せ字】')
+  .replace(/0\d{1,4}[- ]?\d{1,4}[- ]?\d{3,4}/g,'【電話伏せ字】');
+ const g={'注意点':[],'未完了・期限':[],'決定事項':[],'その他の経緯':[]};
+ items.map(mask).forEach(t=>{
+  if(/注意|気をつけ|禁止|NG|定休/.test(t))g['注意点'].push(t);
+  else if(/未完了|未対応|期限|待ち|予定|TODO|宿題/.test(t))g['未完了・期限'].push(t);
+  else if(/決定|合意|承認|決まった/.test(t))g['決定事項'].push(t);
+  else g['その他の経緯'].push(t);});
+ const today=new Date().toISOString().slice(0,10);
+ let sheet='引き継ぎ資料：'+val('case')+'\n引き継ぎ日: '+today
+  +(val('from')?'\n前任者: '+val('from'):'')+(val('to')?'\n後任者: '+val('to'):'')+'\n';
+ Object.entries(g).forEach(([k,xs])=>{sheet+='\n■ '+k+'\n'
+  +(xs.length?xs.map(x=>'・'+x).join('\n'):'なし')+'\n';});
+ window._hand=sheet;
+ $('r').innerHTML='<pre style="white-space:pre-wrap">'+escH(sheet)+'</pre>'
+  +'<p><button onclick="cp(window._hand)">テキストをコピー</button> '
+  +'<button onclick="dl(\'handover.txt\',window._hand)">.txt保存</button> '
+  +'<button onclick="window.print()">印刷／PDFで保存</button></p>'
+  +'<p>履歴中のメールアドレス・電話番号らしき文字列は伏せています。意味を理解した要約や重要度の判断はしないので、内容は人が確認してください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の振り分けルール（前提条件をページ内に表示）</p>
+<p>要約ではなく振り分けです。</p></footer>
+</body></html>

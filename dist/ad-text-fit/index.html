@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>広告文の文字数カウントと段階別の短縮案 | 広告文の文字数合わせ</title>
+<meta name="description" content="媒体の数え方で広告文の文字数を数え、超過時は意味が変わりにくい順の短縮案を出す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="広告文の文字数カウントと段階別の短縮案 | 広告文の文字数合わせ">
+<meta property="og:description" content="媒体の数え方で広告文の文字数を数え、超過時は意味が変わりにくい順の短縮案を出す">
+<meta property="og:url" content="https://kurashidatalab.com/ad-text-fit/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/ad-text-fit/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "広告文の文字数合わせ", "url": "https://kurashidatalab.com/ad-text-fit/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "広告文の文字数カウントと段階別の短縮案 | 広告文の文字数合わせ", "description": "媒体の数え方で広告文の文字数を数え、超過時は意味が変わりにくい順の短縮案を出す", "url": "https://kurashidatalab.com/ad-text-fit/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "広告文の文字数合わせ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "媒体の数え方で広告文の文字数を数え、超過時は意味が変わりにくい順の短縮案を出す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "広告文の文字数合わせ", "item": "https://kurashidatalab.com/ad-text-fit/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">広告文の文字数合わせ</a></nav></header>
+<main><article><p class="summary">媒体の数え方で広告文の文字数を数え、超過時は意味が変わりにくい順の短縮案を出す</p><h1>広告文の文字数合わせ</h1><p>広告文を貼ると、上限に対して何字かを媒体の数え方（全角2・半角1など）で出し、超えていれば意味が変わりにくい順に短くした候補を段階ごとに見せます。</p><p><label for="preset">媒体・枠（上限の目安）</label> <select id="preset"><option value="30,half2" selected>Google 検索広告 見出し（半角換算30）</option><option value="90,half2">Google 検索広告 説明文（半角換算90）</option><option value="15,full1">Yahoo!広告 見出し（全角15字）</option><option value="19,full1">Yahoo!広告 説明文（全角19字）</option><option value="20,full1">LINE広告 タイトル（全角20字）</option><option value="custom">自分で入れる</option></select></p><p><label for="limit">上限（字数）</label> <input id="limit" type="number" value="30" min="1" max="10000"></p><p><label for="counting">数え方</label> <select id="counting"><option value="half2" selected>全角2・半角1</option><option value="full1">全角半角ともに1</option></select></p><p><label for="text">広告文（1行に1本、最大30行）</label><br><textarea id="text" rows="5" style="width:100%;box-sizing:border-box">春の新メニュー登場！期間限定ランチセットがお得です
+手作りミルクティーの専門店｜駅から徒歩3分</textarea></p><p><button onclick="runAdFit()">文字数を数えて短縮案を出す</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>上限30（半角換算）で初期表示の1行目を数えると超過が表示され、空白除去→記号除去→飾りの言葉除去の順に短縮案が出ます。</p><h2>前提・出典・できないこと</h2><ul><li>媒体の上限値は運営者の目安です。入稿前に各媒体の最新の仕様を確認してください（「自分で入れる」で上限と数え方を変更できます）。</li><li>広告表現の適否の判定や効果の予測はしません。数字・期限・条件・注記は短縮で削らないよう、案を人が確認してください。</li><li>広告文は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+$('preset').addEventListener('change',()=>{const v=$('preset').value;
+ if(v==='custom')return;const[limit,counting]=v.split(',');
+ $('limit').value=limit;$('counting').value=counting;});
+function adCount(s,mode){if(mode==='full1')return [...s].length;
+ let n=0;for(const ch of s)n+=ch.codePointAt(0)<128?1:2;return n;}
+function shortenStages(s,limit,mode){
+ const stages=[];
+ let cur=s.replace(/[\s　]+/g,'');
+ stages.push(['空白を除く',cur]);
+ cur=cur.replace(/[！!？?。、・…]/g,'');
+ stages.push(['句読点・記号を除く',cur]);
+ cur=cur.replace(/とても|すごく|大変|ぜひ|今すぐ|おすすめの|人気の/g,'');
+ stages.push(['飾りの言葉を除く',cur]);
+ cur=cur.replace(/です$|ます$|しています$|できます$/,'');
+ stages.push(['文末を簡潔に',cur]);
+ if(adCount(cur,mode)>limit){let cut='';
+  for(const ch of cur){if(adCount(cut+ch,mode)>limit)break;cut+=ch;}
+  stages.push(['上限で切る（要確認）',cut]);}
+ return stages.filter((st,i)=>i===0||st[1]!==stages[i-1][1]);}
+function runAdFit(){const limit=Math.max(1,num('limit')||30),mode=$('counting').value;
+ const lines=$('text').value.split('\n').slice(0,30);
+ const cards=[];
+ lines.forEach((line,i)=>{const s=line.trim();if(!s)return;
+  if(s.length>1000){cards.push('<div>'+(i+1)+'行目: 1,000字を超えているため処理しませんでした。</div>');return;}
+  const n=adCount(s,mode);const over=n-limit;
+  const protect=/\d|まで|から|限定|条件|※/.test(s);
+  let html='<div><strong>'+(i+1)+'行目</strong> '+eh(s)+'<br>数え方「'
+   +(mode==='half2'?'全角2・半角1':'全角半角ともに1')+'」で '+n+' / 上限 '+limit
+   +(over>0?'（<strong>'+over+'字超過</strong>）':'（収まっています）');
+  if(over>0){html+='<ul>'+shortenStages(s,limit,mode).map(([label,text])=>
+    '<li>'+label+': '+eh(text)+'（'+adCount(text,mode)+'字'
+    +(adCount(text,mode)<=limit?'・収まる':'・まだ超過')+'）</li>').join('')+'</ul>';
+   if(protect)html+='<p>数字・期限・条件らしい表現を含みます。短縮で条件や注記を削らないよう確認してください。</p>';}
+  cards.push(html+'</div>');});
+ $('r').innerHTML=cards.length?cards.join(''):'<p>広告文を入力してください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の数え方・短縮ルール（前提条件をページ内に表示）</p>
+<p>上限値は目安です。</p></footer>
+</body></html>

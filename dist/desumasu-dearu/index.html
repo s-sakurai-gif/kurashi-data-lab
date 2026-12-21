@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>です・ますとだ・であるの混在をそろえる | 文体そろえ</title>
+<meta name="description" content="文ごとの文体を判定し、敬体と常体の混在をどちらかにそろえた全文を出す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="です・ますとだ・であるの混在をそろえる | 文体そろえ">
+<meta property="og:description" content="文ごとの文体を判定し、敬体と常体の混在をどちらかにそろえた全文を出す">
+<meta property="og:url" content="https://kurashidatalab.com/desumasu-dearu/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/desumasu-dearu/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "文体そろえ", "url": "https://kurashidatalab.com/desumasu-dearu/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "です・ますとだ・であるの混在をそろえる | 文体そろえ", "description": "文ごとの文体を判定し、敬体と常体の混在をどちらかにそろえた全文を出す", "url": "https://kurashidatalab.com/desumasu-dearu/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "文体そろえ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "文ごとの文体を判定し、敬体と常体の混在をどちらかにそろえた全文を出す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "文体そろえ", "item": "https://kurashidatalab.com/desumasu-dearu/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">文体そろえ</a></nav></header>
+<main><article><p class="summary">文ごとの文体を判定し、敬体と常体の混在をどちらかにそろえた全文を出す</p><h1>文体そろえ</h1><p>文章を貼ると、文ごとに「です・ます」（敬体）と「だ・である」（常体）を判定し、どちらかにそろえた全文・変更一覧・要確認の文を出します。</p><p><label for="text">文章（30,000字まで）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">本日は晴天です。明日は雨が降るだろう。会議は10時からである。資料を確認してください。</textarea></p><p><label for="target">統一先</label> <select id="target"><option value="auto" selected>自動（多いほうに合わせる）</option><option value="polite">です・ます</option><option value="plain">だ・である</option></select></p><p><label for="plainStyle">「だ・である」のときの名詞文末</label> <select id="plainStyle"><option value="da" selected>だ</option><option value="dearu">である</option></select></p><p><button onclick="runStyle()">文体をそろえる</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の文は敬体と常体が混ざっています。「自動」で実行すると多いほうに合わせて文末が書き換わります。</p><h2>前提・出典・できないこと</h2><ul><li>形態素解析は使わず、文末の形だけで判定する簡易方式です。動詞の常体（「行く。」など）は判定のみで、敬体への変換は要確認として残します。</li><li>変換後の文は人が読んで確かめてください。文章は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let styleOut='';
+const TO_PLAIN=[[/です$/,'だ'],[/でした$/,'だった'],[/ます$/,'る'],[/ました$/,'た'],
+ [/ません$/,'ない'],[/でしょう$/,'だろう'],[/ましょう$/,'よう']];
+const TO_POLITE=[[/である$/,'です'],[/であった$/,'でした'],[/だった$/,'でした'],
+ [/だろう$/,'でしょう'],[/だ$/,'です']];
+function runStyle(){const t=$('text').value;
+ if(!t.trim()){$('r').textContent='文章を入力してください。';return;}
+ if(t.length>30000){$('r').textContent='30,000字を超えています。分けてください。';return;}
+ const parts=t.split(/(?<=[。！？!?])|\n/).filter(s=>s.trim());
+ const classify=s=>{const core=s.replace(/[。！？!?\s]+$/,'');
+  if(/(です|ます|でした|ました|ません|でしょう|ましょう|ください)$/.test(core))return'polite';
+  if(/(だ|である|だった|だろう|であるか)$/.test(core))return'plain';
+  if(/[るうくぐすつぬぶむ]$/.test(core))return'plain-verb';
+  return'neutral';};
+ const kinds=parts.map(classify);
+ const polite=kinds.filter(k=>k==='polite').length;
+ const plain=kinds.filter(k=>k.startsWith('plain')).length;
+ const neutral=kinds.filter(k=>k==='neutral').length;
+ let target=$('target').value;
+ if(target==='auto')target=polite>=plain?'polite':'plain';
+ const changes=[],review=[];
+ const out=parts.map((s,i)=>{const m=s.match(/^(.*?)([。！？!?]?)$/s);
+  let core=m[1],tail=m[2]||'。';const kind=kinds[i];
+  if(target==='polite'&&kind==='plain'){
+   for(const[re,rep]of TO_POLITE)if(re.test(core)){const nc=core.replace(re,rep);
+    changes.push([core+tail,nc+tail]);return nc+tail;}
+   review.push([s,'対応表にない文末です']);return s;}
+  if(target==='plain'&&kind==='polite'){
+   if(/ください$/.test(core)){review.push([s,'依頼の文は常体に直しにくいため、そのままにしました']);return s;}
+   for(const[re,rep]of TO_PLAIN)if(re.test(core)){let nc=core.replace(re,rep);
+    if(rep==='だ'&&$('plainStyle').value==='dearu')nc=core.replace(/です$/,'である');
+    changes.push([core+tail,nc+tail]);return nc+tail;}
+   review.push([s,'動詞の活用が曖昧です']);return s;}
+  if(kind==='neutral')review.push([s,'文体を判定できませんでした']);
+  return s;}).join('');
+ styleOut=out;
+ $('r').innerHTML='<p>敬体 '+polite+'文 / 常体 '+plain+'文 / 判定対象外 '+neutral+'文'
+  +' → 「'+(target==='polite'?'です・ます':'だ・である')+'」にそろえました'
+  +(polite&&plain?'（混在していました）':'')+'</p>'
+  +'<pre style="white-space:pre-wrap">'+eh(out)+'</pre>'
+  +'<p><button onclick="copyText(styleOut,this)">そろえた全文をコピー</button> '
+  +'<button onclick="dlText(\'desumasu.txt\',styleOut)">TXTで保存</button></p>'
+  +'<h3>変更一覧（'+changes.length+'件）</h3>'
+  +(changes.length?'<ul>'+changes.map(c=>'<li>'+eh(c[0])+' → '+eh(c[1])+'</li>').join('')+'</ul>':'<p>ありませんでした。</p>')
+  +'<h3>要確認（'+review.length+'件）</h3>'
+  +(review.length?'<ul>'+review.map(r=>'<li>'+eh(r[0])+'（'+eh(r[1])+'）</li>').join('')+'</ul>':'<p>ありませんでした。</p>');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の文末規則表（前提条件をページ内に表示）</p>
+<p>動詞の活用変換は要確認として残します。</p></footer>
+</body></html>

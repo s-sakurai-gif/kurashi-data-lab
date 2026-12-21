@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE配信文と画像を送信前に点検する | 配信前チェックリスト</title>
+<meta name="description" content="配信文を貼ると、文字数・URL・置換漏れなどの見落としを一覧で確認">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINE配信文と画像を送信前に点検する | 配信前チェックリスト">
+<meta property="og:description" content="配信文を貼ると、文字数・URL・置換漏れなどの見落としを一覧で確認">
+<meta property="og:url" content="https://kurashidatalab.com/line-haishin-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/line-haishin-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "配信前チェックリスト", "url": "https://kurashidatalab.com/line-haishin-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "LINE配信文と画像を送信前に点検する | 配信前チェックリスト", "description": "配信文を貼ると、文字数・URL・置換漏れなどの見落としを一覧で確認", "url": "https://kurashidatalab.com/line-haishin-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "配信前チェックリスト"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "配信文を貼ると、文字数・URL・置換漏れなどの見落としを一覧で確認"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "配信前チェックリスト", "item": "https://kurashidatalab.com/line-haishin-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">配信前チェックリスト</a></nav></header>
+<main><article><p class="summary">配信文を貼ると、文字数・URL・置換漏れなどの見落としを一覧で確認</p><h1>配信前チェックリスト</h1><p>送信ボタンを押す前に、配信文と画像の形式上の見落とし（文字数・URL・日時・置換漏れ・画像の容量や形式など）を一覧で確認できます。内容の正しさや法令への適合は判定しません。</p><p><label for="src">配信文を貼り付け</label><br><textarea id="src" rows="7" style="width:100%;box-sizing:border-box">【本日まで】春のセール開催中です！
+詳しくはこちら https://example.com/sale
+{name}様、ぜひご来店ください。</textarea></p><p><label for="limit">文字数の目安上限（自分で設定。公式の上限は各自で確認）</label> <input id="limit" type="number" value="500" step="any"> 字</p><p><label for="when">配信予定日時（任意）</label> <input id="when" type="datetime-local" value="" step="any"> </p><p><label for="img">画像ファイル（任意。複数可。選んでも送信されません）</label> <input id="img" type="file" accept="image/*" multiple></p><p><button type="button" onclick="run74()">配信前にチェックする</button></p><div id="imgout"></div><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の文面では、文字数とURL1件が参考として出て、{name} が置換漏れの可能性として指摘されます。差し込み変数として正しい場合は、そのまま進めてください。</p><h2>前提と出典</h2><ul><li>文字数の上限は公式の値をこのページでは断定せず、自分で設定する目安として扱います。公式ヘルプで確認してください。</li><li>できないこと：画像の中の文字の読み取り（OCR）、リンク先ページの確認、法令への適合の判定。画像内の文字は目視確認の項目として出します。</li><li>画像はこの端末の中で寸法と容量だけを調べます。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run74(){
+  const text=$('src').value,items=[];
+  const len=[...text].length,limit=num('limit');
+  if(!text.trim())items.push(['高','配信文が空です','文面を貼ってください']);
+  if(limit>0&&len>limit)items.push(['中','文字数が目安上限を超えています（'+len+'字／目安'+limit+'字）',
+    '上限は二次情報のため、公式の案内で確認してください']);
+  else items.push(['参考','文字数は'+len+'字です','目安上限 '+limit+'字以内です']);
+  const urls=text.match(/https?:\/\/[^\s　]+/g)||[];
+  items.push(['参考','URLは'+urls.length+'件です',
+    urls.length?'リンク先が開けるか、パラメータの付け忘れがないか目視で確認してください':'リンクが不要か確認してください']);
+  const placeholders=text.match(/\{[^}]+\}|{{[^}]+}}|〇〇|○○|××/g)||[];
+  if(placeholders.length)items.push(['中','置換漏れの可能性があります（'+placeholders.join('、')+'）',
+    '差し込み変数として正しい書き方か確認してください']);
+  const dates=text.match(/\d{1,2}月\d{1,2}日|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}:\d{2}/g)||[];
+  if(dates.length)items.push(['参考','日時の記載があります（'+dates.join('、')+'）',
+    '配信予定日時と食い違っていないか確認してください']);
+  if(/[!！]{3,}|[?？]{3,}/.test(text))
+    items.push(['低','感嘆符・疑問符が3つ以上続いています','読みやすさの面で見直すか検討してください']);
+  if(/[Ａ-Ｚａ-ｚ０-９]/.test(text)&&/[A-Za-z0-9]/.test(text))
+    items.push(['低','全角と半角の英数字が混ざっています','どちらかにそろえると見た目が安定します']);
+  const when=$('when').value;
+  if(when){const t=new Date(when);
+    if(t<new Date())items.push(['中','配信予定日時が過去になっています','日時の入力を確認してください']);
+    else items.push(['参考','配信予定日時は '+when.replace('T',' ')+' です','予約設定と合っているか確認してください']);}
+  const manual=['画像の中の文字・誤字を目視で確認する','リンク先ページの内容と文面が合っているか確認する',
+    '配信先（絞り込み条件）が意図どおりか確認する','テスト配信で実機の表示を確認する'];
+  $('r').innerHTML=tbl(['重さ','指摘','どうするか'],items.map(r=>r.map(escH)))
+    +'<h3>目視で確認する項目</h3><ul>'+manual.map(m=>'<li>□ '+escH(m)+'</li>').join('')+'</ul>'
+    +'<p>内容の正しさや法令への適合は判定しません。形式的な見落としの点検だけを行います。</p>';
+  const files=$('img').files;
+  if(files&&files.length){
+    let html='<h3>画像の点検</h3>';
+    [...files].forEach((f,i)=>{
+      const mb=f.size/1024/1024;
+      html+='<p>'+escH(f.name)+'：'+escH(f.type||'形式不明')+'、'+fmt(mb,2)+'MB'
+        +(mb>10?'（大きめです。公式の上限を確認してください）':'')
+        +' <span id="dim'+i+'"></span></p>';
+      const img=new Image();
+      img.onload=()=>{const e=$('dim'+i);
+        if(e)e.textContent='、'+img.naturalWidth+'×'+img.naturalHeight+'px';};
+      img.src=URL.createObjectURL(f);});
+    $('imgout').innerHTML=html;
+  }else $('imgout').innerHTML='';
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の点検ルール（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>内容の正しさや法令適合は判定しません。</p></footer>
+</body></html>

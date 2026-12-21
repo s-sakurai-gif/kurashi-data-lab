@@ -1,0 +1,7 @@
+# 社内用語集の自動作成
+
+> 意味の推測はしません。
+
+- URL: https://kurashidatalab.com/internal-glossary-maker/
+- データ出典: 自前の定義抽出ルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

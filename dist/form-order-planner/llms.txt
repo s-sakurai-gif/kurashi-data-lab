@@ -1,0 +1,7 @@
+# フォーム設計ツール
+
+> 離脱率の改善は保証しません。
+
+- URL: https://kurashidatalab.com/form-order-planner/
+- データ出典: 自前の項目カタログ（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

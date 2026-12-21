@@ -1,0 +1,7 @@
+# 日付形式そろえ
+
+> あいまいな日付は変換せず要確認にします。
+
+- URL: https://kurashidatalab.com/date-format-unify/
+- データ出典: 自前の判定ロジック（元号の境目表をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

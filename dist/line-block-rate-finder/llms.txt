@@ -1,0 +1,7 @@
+# ブロック率の原因探し
+
+> 相関の提示までで、原因は断定しません。
+
+- URL: https://kurashidatalab.com/line-block-rate-finder/
+- データ出典: 自前の集計ロジック（式をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

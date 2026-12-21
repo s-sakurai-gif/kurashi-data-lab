@@ -1,0 +1,7 @@
+# OGP画像作成
+
+> SNSでの表示結果は保証しません。
+
+- URL: https://kurashidatalab.com/ogp-image-maker/
+- データ出典: 自前のCanvas処理（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

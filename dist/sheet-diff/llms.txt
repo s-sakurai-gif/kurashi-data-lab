@@ -1,0 +1,7 @@
+# シートの差分表示
+
+> Excelファイルは直接読めません。貼り付けで使います。
+
+- URL: https://kurashidatalab.com/sheet-diff/
+- データ出典: 自前の比較ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

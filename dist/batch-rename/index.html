@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ファイル名を一括変更するルールをプレビュー | ファイル名一括変更</title>
+<meta name="description" content="接頭辞・置換・連番のルールで新しい名前を一覧表示しCSVとスクリプトを出力">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ファイル名を一括変更するルールをプレビュー | ファイル名一括変更">
+<meta property="og:description" content="接頭辞・置換・連番のルールで新しい名前を一覧表示しCSVとスクリプトを出力">
+<meta property="og:url" content="https://kurashidatalab.com/batch-rename/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/batch-rename/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ファイル名一括変更", "url": "https://kurashidatalab.com/batch-rename/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "ファイル名を一括変更するルールをプレビュー | ファイル名一括変更", "description": "接頭辞・置換・連番のルールで新しい名前を一覧表示しCSVとスクリプトを出力", "url": "https://kurashidatalab.com/batch-rename/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ファイル名一括変更"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "接頭辞・置換・連番のルールで新しい名前を一覧表示しCSVとスクリプトを出力"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "ファイル名一括変更", "item": "https://kurashidatalab.com/batch-rename/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">ファイル名一括変更</a></nav></header>
+<main><article><p class="summary">接頭辞・置換・連番のルールで新しい名前を一覧表示しCSVとスクリプトを出力</p><h1>ファイル名一括変更</h1><p>ルール（接頭辞・置換・連番）を組み合わせると、複数ファイルの新しい名前を一覧でプレビューし、変更一覧CSVと名前変更スクリプトを受け取れます。元ファイルは直接書き換えません。</p><p><label for="names">ファイル名（1行1件）</label><br><textarea id="names" rows="4" style="width:100%;max-width:640px">IMG_0001.jpg
+IMG_0002.jpg
+会議メモ.docx</textarea></p><p><label for="prefix">先頭に付ける文字</label> <input id="prefix" type="text" value="20261222_" step="any"> </p><p><label for="find">置換する文字（任意）</label> <input id="find" type="text" value="IMG_" step="any"> </p><p><label for="repl">置換後の文字</label> <input id="repl" type="text" value="写真_" step="any"> </p><p><label for="seq">連番</label> <select id="seq"><option value="none">付けない</option><option value="seq" selected>末尾に連番（01,02…）</option></select></p><p><button onclick="calcRename()">新しい名前をプレビューする</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例ではIMG_0001.jpgが「20261222_写真_0001_01.jpg」、会議メモ.docxが「20261222_会議メモ_03.docx」となります。</p><h2>前提と出典</h2><ul><li>重複する新しい名前と禁止文字（\ / : * ? " < > |）は状態欄に表示します。最大1,000件まで処理します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcRename(){const names=lines('names').slice(0,1000);
+ if(!names.length){$('r').textContent='ファイル名を入れてください';return;}
+ const rows=names.map((old,i)=>{const dot=old.lastIndexOf('.');
+  let base=dot>0?old.slice(0,dot):old,ext=dot>0?old.slice(dot):'';
+  if(val('find'))base=base.split(val('find')).join(val('repl'));
+  base=val('prefix')+base;
+  if(val('seq')==='seq')base+='_'+String(i+1).padStart(2,'0');
+  const next=base+ext;
+  const bad=/[\\/:*?"<>|]/.test(next);
+  return {old,next,status:bad?'禁止文字あり':next===old?'変更なし':'変更'};});
+ const seen={};rows.forEach(r=>{if(seen[r.next])r.status='重複';seen[r.next]=1;});
+ const changed=rows.filter(r=>r.status==='変更');
+ window._renCsv='\ufeffold,new\r\n'+changed.map(r=>[r.old,r.next].map(csvCell).join(',')).join('\r\n');
+ const q=s=>"'"+s.replace(/'/g,"'\\''")+"'";
+ window._renSh='#!/bin/sh\n'+changed.map(r=>'mv -- '+q(r.old)+' '+q(r.next)).join('\n')+'\n';
+ $('r').innerHTML='<div class="twrap"><table><tr><th>元の名前</th><th>新しい名前</th><th>状態</th></tr>'
+  +rows.map(r=>'<tr><td>'+escH(r.old)+'</td><td>'+escH(r.next)+'</td><td>'+r.status+'</td></tr>').join('')
+  +'</table></div>'
+  +'<p><button onclick="dl(\'rename.csv\',window._renCsv,\'text/csv\')">変更一覧CSV</button> '
+  +'<button onclick="dl(\'rename.sh\',window._renSh)">Mac/Linux用 rename.sh</button></p>'
+  +'<p>端末上の元ファイルは直接書き換えません。スクリプトは内容を確認してから、対象フォルダで実行してください。'
+  +'CSVの先頭の「\'」は表計算ソフトで式として開かれるのを防ぐ印です。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の命名ルール（前提条件をページ内に表示）</p>
+<p>元ファイルは直接書き換えません。</p></footer>
+</body></html>

@@ -1,0 +1,7 @@
+# 重複行の削除
+
+> 行番号は見出しを1行目として数えます。
+
+- URL: https://kurashidatalab.com/remove-duplicate-rows/
+- データ出典: 自前の表解析ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>週ごとの数字の増減と注目指標を読み解く | 数字の読み解き</title>
+<meta name="description" content="週ごとの表を貼ると、前週比・直近平均との差と注目指標、確かめ方の候補を表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="週ごとの数字の増減と注目指標を読み解く | 数字の読み解き">
+<meta property="og:description" content="週ごとの表を貼ると、前週比・直近平均との差と注目指標、確かめ方の候補を表示">
+<meta property="og:url" content="https://kurashidatalab.com/weekly-numbers-reader/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/weekly-numbers-reader/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "数字の読み解き", "url": "https://kurashidatalab.com/weekly-numbers-reader/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "週ごとの数字の増減と注目指標を読み解く | 数字の読み解き", "description": "週ごとの表を貼ると、前週比・直近平均との差と注目指標、確かめ方の候補を表示", "url": "https://kurashidatalab.com/weekly-numbers-reader/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "数字の読み解き"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "週ごとの表を貼ると、前週比・直近平均との差と注目指標、確かめ方の候補を表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "数字の読み解き", "item": "https://kurashidatalab.com/weekly-numbers-reader/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">数字の読み解き</a></nav></header>
+<main><article><p class="summary">週ごとの表を貼ると、前週比・直近平均との差と注目指標、確かめ方の候補を表示</p><h1>数字の読み解き</h1><p>週ごとの数字（セッション、CV、広告費など）を表のまま貼ると、前週比・直近平均との差と「注目」指標の判定、確かめ方の候補を出します。仮説であり、原因の断定はしません。文章を生成するAIは使わず、決まったルールだけで判定します。</p><p><label for="src">週ごとの表を貼り付け（1行目は見出し、1列目は週のラベル）</label><br><textarea id="src" rows="7" style="width:100%;box-sizing:border-box">週	セッション	CV	広告費
+2026-11-30	9000	108	450000
+2026-12-07	9500	114	460000
+2026-12-14	10000	120	500000
+2026-12-21	12000	150	650000</textarea></p><p><label for="latest">新しい週の行</label> <select id="latest"><option value="last" selected>最後の行</option><option value="first">最初の行</option></select></p><p><label for="memo">施策メモ（任意。結果にそのまま添えます）</label> <input id="memo" type="text" value="" size="40"></p><p><button type="button" onclick="run61()">読み解く</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示では最新週のセッション12,000は前週比+20.0%、CV150は+25.0%、広告費650,000円は+30.0%で、3指標とも「注目」になります。CV率は前週1.20%から最新週1.25%です（率は表の列として入れると同じ方法で比べられます）。</p><h2>前提と出典</h2><ul><li>「注目」の目安は、前週比の絶対値が10%以上、または直近平均との差の絶対値が15%以上です。目安は固定で、業種により合わない場合があります。</li><li>指標は最大10列まで読みます。率の指標は%の数値として入れてください。</li><li>できないこと：増減の原因の特定、施策の効果の判定、将来の予測。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run61(){
+  const rows=parseTable($('src').value);
+  if(rows.length<4){$('r').textContent='見出し行と3週以上のデータを貼ってください。';return;}
+  const head=rows[0];let data=rows.slice(1);
+  if($('latest').value==='first')data=[...data].reverse();
+  const metrics=head.slice(1,11),rowsOut=[],flags=[];
+  metrics.forEach((name,mi)=>{
+    const vals=data.map(r=>parseFloat(normNFKC(r[mi+1]||'').replace(/[,，円%]/g,'')));
+    if(vals.some(v=>!isFinite(v))){rowsOut.push([escH(name),'数値でない値があります','','','','—']);return;}
+    const latest=vals[vals.length-1],prev=vals[vals.length-2];
+    const prior=vals.slice(0,-1),avg=prior.reduce((a,b)=>a+b,0)/prior.length;
+    const wow=prev!==0?(latest/prev-1)*100:NaN;
+    const vsAvg=avg!==0?(latest/avg-1)*100:NaN;
+    const flag=Math.abs(wow)>=10||Math.abs(vsAvg)>=15;
+    if(flag)flags.push({name:name,wow:wow,vsAvg:vsAvg});
+    rowsOut.push([escH(name),fmt(latest),fmt(prev),
+      (wow>=0?'+':'')+fmt(wow,1)+'%',(vsAvg>=0?'+':'')+fmt(vsAvg,1)+'%',
+      flag?'注目':'—']);});
+  const hyps=[];
+  for(const f of flags){
+    hyps.push('「'+f.name+'」は前週比 '+(f.wow>=0?'+':'')+fmt(f.wow,1)
+      +'%と動きが大きめです。流入経路・施策の開始日・計測の変更など、その週に変わったことがないか確かめてください。');}
+  if(!flags.length)hyps.push('目安（前週比±10%以上、または直近平均との差±15%以上）に当たる指標はありませんでした。');
+  const memo=$('memo').value.trim();
+  $('r').innerHTML='<p>最新週（'+escH(data[data.length-1][0])+'）の読み解きです。'
+    +'仮説であり、原因の断定はしません。</p>'
+    +tbl(['指標','最新週','前週','前週比','直近平均との差','判定'],rowsOut)
+    +'<h3>確かめ方の候補</h3><ul>'+hyps.map(h=>'<li>'+escH(h)+'</li>').join('')+'</ul>'
+    +(memo?'<p>施策メモ：'+escH(memo)+'</p>':'')
+    +'<p>式：前週比＝最新週÷前週−1、直近平均との差＝最新週÷（最新週を除く過去週の平均）−1。</p>';
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定ルールと式（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>原因の断定はしません。AIによる文章生成はありません。</p></footer>
+</body></html>

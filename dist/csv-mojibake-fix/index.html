@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSVの文字化けを直して保存し直す | CSV文字化け直し</title>
+<meta name="description" content="CSVの文字コードを判定してExcelで開ける形に変換、化けた文字列も戻す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSVの文字化けを直して保存し直す | CSV文字化け直し">
+<meta property="og:description" content="CSVの文字コードを判定してExcelで開ける形に変換、化けた文字列も戻す">
+<meta property="og:url" content="https://kurashidatalab.com/csv-mojibake-fix/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/csv-mojibake-fix/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "CSV文字化け直し", "url": "https://kurashidatalab.com/csv-mojibake-fix/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "CSVの文字化けを直して保存し直す | CSV文字化け直し", "description": "CSVの文字コードを判定してExcelで開ける形に変換、化けた文字列も戻す", "url": "https://kurashidatalab.com/csv-mojibake-fix/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "CSV文字化け直し"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "CSVの文字コードを判定してExcelで開ける形に変換、化けた文字列も戻す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "CSV文字化け直し", "item": "https://kurashidatalab.com/csv-mojibake-fix/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">CSV文字化け直し</a></nav></header>
+<main><article><p class="summary">CSVの文字コードを判定してExcelで開ける形に変換、化けた文字列も戻す</p><h1>CSV文字化け直し</h1><p>Excelで開くと化けるCSVを、文字コードを自動判定してExcelで開ける形（UTF-8 BOMつき、またはShift_JIS）に変換して保存します。すでに化けた文字列を貼って元に戻すモードもあります。</p><p><label for="mode">モード</label> <select id="mode"><option value="file" selected>A ファイルを直す</option><option value="text">B 化けた文字を戻す</option></select></p><p><label for="file">CSV/TSV/TXTファイル（10MBまで）</label> <input id="file" type="file" value="" accept=".csv,.tsv,.txt"></p><p><label for="text">化けた文字列を貼り付け（モードB）</label><br><textarea id="text" rows="4" style="width:100%;box-sizing:border-box">縺薙ｓ縺ｫ縺｡縺ｯ</textarea></p><p><button onclick="runMoji()">直す</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>BOMなしUTF-8のCSVを選ぶと「UTF-8（BOMなし）」と判定され、BOMつきで保存し直せます。モードBでは「縺薙ｓ…」のような化けた文字列から元の日本語への復元を試みます。</p><h2>前提・出典・できないこと</h2><ul><li>化けた文字列は、元のバイトが失われている場合（置換文字になっている等）に全文を戻せないことがあります。</li><li>Shift_JISにない文字は保存時に「?」へ置き換わり、その旨を表示します。</li><li>ファイルは送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let mojiText='',mojiName='fixed';
+let sjisMap=null;
+function buildSjisMap(){if(sjisMap)return sjisMap;sjisMap=new Map();
+ const dec=new TextDecoder('shift_jis');
+ for(let hi=0x81;hi<=0xFC;hi++){if(hi>0x9F&&hi<0xE0)continue;
+  for(let lo=0x40;lo<=0xFC;lo++){if(lo===0x7F)continue;
+   const s=dec.decode(new Uint8Array([hi,lo]));
+   if(s.length===1&&s!=='\ufffd'&&!sjisMap.has(s))sjisMap.set(s,[hi,lo]);}}
+ for(let i=0xA1;i<=0xDF;i++){const s=dec.decode(new Uint8Array([i]));
+  if(s.length===1&&!sjisMap.has(s))sjisMap.set(s,[i]);}
+ return sjisMap;}
+function encodeSjis(text){const map=buildSjisMap();const bytes=[];let lost=0;
+ for(const ch of text){const code=ch.codePointAt(0);
+  if(code<128)bytes.push(code);
+  else if(map.has(ch))bytes.push(...map.get(ch));
+  else{bytes.push(0x3F);lost++;}}
+ return{bytes:new Uint8Array(bytes),lost};}
+function scoreText(s){const jp=(s.match(/[ぁ-んァ-ヴ一-鿿]/g)||[]).length;
+ const bad=(s.match(/\ufffd/g)||[]).length;return jp-bad*5;}
+function previewTable(text){const lines=text.split(/\r\n?|\n/).slice(0,20);
+ const delim=lines[0]&&lines[0].includes('\t')?'\t':',';
+ return '<div class="twrap"><table>'+lines.map((l,i)=>'<tr>'
+  +l.split(delim).slice(0,10).map(c=>i===0?'<th>'+eh(c)+'</th>':'<td>'+eh(c)+'</td>').join('')
+  +'</tr>').join('')+'</table></div>';}
+async function runMoji(){const mode=$('mode').value;
+ if(mode==='text'){const t=$('text').value;
+  if(!t.trim()){$('r').textContent='化けた文字列を貼り付けてください。';return;}
+  const candidates=[];
+  try{const{bytes}=encodeSjis(t);
+   const fixed=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+   candidates.push(['Shift_JISとして読んだUTF-8を戻した',fixed]);}catch(e){}
+  try{const bytes=new Uint8Array([...t].map(ch=>ch.codePointAt(0)&255));
+   const fixed=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+   if(scoreText(fixed)>scoreText(t))candidates.push(['Latin-1として読んだUTF-8を戻した',fixed]);}catch(e){}
+  try{const{bytes}=encodeSjis(t);
+   const fixed=new TextDecoder('utf-8').decode(bytes);
+   if(scoreText(fixed)>0&&!candidates.length)
+    candidates.push(['一部だけ戻せた可能性（置換文字を含む）',fixed]);}catch(e){}
+  if(!candidates.length){$('r').innerHTML='<p>戻せる形が見つかりませんでした。元のバイトが失われている場合（置換文字になっている等）は、全文を戻せないことがあります。</p>';return;}
+  mojiText=candidates[0][1];
+  $('r').innerHTML='<p>'+eh(candidates[0][0])+'結果です。</p>'
+   +'<pre style="white-space:pre-wrap">'+eh(mojiText.slice(0,3000))+'</pre>'
+   +'<p><button onclick="copyText(mojiText,this)">戻した文章をコピー</button> '
+   +'<button onclick="dlText(\'fixed.csv\',mojiText,\'text/csv;charset=utf-8\')">CSVで保存</button></p>';
+  return;}
+ const f=$('file').files[0];
+ if(!f){$('r').textContent='ファイルを選んでください。';return;}
+ if(f.size>10*1024*1024){$('r').textContent='10MBを超えています。';return;}
+ const buf=new Uint8Array(await f.arrayBuffer());
+ mojiName=f.name.replace(/\.[^.]*$/,'')||'fixed';
+ let detected='',text='';
+ const hasBom=buf[0]===0xEF&&buf[1]===0xBB&&buf[2]===0xBF;
+ try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);
+  detected='UTF-8'+(hasBom?'（BOMつき）':'（BOMなし。Excelで開くと化ける場合があります）');}
+ catch(e){text=new TextDecoder('shift_jis').decode(buf);detected='Shift_JIS';}
+ mojiText=text.replace(/^\ufeff/,'');
+ $('r').innerHTML='<p>判定した文字コード: <strong>'+eh(detected)+'</strong></p>'
+  +'<h3>先頭20行のプレビュー</h3>'+previewTable(mojiText)
+  +'<p><button onclick="dl(\''+eh(mojiName)+'_utf8.csv\',new Blob([\'\\ufeff\'+mojiText],{type:\'text/csv;charset=utf-8\'}))">UTF-8（BOMつき）で保存</button> '
+  +'<button onclick="downloadSjis()">Shift_JISで保存</button> '
+  +'<button onclick="copyText(mojiText,this)">全文をコピー</button></p>'
+  +'<p>内容は文字コード以外変えません（改行コード・引用符・列数はそのまま）。</p>';}
+function downloadSjis(){const{bytes,lost}=encodeSjis(mojiText);
+ dl(mojiName+'_sjis.csv',new Blob([bytes],{type:'text/csv'}));
+ if(lost)$('r').innerHTML+='<p>Shift_JISにない文字が'+lost+'字あり、「?」に置き換えました。UTF-8版の利用をおすすめします。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: ブラウザ標準のTextDecoderと自前変換（前提条件をページ内に表示）</p>
+<p>失われたバイトは戻せません。</p></footer>
+</body></html>

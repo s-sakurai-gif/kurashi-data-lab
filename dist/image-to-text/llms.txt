@@ -1,0 +1,7 @@
+# 画像から文字起こし
+
+> 文字認識そのものは行いません。
+
+- URL: https://kurashidatalab.com/image-to-text/
+- データ出典: 自前のCanvas処理（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

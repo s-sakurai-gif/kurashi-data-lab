@@ -1,0 +1,7 @@
+# 画像の代替テキスト作成
+
+> 画像の中身は読みません。
+
+- URL: https://kurashidatalab.com/alt-text-generator/
+- データ出典: W3C WAIの判断手順を参考にした自前ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

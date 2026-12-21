@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スクショに番号・矢印・文字を付けてPNG保存 | スクショ注釈ツール</title>
+<meta name="description" content="スクリーンショットに連番マーカー・矢印・文字をクリックで付け、PNGで保存・コピー">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="スクショに番号・矢印・文字を付けてPNG保存 | スクショ注釈ツール">
+<meta property="og:description" content="スクリーンショットに連番マーカー・矢印・文字をクリックで付け、PNGで保存・コピー">
+<meta property="og:url" content="https://kurashidatalab.com/screenshot-annotate/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/screenshot-annotate/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "スクショ注釈ツール", "url": "https://kurashidatalab.com/screenshot-annotate/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "スクショに番号・矢印・文字を付けてPNG保存 | スクショ注釈ツール", "description": "スクリーンショットに連番マーカー・矢印・文字をクリックで付け、PNGで保存・コピー", "url": "https://kurashidatalab.com/screenshot-annotate/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "スクショ注釈ツール"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "スクリーンショットに連番マーカー・矢印・文字をクリックで付け、PNGで保存・コピー"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "スクショ注釈ツール", "item": "https://kurashidatalab.com/screenshot-annotate/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">スクショ注釈ツール</a></nav></header>
+<main><article><p class="summary">スクリーンショットに連番マーカー・矢印・文字をクリックで付け、PNGで保存・コピー</p><h1>スクショ注釈ツール</h1><p>画像を選ぶ（または貼り付ける）と、クリックで①②③の番号マーカー、矢印、短い文字を付けられます。番号は自動で連番になり、消すと振り直されます。</p><p><label for="file">画像ファイル（PNG/JPEG/WebP、貼り付けも可）</label> <input id="file" type="file" value="" accept="image/*"></p><p><label for="mode">操作</label> <select id="mode"><option value="num" selected>番号マーカーを置く</option><option value="arrow">矢印（始点→終点を2回クリック）</option><option value="text">文字を置く</option><option value="del">近いマーカーを消す</option></select></p><p><label for="color">色</label> <select id="color"><option value="#d32f2f" selected>赤</option><option value="#1565c0">青</option><option value="#f9a825">黄</option><option value="#212121">黒</option></select></p><p><label for="size">サイズ</label> <select id="size"><option value="14">小</option><option value="20" selected>中</option><option value="30">大</option></select></p><p><button onclick="undoItem()">1つ戻す</button> <button onclick="items=[];drawAnn()">全部消す</button> <button onclick="dl('annotated.png',dataUrlBlob2($('cv')))">PNGで保存</button> <button onclick="copyPng(this)">画像をコピー</button></p><p><canvas id="cv" style="max-width:100%;border:1px solid #999;cursor:crosshair"></canvas></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>手順説明のスクショを読み込み、操作する場所を順にクリックすると1・2・3のマーカーが付きます。「PNGで保存」で資料に貼れる画像になります。</p><h2>前提・出典・できないこと</h2><ul><li>切り抜き・モザイク・フリーハンド描画はできません。大きな画像は長辺1600pxに縮小して描きます。</li><li>画像は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let baseImg=null,items=[],arrowStart=null;
+function dataUrlBlob2(cv){const s=atob(cv.toDataURL('image/png').split(',')[1]);
+ const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
+ return new Blob([a],{type:'image/png'});}
+async function copyPng(btn){try{await navigator.clipboard.write([new ClipboardItem({'image/png':dataUrlBlob2($('cv'))})]);
+ btn.textContent='コピーしました';}catch(e){$('r').textContent='このブラウザでは画像コピーが使えませんでした。PNGで保存してください。';}}
+function setImage(file){if(!file)return;if(file.size>20*1024*1024){$('r').textContent='20MBを超えています。';return;}
+ const u=URL.createObjectURL(file);const im=new Image();
+ im.onload=()=>{baseImg=im;const cv=$('cv');
+  const scale=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+  cv.width=Math.round(im.naturalWidth*scale);cv.height=Math.round(im.naturalHeight*scale);
+  items=[];drawAnn();$('r').textContent='画像を読み込みました。画像の上をクリックして注釈を置いてください。';};
+ im.onerror=()=>{$('r').textContent='画像を読み込めませんでした。';};im.src=u;}
+$('file').addEventListener('change',e=>setImage(e.target.files[0]));
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]].find(f=>f.type.startsWith('image/'));
+ if(f)setImage(f);});
+function drawAnn(){const cv=$('cv');if(!baseImg)return;const c=cv.getContext('2d');
+ c.drawImage(baseImg,0,0,cv.width,cv.height);let n=0;
+ for(const it of items){c.strokeStyle=it.color;c.fillStyle=it.color;c.lineWidth=Math.max(2,it.size/7);
+  if(it.type==='num'){n++;c.beginPath();c.arc(it.x,it.y,it.size*0.85,0,7);c.fill();
+   c.fillStyle='#fff';c.font='bold '+it.size+'px sans-serif';c.textAlign='center';c.textBaseline='middle';
+   c.fillText(String(n),it.x,it.y+1);}
+  else if(it.type==='arrow'){c.beginPath();c.moveTo(it.x,it.y);c.lineTo(it.x2,it.y2);c.stroke();
+   const a=Math.atan2(it.y2-it.y,it.x2-it.x),L=it.size*0.9;c.beginPath();
+   c.moveTo(it.x2,it.y2);c.lineTo(it.x2-L*Math.cos(a-0.45),it.y2-L*Math.sin(a-0.45));
+   c.lineTo(it.x2-L*Math.cos(a+0.45),it.y2-L*Math.sin(a+0.45));c.closePath();c.fill();}
+  else{c.font='bold '+it.size+'px sans-serif';c.textAlign='left';c.textBaseline='middle';
+   const w=c.measureText(it.text).width;c.fillStyle='rgba(255,255,255,.85)';
+   c.fillRect(it.x-4,it.y-it.size*0.75,w+8,it.size*1.5);c.fillStyle=it.color;c.fillText(it.text,it.x,it.y);}}
+ $('r').textContent='注釈 '+items.length+'件（番号は自動で振り直されます）';}
+function undoItem(){items.pop();drawAnn();}
+$('cv').addEventListener('click',e=>{if(!baseImg){$('r').textContent='先に画像を選んでください。';return;}
+ const cv=$('cv'),rect=cv.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*cv.width/rect.width,y=(e.clientY-rect.top)*cv.height/rect.height;
+ const mode=$('mode').value,color=$('color').value,size=+$('size').value;
+ if(mode==='num')items.push({type:'num',x,y,color,size});
+ else if(mode==='text'){const t=prompt('入れる文字');if(t)items.push({type:'text',x,y,color,size,text:t.slice(0,60)});}
+ else if(mode==='arrow'){if(!arrowStart){arrowStart={x,y};$('r').textContent='矢印の終点をクリックしてください。';return;}
+  items.push({type:'arrow',x:arrowStart.x,y:arrowStart.y,x2:x,y2:y,color,size});arrowStart=null;}
+ else{let best=-1,bd=1e9;items.forEach((it,i)=>{const d=(it.x-x)**2+(it.y-y)**2;if(d<bd){bd=d;best=i;}});
+  if(best>=0&&bd<60*60)items.splice(best,1);}
+ drawAnn();});
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の描画ロジック（Canvas）（前提条件をページ内に表示）</p>
+<p>長辺1600pxに縮小して描画します。</p></footer>
+</body></html>

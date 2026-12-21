@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同じ言葉の書き方の混在を検出して統一 | 表記ゆれ検出</title>
+<meta name="description" content="サーバー／サーバなど同じ言葉の違う書き方を一覧にし、統一先を選んで直した文章を出す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="同じ言葉の書き方の混在を検出して統一 | 表記ゆれ検出">
+<meta property="og:description" content="サーバー／サーバなど同じ言葉の違う書き方を一覧にし、統一先を選んで直した文章を出す">
+<meta property="og:url" content="https://kurashidatalab.com/hyoki-yure-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/hyoki-yure-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "表記ゆれ検出", "url": "https://kurashidatalab.com/hyoki-yure-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "同じ言葉の書き方の混在を検出して統一 | 表記ゆれ検出", "description": "サーバー／サーバなど同じ言葉の違う書き方を一覧にし、統一先を選んで直した文章を出す", "url": "https://kurashidatalab.com/hyoki-yure-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "表記ゆれ検出"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "サーバー／サーバなど同じ言葉の違う書き方を一覧にし、統一先を選んで直した文章を出す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "表記ゆれ検出", "item": "https://kurashidatalab.com/hyoki-yure-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">表記ゆれ検出</a></nav></header>
+<main><article><p class="summary">サーバー／サーバなど同じ言葉の違う書き方を一覧にし、統一先を選んで直した文章を出す</p><h1>表記ゆれ検出</h1><p>文章を貼ると、同じ言葉が違う書き方で混ざっている箇所を一覧にします。統一先を選ぶと、直した文章を出せます。「正しい表記」の判定ではなく、同じ文章の中の不統一を見つけるツールです。</p><p><label for="text">文章（50,000字まで）</label><br><textarea id="text" rows="6" style="width:100%;box-sizing:border-box">サーバーとサーバの設定を確認する。行う作業と行なう作業がある。ウィンドウとウインドウ、IDとＩＤが混ざっている。</textarea></p><p><label for="file">または .txt / .md / .csv ファイル</label> <input id="file" type="file" value="" accept=".txt,.md,.csv"></p><p><label for="syn"><input id="syn" type="checkbox"> 同義語・略称もチェックする（スマホ／スマートフォンなど）</label></p><p><label for="caseCheck"><input id="caseCheck" type="checkbox" checked> 英字の大文字小文字もチェックする</label></p><p><button onclick="runHyoki()">表記ゆれを検出する</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の文では「サーバー／サーバ」「行う／行なう」「ウィンドウ／ウインドウ」「ID／ＩＤ」の組が見つかります。</p><h2>前提・出典・できないこと</h2><ul><li>辞書にある組だけを検出します。辞書にないゆれは見つかりません。</li><li>置換は単純な文字列置換のため、別の言葉の一部を置き換える場合があります。直した文章は確認してください。</li><li>文章は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const HY_GROUPS=[
+ ['サーバー','サーバ'],['ユーザー','ユーザ'],['コンピューター','コンピュータ'],
+ ['プリンター','プリンタ'],['ブラウザー','ブラウザ'],['フォルダー','フォルダ'],
+ ['行う','行なう'],['表す','表わす'],['現れる','現われる'],['断る','断わる'],
+ ['ウィンドウ','ウインドウ'],['ウェブサイト','Webサイト','webサイト'],
+ ['メールアドレス','Eメール'],['問い合わせ','お問い合わせ','問合せ'],
+ ['申し込み','申込み','申込'],['取り消し','取消し','取消'],
+ ['受け付け','受付け','受付'],['引き継ぎ','引継ぎ'],['打ち合わせ','打合せ'],
+ ['ください','下さい'],['いただく','頂く'],['できる','出来る'],
+ ['子ども','子供'],['一人ひとり','一人一人'],['様々','さまざま'],
+ ['全て','すべて'],['既に','すでに'],['更に','さらに'],['特に','とくに']];
+const HY_SYN=[['スマホ','スマートフォン'],['パソコン','PC'],['アプリ','アプリケーション'],
+ ['ネット','インターネット'],['コンビニ','コンビニエンスストア']];
+let hyGroups=[],hyText='';
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>1024*1024){$('r').textContent='ファイルが1MBを超えています。';return;}
+ $('text').value=await f.text();});
+function positions(t,word){const out=[];let i=t.indexOf(word);
+ while(i>=0&&out.length<5){const before=t.slice(0,i);
+  out.push((before.split('\n').length)+'行目'+(i-before.lastIndexOf('\n'))+'文字目');
+  i=t.indexOf(word,i+word.length);}return out;}
+function runHyoki(){const t=$('text').value;hyText=t;
+ if(!t.trim()){$('r').textContent='文章を入力してください。';return;}
+ if(t.length>50000){$('r').textContent='50,000字を超えています。分けてください。';return;}
+ const defs=[...HY_GROUPS,...($('syn').checked?HY_SYN:[])];
+ hyGroups=[];
+ for(const variants of defs){const found=variants.map(v=>({v,n:t.split(v).length-1}))
+   .filter(x=>x.n>0);
+  if(found.length>=2)hyGroups.push({variants:found,kind:'表記のゆれ'});}
+ // full/half width latin
+ const fullWords=[...new Set(t.match(/[Ａ-Ｚａ-ｚ]{2,}/g)||[])];
+ for(const fw of fullWords){const half=fw.replace(/[Ａ-Ｚａ-ｚ]/g,
+   c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  if(t.includes(half))hyGroups.push({variants:[{v:fw,n:t.split(fw).length-1},
+   {v:half,n:t.split(half).length-1}],kind:'全角／半角'});}
+ if($('caseCheck').checked){const words=t.match(/[A-Za-z]{3,}/g)||[];
+  const byLower={};for(const w of words)(byLower[w.toLowerCase()]=byLower[w.toLowerCase()]||new Set()).add(w);
+  for(const set of Object.values(byLower))if(set.size>=2)
+   hyGroups.push({variants:[...set].map(v=>({v,n:t.split(v).length-1})),kind:'大文字小文字'});}
+ if(!hyGroups.length){$('r').innerHTML='<p>辞書にある表記ゆれは見つかりませんでした。</p>';return;}
+ $('r').innerHTML='<p><strong>'+hyGroups.length+'組</strong>の表記ゆれが見つかりました。'
+  +'どれが正しいかは文書ごとの表記ルールで決まります。統一先を選んでください。</p>'
+  +hyGroups.map((g,gi)=>{const rec=[...g.variants].sort((a,b)=>b.n-a.n)[0].v;
+   return '<div><strong>'+g.variants.map(x=>eh(x.v)).join(' / ')+'</strong>（'+eh(g.kind)+'）<br>'
+   +g.variants.map(x=>eh(x.v)+': '+x.n+'回（'+positions(t,x.v).join('、')+'）').join('<br>')
+   +'<br><label>統一先 <select id="hy-'+gi+'">'
+   +g.variants.map(x=>'<option value="'+eh(x.v)+'"'+(x.v===rec?' selected':'')+'>'+eh(x.v)
+     +(x.v===rec?'（出現が多い）':'')+'</option>').join('')
+   +'</select></label> <label><input type="checkbox" id="hy-skip-'+gi+'"> この組は直さない</label></div>';}).join('')
+  +'<p><button onclick="applyHyoki()">選んだ統一先で直す</button></p><div id="hy-out"></div>';}
+function applyHyoki(){let out=hyText;
+ hyGroups.forEach((g,gi)=>{if($('hy-skip-'+gi).checked)return;
+  const target=$('hy-'+gi).value;
+  const others=g.variants.map(x=>x.v).filter(v=>v!==target).sort((a,b)=>b.length-a.length);
+  for(const v of others)out=out.split(v).join('\u0001'+target+'\u0002');});
+ out=out.replace(/[\u0001\u0002]/g,'');
+ $('hy-out').innerHTML='<h3>統一後の文章</h3><pre style="white-space:pre-wrap">'+eh(out)+'</pre>'
+  +'<p><button onclick="copyText(this.dataset.t,this)" data-t="'+eh(out)+'">コピー</button> '
+  +'<button onclick="dlText(\'hyoki-fixed.txt\',this.dataset.t)" data-t="'+eh(out)+'">TXTで保存</button></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の表記ゆれ辞書（前提条件をページ内に表示）</p>
+<p>辞書にある組のみ検出します。</p></footer>
+</body></html>

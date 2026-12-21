@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字・英字・カタカナの全角半角をそろえる | 全角半角そろえ</title>
+<meta name="description" content="表の中の全角／半角のばらつきを項目ごとに選んだ形にそろえ、変更件数を示す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="数字・英字・カタカナの全角半角をそろえる | 全角半角そろえ">
+<meta property="og:description" content="表の中の全角／半角のばらつきを項目ごとに選んだ形にそろえ、変更件数を示す">
+<meta property="og:url" content="https://kurashidatalab.com/zenkaku-hankaku/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/zenkaku-hankaku/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "全角半角そろえ", "url": "https://kurashidatalab.com/zenkaku-hankaku/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "数字・英字・カタカナの全角半角をそろえる | 全角半角そろえ", "description": "表の中の全角／半角のばらつきを項目ごとに選んだ形にそろえ、変更件数を示す", "url": "https://kurashidatalab.com/zenkaku-hankaku/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "全角半角そろえ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "表の中の全角／半角のばらつきを項目ごとに選んだ形にそろえ、変更件数を示す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "全角半角そろえ", "item": "https://kurashidatalab.com/zenkaku-hankaku/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">全角半角そろえ</a></nav></header>
+<main><article><p class="summary">表の中の全角／半角のばらつきを項目ごとに選んだ形にそろえ、変更件数を示す</p><h1>全角半角そろえ</h1><p>表の中の数字・英字・カタカナ・スペース・ハイフンの「全角／半角」のばらつきを、選んだ形にそろえます。名簿・住所・商品コードの突き合わせが合わない問題を減らせます。</p><p><label for="text">表・文章を貼り付け</label><br><textarea id="text" rows="5" style="width:100%;box-sizing:border-box">商品コード	価格	備考
+ＡＢＣ－１２３	１，２００円	ｶﾀｶﾅとカタカナ　混在</textarea></p><p><label for="file">またはCSV/TSV/TXTファイル</label> <input id="file" type="file" value="" accept=".csv,.tsv,.txt"></p><p><label for="digits">数字</label> <select id="digits"><option value="half" selected>半角へ</option><option value="full">全角へ</option><option value="keep">変えない</option></select></p><p><label for="alpha">英字</label> <select id="alpha"><option value="half" selected>半角へ</option><option value="full">全角へ</option><option value="keep">変えない</option></select></p><p><label for="kana">カタカナ</label> <select id="kana"><option value="half">半角へ</option><option value="full" selected>全角へ</option><option value="keep">変えない</option></select></p><p><label for="space">スペース</label> <select id="space"><option value="half" selected>半角へ</option><option value="full">全角へ</option><option value="keep">変えない</option></select></p><p><label for="hyphen">ハイフン類（－−‐）</label> <select id="hyphen"><option value="half" selected>半角ハイフンへ</option><option value="keep">変えない</option></select></p><p><button onclick="runZenhan()">そろえる</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示では「ＡＢＣ－１２３」が「ABC-123」に、「ｶﾀｶﾅ」が「カタカナ」になり、変えた箇所が色つきで出ます。</p><h2>前提・出典・できないこと</h2><ul><li>項目ごとに方向を選べます。カタカナの半角化は濁点・半濁点つきの文字を2文字に分ける場合があります。</li><li>表は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let zenOut='';
+const KANA_HALF='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝｧｨｩｪｫｬｭｮｯｰ';
+const KANA_FULL='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンァィゥェォャュョッー';
+const DAKU={'カ':'ガ','キ':'ギ','ク':'グ','ケ':'ゲ','コ':'ゴ','サ':'ザ','シ':'ジ','ス':'ズ','セ':'ゼ','ソ':'ゾ',
+ 'タ':'ダ','チ':'ヂ','ツ':'ヅ','テ':'デ','ト':'ド','ハ':'バ','ヒ':'ビ','フ':'ブ','ヘ':'ベ','ホ':'ボ','ウ':'ヴ'};
+const HANDAKU={'ハ':'パ','ヒ':'ピ','フ':'プ','ヘ':'ペ','ホ':'ポ'};
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>10*1024*1024){$('r').textContent='10MBを超えています。';return;}
+ const buf=await f.arrayBuffer();
+ try{$('text').value=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+ catch(err){$('text').value=new TextDecoder('shift_jis').decode(buf);}});
+function kanaToFull(s){let out='';
+ for(let i=0;i<s.length;i++){const ch=s[i];const idx=KANA_HALF.indexOf(ch);
+  if(idx>=0){let full=KANA_FULL[idx];
+   if(s[i+1]==='ﾞ'&&DAKU[full]){full=DAKU[full];i++;}
+   else if(s[i+1]==='ﾟ'&&HANDAKU[full]){full=HANDAKU[full];i++;}
+   out+=full;}
+  else out+=ch;}
+ return out;}
+function kanaToHalf(s){const rev={};
+ [...KANA_FULL].forEach((ch,i)=>rev[ch]=KANA_HALF[i]);
+ for(const[k,v]of Object.entries(DAKU))rev[v]=rev[k]+'ﾞ';
+ for(const[k,v]of Object.entries(HANDAKU))rev[v]=rev[k]+'ﾟ';
+ return [...s].map(ch=>rev[ch]||ch).join('');}
+function convertZenhan(t){const counts={digits:0,alpha:0,kana:0,space:0,hyphen:0};
+ let out=t;
+ const conv=(re,fn,key)=>{out=out.replace(re,m=>{const r=fn(m);if(r!==m)counts[key]++;return r;});};
+ if($('digits').value==='half')conv(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0),'digits');
+ if($('digits').value==='full')conv(/[0-9]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0),'digits');
+ if($('alpha').value==='half')conv(/[Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0),'alpha');
+ if($('alpha').value==='full')conv(/[A-Za-z]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0),'alpha');
+ if($('kana').value==='full'){const before=out;out=kanaToFull(out);
+  counts.kana=(before.match(/[ｱ-ﾝﾞﾟ]/g)||[]).length;}
+ if($('kana').value==='half'){const before=out;out=kanaToHalf(out);
+  counts.kana=(before.match(/[ァ-ヴー]/g)||[]).length;}
+ if($('space').value==='half')conv(/　/g,()=>' ','space');
+ if($('space').value==='full')conv(/ /g,()=>'　','space');
+ if($('hyphen').value==='half')conv(/[－−‐―]/g,()=>' -'.trim(),'hyphen');
+ return{out,counts};}
+function runZenhan(){const t=$('text').value;
+ if(!t){$('r').textContent='表や文章を貼り付けてください。';return;}
+ const{out,counts}=convertZenhan(t);zenOut=out;
+ const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ let hl='';const a=[...t],b=[...out];
+ if(a.length===b.length){hl=a.map((ch,i)=>ch!==b[i]?'<mark>'+eh(b[i])+'</mark>':eh(b[i])).join('');}
+ else hl=eh(out);
+ $('r').innerHTML='<p>変えた箇所: '+total+'件（数字 '+counts.digits+' / 英字 '+counts.alpha
+  +' / カタカナ '+counts.kana+' / スペース '+counts.space+' / ハイフン '+counts.hyphen+'）</p>'
+  +'<pre style="white-space:pre-wrap">'+hl+'</pre>'
+  +'<p><button onclick="copyText(zenOut,this)">そろえた内容をコピー</button> '
+  +'<button onclick="dlText(\'zenkaku-hankaku.txt\',zenOut)">TXTで保存</button></p>'
+  +'<p>ゼロ始まりの番号や数式は文字のまま扱います。ただしExcelで開いたときの「0落ち」は防げないため、番号の列は文字列として読み込んでください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の文字変換ロジック（前提条件をページ内に表示）</p>
+<p>Excelでの0落ちは防げません。</p></footer>
+</body></html>

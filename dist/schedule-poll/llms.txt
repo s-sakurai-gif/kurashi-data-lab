@@ -1,0 +1,7 @@
+# 日程調整ページ
+
+> サーバー保存は行いません。
+
+- URL: https://kurashidatalab.com/schedule-poll/
+- データ出典: 自前のURLパラメータ方式（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

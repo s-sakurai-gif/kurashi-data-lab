@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ステップ配信の流れを時間軸の図にする | ステップ配信の見える化</title>
+<meta name="description" content="ステップ配信の予定を貼ると時間軸の図と間隔・深夜の確認目安を表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ステップ配信の流れを時間軸の図にする | ステップ配信の見える化">
+<meta property="og:description" content="ステップ配信の予定を貼ると時間軸の図と間隔・深夜の確認目安を表示">
+<meta property="og:url" content="https://kurashidatalab.com/step-delivery-timeline/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/step-delivery-timeline/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ステップ配信の見える化", "url": "https://kurashidatalab.com/step-delivery-timeline/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "ステップ配信の流れを時間軸の図にする | ステップ配信の見える化", "description": "ステップ配信の予定を貼ると時間軸の図と間隔・深夜の確認目安を表示", "url": "https://kurashidatalab.com/step-delivery-timeline/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ステップ配信の見える化"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "ステップ配信の予定を貼ると時間軸の図と間隔・深夜の確認目安を表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "ステップ配信の見える化", "item": "https://kurashidatalab.com/step-delivery-timeline/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">ステップ配信の見える化</a></nav></header>
+<main><article><p class="summary">ステップ配信の予定を貼ると時間軸の図と間隔・深夜の確認目安を表示</p><h1>ステップ配信の見える化</h1><p>ステップ配信の予定を1行に1通ずつ貼り付けると、友だち追加からの時間軸の図になります。配信の間隔や深夜の配信の確認にどうぞ。LINE公式アカウントとは連携しません。</p><p><label for="start">友だち追加の時刻</label> <input id="start" type="time" value="10:00" step="any"> </p><p><label for="plan">配信の予定（1行に1通。例: 直後 名前 / 1日後 12:00 名前 / 3日目 20:00 名前）</label><br><textarea id="plan" rows="6" style="width:100%;max-width:640px">直後 ウェルカムメッセージ
+1日後 12:00 お礼とクーポン
+3日目 20:00 事例のご紹介
+7日後 9:00 限定案内</textarea></p><p><label for="nightS">深夜とみなす開始</label> <input id="nightS" type="time" value="22:00" step="any"> </p><p><label for="nightE">深夜とみなす終了</label> <input id="nightE" type="time" value="08:00" step="any"> </p><p><button onclick="calcStep()">時間軸で見る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>友だち追加10:00、予定が「直後 ウェルカム」「1日後 12:00 お礼」「3日目 20:00 事例」の場合、経過は0分・1日2時間後・2日10時間後となり、間隔は1日2時間と1日8時間です。</p><h2>前提と出典</h2><ul><li>「N日目」は友だち追加の当日を1日目とします（2日目＝翌日）。時刻を省くと友だち追加の時刻を使います。</li><li>間隔60分以内・7日以上・深夜・同時刻は確認の目安であり、良し悪しの評価ではありません。</li><li>最大50行まで処理します。文面の良し悪しや開封率の判定はしません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcStep(){const st=val('start');if(!st){$('r').textContent='友だち追加の時刻を入れてください';return;}
+ const [sh,sm]=st.split(':').map(Number),base=sh*60+sm;
+ const ns=val('nightS'),ne=val('nightE');
+ const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b;};
+ const items=[],errs=[];
+ lines('plan').slice(0,50).forEach((ln,i)=>{
+  const s=ln.replace(/[０-９：　]/g,c=>c==='　'?' ':String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  const m=s.match(/^(直後|(\d+)分後|(\d+)時間後|(\d+)日後|(\d+)日目)(?:\s+(\d{1,2}:\d{2}))?\s+(.+)$/);
+  if(!m){errs.push((i+1)+'行目を読み取れません: '+ln);return;}
+  let off;const timed=m[6]!==undefined;
+  if(m[1]==='直後'||m[2]||m[3]){if(timed){errs.push((i+1)+'行目: 直後・分後・時間後に時刻は付けられません');return;}
+   off=m[2]?+m[2]:m[3]?+m[3]*60:0;}
+  else{const days=m[4]?+m[4]:+m[5]-1;off=days*1440+((timed?toMin(m[6]):base)-base);}
+  items.push({off,name:m[7].slice(0,40)});});
+ if(!items.length){$('r').textContent=errs.join(' / ')||'配信予定を入れてください';return;}
+ items.sort((a,b)=>a.off-b.off);
+ const fmt=o=>{const d=Math.floor(o/1440),h=Math.floor(o%1440/60),mi=o%60;
+  return (d?d+'日':'')+(h?h+'時間':'')+(mi||(!d&&!h)?mi+'分':'')+'後';};
+ const clock=o=>{const t=((base+o)%1440+1440)%1440;
+  return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
+ const isNight=o=>{if(!ns||!ne)return false;const t=((base+o)%1440+1440)%1440,a=toMin(ns),b=toMin(ne);
+  return a<=b?(t>=a&&t<b):(t>=a||t<b);};
+ const max=Math.max(...items.map(x=>x.off),60);
+ let svg='<svg viewBox="0 0 640 '+(items.length*34+20)+'" style="width:100%;max-width:640px;background:#f7f7f7">';
+ items.forEach((x,i)=>{const y=24+i*34,cx=10+600*x.off/max;
+  svg+='<line x1="10" y1="'+y+'" x2="630" y2="'+y+'" stroke="#ccc"/>'
+   +'<circle cx="'+cx+'" cy="'+y+'" r="6" fill="'+(isNight(x.off)?'#c0392b':'#2471a3')+'"/>'
+   +'<text x="'+Math.min(cx+10,470)+'" y="'+(y+4)+'" font-size="12">'+escH(fmt(x.off)+' '+clock(x.off)+' '+x.name)+'</text>';});
+ svg+='</svg>';
+ const notes=[];let gaps=[];
+ items.forEach((x,i)=>{if(i){const g=x.off-items[i-1].off;gaps.push(g);
+   if(g===0)notes.push('同時刻の配信があります: '+x.name);
+   else if(g<=60)notes.push('間隔が60分以内です: '+items[i-1].name+' → '+x.name+'（'+fmt(g).replace('後','')+'）');
+   if(g>=7*1440)notes.push('間隔が7日以上空いています: '+items[i-1].name+' → '+x.name);}
+  if(isNight(x.off))notes.push('深夜の時間帯に入っています: '+x.name+'（'+clock(x.off)+'）');});
+ $('r').innerHTML='<p>配信'+items.length+'通 / 全体の期間 '+fmt(items[items.length-1].off)
+  +(gaps.length?' / 最短の間隔 '+fmt(Math.min(...gaps)).replace('後','')+' / 最長の間隔 '+fmt(Math.max(...gaps)).replace('後',''):' / 間隔なし')
+  +'</p>'+svg
+  +(!ns||!ne?'<p>深夜の判定は行っていません。</p>':'')
+  +(notes.length?'<p><strong>確認の目安</strong></p><ul><li>'+notes.map(escH).join('</li><li>')+'</li></ul>':'<p>気づきはありません。</p>')
+  +(errs.length?'<p>'+errs.map(escH).join('<br>')+'</p>':'')
+  +'<p><button onclick="cp(document.getElementById(\'r\').innerText)">要約をコピー</button></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の解析・描画ロジック（書式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>LINEとは連携しません。</p></footer>
+</body></html>

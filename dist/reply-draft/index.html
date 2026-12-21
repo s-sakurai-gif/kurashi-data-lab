@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問い合わせ返信の下書きをトーン別に作成 | 返信文の下書き</title>
+<meta name="description" content="問い合わせ文と要点からトーン別の返信下書き2案を作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="問い合わせ返信の下書きをトーン別に作成 | 返信文の下書き">
+<meta property="og:description" content="問い合わせ文と要点からトーン別の返信下書き2案を作成">
+<meta property="og:url" content="https://kurashidatalab.com/reply-draft/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/reply-draft/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "返信文の下書き", "url": "https://kurashidatalab.com/reply-draft/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "問い合わせ返信の下書きをトーン別に作成 | 返信文の下書き", "description": "問い合わせ文と要点からトーン別の返信下書き2案を作成", "url": "https://kurashidatalab.com/reply-draft/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "返信文の下書き"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "問い合わせ文と要点からトーン別の返信下書き2案を作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "返信文の下書き", "item": "https://kurashidatalab.com/reply-draft/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">返信文の下書き</a></nav></header>
+<main><article><p class="summary">問い合わせ文と要点からトーン別の返信下書き2案を作成</p><h1>返信文の下書き</h1><p>問い合わせ文と「返信に入れたい要点」を入れると、選んだトーンで統一した返信の下書きを2案作ります。事実は要点に書いたものだけを使い、未確定の箇所は【要確認】の穴として残します。</p><p><label for="q">問い合わせ文</label><br><textarea id="q" rows="4" style="width:100%;max-width:640px">注文した商品がまだ届きません。いつ届きますか。</textarea></p><p><label for="points">返信に入れたい要点（任意。例: 発送済み・明日到着予定）</label><br><textarea id="points" rows="2" style="width:100%;max-width:640px">発送済み、明日到着予定</textarea></p><p><label for="tone">トーン</label> <select id="tone"><option value="teinei" selected>丁寧</option><option value="yawara">やわらかい</option><option value="kanketsu">簡潔</option><option value="formal">フォーマル</option></select></p><p><label for="chan">送り先の種類</label> <select id="chan"><option value="line" selected>LINE</option><option value="mail">メール</option><option value="chat">チャット</option></select></p><p><label for="sign">署名・名乗り（任意）</label> <input id="sign" type="text" value="" step="any"> </p><p><button onclick="calcReply()">返信の下書きを作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では「配送について」と分類され、要点「発送済み、明日到着予定」を本文に入れた丁寧トーンの案A・案Bが出ます。要点を空にすると【要確認】の穴が残ります。</p><h2>前提と出典</h2><ul><li>このページはサーバーやAIを使わず、定型文の組み合わせで下書きを作る縮小版です。文章の言い換え生成はしません。</li><li>メールアドレス・電話番号らしき文字列は伏せて表示します。送信前に内容を人が確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcReply(){let q=val('q').trim();if(!q){$('r').textContent='問い合わせ文を入れてください';return;}
+ const mask=s=>s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'【メールアドレス】')
+  .replace(/0\d{1,4}[- ]?\d{1,4}[- ]?\d{3,4}/g,'【電話番号】');
+ q=mask(q);const pts=mask(val('points').trim());
+ const cat=/解約|退会/.test(q)?'解約のご相談':/届|配送|発送/.test(q)?'配送について'
+  :/エラー|不具合|開け/.test(q)?'不具合について':/料金|いくら|支払/.test(q)?'料金について'
+  :/ありがとう/.test(q)?'お礼への返信':'お問い合わせ';
+ const tone=val('tone'),chan=val('chan');
+ const open={teinei:'お問い合わせありがとうございます。',yawara:'ご連絡ありがとうございます。',
+  kanketsu:'ご連絡ありがとうございます。',formal:'平素よりお世話になっております。お問い合わせをいただき、誠にありがとうございます。'}[tone];
+ const sorry=/届|エラー|不具合|遅/.test(q)
+  ?{teinei:'ご不便をおかけし、申し訳ございません。',yawara:'ご心配をおかけしてすみません。',
+    kanketsu:'ご不便をおかけし申し訳ございません。',formal:'ご不便をおかけいたしましたこと、深くお詫び申し上げます。'}[tone]:'';
+ const body=pts?('確認したところ、'+pts.replace(/[。．]$/,'')+'です。')
+  :'【要確認：事実関係（価格・日時・可否など）をここに入れてください】';
+ const close={teinei:'ほかにご不明な点がございましたら、お気軽にご連絡ください。',
+  yawara:'また何かあれば、いつでもご連絡くださいね。',
+  kanketsu:'引き続きよろしくお願いいたします。',
+  formal:'今後とも何卒よろしくお願い申し上げます。'}[tone];
+ const sign=val('sign').trim();
+ const join=chan==='mail'?'\n\n':'\n';
+ const a=[open,sorry,cat+'の件、承知いたしました。',body,close,sign].filter(Boolean).join(join);
+ const b=[open,sorry,body,close,sign].filter(Boolean).join(join);
+ const ng=['させていただく形','になります','の方','全然大丈夫','了解しました']
+  .filter(w=>(a+b).includes(w));
+ $('r').innerHTML='<p>分類の目安: '+escH(cat)+'（個人情報らしき文字列は伏せて表示しています）</p>'
+  +'<h3>返信案A</h3><pre>'+escH(a)+'</pre><p><button onclick="cp(this.parentNode.previousSibling.textContent)">案Aをコピー</button></p>'
+  +'<h3>返信案B（短め）</h3><pre>'+escH(b)+'</pre><p><button onclick="cp(this.parentNode.previousSibling.textContent)">案Bをコピー</button></p>'
+  +(pts?'':'<p>【要確認】の穴があります。要点を入れるか、事実を確認して埋めてください。</p>')
+  +(ng.length?'<p>気になる表現: '+escH(ng.join('、'))+'</p>':'');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の定型文・分類ルール（前提条件をページ内に表示）</p>
+<p>AI生成ではなく定型文の組み合わせです。</p></footer>
+</body></html>

@@ -1,0 +1,7 @@
+# タイトル・説明文の長さ確認
+
+> 表示の保証はありません。
+
+- URL: https://kurashidatalab.com/title-description-checker/
+- データ出典: Google公式ドキュメントを参考にした自前ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

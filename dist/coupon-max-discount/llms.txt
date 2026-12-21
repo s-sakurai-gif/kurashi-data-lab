@@ -1,0 +1,7 @@
+# クーポン設計メモ
+
+> 販売数の予測は含みません。
+
+- URL: https://kurashidatalab.com/coupon-max-discount/
+- データ出典: 自前の計算式（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

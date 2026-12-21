@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻訳の下訳とローカライズ要確認箇所の検出 | 翻訳＋ローカライズ</title>
+<meta name="description" content="日本語の定型句・用語の下訳と、金額・日付・敬語など現地向けに直す箇所の検出">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="翻訳の下訳とローカライズ要確認箇所の検出 | 翻訳＋ローカライズ">
+<meta property="og:description" content="日本語の定型句・用語の下訳と、金額・日付・敬語など現地向けに直す箇所の検出">
+<meta property="og:url" content="https://kurashidatalab.com/ja-translate-localize/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/ja-translate-localize/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "翻訳＋ローカライズ", "url": "https://kurashidatalab.com/ja-translate-localize/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "翻訳の下訳とローカライズ要確認箇所の検出 | 翻訳＋ローカライズ", "description": "日本語の定型句・用語の下訳と、金額・日付・敬語など現地向けに直す箇所の検出", "url": "https://kurashidatalab.com/ja-translate-localize/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "翻訳＋ローカライズ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "日本語の定型句・用語の下訳と、金額・日付・敬語など現地向けに直す箇所の検出"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "翻訳＋ローカライズ", "item": "https://kurashidatalab.com/ja-translate-localize/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">翻訳＋ローカライズ</a></nav></header>
+<main><article><p class="summary">日本語の定型句・用語の下訳と、金額・日付・敬語など現地向けに直す箇所の検出</p><h1>翻訳＋ローカライズ</h1><p>日本語の短い文章を入れると、定型句と用語を英語・中国語に置き換えた下訳と、万・億の単位、年月日、円、敬語など「現地の言い回しに直すべき箇所」の一覧を出します。</p><p><label for="text">日本語の文章（800字まで）</label><br><textarea id="text" rows="5" style="width:100%;box-sizing:border-box">お世話になっております。来月1日に、3万円の請求書をお送りいたします。ご確認のほどよろしくお願いいたします。</textarea></p><p><label for="lang">訳す言語</label> <select id="lang"><option value="en-US" selected>英語（米国）</option><option value="en-GB">英語（英国）</option><option value="zh-CN">中国語（簡体字）</option><option value="zh-TW">中国語（繁体字）</option></select></p><p><label for="scene">使う場面</label> <select id="scene"><option value="email" selected>ビジネスメール</option><option value="product">商品説明</option><option value="sns">SNS投稿</option><option value="travel">観光案内</option><option value="general">一般</option></select></p><p><label for="tone">丁寧さ</label> <select id="tone"><option value="formal" selected>ていねい</option><option value="neutral">ふつう</option><option value="casual">くだけた</option></select></p><p><button onclick="runTrans()">下訳と要確認箇所を出す</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の文では「お世話になっております」「請求書」「よろしくお願いいたします」が定型句として置き換わり、「3万円」は桁の展開が必要な金額として挙がります。</p><h2>前提・出典・できないこと</h2><ul><li>本来はLLMで現地の言い回しに書き換える設計（T4）ですが、このページは外部送信をしない縮小版です。全文の自然な翻訳や逆翻訳はできません。</li><li>公式文書・契約書・医療・法律文書の翻訳には使わないでください。ネイティブ校閲の代わりにはなりません。</li><li>文章は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const PHRASES=[
+ ['お世話になっております','Thank you for your continued support.','承蒙关照。','承蒙關照。'],
+ ['よろしくお願いいたします','Thank you for your cooperation.','请多关照。','請多關照。'],
+ ['よろしくお願いします','Thank you in advance.','请多关照。','請多關照。'],
+ ['ありがとうございます','Thank you very much.','非常感谢。','非常感謝。'],
+ ['申し訳ありません','We sincerely apologize.','非常抱歉。','非常抱歉。'],
+ ['ご確認ください','Please check the following.','请确认。','請確認。'],
+ ['お送りいたします','We will send it to you.','我们将发送给您。','我們將寄送給您。'],
+ ['請求書','invoice','发票','發票'],['予約','reservation','预约','預約'],
+ ['料金','price','价格','價格'],['割引','discount','折扣','折扣'],
+ ['送料無料','free shipping','免运费','免運費'],['在庫','stock','库存','庫存'],
+ ['営業時間','business hours','营业时间','營業時間'],['定休日','closed day','休息日','休息日'],
+ ['お知らせ','notice','通知','通知'],['新商品','new product','新产品','新產品'],
+ ['期間限定','limited time only','限时','限時'],['税込','tax included','含税','含稅'],
+ ['税別','tax excluded','不含税','不含稅'],['住所','address','地址','地址'],
+ ['電話番号','phone number','电话号码','電話號碼'],['名前','name','姓名','姓名']];
+const KANJI_CN={'円':'日元','万':'万','億':'亿','国':'国','語':'语','時':'时','間':'间','売':'卖','買':'买','駅':'站','広':'广','発':'发','着':'着','様':'样','御':'御','礼':'礼','謝':'谢','確':'确','認':'认','請':'请','書':'书','類':'类','数':'数','量':'量','額':'额'};
+const KANJI_TW={'円':'日圓','万':'萬','億':'億','国':'國','語':'語','時':'時','間':'間','売':'賣','買':'買','駅':'站','広':'廣','発':'發','様':'樣','謝':'謝','確':'確','認':'認','請':'請','書':'書','類':'類','数':'數','量':'量','額':'額'};
+function runTrans(){const t=$('text').value.trim();
+ if(!t){$('r').textContent='日本語の文章を入力してください。';return;}
+ if([...t].length>800){$('r').textContent='800字を超えています。分けてください。';return;}
+ const lang=$('lang').value;const col=lang.startsWith('en')?1:(lang==='zh-CN'?2:3);
+ const checks=[];
+ for(const m of t.matchAll(/(\d+(?:\.\d+)?)\s*(万|億)\s*円/g))
+  checks.push(['金額',m[0],'英語では '+(m[2]==='万'?Number(m[1])*10000:Number(m[1])*100000000).toLocaleString()
+   +' yen のように桁を展開します。現地通貨への換算は為替レートの確認が必要です。']);
+ for(const m of t.matchAll(/(\d{1,2})月(\d{1,2})日/g))
+  checks.push(['日付',m[0],'英語（米国）では '+m[1]+'/'+m[2]+'、英語（英国）では '+m[2]+'/'+m[1]
+   +' の順です。月名で書くと取り違えを防げます。']);
+ for(const m of t.matchAll(/(令和|平成|昭和)(\d+)年/g))
+  checks.push(['元号',m[0],'西暦に直して書くのが無難です。']);
+ if(/お世話になって|よろしくお願い|いただけます|くださいませ/.test(t))
+  checks.push(['敬語','定型の挨拶・依頼','直訳せず、現地の定型表現に置き換える箇所です（下訳の定型句を参照）。']);
+ if(/[ァ-ヴー]{3,}/.test(t))
+  checks.push(['カタカナ語',(t.match(/[ァ-ヴー]{3,}/g)||[]).join('、'),'和製英語の可能性があるため、意味を確認してください。']);
+ let draft=t;const used=[];
+ for(const p of[...PHRASES].sort((a,b)=>b[0].length-a[0].length)){
+  if(draft.includes(p[0])){draft=draft.split(p[0]).join(' '+p[col]+' ');used.push([p[0],p[col]]);}}
+ if(lang==='zh-CN'||lang==='zh-TW'){const map=lang==='zh-CN'?KANJI_CN:KANJI_TW;
+  draft=[...draft].map(ch=>map[ch]||ch).join('');}
+ draft=draft.replace(/ {2,}/g,' ').trim();
+ const remain=(draft.match(/[ぁ-んァ-ヴ一-鿿]+/g)||[]).join('、');
+ $('r').innerHTML='<h3>下訳（定型句と用語だけを置き換えたもの）</h3>'
+  +'<pre style="white-space:pre-wrap">'+eh(draft)+'</pre>'
+  +(used.length?'<p>置き換えた定型句・用語: '+used.map(u=>eh(u[0])+' → '+eh(u[1])).join(' / ')+'</p>':'')
+  +(remain?'<p>未訳の部分: '+eh(remain.slice(0,200))+'</p>':'')
+  +'<h3>ローカライズ要確認の箇所（'+checks.length+'件）</h3>'
+  +(checks.length?'<ul>'+checks.map(c=>'<li>['+eh(c[0])+'] '+eh(c[1])+' — '+eh(c[2])+'</li>').join('')+'</ul>'
+   :'<p>金額・日付・元号などの要確認箇所は見つかりませんでした。</p>')
+  +'<p><button onclick="copyText(this.dataset.t,this)" data-t="'+eh(draft)+'">下訳をコピー</button></p>'
+  +'<p>このページは外部送信をしないため、全文の自然な翻訳はできません（縮小実装）。定型句・用語の下訳と、単位・日付・敬語など現地向けに直すべき箇所の検出までを行います。公式文書・契約書・医療・法律文書には使わないでください。翻訳の正確さは保証しません。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の定型句・用語辞書（T4の縮小版）（前提条件をページ内に表示）</p>
+<p>全文翻訳はできません。</p></footer>
+</body></html>

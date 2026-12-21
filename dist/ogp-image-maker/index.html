@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>タイトルからOGP画像を作る | OGP画像作成</title>
+<meta name="description" content="1200×630pxの共有画像とmetaタグ例を生成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="タイトルからOGP画像を作る | OGP画像作成">
+<meta property="og:description" content="1200×630pxの共有画像とmetaタグ例を生成">
+<meta property="og:url" content="https://kurashidatalab.com/ogp-image-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/ogp-image-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "OGP画像作成", "url": "https://kurashidatalab.com/ogp-image-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "タイトルからOGP画像を作る | OGP画像作成", "description": "1200×630pxの共有画像とmetaタグ例を生成", "url": "https://kurashidatalab.com/ogp-image-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "OGP画像作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "1200×630pxの共有画像とmetaタグ例を生成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "OGP画像作成", "item": "https://kurashidatalab.com/ogp-image-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">OGP画像作成</a></nav></header>
+<main><article><p class="summary">1200×630pxの共有画像とmetaタグ例を生成</p><h1>OGP画像作成</h1><p>ブログや店舗ページのタイトルを入れると、SNSでURLを共有したときに表示される画像（OGP画像）を1200×630pxで作ります。文字サイズは枠に収まるよう自動調整します。</p><p><label for="title">タイトル（60字まで）</label><br><textarea id="title" rows="3" style="width:100%;box-sizing:border-box;font-size:1rem">はじめての確定申告 準備するものまとめ</textarea></p><p><label for="subtitle">サブタイトル（任意）</label> <input id="subtitle" type="text" value="必要書類と期限を一覧で確認" > </p><p><label for="sitename">サイト名（任意）</label> <input id="sitename" type="text" value="くらしデータラボ" > </p><p><label for="palette">配色</label> <select id="palette"><option value="ink" selected>墨色×白</option><option value="green">緑×白</option><option value="blue">青×白</option><option value="cream">生成り×茶</option><option value="pink">薄桃×濃桃</option><option value="dark">黒×黄</option><option value="gray">灰×黒</option><option value="red">赤×白</option></select></p><p><label for="layout">レイアウト</label> <select id="layout"><option value="left" selected>左寄せ</option><option value="center">中央</option><option value="band">帯つき</option></select></p><p><label for="format">出力形式</label> <select id="format"><option value="image/png" selected>PNG</option><option value="image/jpeg">JPEG</option></select></p><p><label for="imgurl">og:imageのURL（metaタグ例用・任意）</label> <input id="imgurl" type="url" value="" > </p><p><button type="button" onclick="run022()">OGP画像を作る</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>初期表示のタイトルで実行すると、左寄せレイアウトの画像ができます。保存して自分のサイトに置き、metaタグ例のog:imageに画像のURLを指定してください。</p><h2>前提・出典・できないこと</h2><ul><li>写真・ロゴの取り込み、記事URLからのタイトル取得、サイトへの自動設置は行いません。</li><li>各SNSでの表示結果は保証しません。キャッシュや切り取りはSNS側の仕様によります。</li><li>入力内容は端末内で処理し、送信しません。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+const PALETTES022={ink:['#222222','#ffffff','#1a7f37'],green:['#14532d','#ffffff','#f2c94c'],
+ blue:['#123a6d','#ffffff','#7fb3e8'],cream:['#f7f0e1','#4a3520','#c0392b'],
+ pink:['#fdeef3','#7a1f3d','#e85d8a'],dark:['#111111','#ffd93d','#ffffff'],
+ gray:['#eeeeee','#222222','#1a7f37'],red:['#a93226','#ffffff','#ffd93d']};
+function wrap022(x,text,maxW){const lines=[];let line='';
+ for(const ch of text){if(x.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}
+  else line+=ch;}
+ if(line)lines.push(line);return lines;}
+async function run022(){const title=$('title').value.replace(/\s+/g,' ').trim().slice(0,60);
+ if(!title){$('r').innerHTML='<p>タイトルを入力してください。</p>';return;}
+ const sub=$('subtitle').value.trim().slice(0,30),site=$('sitename').value.trim().slice(0,20);
+ const pal=PALETTES022[$('palette').value],layout=$('layout').value;
+ const W=1200,H=630,c=cv(W,H),x=c.getContext('2d');
+ x.fillStyle=pal[0];x.fillRect(0,0,W,H);
+ if(layout==='band'){x.fillStyle=pal[2];x.fillRect(0,0,W,90);x.fillRect(0,H-90,W,90);}
+ else{x.fillStyle=pal[2];x.fillRect(layout==='center'?W/2-60:80,layout==='center'?70:80,120,12);}
+ let fs=76,lines=[];
+ while(fs>30){x.font='bold '+fs+'px sans-serif';lines=wrap022(x,title,1040);
+  if(lines.length<=3&&lines.length*fs*1.35<360)break;fs-=4;}
+ x.fillStyle=pal[1];x.font='bold '+fs+'px sans-serif';
+ x.textAlign=layout==='center'?'center':'left';x.textBaseline='top';
+ const tx=layout==='center'?W/2:80;let ty=layout==='band'?150:170;
+ for(const line of lines){x.fillText(line,tx,ty);ty+=fs*1.35;}
+ if(sub){x.font=Math.round(fs*0.42)+'px sans-serif';x.fillText(sub,tx,ty+18);}
+ if(site){x.font='28px sans-serif';x.textAlign=layout==='center'?'center':'left';
+  x.fillText(site,tx,H-(layout==='band'?140:80));}
+ const format=$('format').value;
+ const blob=await canvasBlob(c,format,0.9);
+ const ext=format==='image/png'?'png':'jpg';window._blob022=blob;window._ext022=ext;
+ const imgurl=$('imgurl').value.trim()||'https://example.com/ogp.'+ext;
+ const meta='<meta property="og:title" content="'+escH(title)+'">\n'
+  +'<meta property="og:description" content="'+escH(sub)+'">\n'
+  +'<meta property="og:image" content="'+escH(imgurl)+'">\n'
+  +'<meta name="twitter:card" content="summary_large_image">';
+ window._meta022=meta;
+ $('r').innerHTML='<p>1200×630pxで作成しました。文字と背景のコントラスト比は '
+  +contrast(pal[1].length===7?pal[1]:'#ffffff',pal[0]).toFixed(2)+':1 です。'
+  +'SNSによっては上下や左右が切り取られる場合があるため、端に大事な文字を置かないでください。</p>'
+  +'<p><img alt="OGP画像のプレビュー" style="max-width:100%;border:1px solid #999" src="'+URL.createObjectURL(blob)+'"></p>'
+  +'<p><button type="button" onclick="dlBlob(window._blob022,\'ogp.\'+window._ext022)">画像を保存</button> '
+  +'<button type="button" onclick="copyText(window._meta022,\'msg\')">metaタグ例をコピー</button> '
+  +'<span id="msg"></span></p>'
+  +'<p><label for="meta">metaタグの例</label><br><textarea id="meta" rows="5" style="width:100%;box-sizing:border-box">'
+  +escH(meta)+'</textarea></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のCanvas処理（前提条件をページ内に表示）</p>
+<p>SNSでの表示結果は保証しません。</p></footer>
+</body></html>

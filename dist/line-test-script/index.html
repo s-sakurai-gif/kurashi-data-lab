@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINEシナリオの実機テスト台本を作る | LINE実機テスト台本</title>
+<meta name="description" content="配信シナリオを貼ると、全分岐を通る確認手順表を自動で作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINEシナリオの実機テスト台本を作る | LINE実機テスト台本">
+<meta property="og:description" content="配信シナリオを貼ると、全分岐を通る確認手順表を自動で作成">
+<meta property="og:url" content="https://kurashidatalab.com/line-test-script/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/line-test-script/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "LINE実機テスト台本", "url": "https://kurashidatalab.com/line-test-script/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "LINEシナリオの実機テスト台本を作る | LINE実機テスト台本", "description": "配信シナリオを貼ると、全分岐を通る確認手順表を自動で作成", "url": "https://kurashidatalab.com/line-test-script/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "LINE実機テスト台本"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "配信シナリオを貼ると、全分岐を通る確認手順表を自動で作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "LINE実機テスト台本", "item": "https://kurashidatalab.com/line-test-script/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">LINE実機テスト台本</a></nav></header>
+<main><article><p class="summary">配信シナリオを貼ると、全分岐を通る確認手順表を自動で作成</p><h1>LINE実機テスト台本</h1><p>LINE公式アカウントの配信シナリオを貼ると、実機で確認する手順書（台本）を作ります。全ての分岐を少なくとも1回は通る経路を選び、手順ごとに「やること」「期待する表示」「確認ポイント」「結果欄」を表にします。書き方は、箇所を「#ID メッセージ」、選択肢を「- 選択肢名 -> #行き先ID」の行で書きます。</p><p><label for="src">シナリオを貼り付け（書き方は下の説明のとおり）</label><br><textarea id="src" rows="10" style="width:100%;box-sizing:border-box">#start ようこそ。メニューを選んでください
+- 予約する -&gt; #reserve
+- 質問する -&gt; #faq
+#reserve 希望日を教えてください https://example.com/reserve
+- 午前 -&gt; #done
+- 午後 -&gt; #done
+#faq よくある質問はこちらです
+#done ありがとうございました。{name}様の予約を受け付けました</textarea></p><p><label for="both_os"><input id="both_os" type="checkbox" checked> iPhoneとAndroidの両方の確認欄を付ける</label></p><p><button type="button" onclick="run73()">台本を作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示のシナリオでは、予約（午前・午後）と質問の分岐を通る経路が3本選ばれ、URLと差し込み変数 {name} の確認ポイントが自動で付きます。</p><h2>前提と出典</h2><ul><li>行き先のない分岐、到達できない箇所はエラー・注意として表示します。ループする分岐は、同じ箇所を2回通らない経路で扱います。</li><li>できないこと：LINEの管理画面・API・実アカウントへの接続、実機での表示崩れや配信時刻の検証、LINEの仕様や法令への適合の判定。</li><li>表形式（スプレッドシートからの貼り付け）のシナリオはこのページでは読みません。上記の簡易記法に直して貼ってください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run73(){
+  const lines=$('src').value.split('\n');
+  const nodes=new Map();let current=null;const errors=[];
+  for(const raw of lines){
+    const line=raw.trim();if(!line)continue;
+    let m=line.match(/^#([A-Za-z0-9_-]+)\s*(.*)$/);
+    if(m){current=m[1];
+      if(nodes.has(current))errors.push('ID「'+current+'」が重複しています');
+      nodes.set(current,{id:current,text:m[2],edges:[]});continue;}
+    m=line.match(/^[-・]\s*(.+?)\s*->\s*#?([A-Za-z0-9_-]+)\s*$/);
+    if(m){if(!current){errors.push('選択肢「'+m[1]+'」の前に #ID の行がありません');continue;}
+      nodes.get(current).edges.push({label:m[1],to:m[2]});continue;}
+    if(current)nodes.get(current).text+=' '+line;}
+  if(!nodes.size){$('r').textContent='「#start メッセージ」の形でシナリオを貼ってください。';return;}
+  if(nodes.size>200){$('r').textContent='箇所は200までです。分けて貼ってください。';return;}
+  const ids=[...nodes.keys()],start=ids[0];
+  for(const n of nodes.values())for(const e of n.edges)
+    if(!nodes.has(e.to))errors.push('「'+n.id+'」の選択肢「'+e.label+'」の行き先 #'+e.to+' がありません');
+  const reached=new Set([start]),queue=[start];
+  while(queue.length){const n=nodes.get(queue.shift());
+    for(const e of n.edges)if(nodes.has(e.to)&&!reached.has(e.to)){
+      reached.add(e.to);queue.push(e.to);}}
+  const unreachable=ids.filter(id=>!reached.has(id));
+  // enumerate paths (DFS, cap 200), then greedy edge cover
+  const paths=[];
+  (function dfs(id,path,labels,edges,seen){
+    if(paths.length>=200)return;
+    const n=nodes.get(id);
+    const next=n?n.edges.filter(e=>nodes.has(e.to)&&!seen.has(e.to)):[];
+    if(!next.length){paths.push({path:[...path],labels:[...labels],edges:[...edges]});return;}
+    for(const e of next){seen.add(e.to);path.push(e.to);labels.push(e.label);
+      edges.push(id+'|'+e.label+'->'+e.to);dfs(e.to,path,labels,edges,seen);
+      edges.pop();labels.pop();path.pop();seen.delete(e.to);}}
+  )(start,[start],[],[],new Set([start]));
+  const allEdges=new Set();
+  for(const n of nodes.values())for(const e of n.edges)
+    if(nodes.has(e.to))allEdges.add(n.id+'|'+e.label+'->'+e.to);
+  const covered=new Set(),chosen=[];
+  while(covered.size<allEdges.size){
+    let best=null,bestGain=0;
+    for(const p of paths){const gain=p.edges.filter(e=>!covered.has(e)).length;
+      if(gain>bestGain){bestGain=gain;best=p;}}
+    if(!best)break;
+    chosen.push(best);best.edges.forEach(e=>covered.add(e));}
+  if(!chosen.length&&paths.length)chosen.push(paths[0]);
+  const checks=text=>{
+    const c=[];
+    if(/https?:\/\//.test(text))c.push('URLが開けるか');
+    if(/\{[^}]+\}/.test(text))c.push('差し込み変数が置き換わっているか');
+    if(/[0-9,]+円/.test(text))c.push('金額の表示');
+    if(text.length>300)c.push('長文（'+text.length+'字）の表示崩れ');
+    return c.join('、')||'文面の表示';};
+  let html='<p>箇所 '+nodes.size+'件、分岐 '+allEdges.size+'件。'
+    +'全ての分岐を少なくとも1回通る経路を '+chosen.length+'本選びました'
+    +'（最小本数とは限りません）。</p>';
+  if(errors.length)html+='<h3>エラー</h3><ul>'+errors.map(e=>'<li>'+escH(e)+'</li>').join('')+'</ul>';
+  if(unreachable.length)html+='<p>開始箇所から到達できない箇所：'
+    +escH(unreachable.map(id=>'#'+id).join('、'))+'</p>';
+  const both=$('both_os').checked;
+  const scriptLines=['経路\t手順\tやること\t期待する表示\t確認ポイント\t結果'];
+  chosen.forEach((p,pi)=>{
+    html+='<h3>経路'+(pi+1)+'：'+escH(p.path.map(id=>'#'+id).join(' → '))+'</h3>';
+    const rows=p.path.map((id,i)=>{
+      const n=nodes.get(id);
+      const action=i===0?'シナリオを開始する'
+        :'「'+p.labels[i-1]+'」を選ぶ';
+      scriptLines.push((pi+1)+'\t'+(i+1)+'\t'+action+'\t'+n.text+'\t'+checks(n.text)+'\t');
+      return [String(i+1),escH(action),escH(n.text),escH(checks(n.text)),
+        both?'iPhone □ / Android □':'□'];});
+    html+=tbl(['手順','やること','期待する表示','確認ポイント','結果'],rows);});
+  html+='<p>事前準備：テスト用アカウントで友だち追加し、通知をオンにしてから始めてください。'
+    +'この台本は人が実機で確かめる手順であり、確認そのものの代わりではありません。</p>'
+    +outBox('out73','台本（タブ区切り。シートに貼れます）',scriptLines.join('\n'),8);
+  $('r').innerHTML=html;
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の経路探索ロジック（前提条件をページ内に表示）</p>
+<p>実機確認そのものの代わりではありません。</p></footer>
+</body></html>

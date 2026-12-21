@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GA4で集計できるUTM付きURLを作る | UTMリンク作成</title>
+<meta name="description" content="飛び先URLと媒体・施策名を選ぶと、UTMパラメータ付きの計測用URLを作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GA4で集計できるUTM付きURLを作る | UTMリンク作成">
+<meta property="og:description" content="飛び先URLと媒体・施策名を選ぶと、UTMパラメータ付きの計測用URLを作成">
+<meta property="og:url" content="https://kurashidatalab.com/utm-link-builder/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/utm-link-builder/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "UTMリンク作成", "url": "https://kurashidatalab.com/utm-link-builder/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "GA4で集計できるUTM付きURLを作る | UTMリンク作成", "description": "飛び先URLと媒体・施策名を選ぶと、UTMパラメータ付きの計測用URLを作成", "url": "https://kurashidatalab.com/utm-link-builder/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "UTMリンク作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "飛び先URLと媒体・施策名を選ぶと、UTMパラメータ付きの計測用URLを作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "UTMリンク作成", "item": "https://kurashidatalab.com/utm-link-builder/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">UTMリンク作成</a></nav></header>
+<main><article><p class="summary">飛び先URLと媒体・施策名を選ぶと、UTMパラメータ付きの計測用URLを作成</p><h1>UTMリンク作成</h1><p>媒体と施策名を選ぶだけで、GA4で集計できる計測用URL（UTMパラメータつき）を作れます。手入力による表記ゆれ（Googleとgoogleが別扱いになるなど）と、付け忘れを防ぐためのページです。リンク先が実在するかは確かめません。</p><p><label for="url">飛び先URL（http:// か https:// で始まる）</label> <input id="url" type="text" value="https://example.com/lp" size="50"></p><p><label for="media">媒体</label> <select id="media"><option value="google_cpc" selected>Google広告（検索）</option><option value="yahoo_cpc">Yahoo!広告（検索）</option><option value="meta_cpc">Meta広告（Facebook・Instagram）</option><option value="line_cpc">LINE広告</option><option value="x_cpc">X広告</option><option value="tiktok_cpc">TikTok広告</option><option value="newsletter_email">メルマガ</option><option value="line_official_social">LINE公式アカウント配信</option><option value="instagram_social">Instagram投稿</option><option value="x_social">X投稿</option><option value="youtube_social">YouTube</option><option value="qr_offline">チラシ・QRコード</option><option value="custom">自分で決める</option></select></p><p><label for="source">utm_source（自分で決める場合）</label> <input id="source" type="text" value="" size="24"></p><p><label for="medium">utm_medium（自分で決める場合）</label> <input id="medium" type="text" value="" size="24"></p><p><label for="campaign">施策名 utm_campaign</label> <input id="campaign" type="text" value="spring_sale" size="24"></p><p><label for="content">広告の種類・クリエイティブ名 utm_content（任意）</label> <input id="content" type="text" value="" size="24"></p><p><label for="term">キーワード utm_term（任意）</label> <input id="term" type="text" value="" size="24"></p><p><label for="uid">キャンペーンID utm_id（任意）</label> <input id="uid" type="text" value="" size="24"></p><p><button type="button" onclick="run65()">リンクを作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>飛び先 https://example.com/lp、媒体「Google広告（検索）」、施策名 spring_sale の場合、https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=spring_sale が作られます。</p><h2>前提と出典</h2><ul><li>媒体→source/mediumの変換表はこのページの初期データで、GA4の既定チャネルグループの条件に合わせて選んでいます。チャネル表示は目安です。</li><li>出典：Google アナリティクス ヘルプ「カスタムURLでキャンペーンデータを収集する」などのUTMパラメータの仕様によります。</li><li>施策名に shop や shopping を含む語を使うと、GA4のチャネル判定に影響する場合があります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+const MEDIA65={google_cpc:['google','cpc','有料検索'],yahoo_cpc:['yahoo','cpc','有料検索'],
+ meta_cpc:['facebook','cpc','有料ソーシャル'],line_cpc:['line','cpc','有料ソーシャル'],
+ x_cpc:['twitter','cpc','有料ソーシャル'],tiktok_cpc:['tiktok','cpc','有料ソーシャル'],
+ newsletter_email:['newsletter','email','メール'],line_official_social:['line','social','オーガニックソーシャル'],
+ instagram_social:['instagram','social','オーガニックソーシャル'],
+ x_social:['twitter','social','オーガニックソーシャル'],
+ youtube_social:['youtube','social','オーガニックソーシャル'],
+ qr_offline:['qr','offline','その他（目安）']};
+function clean65(v){return normNFKC(v).trim().toLowerCase()
+  .replace(/[\s　]+/g,'_').replace(/[^a-z0-9_\-]/g,'_').replace(/_+/g,'_');}
+function run65(){
+  const raw=$('url').value.trim();
+  let u;try{u=new URL(raw);}catch(e){
+    $('r').textContent='飛び先URLの形を確認してください（http:// か https:// で始まるURL）。';return;}
+  if(u.protocol!=='http:'&&u.protocol!=='https:'){
+    $('r').textContent='http:// か https:// で始まるURLを入力してください。';return;}
+  let source,medium,channel='目安は出せません';
+  if($('media').value==='custom'){source=clean65($('source').value);
+    medium=clean65($('medium').value);}
+  else{const m=MEDIA65[$('media').value];source=m[0];medium=m[1];channel=m[2];}
+  const campaign=clean65($('campaign').value);
+  if(!source||!medium||!campaign){
+    $('r').textContent='utm_source・utm_medium・施策名は必要です。';return;}
+  u.searchParams.set('utm_source',source);
+  u.searchParams.set('utm_medium',medium);
+  u.searchParams.set('utm_campaign',campaign);
+  const content=clean65($('content').value),term=$('term').value.trim().toLowerCase(),
+        uid=$('uid').value.trim();
+  if(content)u.searchParams.set('utm_content',content);
+  if(term)u.searchParams.set('utm_term',term);
+  if(uid)u.searchParams.set('utm_id',uid);
+  $('r').innerHTML=outBox('out65','計測用URL',u.toString(),3)
+    +'<p>GA4の既定チャネルグループでは「'+escH(channel)+'」に入る目安です'
+    +'（GA4側の最終的な分類とは異なる場合があります）。</p>'
+    +'<p>表記ゆれを防ぐため、source・medium・campaign・contentは小文字とアンダースコアにそろえました。</p>';
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の変換表（GA4のUTM仕様に基づく）（前提条件をページ内に表示）</p>
+<p>チャネル表示は目安です。リンク先の実在は確認しません。</p></footer>
+</body></html>

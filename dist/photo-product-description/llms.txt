@@ -1,0 +1,7 @@
+# 写真から商品説明
+
+> 物体認識はせず色・構図の特徴のみ文にします。
+
+- URL: https://kurashidatalab.com/photo-product-description/
+- データ出典: 自前の画像解析ロジック（Canvas）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

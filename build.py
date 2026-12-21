@@ -75,6 +75,15 @@ CATEGORIES = [
    ("学習・資格", ["shikaku","drill","lessons","reading-pace"]),
    ("仕事・開発ツール", ["text-tools","json-base64","regex-tester","qr-code","password-gen","color-code","image-print-size","paper-envelope","depth-of-field","npm-trend","pypi-trend","github-trending","url-mock"]),
  ]),
+ ("仕事効率化ツール", [
+   ("サイト・LP作り", ["screenshot-to-html", "lp-section-breakdown", "sketch-to-wireframe", "color-font-extractor", "site-structure-compare", "first-view-compare", "mobile-preview", "button-copy-ab-maker", "form-order-planner", "sitemap-diagram", "thanks-page-maker", "faq-maker", "pricing-table-builder", "page-speed-check", "kigen-kire-check"]),
+   ("画像・バナー", ["banner-resize", "remove-background", "image-compress", "image-to-text", "line-richmenu-maker", "favicon-maker", "ogp-image-maker", "color-match", "logo-clearspace-check", "qr-code-maker", "photo-product-description", "image-diff", "screenshot-annotate", "gif-maker", "alt-text-generator"]),
+   ("文章・コピー", ["yasashii-nihongo", "yakkiho-keihyoho-check", "headline-ideas", "yomiage-jikan", "keigo-checker", "summary-maker", "title-description-checker", "desumasu-dearu", "hyoki-yure-check", "line-emoji-adjust", "competitor-copy-analysis", "survey-free-text-sorter", "email-subject-ab", "ja-translate-localize", "ad-text-fit"]),
+   ("データ・シート", ["table-to-image", "csv-mojibake-fix", "remove-duplicate-rows", "zenkaku-hankaku", "address-split", "date-format-unify", "table-join", "pdf-table-to-sheet", "sheet-diff", "formula-to-japanese", "formula-maker", "meibo-nayose", "outlier-missing-check", "graph-chooser", "unused-columns-sheets"]),
+   ("計測・分析", ["weekly-numbers-reader", "ab-test-checker", "sample-size-calculator", "sales-goal-funnel", "utm-link-builder", "utm-rule-check", "tracking-tag-check", "funnel-chart", "seasonality-check", "payback-period", "report-writer", "anomaly-alert"]),
+   ("LINE・CS運用", ["line-test-script", "line-haishin-check", "line-block-rate-finder", "step-delivery-timeline", "inquiry-classifier", "reply-draft", "chatbot-script-maker", "line-shindan-scenario", "line-friend-link-check", "line-send-time", "segment-ideas", "coupon-max-discount", "cancel-reason-ranking", "handover-sheet"]),
+   ("資料・会議・業務", ["gijiroku-seikei", "slide-summary", "slide-layout-fixer", "pdf-merge-split", "mitsumori-pdf", "contract-key-points", "task-priority", "schedule-poll", "survey-question-rewriter", "internal-glossary-maker", "folder-seiri", "batch-rename", "screen-recording-manual", "mane-build-draft"]),
+ ]),
  ("暦・時間", [
    ("暦・日付", ["wareki","holiday-calc","world-holidays","rokuyo-calendar","world-clock"]),
  ]),
@@ -1333,9 +1342,10 @@ SITES = [
 
 # ---- 100-site expansion modules ----
 import sites100_a, sites100_b, sites100_c, sites100_d
+import sites200_a, sites200_b, sites200_c, sites200_d
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
-for _mod in (sites100_a, sites100_b, sites100_c, sites100_d):
+for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

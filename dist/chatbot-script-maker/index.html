@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQからチャットボットの台本を作成 | チャットボット台本作成</title>
+<meta name="description" content="FAQを貼るとカテゴリ別の分岐台本・Mermaid・JSONに変換">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAQからチャットボットの台本を作成 | チャットボット台本作成">
+<meta property="og:description" content="FAQを貼るとカテゴリ別の分岐台本・Mermaid・JSONに変換">
+<meta property="og:url" content="https://kurashidatalab.com/chatbot-script-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/chatbot-script-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "チャットボット台本作成", "url": "https://kurashidatalab.com/chatbot-script-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "FAQからチャットボットの台本を作成 | チャットボット台本作成", "description": "FAQを貼るとカテゴリ別の分岐台本・Mermaid・JSONに変換", "url": "https://kurashidatalab.com/chatbot-script-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "チャットボット台本作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "FAQを貼るとカテゴリ別の分岐台本・Mermaid・JSONに変換"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "チャットボット台本作成", "item": "https://kurashidatalab.com/chatbot-script-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">チャットボット台本作成</a></nav></header>
+<main><article><p class="summary">FAQを貼るとカテゴリ別の分岐台本・Mermaid・JSONに変換</p><h1>チャットボット台本作成</h1><p>よくある質問と答えを貼り付けると、カテゴリ別のメニューに分けた分岐つきの会話台本（ツリー表示・Mermaid記法・JSON）に変換します。実在のチャットボット製品への取り込みは行いません。</p><p><label for="botname">ボット名（任意）</label> <input id="botname" type="text" value="サポートボット" step="any"> </p><p><label for="faq">FAQ（Q: 質問 / A: 答え の形式、またはタブ区切り2列）</label><br><textarea id="faq" rows="8" style="width:100%;max-width:640px">Q: 営業時間を教えてください
+A: 平日9時から18時までです。
+Q: 料金はいくらですか
+A: 月額1,980円です。
+Q: 解約方法を教えてください
+A: マイページから手続きできます。
+Q: 配送はどのくらいかかりますか
+A: 注文から2〜3日でお届けします。</textarea></p><p><button onclick="calcBot()">台本を作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例の4件では、営業・予約／料金・支払い／解約・変更／配送・注文の4カテゴリに分かれ、「担当者に相談する」の分岐が末尾に付きます。</p><h2>前提と出典</h2><ul><li>カテゴリ分けはキーワード表による判定です。合わないものは「その他」に入るので、台本を見て直してください。</li><li>答えが300字を超えるもの・質問の重複は点検として表示します。最大100件まで処理します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcBot(){const raw=val('faq');let pairs=[];
+ const blocks=raw.split(/\n(?=[QＱ][:：])/);
+ blocks.forEach(b=>{const m=b.match(/^[QＱ][:：]\s*(.+)\n[AＡ][:：]\s*([\s\S]+)$/);
+  if(m)pairs.push([m[1].trim(),m[2].trim()]);});
+ if(!pairs.length)raw.split(/\n/).forEach(l=>{const c=l.split('\t');
+  if(c.length>=2&&c[0].trim())pairs.push([c[0].trim(),c[1].trim()]);});
+ if(!pairs.length){$('r').textContent='Q:/A: 形式かタブ区切り2列でFAQを入れてください';return;}
+ pairs=pairs.slice(0,100);
+ const CATS=[['料金・支払い',/料金|価格|いくら|支払|費用/],['営業・予約',/営業|時間|予約|休み|定休/],
+  ['配送・注文',/配送|届|注文|発送/],['解約・変更',/解約|退会|変更|キャンセル/],
+  ['使い方・不具合',/使い方|エラー|ログイン|設定/],['その他',/./]];
+ const groups={};pairs.forEach(([q,a])=>{const c=CATS.find(([,re])=>re.test(q+a))[0];
+  (groups[c]=groups[c]||[]).push([q,a]);});
+ const warn=[];pairs.forEach(([q,a])=>{if(a.length>300)warn.push('答えが長い（'+a.length+'字）: '+q);
+  if(!a)warn.push('答えが空です: '+q);});
+ const seen={};pairs.forEach(([q])=>{if(seen[q])warn.push('質問が重複しています: '+q);seen[q]=1;});
+ let tree=(val('botname')||'ボット')+'\n└ ご質問の種類を選んでください。\n';
+ let mer='flowchart TD\n  root["ご質問の種類を選んでください"]\n';let n=0;
+ Object.entries(groups).forEach(([c,qs])=>{tree+='  ├ '+c+'\n';const cid='c'+(++n);
+  mer+='  root --> '+cid+'["'+c+'"]\n';
+  qs.forEach(([q,a])=>{tree+='  │  ├ '+q+'\n  │  │   → '+a+'\n';const qid='q'+(++n);
+   mer+='  '+cid+' --> '+qid+'["'+q.replace(/"/g,'')+'"]\n';});});
+ tree+='  └ 担当者に相談する\n     → 担当者におつなぎします。お名前とご用件をお送りください。';
+ const json=JSON.stringify({botName:val('botname'),groups:Object.fromEntries(
+  Object.entries(groups).map(([c,qs])=>[c,qs.map(([q,a])=>({question:q,answer:a}))]))},null,2);
+ $('r').innerHTML='<p>FAQ'+pairs.length+'件を'+Object.keys(groups).length+'カテゴリに分けました。</p>'
+  +(warn.length?'<p>点検: '+warn.map(escH).join(' / ')+'</p>':'<p>点検: 気になる点はありません。</p>')
+  +'<h3>台本（ツリー）</h3><pre>'+escH(tree)+'</pre>'
+  +'<h3>Mermaid記法</h3><pre>'+escH(mer)+'</pre>'
+  +'<p><button onclick="dl(\'chatbot.json\',window._botJson,\'application/json\')">JSONをダウンロード</button> '
+  +'<button onclick="cp(window._botTree)">台本をコピー</button></p>';
+ window._botJson=json;window._botTree=tree;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のカテゴリ分け表・短縮ルール（前提条件をページ内に表示）</p>
+<p>製品への直接取り込みは行いません。</p></footer>
+</body></html>

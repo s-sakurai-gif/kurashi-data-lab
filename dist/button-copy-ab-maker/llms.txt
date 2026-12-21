@@ -1,0 +1,7 @@
+# ボタン文言ABメーカー
+
+> 成果の予測・判定は行いません。
+
+- URL: https://kurashidatalab.com/button-copy-ab-maker/
+- データ出典: 自前のテンプレート表（ページ内に前提を表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

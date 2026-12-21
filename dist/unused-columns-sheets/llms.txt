@@ -1,0 +1,7 @@
+# シート整理
+
+> 整理候補の提示までで、削除はしません。
+
+- URL: https://kurashidatalab.com/unused-columns-sheets/
+- データ出典: 自前の判定ルール（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

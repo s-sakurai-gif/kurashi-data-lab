@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使われていなさそうな列を探す | シート整理</title>
+<meta name="description" content="シートの表を貼ると、ほぼ空・値が1種類・重複した列を根拠つきで表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="使われていなさそうな列を探す | シート整理">
+<meta property="og:description" content="シートの表を貼ると、ほぼ空・値が1種類・重複した列を根拠つきで表示">
+<meta property="og:url" content="https://kurashidatalab.com/unused-columns-sheets/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/unused-columns-sheets/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "シート整理", "url": "https://kurashidatalab.com/unused-columns-sheets/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "使われていなさそうな列を探す | シート整理", "description": "シートの表を貼ると、ほぼ空・値が1種類・重複した列を根拠つきで表示", "url": "https://kurashidatalab.com/unused-columns-sheets/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "シート整理"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "シートの表を貼ると、ほぼ空・値が1種類・重複した列を根拠つきで表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "シート整理", "item": "https://kurashidatalab.com/unused-columns-sheets/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">シート整理</a></nav></header>
+<main><article><p class="summary">シートの表を貼ると、ほぼ空・値が1種類・重複した列を根拠つきで表示</p><h1>シート整理</h1><p>シートの表を貼ると、使われていなさそうな列を根拠つきの一覧にします。ファイルは書き換えず、削除の判断は利用者が行います。Excelファイルそのものや複数タブは読めないため、シートごとに表を貼ってください。</p><p><label for="src">シートの表を貼り付け（見出し行つき。1シート分）</label><br><textarea id="src" rows="8" style="width:100%;box-sizing:border-box">ID	名前	旧コード	備考	区分
+001	りんご			果物
+002	みかん			果物
+003	ぶどう	X1		果物
+004	もも			果物</textarea></p><p><label for="thr">「ほぼ空」とみなす空欄率</label> <select id="thr"><option value="95" selected>95%以上</option><option value="90">90%以上</option><option value="50">50%以上</option></select></p><p><label for="formulas">数式の一覧（任意。使っている列の見出しが含まれるか調べます）</label><br><textarea id="formulas" rows="3" style="width:100%;box-sizing:border-box"></textarea></p><p><button type="button" onclick="run60()">整理候補を探す</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示では「旧コード」列は空欄率75%、「備考」列は空欄率100%、「区分」列は値が「果物」の1種類だけです。空欄率の目安を50%以上にすると、旧コード・備考・区分の3列が整理候補になります。</p><h2>前提と出典</h2><ul><li>整理候補の根拠は、空欄率が目安以上、値が1種類だけ、別の列と中身が同じ、の3つです。</li><li>数式からの参照は、貼った数式の一覧に列の見出しの文字が含まれるかだけを調べます。列記号（A列など）の参照は判定しません。</li><li>できないこと：Excelファイルの直接読み取り、タブ同士の参照判定、Googleスプレッドシート本体の読み取り。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run60(){
+  const rows=parseTable($('src').value);
+  if(rows.length<2){$('r').textContent='見出し行とデータ行を貼ってください。';return;}
+  const head=rows[0],data=rows.slice(1),thr=parseFloat($('thr').value);
+  const formulas=$('formulas').value;
+  const cols=head.map((h,c)=>data.map(r=>r[c]||''));
+  const out=[];
+  head.forEach((h,c)=>{
+    const vals=cols[c],empty=vals.filter(v=>v.trim()==='').length;
+    const rate=empty/data.length*100,distinct=new Set(vals).size;
+    const reasons=[];let judge='—';
+    if(rate>=thr){judge='整理候補';reasons.push('空欄率 '+fmt(rate,1)+'%');}
+    if(distinct===1&&data.length>1){judge='整理候補';
+      reasons.push('値が1種類だけ（「'+(vals[0]||'空欄')+'」）');}
+    const dupOf=cols.findIndex((other,j)=>j<c&&other.join('\t')===vals.join('\t'));
+    if(dupOf>=0){judge='整理候補';reasons.push('「'+head[dupOf]+'」列と中身が同じ');}
+    const ref=formulas?(formulas.includes(h)?'数式一覧に名前あり':'数式一覧に名前なし'):'未確認';
+    out.push([escH(h),judge,escH(reasons.join('；')||'—'),fmt(rate,1)+'%',String(distinct),escH(ref)]);});
+  const cand=out.filter(r=>r[1]==='整理候補').length;
+  $('r').innerHTML='<p>'+data.length+'行×'+head.length+'列のうち、整理候補の列は '+cand
+    +'件です。「使われていない」と断定はできないため、根拠を見て削除するかどうか判断してください。'
+    +'ファイルや表は書き換えません。</p>'
+    +tbl(['列の見出し','判定','根拠','空欄率','異なる値の数','数式からの参照'],out)
+    +outBox('out60','結果（タブ区切り）',
+      '列の見出し\t判定\t根拠\t空欄率\t異なる値の数\t数式からの参照\n'
+      +out.map(r=>r.map(c=>c.replace(/<[^>]+>/g,'')).join('\t')).join('\n'),6);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定ルール（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>整理候補の提示までで、削除はしません。</p></footer>
+</body></html>

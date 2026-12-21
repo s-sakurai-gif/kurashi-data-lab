@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日ごとの数字の異常を判定する（お試し） | 異常値の通知</title>
+<meta name="description" content="日ごとの数字を貼ると、最新の値が過去と比べて異常かどうかを判定">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日ごとの数字の異常を判定する（お試し） | 異常値の通知">
+<meta property="og:description" content="日ごとの数字を貼ると、最新の値が過去と比べて異常かどうかを判定">
+<meta property="og:url" content="https://kurashidatalab.com/anomaly-alert/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/anomaly-alert/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "異常値の通知", "url": "https://kurashidatalab.com/anomaly-alert/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "日ごとの数字の異常を判定する（お試し） | 異常値の通知", "description": "日ごとの数字を貼ると、最新の値が過去と比べて異常かどうかを判定", "url": "https://kurashidatalab.com/anomaly-alert/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "異常値の通知"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "日ごとの数字を貼ると、最新の値が過去と比べて異常かどうかを判定"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "異常値の通知", "item": "https://kurashidatalab.com/anomaly-alert/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">異常値の通知</a></nav></header>
+<main><article><p class="summary">日ごとの数字を貼ると、最新の値が過去と比べて異常かどうかを判定</p><h1>異常値の通知</h1><p>毎日の数字（売上・アクセス数・問い合わせ数など）を貼ると、最新の値が過去から見て「急に下がった（上がった）」かどうかを判定します。このページは判定のお試し用で、毎日の保存やメールでの通知は行いません。登録も不要です。</p><p><label for="src">日ごとの数字を貼り付け（1行に「日付,値」。最後の行を判定します）</label><br><textarea id="src" rows="8" style="width:100%;box-sizing:border-box">2026-12-11,100
+2026-12-12,102
+2026-12-13,98
+2026-12-14,101
+2026-12-15,99
+2026-12-16,103
+2026-12-17,100
+2026-12-18,97
+2026-12-19,102
+2026-12-20,60</textarea></p><p><label for="dir">知らせたい向き</label> <select id="dir"><option value="down" selected>下がったとき</option><option value="up">上がったとき</option><option value="both">どちらも</option></select></p><p><label for="sens">敏感さ</label> <select id="sens"><option value="5">ゆるめ（目安5）</option><option value="3.5" selected>ふつう（目安3.5）</option><option value="2.5">きびしめ（目安2.5）</option></select></p><p><label for="weekday"><input id="weekday" type="checkbox" checked> 同じ曜日の過去の値と比べる（同じ曜日が3件以上ある場合）</label></p><p><button type="button" onclick="run72()">最新の値を判定する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示では過去9日分の中央値は100、MAD（中央値からのずれの中央値）は2で、最新の60は修正z値−13.5、中央値比−40.0%となり、異常の候補になります。</p><h2>前提と出典</h2><ul><li>式：修正z値＝0.6745×（最新の値−過去の中央値）÷MAD。MADは「過去の値と中央値の差の絶対値」の中央値です。</li><li>修正z値の絶対値が目安以上で、かつ中央値との差が10%以上の場合に候補とします。平均と標準偏差より、外れた値の影響を受けにくい方法です。</li><li>できないこと：数字の保存、毎日の自動判定、メール通知。判定は貼った時点のデータだけが対象です。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run72(){
+  const lines=$('src').value.split('\n').map(l=>l.trim()).filter(l=>l!=='');
+  const points=[];
+  for(const line of lines){
+    const m=line.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[\t, ]+(-?[0-9,]+(?:\.[0-9]+)?)/);
+    if(m)points.push({date:m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'),
+      dow:new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay(),
+      v:parseFloat(m[4].replace(/,/g,''))});}
+  if(points.length<6){
+    $('r').textContent='判定には6日分以上のデータが必要です（読めたのは'+points.length+'件です）。';return;}
+  points.sort((a,b)=>a.date<b.date?-1:1);
+  const latest=points[points.length-1];
+  let prior=points.slice(0,-1),basis='過去すべての値';
+  if($('weekday').checked){
+    const same=prior.filter(p=>p.dow===latest.dow);
+    if(same.length>=3){prior=same;basis='同じ曜日の過去の値（'+same.length+'件）';}}
+  const vals=prior.map(p=>p.v),med=median(vals);
+  const mad=median(vals.map(v=>Math.abs(v-med)));
+  const mz=mad>0?0.6745*(latest.v-med)/mad:(latest.v===med?0:Infinity);
+  const chg=med!==0?(latest.v/med-1)*100:NaN;
+  const thr=parseFloat($('sens').value),dir=$('dir').value;
+  const hit=Math.abs(mz)>=thr&&Math.abs(chg)>=10
+    &&(dir==='both'||(dir==='down'&&latest.v<med)||(dir==='up'&&latest.v>med));
+  $('r').innerHTML='<p>'+escH(latest.date)+' の値 '+fmt(latest.v)+' は、'+escH(basis)
+    +'の中央値 '+fmt(med)+' と比べて '+(chg>=0?'+':'')+fmt(chg,1)+'%です。</p>'
+    +'<p><strong>'+(hit?'異常の候補です。数字の入力ミスや計測の停止がないか確かめてください。'
+      :'異常の目安には当たっていません。')+'</strong></p>'
+    +'<p>判定の内訳：修正z値 '+fmt(mz)+'（目安 '+thr+' 以上）、中央値との差 '
+    +fmt(Math.abs(chg),1)+'%（目安10%以上）の両方を満たした場合に候補とします。</p>';
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定ルール（中央値とMADの式をページ内に表示）（前提条件をページ内に表示）</p>
+<p>判定のお試しのみで、保存やメール通知はありません。</p></footer>
+</body></html>

@@ -1,0 +1,7 @@
+# スマホ表示プレビュー
+
+> 埋め込み禁止サイトは表示できません。
+
+- URL: https://kurashidatalab.com/mobile-preview/
+- データ出典: 端末幅のプリセット（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

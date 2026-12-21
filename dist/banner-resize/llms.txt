@@ -1,0 +1,7 @@
+# バナーサイズ一括変換
+
+> 被写体の自動認識は行いません。
+
+- URL: https://kurashidatalab.com/banner-resize/
+- データ出典: 自前のCanvas処理、サイズ表はページ内に表示（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

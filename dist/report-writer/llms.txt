@@ -1,0 +1,7 @@
+# レポート文面作成
+
+> 要因や見通しは書きません。【要記入】で残します。
+
+- URL: https://kurashidatalab.com/report-writer/
+- データ出典: 自前のルールとテンプレート（式をページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

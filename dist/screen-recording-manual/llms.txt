@@ -1,0 +1,7 @@
+# 新人向けマニュアル作成
+
+> 手順文の自動作成は行いません。
+
+- URL: https://kurashidatalab.com/screen-recording-manual/
+- データ出典: 自前の場面検出（端末内）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

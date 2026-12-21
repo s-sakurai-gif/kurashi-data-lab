@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問い合わせを種類別に仕分けて集計 | お問い合わせの分類</title>
+<meta name="description" content="問い合わせを貼るとキーワード辞書で11区分に仕分け件数と割合を表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="問い合わせを種類別に仕分けて集計 | お問い合わせの分類">
+<meta property="og:description" content="問い合わせを貼るとキーワード辞書で11区分に仕分け件数と割合を表示">
+<meta property="og:url" content="https://kurashidatalab.com/inquiry-classifier/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/inquiry-classifier/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "お問い合わせの分類", "url": "https://kurashidatalab.com/inquiry-classifier/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "問い合わせを種類別に仕分けて集計 | お問い合わせの分類", "description": "問い合わせを貼るとキーワード辞書で11区分に仕分け件数と割合を表示", "url": "https://kurashidatalab.com/inquiry-classifier/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "お問い合わせの分類"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "問い合わせを貼るとキーワード辞書で11区分に仕分け件数と割合を表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "お問い合わせの分類", "item": "https://kurashidatalab.com/inquiry-classifier/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">お問い合わせの分類</a></nav></header>
+<main><article><p class="summary">問い合わせを貼るとキーワード辞書で11区分に仕分け件数と割合を表示</p><h1>お問い合わせの分類</h1><p>LINEやメールに届いた問い合わせを貼ると、解約・配送・不具合など11区分に仕分けて件数と割合の表を出します。どの言葉に反応して分類したかも表示します。</p><p><label for="txt">問い合わせ（1行を1件として貼り付け）</label><br><textarea id="txt" rows="7" style="width:100%;max-width:640px">解約したいのですが手続きを教えてください
+注文した商品がまだ届きません
+アプリがエラーで開けません
+料金はいくらですか
+ありがとうございました、助かりました</textarea></p><p><label for="sep">区切り</label> <select id="sep"><option value="line" selected>1行を1件とする</option><option value="blank">空行で区切る</option></select></p><p><button onclick="calcInq()">分類する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例の5件では、解約・退会／配送・到着／不具合・エラー／料金・支払い／お礼・感想が各1件（各20.0%）になります。</p><h2>前提と出典</h2><ul><li>キーワード一致の簡易分類で、意味の理解はしません。結果は目安として人が確認してください。</li><li>最大1,000件まで処理します。「その他」の中身は辞書の手直し材料として一覧表示します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+const RULES=[['解約・退会',['解約','退会','やめたい','停止したい']],
+ ['配送・到着',['届かない','届きません','配送','発送','到着','遅延']],
+ ['不具合・エラー',['エラー','開けない','開けません','動かない','不具合','ログインできない']],
+ ['料金・支払い',['料金','いくら','支払','請求','返金','領収書']],
+ ['予約・変更',['予約','変更したい','キャンセル','日程']],
+ ['商品・在庫',['在庫','入荷','サイズ','色違い','交換']],
+ ['使い方',['使い方','方法','教えて','やり方','設定']],
+ ['クレーム',['不満','ひどい','怒','苦情','最悪']],
+ ['お礼・感想',['ありがとう','助かり','良かった','満足']],
+ ['資料・申込',['資料','申込','申し込み','見積']],
+ ['その他',[]]];
+function calcInq(){let items=val('sep')==='blank'
+  ?val('txt').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean):lines('txt');
+ if(!items.length){$('r').textContent='問い合わせを貼り付けてください';return;}
+ items=items.slice(0,1000);
+ const res=items.map((t,i)=>{let best='その他',bestScore=0,hits=[];
+  RULES.forEach(([label,kws])=>{const h=kws.filter(k=>t.includes(k));
+   if(h.length>bestScore){bestScore=h.length;best=label;hits=h;}});
+  return {i:i+1,t,cat:best,hits};});
+ const counts=RULES.map(([label])=>[label,res.filter(x=>x.cat===label).length])
+  .sort((a,b)=>b[1]-a[1]);
+ let html='<p>全'+res.length+'件（割合は小数1位で四捨五入のため合計が100.0%にならないことがあります）</p>'
+  +'<div class="twrap"><table><tr><th>区分</th><th>件数</th><th>割合</th></tr>'
+  +counts.map(([l,c])=>'<tr><td>'+escH(l)+'</td><td>'+c+'</td><td>'+(c/res.length*100).toFixed(1)+'%</td></tr>').join('')
+  +'</table></div>';
+ RULES.forEach(([label])=>{const xs=res.filter(x=>x.cat===label);if(!xs.length)return;
+  html+='<details><summary>'+escH(label)+'（'+xs.length+'件）</summary><ul>'
+   +xs.map(x=>'<li>'+escH(x.t)+(x.hits.length?'（反応した言葉: '+escH(x.hits.join('、'))+'）':'')+'</li>').join('')
+   +'</ul></details>';});
+ window._inq=res;
+ html+='<p><button onclick="dl(\'inquiry.csv\',\'\ufeff番号,区分,反応した言葉,本文\r\n\'+window._inq.map(x=>[x.i,x.cat,x.hits.join(\'／\'),x.t].map(csvCell).join(\',\')).join(\'\r\n\'),\'text/csv\')">CSVをダウンロード</button></p>';
+ $('r').innerHTML=html;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のキーワード辞書（区分をページ内に表示）（前提条件をページ内に表示）</p>
+<p>簡易分類のため目安としてご利用ください。</p></footer>
+</body></html>

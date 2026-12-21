@@ -1,0 +1,7 @@
+# スライド1枚要約
+
+> 抜粋型で言い換えはしません。
+
+- URL: https://kurashidatalab.com/slide-summary/
+- データ出典: 自前の文スコアリング（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

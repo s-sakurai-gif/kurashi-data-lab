@@ -1,0 +1,7 @@
+# メール件名ABテスト案
+
+> ルールベース生成に縮小しています。
+
+- URL: https://kurashidatalab.com/email-subject-ab/
+- データ出典: 自前のテンプレート生成（T4の縮小版）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

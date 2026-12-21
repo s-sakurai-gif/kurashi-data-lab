@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE友だち追加リンクの数と置き場所を点検 | 友だち追加導線の点検</title>
+<meta name="description" content="HTMLを貼るとLINE友だち追加リンクの数・宛先・置き場所を一覧表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINE友だち追加リンクの数と置き場所を点検 | 友だち追加導線の点検">
+<meta property="og:description" content="HTMLを貼るとLINE友だち追加リンクの数・宛先・置き場所を一覧表示">
+<meta property="og:url" content="https://kurashidatalab.com/line-friend-link-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/line-friend-link-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "友だち追加導線の点検", "url": "https://kurashidatalab.com/line-friend-link-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "LINE友だち追加リンクの数と置き場所を点検 | 友だち追加導線の点検", "description": "HTMLを貼るとLINE友だち追加リンクの数・宛先・置き場所を一覧表示", "url": "https://kurashidatalab.com/line-friend-link-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "友だち追加導線の点検"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "HTMLを貼るとLINE友だち追加リンクの数・宛先・置き場所を一覧表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "友だち追加導線の点検", "item": "https://kurashidatalab.com/line-friend-link-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">友だち追加導線の点検</a></nav></header>
+<main><article><p class="summary">HTMLを貼るとLINE友だち追加リンクの数・宛先・置き場所を一覧表示</p><h1>友だち追加導線の点検</h1><p>ページのHTMLソースを貼り付けると、「LINEの友だち追加へ進むリンク」の数・宛先の種類・ページ内の置き場所を数えて一覧にします。URLを入れて取得する機能はありません（ブラウザの制限のため、HTMLの貼り付けで代用します）。</p><p><label for="html">ページのHTMLソース（貼り付け）</label><br><textarea id="html" rows="7" style="width:100%;max-width:640px">&lt;header&gt;&lt;a href=&quot;https://lin.ee/xxxx&quot;&gt;LINEで友だち追加&lt;/a&gt;&lt;/header&gt;
+&lt;p&gt;本文です&lt;/p&gt;
+&lt;footer&gt;&lt;a href=&quot;https://line.me/R/ti/p/@example&quot;&gt;公式LINE&lt;/a&gt; &lt;a href=&quot;https://line.me/R/msg/text/?hello&quot;&gt;LINEで送る&lt;/a&gt;&lt;/footer&gt;</textarea></p><p><button onclick="calcFriend()">友だち追加リンクを点検する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では友だち追加リンク2件（宛先2種類）、シェア・送信1件となり、「宛先が2種類あります」という点検メモが出ます。</p><h2>前提と出典</h2><ul><li>JavaScriptの実行後に初めて出る表示（ポップアップ等）はHTMLに無いので数えられません。画像だけのQRコードの中身も読みません。</li><li>結果はHTMLに書かれているリンクの点検であり、友だち追加数の増減を示すものではありません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcFriend(){const html=val('html');if(!html.trim()){$('r').textContent='HTMLソースを貼り付けてください';return;}
+ const links=[];const re=/<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;let m;
+ while((m=re.exec(html))){const href=m[1];
+  if(!/lin\.ee|line\.me|page\.line\.me/i.test(href))continue;
+  const kind=/msg\/|share|recommendOA/i.test(href)?'シェア・送信'
+   :/ti\/p|lin\.ee|page\.line\.me/i.test(href)?'友だち追加':'その他LINE系';
+  const pos=Math.round(m.index/html.length*100);
+  const before=html.slice(Math.max(0,m.index-2000),m.index);
+  const zone=/<footer[^>]*>(?:(?!<\/footer>)[\s\S])*$/.test(before)?'フッター'
+   :/<header[^>]*>(?:(?!<\/header>)[\s\S])*$/.test(before)?'ヘッダー'
+   :pos<25?'冒頭':pos<70?'中盤':'末尾';
+  links.push({href,kind,pos,zone,text:m[2].replace(/<[^>]+>/g,'').trim().slice(0,40)});}
+ const friend=links.filter(x=>x.kind==='友だち追加');
+ const dests=[...new Set(friend.map(x=>x.href))];
+ const notes=[];
+ if(!friend.length)notes.push('友だち追加リンクが見つかりません。JavaScriptで後から表示されるリンクは数えられません。');
+ if(dests.length>1)notes.push('友だち追加の宛先が'+dests.length+'種類あります。別のアカウントに向いていないか確認してください。');
+ if(friend.length&&!friend.some(x=>x.pos<25||x.zone==='ヘッダー'))notes.push('冒頭・ヘッダーに友だち追加リンクがありません。');
+ $('r').innerHTML='<p>友だち追加リンク '+friend.length+'件（宛先 '+dests.length+'種類）/ シェア・送信 '
+  +links.filter(x=>x.kind==='シェア・送信').length+'件 / その他LINE系 '
+  +links.filter(x=>x.kind==='その他LINE系').length+'件</p>'
+  +'<div class="twrap"><table><tr><th>種類</th><th>置き場所</th><th>位置</th><th>宛先</th><th>リンクの文字</th></tr>'
+  +links.map(x=>'<tr><td>'+x.kind+'</td><td>'+x.zone+'</td><td>'+x.pos+'%</td><td>'+escH(x.href)+'</td><td>'+escH(x.text)+'</td></tr>').join('')
+  +'</table></div>'
+  +(notes.length?'<p>点検メモ: '+notes.map(escH).join(' / ')+'</p>':'<p>点検メモ: 気になる点はありません。</p>');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のHTML解析ルール（前提条件をページ内に表示）</p>
+<p>URL取得はせずHTML貼り付け方式です。</p></footer>
+</body></html>

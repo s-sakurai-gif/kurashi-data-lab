@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LPの構成をブロックに分解する | LP構成バラし</title>
+<meta name="description" content="貼り付けたHTMLを役割ごとに分解して一覧にするツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LPの構成をブロックに分解する | LP構成バラし">
+<meta property="og:description" content="貼り付けたHTMLを役割ごとに分解して一覧にするツール">
+<meta property="og:url" content="https://kurashidatalab.com/lp-section-breakdown/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/lp-section-breakdown/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "LP構成バラし", "url": "https://kurashidatalab.com/lp-section-breakdown/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "LPの構成をブロックに分解する | LP構成バラし", "description": "貼り付けたHTMLを役割ごとに分解して一覧にするツール", "url": "https://kurashidatalab.com/lp-section-breakdown/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "LP構成バラし"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "貼り付けたHTMLを役割ごとに分解して一覧にするツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "LP構成バラし", "item": "https://kurashidatalab.com/lp-section-breakdown/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">LP構成バラし</a></nav></header>
+<main><article><p class="summary">貼り付けたHTMLを役割ごとに分解して一覧にするツール</p><h1>LP構成バラし</h1><p>LPのHTMLを貼り付けると、上から順にブロックへ分け、各ブロックの役割（ファーストビュー、お悩み提起、お客様の声、料金、よくある質問など）を推定して一覧にします。URLからの自動取得はこのページでは行いません。</p><p><label for="url">LPのURL（参考リンク用。取得はしません）</label> <input id="url" type="url" value="" > </p><p><button type="button" onclick="open002()">URLを別タブで開く</button></p><p><label for="html">LPのHTMLを貼り付け（ブラウザの「ページのソースを表示」からコピー）</label><br><textarea id="html" rows="10" style="width:100%;box-sizing:border-box;font-size:1rem">&lt;header&gt;&lt;p&gt;店舗名&lt;/p&gt;&lt;/header&gt;
+&lt;section&gt;&lt;h1&gt;春の新メニュー&lt;/h1&gt;&lt;p&gt;紹介文&lt;/p&gt;&lt;a href=&quot;#form&quot;&gt;予約する&lt;/a&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;こんなお悩みはありませんか&lt;/h2&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;お客様の声&lt;/h2&gt;&lt;p&gt;口コミ本文&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;料金プラン&lt;/h2&gt;&lt;p&gt;月額の案内&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;よくある質問&lt;/h2&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;p&gt;会社情報&lt;/p&gt;&lt;/footer&gt;</textarea></p><p><button type="button" onclick="run002()">構成を分解する</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>初期表示の見本HTMLで「構成を分解する」を押すと、ヘッダーからフッターまでの7ブロックと役割の推定が表になります。自社LPや参考LPのソースを貼ると、足りない要素の確認に使えます。</p><h2>前提・出典・できないこと</h2><ul><li>役割は見出しや冒頭文の語句による推定であり、正解ではありません。JavaScriptで後から描画される部分は、貼り付けたHTMLに含まれていなければ読み取れません。</li><li>他サイトの内容は、構成の把握という自分用の分析にだけお使いください。本文の転載は行いません。</li><li>判定語句の表はページ内の自前の規則です。同じ入力では同じ結果になります。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+function open002(){let u=$('url').value.trim();if(!u){$('r').innerHTML='<p>URLを入力してください。</p>';return;}
+ if(!/^https?:\/\//.test(u))u='https://'+u;window.open(u,'_blank','noopener');
+ $('r').innerHTML='<p>別タブで開きました。このページでは他サイトのHTMLを自動取得できないため、'
+  +'ソースをコピーして下の欄に貼り付けてください。</p>';}
+const ROLES002=[['ファーストビュー',/^(h1)$/],['お悩み提起',/お悩み|こんな.*(悩|困)|課題/],
+ ['解決策・特徴',/特徴|選ばれる理由|できること|メリット/],['お客様の声',/お客様の声|口コミ|レビュー|事例|体験談/],
+ ['料金',/料金|価格|プラン|費用/],['よくある質問',/よくある質問|FAQ|Q&A/i],
+ ['流れ',/流れ|ステップ|ご利用方法|手順/],['保証・特典',/保証|特典|キャンペーン/],
+ ['会社・店舗情報',/会社概要|店舗情報|アクセス|プロフィール/],['申込み・問い合わせ',/お問い合わせ|お申し込み|予約フォーム|資料請求/]];
+function classify002(el,idx,total){const tag=el.tagName.toLowerCase();
+ const head=(el.querySelector('h1,h2,h3')||{}).textContent||'';
+ const text=(el.textContent||'').replace(/\s+/g,' ').trim();
+ if(tag==='header')return['ヘッダー','header要素'];
+ if(tag==='footer')return['フッター','footer要素'];
+ if(el.querySelector('h1'))return['ファーストビュー','h1を含む'];
+ for(const r of ROLES002){if(r[1].test(head))return[r[0],'見出し「'+head.trim().slice(0,20)+'」'];}
+ for(const r of ROLES002){if(r[1].test(text.slice(0,300)))return[r[0],'冒頭文の語句'];}
+ if(idx===0)return['導入','先頭のブロック'];
+ return['その他','判定語句なし'];}
+function run002(){const src=$('html').value;if(!src.trim()){$('r').innerHTML='<p>HTMLを貼り付けてください。</p>';return;}
+ const doc=new DOMParser().parseFromString(src,'text/html');
+ let els=[...doc.querySelectorAll('header,section,article,footer')];
+ if(els.length<3)els=[...doc.body.children].filter(e=>['DIV','MAIN','SECTION','ARTICLE','HEADER','FOOTER'].includes(e.tagName));
+ if(!els.length){$('r').innerHTML='<p>ブロックが見つかりませんでした。HTML全体を貼り付けてください。</p>';return;}
+ const rows=[];let ctaBlocks=0,firstCta=0;
+ els.slice(0,80).forEach((el,i)=>{const head=((el.querySelector('h1,h2,h3')||{}).textContent||'').replace(/\s+/g,' ').trim();
+  const text=(el.textContent||'').replace(/\s+/g,' ').trim();
+  const ctas=[...el.querySelectorAll('a,button')].filter(a=>/申し込|申込|予約|購入|問い合わせ|資料請求|無料|登録|始める|相談/.test(a.textContent));
+  if(ctas.length){ctaBlocks++;if(!firstCta)firstCta=i+1;}
+  const c=classify002(el,i,els.length);
+  rows.push({no:i+1,role:c[0],head:head.slice(0,40)||text.slice(0,40),reason:c[1],len:text.length,
+   img:el.querySelectorAll('img').length,cta:ctas.length});});
+ const flow=rows.map(r=>r.role).join(' → ');
+ let t='<p>ブロック '+rows.length+'件、申込み導線のあるブロック '+ctaBlocks+'件'
+  +(firstCta?'、最初の導線は'+firstCta+'番目':'')+'です。</p><p>流れ: '+escH(flow)+'</p>'
+  +'<div class="twrap"><table><tr><th>No</th><th>役割（推定）</th><th>見出し・冒頭</th><th>判定の根拠</th><th>文字数</th><th>画像数</th><th>導線</th></tr>';
+ for(const r of rows)t+='<tr><td>'+r.no+'</td><td>'+escH(r.role)+'</td><td>'+escH(r.head)+'</td><td>'+escH(r.reason)
+  +'</td><td>'+r.len+'</td><td>'+r.img+'</td><td>'+(r.cta?'あり（'+r.cta+'）':'なし')+'</td></tr>';
+ t+='</table></div>';
+ window._csv002='No,役割,見出し・冒頭,判定の根拠,文字数,画像数,導線数\n'
+  +rows.map(r=>[r.no,r.role,'"'+r.head.replace(/"/g,'""')+'"','"'+r.reason.replace(/"/g,'""')+'"',r.len,r.img,r.cta].join(',')).join('\n');
+ t+='<p><button type="button" onclick="copyText(window._csv002,\'msg\')">CSV形式でコピー</button> '
+  +'<button type="button" onclick="dlText(window._csv002,\'lp-blocks.csv\',\'text/csv;charset=utf-8\')">CSVを保存</button> '
+  +'<span id="msg"></span></p>';
+ $('r').innerHTML=t;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の判定規則（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>URL自動取得は行わず、HTML貼り付けで解析します。</p></footer>
+</body></html>

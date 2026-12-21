@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スクリーンショットからHTMLの下書きを作る | スクショ→サイト化</title>
+<meta name="description" content="画像の色と区切りを読み取り、HTMLの下書きを生成するツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="スクリーンショットからHTMLの下書きを作る | スクショ→サイト化">
+<meta property="og:description" content="画像の色と区切りを読み取り、HTMLの下書きを生成するツール">
+<meta property="og:url" content="https://kurashidatalab.com/screenshot-to-html/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/screenshot-to-html/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "スクショ→サイト化", "url": "https://kurashidatalab.com/screenshot-to-html/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "スクリーンショットからHTMLの下書きを作る | スクショ→サイト化", "description": "画像の色と区切りを読み取り、HTMLの下書きを生成するツール", "url": "https://kurashidatalab.com/screenshot-to-html/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "スクショ→サイト化"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "画像の色と区切りを読み取り、HTMLの下書きを生成するツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "スクショ→サイト化", "item": "https://kurashidatalab.com/screenshot-to-html/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">スクショ→サイト化</a></nav></header>
+<main><article><p class="summary">画像の色と区切りを読み取り、HTMLの下書きを生成するツール</p><h1>スクショ→サイト化</h1><p>スクリーンショット1枚から、背景色・要素色の近似と縦の区切り（見出し・段落・ボタン・画像らしき領域の候補）を読み取り、1ファイルで動くHTMLの下書きを作ります。文字そのものは読み取らないため、文言は元の画像を見ながら入力してください。</p><p><label for="f">スクリーンショット画像（PNG・JPEG・WebP、20MBまで）</label> <input id="f" type="file" accept="image/png,image/jpeg,image/webp"></p><p>選ぶだけではアップロードされません。処理はこの端末の中で行います。</p><p><label for="width">出力ページの幅</label> <select id="width"><option value="fluid" selected>画面幅に合わせて伸縮</option><option value="fixed">画像の幅で固定</option></select></p><p><button type="button" onclick="run001()">HTMLの下書きを作る</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>LPの画面画像を選んで「HTMLの下書きを作る」を押すと、区切りの一覧とHTMLが表示されます。コピーするか保存して、見出し・本文・ボタンの文言を書き換える出発点にしてください。</p><h2>前提・出典・できないこと</h2><ul><li>文字認識（OCR）は行いません。装飾文字や小さな文字の読み取り、画像・ロゴ・アイコンの復元、フォントの特定、影や角丸の厳密な再現、動きの再現はできません。</li><li>色は画像全体で多い色と、それ以外の画素の平均から近似します。写真が多い画像では色がずれる場合があります。</li><li>他サイトの画面をそのまま複製して公開する用途は想定していません。自分のページや、構成の参考確認にお使いください。</li><li>判定は行ごとの画素の変化量による自前の規則です。出典は自前の実装で、外部ライブラリは使っていません。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+async function run001(){const f=$('f').files[0];if(!f){$('r').innerHTML='<p>画像を選んでください。</p>';return;}
+ if(f.size>20*1024*1024){$('r').innerHTML='<p>20MBを超えています。小さい画像を選んでください。</p>';return;}
+ try{const im=await loadImgFile(f);const scale=Math.min(1,800/im.naturalWidth);
+ const w=Math.round(im.naturalWidth*scale),h=Math.round(im.naturalHeight*scale);
+ const c=cv(w,h),x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+ const d=x.getImageData(0,0,w,h).data;
+ const cnt={};for(let i=0;i<d.length;i+=16){const k=[d[i]>>4,d[i+1]>>4,d[i+2]>>4].join(',');cnt[k]=(cnt[k]||0)+1;}
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0].split(',').map(v=>v*16+8);
+ const bg=rgbHex(top[0],top[1],top[2]);
+ const rowInk=new Array(h).fill(0),rowL=new Array(h).fill(w),rowR=new Array(h).fill(-1);
+ let inkR=0,inkG=0,inkB=0,inkN=0;
+ for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const i=(yy*w+xx)*4;
+  const diff=Math.abs(d[i]-top[0])+Math.abs(d[i+1]-top[1])+Math.abs(d[i+2]-top[2]);
+  if(diff>90){rowInk[yy]++;if(xx<rowL[yy])rowL[yy]=xx;if(xx>rowR[yy])rowR[yy]=xx;
+   if(inkN<200000){inkR+=d[i];inkG+=d[i+1];inkB+=d[i+2];inkN++;}}}
+ const fg=inkN?rgbHex(inkR/inkN,inkG/inkN,inkB/inkN):'#222222';
+ const blocks=[];let start=-1,gap=0;
+ for(let yy=0;yy<h;yy++){const on=rowInk[yy]>w*0.004;
+  if(on){if(start<0)start=yy;gap=0;}else if(start>=0){gap++;if(gap>10){blocks.push([start,yy-gap]);start=-1;gap=0;}}}
+ if(start>=0)blocks.push([start,h-1]);
+ const merged=blocks.filter(b=>b[1]-b[0]>=4).slice(0,60);
+ let bodyHtml='',list='';
+ merged.forEach((b,idx)=>{const bh=b[1]-b[0]+1;let l=w,r2=0,ink=0;
+  for(let yy=b[0];yy<=b[1];yy++){if(rowL[yy]<l)l=rowL[yy];if(rowR[yy]>r2)r2=rowR[yy];ink+=rowInk[yy];}
+  const bw=Math.max(1,r2-l+1),density=ink/(bw*bh);let kind,html;
+  if(bh>=90&&density>0.35){kind='画像らしき領域';html='<div class="ph" style="height:'+Math.round(bh/scale)+'px">画像（差し替え）</div>';}
+  else if(bh>=22&&bh<=80&&bw<w*0.7&&density>0.18){kind='ボタン候補';html='<p><a class="btn" href="#">ボタンの文言（要入力）</a></p>';}
+  else if(bh>=26&&density<=0.35){kind='見出し候補';html='<h2>見出しテキスト（要入力）</h2>';}
+  else{kind='段落候補';html='<p>本文テキスト（要入力）。元の画像を見ながら書き換えてください。</p>';}
+  bodyHtml+='  <section>\n    '+html+'\n  </section>\n';
+  list+='<li>'+(idx+1)+'. '+kind+'（上から'+Math.round(b[0]/scale)+'px、高さ約'+Math.round(bh/scale)+'px）</li>';});
+ const maxw=$('width').value==='fixed'?('max-width:'+im.naturalWidth+'px;'):'max-width:960px;';
+ const html='<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n'
+  +'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>ページタイトル（要入力）</title>\n'
+  +'<style>body{margin:0;font-family:system-ui,sans-serif;background:'+bg+';color:'+fg+';line-height:1.7}'
+  +'main{'+maxw+'margin:0 auto;padding:24px 16px}section{margin:0 0 32px}'
+  +'.btn{display:inline-block;background:'+fg+';color:'+bg+';padding:12px 28px;border-radius:8px;text-decoration:none}'
+  +'.ph{background:#cccccc;color:#555555;display:flex;align-items:center;justify-content:center}</style></head>\n'
+  +'<body><main>\n'+bodyHtml+'</main></body></html>';
+ window._out001=html;
+ $('r').innerHTML='<p>背景色の近似 '+escH(bg)+'、文字・要素色の近似 '+escH(fg)+'、区切り '+merged.length+'件を検出しました。</p>'
+  +'<ul>'+list+'</ul><p><label for="out">生成したHTML（文字は要入力です）</label><br>'
+  +'<textarea id="out" rows="12" style="width:100%;box-sizing:border-box">'+escH(html)+'</textarea></p>'
+  +'<p><button type="button" onclick="copyText(window._out001,\'msg\')">HTMLをコピー</button> '
+  +'<button type="button" onclick="dlText(window._out001,\'draft.html\',\'text/html;charset=utf-8\')">HTMLを保存</button> '
+  +'<span id="msg"></span></p>'
+  +'<p>プレビュー</p><iframe title="生成HTMLのプレビュー" style="width:100%;height:420px;border:1px solid #999" srcdoc="'+escH(html)+'"></iframe>';
+ }catch(e){$('r').innerHTML='<p>'+escH(e.message)+'</p>';}}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の画像解析ロジック（ページ内に前提を表示）（前提条件をページ内に表示）</p>
+<p>文字認識は行わず、文言は利用者が入力する下書きです。</p></footer>
+</body></html>

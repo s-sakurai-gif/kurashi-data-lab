@@ -1,0 +1,7 @@
+# やさしい日本語に直す
+
+> 意味を理解した書き換えはしません。
+
+- URL: https://kurashidatalab.com/yasashii-nihongo/
+- データ出典: やさしい日本語ガイドライン（文化庁等）を参考にした辞書（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# UTM規則チェック
+
+> GA4での実際の分類は再現しません。
+
+- URL: https://kurashidatalab.com/utm-rule-check/
+- データ出典: 自前のルール表（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

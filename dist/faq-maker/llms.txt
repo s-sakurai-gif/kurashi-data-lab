@@ -1,0 +1,7 @@
+# FAQページ作成
+
+> 回答の新規作成と個人情報の完全除去は行いません。
+
+- URL: https://kurashidatalab.com/faq-maker/
+- データ出典: 自前の類似判定・マスク規則（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

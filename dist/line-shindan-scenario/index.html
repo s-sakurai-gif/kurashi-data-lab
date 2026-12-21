@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE診断のシナリオ表と流れ図を作成 | 診断コンテンツ作成</title>
+<meta name="description" content="質問・選択肢・結果から加点方式の診断シナリオと点検結果を作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINE診断のシナリオ表と流れ図を作成 | 診断コンテンツ作成">
+<meta property="og:description" content="質問・選択肢・結果から加点方式の診断シナリオと点検結果を作成">
+<meta property="og:url" content="https://kurashidatalab.com/line-shindan-scenario/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/line-shindan-scenario/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "診断コンテンツ作成", "url": "https://kurashidatalab.com/line-shindan-scenario/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "LINE診断のシナリオ表と流れ図を作成 | 診断コンテンツ作成", "description": "質問・選択肢・結果から加点方式の診断シナリオと点検結果を作成", "url": "https://kurashidatalab.com/line-shindan-scenario/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "診断コンテンツ作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "質問・選択肢・結果から加点方式の診断シナリオと点検結果を作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "診断コンテンツ作成", "item": "https://kurashidatalab.com/line-shindan-scenario/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">診断コンテンツ作成</a></nav></header>
+<main><article><p class="summary">質問・選択肢・結果から加点方式の診断シナリオと点検結果を作成</p><h1>診断コンテンツ作成</h1><p>質問・選択肢・結果の文面を入れると、LINEで使える診断のシナリオ表・流れ図・結果文面の一覧を作り、「結果に行き着かない分岐」を点検します。LINEへの登録・送信は行いません。</p><p><label for="dname">診断名</label> <input id="dname" type="text" value="あなたに合うコース診断" step="any"> </p><p><label for="qs">質問（1行1問。形式: 質問文|選択肢A&gt;結果番号;選択肢B&gt;結果番号）</label><br><textarea id="qs" rows="5" style="width:100%;max-width:640px">休日はどう過ごす？|外で活動&gt;1;家でゆっくり&gt;2
+学びたいのは？|資格&gt;1;趣味&gt;2
+ペースは？|短期集中&gt;1;じっくり&gt;2</textarea></p><p><label for="rs">結果（1行1件。形式: 結果名|結果文）</label><br><textarea id="rs" rows="4" style="width:100%;max-width:640px">アクティブタイプ|短期集中で進めるコースが合っています。
+マイペースタイプ|じっくり学べるコースが合っています。</textarea></p><p><button onclick="calcShindan()">シナリオを作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では質問3問・結果2件のシナリオ表が出て、両方の結果に加点する選択肢があるため点検は問題なしとなります。</p><h2>前提と出典</h2><ul><li>加点方式（選択肢ごとに結果へ1点、合計が最も多い結果を表示）に対応します。分岐方式は扱いません。</li><li>質問は3〜15問、選択肢は2〜6個、結果は2〜8件を目安にしてください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcShindan(){const results=lines('rs').map(l=>{const[a,b]=l.split('|');
+  return {name:(a||'').trim(),text:(b||'').trim(),score:0};});
+ const qs=lines('qs').map(l=>{const[q,rest]=l.split('|');
+  const choices=(rest||'').split(';').map(c=>{const[label,to]=c.split('>');
+   return {label:(label||'').trim(),to:parseInt(to)};}).filter(c=>c.label);
+  return {q:q.trim(),choices};});
+ if(results.length<2||!qs.length){$('r').textContent='質問と結果（2件以上）を入れてください';return;}
+ const warn=[];qs.forEach((x,i)=>{if(x.choices.length<2)warn.push('質問'+(i+1)+'の選択肢が2つ未満です');
+  x.choices.forEach(c=>{if(!(c.to>=1&&c.to<=results.length))warn.push('質問'+(i+1)+'「'+c.label+'」の加点先が範囲外です');
+   else results[c.to-1].score++;});});
+ results.forEach((r,i)=>{if(!r.score)warn.push('結果'+(i+1)+'「'+r.name+'」に加点する選択肢がありません（到達できません）');});
+ let mer='flowchart TD\n';qs.forEach((x,i)=>{mer+='  q'+(i+1)+'["'+x.q.replace(/"/g,'')+'"]\n';
+  if(i<qs.length-1)mer+='  q'+(i+1)+' --> q'+(i+2)+'\n';
+  x.choices.forEach(c=>{if(c.to>=1&&c.to<=results.length)
+   mer+='  q'+(i+1)+' -.->|'+c.label.replace(/\|/g,'')+'| r'+c.to+'["'+results[c.to-1].name.replace(/"/g,'')+'"]\n';});});
+ const csv='ステップ,種別,表示文,選択肢,加点先\n'+qs.map((x,i)=>x.choices.map(c=>
+  ['Q'+(i+1),'質問',x.q,c.label,'結果'+c.to].map(csvCell).join(',')).join('\n')).join('\n')
+  +'\n'+results.map((r,i)=>['R'+(i+1),'結果',r.name+' '+r.text,'',''].map(csvCell).join(',')).join('\n');
+ window._shCsv='\ufeff'+csv;
+ $('r').innerHTML='<p>'+escH(val('dname'))+'：質問'+qs.length+'問・結果'+results.length+'件（加点方式）</p>'
+  +(warn.length?'<p>点検: '+warn.map(escH).join(' / ')+'</p>':'<p>点検: 全ての結果に到達できます。</p>')
+  +'<div class="twrap"><table><tr><th>質問</th><th>選択肢と加点先</th></tr>'
+  +qs.map(x=>'<tr><td>'+escH(x.q)+'</td><td>'+x.choices.map(c=>escH(c.label)+' → 結果'+c.to).join(' / ')+'</td></tr>').join('')
+  +'</table></div>'
+  +'<h3>結果文面一覧</h3><ul>'+results.map((r,i)=>'<li>結果'+(i+1)+' '+escH(r.name)+'：'+escH(r.text)+'</li>').join('')+'</ul>'
+  +'<h3>流れ図（Mermaid記法）</h3><pre>'+escH(mer)+'</pre>'
+  +'<p><button onclick="dl(\'shindan.csv\',window._shCsv,\'text/csv\')">シナリオ表CSVをダウンロード</button></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のシナリオ生成・点検ルール（前提条件をページ内に表示）</p>
+<p>LINEへの登録・送信は行いません。</p></footer>
+</body></html>

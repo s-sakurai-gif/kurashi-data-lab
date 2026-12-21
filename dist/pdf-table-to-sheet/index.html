@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDFの表をシートに貼れる形にする | PDFの表をシートへ</title>
+<meta name="description" content="PDFからコピーした表の文字を、列に分けてシート貼り付け用の形に整える">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDFの表をシートに貼れる形にする | PDFの表をシートへ">
+<meta property="og:description" content="PDFからコピーした表の文字を、列に分けてシート貼り付け用の形に整える">
+<meta property="og:url" content="https://kurashidatalab.com/pdf-table-to-sheet/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/pdf-table-to-sheet/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "PDFの表をシートへ", "url": "https://kurashidatalab.com/pdf-table-to-sheet/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "PDFの表をシートに貼れる形にする | PDFの表をシートへ", "description": "PDFからコピーした表の文字を、列に分けてシート貼り付け用の形に整える", "url": "https://kurashidatalab.com/pdf-table-to-sheet/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "PDFの表をシートへ"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "PDFからコピーした表の文字を、列に分けてシート貼り付け用の形に整える"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "PDFの表をシートへ", "item": "https://kurashidatalab.com/pdf-table-to-sheet/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">PDFの表をシートへ</a></nav></header>
+<main><article><p class="summary">PDFからコピーした表の文字を、列に分けてシート貼り付け用の形に整える</p><h1>PDFの表をシートへ</h1><p>PDFで配られた表を、スプレッドシートやExcelに貼れる形（タブ区切り）にします。このページはPDFファイルそのものは読み取りません。PDFを開いて表の範囲をコピーし、文字を貼り付けてください。スキャンした画像だけのPDFは文字をコピーできないため対象外です。</p><p><label for="src">PDFからコピーした表の文字を貼り付け</label><br><textarea id="src" rows="8" style="width:100%;box-sizing:border-box">商品名    数量    金額
+りんご    3    450
+みかん    5    600
+合計          1050</textarea></p><p><label for="mode">列の分け方</label> <select id="mode"><option value="spaces" selected>2つ以上の空白で分ける</option><option value="tab">タブで分ける</option><option value="comma">カンマで分ける</option><option value="single">1つ以上の空白で分ける</option></select></p><p><label for="dropempty"><input id="dropempty" type="checkbox" checked> 空の列を取り除く</label></p><p><button type="button" onclick="run53()">表に組み立てる</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示の文字を「2つ以上の空白で分ける」で組み立てると、3列（商品名・数量・金額）の表になります。合計の行は数量が空欄のため2列になり、金額は数量の列に入ります。こうしたずれは貼った後に直してください。</p><h2>前提と出典</h2><ul><li>列の区切りは空白の数で推定します。罫線だけの表や、セル内で改行する表では列がずれることがあります。</li><li>金額のカンマ（1,200）は「カンマで分ける」を選ぶと分かれてしまうため、その場合は空白で分ける方法を使ってください。</li><li>できないこと：PDFファイルの直接読み取り、画像PDFの文字読み取り（OCR）、表の意味の判定。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run53(){
+  const lines=$('src').value.replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length){$('r').textContent='PDFからコピーした文字を貼ってください。';return;}
+  const mode=$('mode').value;
+  let rows=lines.map(l=>{
+    if(mode==='tab')return l.split('\t').map(c=>c.trim());
+    if(mode==='comma')return l.split(',').map(c=>c.trim());
+    if(mode==='single')return l.trim().split(/\s+/);
+    return l.trim().split(/\s{2,}|\t/).map(c=>c.trim());});
+  const width=Math.max(...rows.map(r=>r.length));
+  rows=rows.map(r=>{while(r.length<width)r.push('');return r;});
+  if($('dropempty').checked){
+    const keep=[];for(let c=0;c<width;c++)if(rows.some(r=>r[c]!==''))keep.push(c);
+    rows=rows.map(r=>keep.map(c=>r[c]));}
+  const tsv=rows.map(r=>r.join('\t')).join('\n');
+  $('r').innerHTML='<p>'+rows.length+'行×'+(rows[0]?rows[0].length:0)+'列に組み立てました。'
+    +'列のずれがないか、元のPDFと見比べてください。</p>'
+    +tbl(rows[0].map(escH),rows.slice(1).map(r=>r.map(escH)))
+    +outBox('out53','タブ区切り（シートのセルを選んで貼ると列に分かれます）',tsv,8);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の列推定ロジック（空白区切り）（前提条件をページ内に表示）</p>
+<p>PDFファイルは直接読みません。文字の貼り付けで使います。</p></footer>
+</body></html>

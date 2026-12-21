@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>税率別に消費税を計算した見積書を作成 | 見積書作成</title>
+<meta name="description" content="明細から税率別の消費税を計算し印刷用見積書を作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="税率別に消費税を計算した見積書を作成 | 見積書作成">
+<meta property="og:description" content="明細から税率別の消費税を計算し印刷用見積書を作成">
+<meta property="og:url" content="https://kurashidatalab.com/mitsumori-pdf/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/mitsumori-pdf/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "見積書作成", "url": "https://kurashidatalab.com/mitsumori-pdf/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "税率別に消費税を計算した見積書を作成 | 見積書作成", "description": "明細から税率別の消費税を計算し印刷用見積書を作成", "url": "https://kurashidatalab.com/mitsumori-pdf/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "見積書作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "明細から税率別の消費税を計算し印刷用見積書を作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "見積書作成", "item": "https://kurashidatalab.com/mitsumori-pdf/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">見積書作成</a></nav></header>
+<main><article><p class="summary">明細から税率別の消費税を計算し印刷用見積書を作成</p><h1>見積書作成</h1><p>項目名・数量・単価・税率を入れると、消費税を税率ごとに計算した見積書を作ります。印刷ダイアログからPDFとして保存できます。入力内容は端末の外へ出ません。</p><p><label for="to">宛先（取引先名）</label> <input id="to" type="text" value="株式会社サンプル" step="any"> </p><p><label for="from">発行者 名称</label> <input id="from" type="text" value="くらし工房" step="any"> </p><p><label for="date">見積日</label> <input id="date" type="date" value="2026-12-22" step="any"> </p><p><label for="valid">有効期限</label> <input id="valid" type="date" value="2027-01-21" step="any"> </p><p><label for="items">明細（1行: 品名,数量,単価,税率。税率は10/8/0）</label><br><textarea id="items" rows="5" style="width:100%;max-width:640px">Webサイト制作,1,300000,10
+保守サポート（月額）,1,20000,10
+書籍,2,1800,8</textarea></p><p><label for="rounding">消費税の端数処理</label> <select id="rounding"><option value="floor" selected>切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></p><p><button onclick="calcMit()">見積書を作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では税抜小計323,600円、消費税は10%対象320,000円分32,000円と8%対象3,600円分288円の合計32,288円、税込合計は355,888円です。</p><h2>前提と出典</h2><ul><li>単価は税抜として扱います。値引き行は単価をマイナスで入れてください。</li><li>見積書の書式についての要件は、取引先の指定や公的な案内で確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcMit(){const rows=lines('items').map(l=>{const c=l.split(',');
+  return {name:(c[0]||'').trim(),qty:parseFloat(c[1])||0,price:parseFloat(c[2])||0,
+   rate:parseFloat(c[3])||0};}).filter(x=>x.name);
+ if(!rows.length||!val('to').trim()){$('r').textContent='宛先と明細を入れてください';return;}
+ const rnd={floor:Math.floor,round:Math.round,ceil:Math.ceil}[val('rounding')];
+ const byRate={};let subtotal=0;
+ rows.forEach(x=>{x.amount=Math.floor(x.qty*x.price);subtotal+=x.amount;
+  byRate[x.rate]=(byRate[x.rate]||0)+x.amount;});
+ let tax=0;const taxLines=Object.entries(byRate).filter(([r])=>+r>0).map(([r,amt])=>{
+  const t=rnd(amt*+r/100);tax+=t;return r+'%対象 '+yen(amt)+' 消費税 '+yen(t);});
+ const total=subtotal+tax;
+ const sheet='<div style="border:1px solid #999;padding:20px;max-width:640px;background:#fff;color:#111">'
+  +'<h3 style="text-align:center">御見積書</h3>'
+  +'<p>'+escH(val('to'))+' 御中</p><p>見積日: '+escH(val('date'))+' / 有効期限: '+escH(val('valid'))
+  +'<br>発行者: '+escH(val('from'))+'</p>'
+  +'<p><strong>御見積金額（税込）'+yen(total)+'</strong></p>'
+  +'<div class="twrap"><table><tr><th>品名</th><th>数量</th><th>単価</th><th>税率</th><th>金額（税抜）</th></tr>'
+  +rows.map(x=>'<tr><td>'+escH(x.name)+'</td><td>'+x.qty+'</td><td>'+yen(x.price)+'</td><td>'
+   +x.rate+'%</td><td>'+yen(x.amount)+'</td></tr>').join('')+'</table></div>'
+  +'<p>小計（税抜）'+yen(subtotal)+'<br>'+taxLines.join('<br>')
+  +'<br>消費税合計 '+yen(tax)+'<br><strong>合計（税込）'+yen(total)+'</strong></p></div>';
+ $('r').innerHTML=sheet+'<p><button onclick="window.print()">印刷／PDFで保存</button></p>'
+  +'<p>単価は税抜（外税）として計算し、消費税は税率ごとに端数処理します。書式の要件は取引先や税務の案内で確認してください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の税計算（端数処理を選択可）（前提条件をページ内に表示）</p>
+<p>PDFは印刷ダイアログから保存します。</p></footer>
+</body></html>

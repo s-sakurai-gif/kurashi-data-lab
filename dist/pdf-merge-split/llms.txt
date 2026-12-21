@@ -1,0 +1,7 @@
+# PDF結合・分割
+
+> PDFの書き出しは行わない縮小版です。
+
+- URL: https://kurashidatalab.com/pdf-merge-split/
+- データ出典: 自前の範囲指定パーサ（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

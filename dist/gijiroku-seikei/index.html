@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会議メモを議事録の形に整形 | 議事録整形</title>
+<meta name="description" content="メモを決定事項・宿題・未決・共有に仕分けて議事録テキストを作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="会議メモを議事録の形に整形 | 議事録整形">
+<meta property="og:description" content="メモを決定事項・宿題・未決・共有に仕分けて議事録テキストを作成">
+<meta property="og:url" content="https://kurashidatalab.com/gijiroku-seikei/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/gijiroku-seikei/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "議事録整形", "url": "https://kurashidatalab.com/gijiroku-seikei/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "会議メモを議事録の形に整形 | 議事録整形", "description": "メモを決定事項・宿題・未決・共有に仕分けて議事録テキストを作成", "url": "https://kurashidatalab.com/gijiroku-seikei/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "議事録整形"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "メモを決定事項・宿題・未決・共有に仕分けて議事録テキストを作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "議事録整形", "item": "https://kurashidatalab.com/gijiroku-seikei/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">議事録整形</a></nav></header>
+<main><article><p class="summary">メモを決定事項・宿題・未決・共有に仕分けて議事録テキストを作成</p><h1>議事録整形</h1><p>話した内容のメモを貼ると、「決定事項」「宿題（担当・期限つき）」「未決・論点」「共有・メモ」の4つに仕分けし、そのまま貼れる議事録テキストにします。</p><p><label for="mname">会議名</label> <input id="mname" type="text" value="定例会議" step="any"> </p><p><label for="mdate">開催日</label> <input id="mdate" type="date" value="2026-12-22" step="any"> </p><p><label for="members">参加者（読点区切り）</label> <input id="members" type="text" value="田中、佐藤" step="any"> </p><p><label for="memo">会議メモ（1行1件）</label><br><textarea id="memo" rows="6" style="width:100%;max-width:640px">新商品の発売日は2月10日とすることを決定
+田中が見積書を12/25までに送る
+価格設定は未決、次回検討
+競合の動向を共有した</textarea></p><p><button onclick="calcGiji()">議事録に整形する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では発売日の行が決定事項、見積書の行が宿題（担当: 田中 / 期限: 12/25）、価格設定の行が未決・論点に入ります。</p><h2>前提と出典</h2><ul><li>担当者は参加者名が文中に含まれる場合に拾います。期限は日付らしい表現をそのまま残します。</li><li>録音・音声の文字起こしは行いません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcGiji(){const items=lines('memo');if(!items.length){$('r').textContent='会議メモを貼り付けてください';return;}
+ const members=val('members').split(/[、,]/).map(s=>s.trim()).filter(Boolean);
+ const g={'決定事項':[],'宿題（担当・期限）':[],'未決・論点':[],'共有・メモ':[]};
+ items.forEach(t=>{
+  if(/決定|とする|合意|承認/.test(t))g['決定事項'].push(t);
+  else if(/未決|検討|論点|保留|どうするか/.test(t))g['未決・論点'].push(t);
+  else if(/まで|期限|送る|作成|確認する|対応する|宿題/.test(t)){
+   const who=members.find(m=>t.includes(m))||'未定';
+   const due=(t.match(/(\d{1,2}\/\d{1,2}|\d{1,2}月\d{1,2}日|明日|来週[月火水木金土日]?曜?|次回まで|今日中)/)||[])[1]||'未定';
+   g['宿題（担当・期限）'].push(t+'（担当: '+who+' / 期限: '+due+'）');}
+  else g['共有・メモ'].push(t);});
+ let out='【議事録】'+val('mname')+'\n日時: '+val('mdate')
+  +(members.length?'\n参加者: '+members.join('、'):'')+'\n';
+ Object.entries(g).forEach(([k,xs])=>{out+='\n■ '+k+'\n'
+  +(xs.length?xs.map((x,i)=>(i+1)+'. '+x).join('\n'):'なし')+'\n';});
+ window._giji=out;
+ $('r').innerHTML='<pre style="white-space:pre-wrap">'+escH(out)+'</pre>'
+  +'<p><button onclick="cp(window._giji)">議事録をコピー</button> '
+  +'<button onclick="dl(\'gijiroku.txt\',window._giji)">TXT保存</button></p>'
+  +'<p>仕分けはキーワード規則による目安です。契約・法的な記録としての議事録には使わないでください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の仕分けルール（前提条件をページ内に表示）</p>
+<p>法的な記録には使わないでください。</p></footer>
+</body></html>

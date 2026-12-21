@@ -1,0 +1,7 @@
+# アンケート作成
+
+> 配信・集計は行いません。
+
+- URL: https://kurashidatalab.com/survey-question-rewriter/
+- データ出典: 自前の質問テンプレート・点検ルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

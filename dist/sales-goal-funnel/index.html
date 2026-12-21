@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>売上目標から必要な成約数・アクセス数を逆算する | 目標逆算</title>
+<meta name="description" content="売上目標・客単価・各段階の率から、必要な成約数と入口の数を逆算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="売上目標から必要な成約数・アクセス数を逆算する | 目標逆算">
+<meta property="og:description" content="売上目標・客単価・各段階の率から、必要な成約数と入口の数を逆算">
+<meta property="og:url" content="https://kurashidatalab.com/sales-goal-funnel/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/sales-goal-funnel/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "目標逆算", "url": "https://kurashidatalab.com/sales-goal-funnel/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "売上目標から必要な成約数・アクセス数を逆算する | 目標逆算", "description": "売上目標・客単価・各段階の率から、必要な成約数と入口の数を逆算", "url": "https://kurashidatalab.com/sales-goal-funnel/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "目標逆算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "売上目標・客単価・各段階の率から、必要な成約数と入口の数を逆算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "目標逆算", "item": "https://kurashidatalab.com/sales-goal-funnel/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">目標逆算</a></nav></header>
+<main><article><p class="summary">売上目標・客単価・各段階の率から、必要な成約数と入口の数を逆算</p><h1>目標逆算</h1><p>売上目標から、必要な「成約数」「申込数」「アクセス数」を逆算します。段階の率は最大4つまで入れられ、空欄の段階は飛ばします。</p><p><label for="goal">売上目標</label> <input id="goal" type="number" value="3000000" step="any"> 円</p><p><label for="price">客単価（1成約あたりの売上）</label> <input id="price" type="number" value="10000" step="any"> 円</p><p><label for="r1">段階1の率（訪問→申込など）</label> <input id="r1" type="number" value="2" step="any"> %</p><p><label for="r2">段階2の率（申込→成約など）</label> <input id="r2" type="number" value="50" step="any"> %</p><p><label for="r3">段階3の率（使わない場合は空欄）</label> <input id="r3" type="number" value="" step="any"> %</p><p><label for="r4">段階4の率（使わない場合は空欄）</label> <input id="r4" type="number" value="" step="any"> %</p><p><label for="buffer">余裕（目標を少し多めに見る）</label> <input id="buffer" type="number" value="0" step="any"> %</p><p><label for="days">期間（任意）</label> <input id="days" type="number" value="30" step="any"> 日</p><p><label for="cpc">クリック単価（任意。広告費の目安を出します）</label> <input id="cpc" type="number" value="" step="any"> 円</p><p><button type="button" onclick="run64()">逆算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>売上目標3,000,000円、客単価10,000円、段階1の率2%、段階2の率50%の場合、必要な成約数は300件、段階1を通過した数は600件、入口は30,000件です。</p><h2>前提と出典</h2><ul><li>各段階で「必要な数÷率」を切り上げて整数にします。余裕は売上目標に上乗せしてから計算します。</li><li>率は過去の実績などを入れてください。率が少し変わるだけで入口の数は大きく変わるため、比較表もあわせて見てください。</li><li>広告費の目安は入口の数×クリック単価で、表示回数や入札の変動は含みません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run64(){
+  const goal=num('goal'),price=num('price');
+  if(goal<=0||price<=0){$('r').textContent='売上目標と客単価を入力してください。';return;}
+  const rates=['r1','r2','r3','r4'].map(id=>$(id).value.trim())
+    .filter(v=>v!=='').map(v=>parseFloat(v)/100);
+  if(!rates.length||rates.some(r=>!(r>0)||r>1)){
+    $('r').textContent='段階の率は0より大きく100以下の%で、1つ以上入力してください。';return;}
+  const buffer=num('buffer')/100;
+  function reverse(firstRate){
+    let need=Math.ceil(goal*(1+buffer)/price);const stages=[need];
+    const rs=rates.map((r,i)=>i===0?firstRate:r);
+    for(let i=rs.length-1;i>=0;i--){need=Math.ceil(need/rs[i]);stages.unshift(need);}
+    return stages;}
+  const stages=reverse(rates[0]);
+  const names=['必要な入口の数（訪問など）'];
+  for(let i=1;i<stages.length-1;i++)names.push('段階'+i+'を通過した数');
+  names.push('必要な成約数');
+  const rows=stages.map((v,i)=>[escH(names[i]),v.toLocaleString()]);
+  const days=num('days'),cpc=num('cpc');
+  const sens=[0.8,1,1.2].map(k=>{
+    const st=reverse(Math.min(rates[0]*k,1));
+    return ['段階1の率が'+fmt(rates[0]*k*100)+' %の場合',st[0].toLocaleString()];});
+  $('r').innerHTML=tbl(['項目','必要な数'],rows)
+    +(days>0?'<p>入口は1日あたり約'+Math.ceil(stages[0]/days).toLocaleString()+'件です。</p>':'')
+    +(cpc>0?'<p>広告費の目安：入口 '+stages[0].toLocaleString()+'件 × クリック単価 '
+      +cpc.toLocaleString()+'円 ＝ 約'+Math.round(stages[0]*cpc).toLocaleString()+'円です。</p>':'')
+    +'<h3>段階1の率が変わった場合の入口の数</h3>'+tbl(['場合','必要な入口の数'],sens);
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（切り上げ規則をページ内に表示）（前提条件をページ内に表示）</p>
+<p>率の前提で結果が大きく変わります。</p></footer>
+</body></html>

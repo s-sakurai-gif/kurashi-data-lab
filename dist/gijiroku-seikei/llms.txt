@@ -1,0 +1,7 @@
+# 議事録整形
+
+> 法的な記録には使わないでください。
+
+- URL: https://kurashidatalab.com/gijiroku-seikei/
+- データ出典: 自前の仕分けルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

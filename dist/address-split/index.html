@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住所を都道府県・市区町村・番地などに分割 | 住所の分割</title>
+<meta name="description" content="1つの住所欄を郵便番号・都道府県・市区町村・町域・番地・建物名の列に分ける">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="住所を都道府県・市区町村・番地などに分割 | 住所の分割">
+<meta property="og:description" content="1つの住所欄を郵便番号・都道府県・市区町村・町域・番地・建物名の列に分ける">
+<meta property="og:url" content="https://kurashidatalab.com/address-split/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/address-split/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "住所の分割", "url": "https://kurashidatalab.com/address-split/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "住所を都道府県・市区町村・番地などに分割 | 住所の分割", "description": "1つの住所欄を郵便番号・都道府県・市区町村・町域・番地・建物名の列に分ける", "url": "https://kurashidatalab.com/address-split/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "住所の分割"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "1つの住所欄を郵便番号・都道府県・市区町村・町域・番地・建物名の列に分ける"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "住所の分割", "item": "https://kurashidatalab.com/address-split/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">住所の分割</a></nav></header>
+<main><article><p class="summary">1つの住所欄を郵便番号・都道府県・市区町村・町域・番地・建物名の列に分ける</p><h1>住所の分割</h1><p>名簿や注文データの「1つの住所欄」を、都道府県・市区町村・町域・番地・建物名の列に分け、CSVやスプレッドシートに貼れる形にします。1行1住所で最大1,000行まで一括処理できます。</p><p><label for="text">住所（1行に1件、最大1,000行）</label><br><textarea id="text" rows="5" style="width:100%;box-sizing:border-box">〒100-0005 東京都千代田区丸の内1-1-1 サンプルビル3階
+大阪府大阪市北区梅田2丁目4-9
+北海道札幌市中央区大通西5丁目</textarea></p><p><button onclick="runAddr()">住所を分割する</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の1行目は、郵便番号100-0005／東京都／千代田区／丸の内／1-1-1／サンプルビル3階に分かれます。</p><h2>前提・出典・できないこと</h2><ul><li>住所の存在確認や表記の統一（名寄せ）は行いません。市区町村の判定は「市・区・町・村」の字による簡易判定で、全市区町村名の一覧との照合はしていません（縮小実装）。「要確認」の行は人が見て直してください。</li><li>住所は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const PREFS=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県',
+ '埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県',
+ '岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県',
+ '鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県',
+ '佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+let addrRows=[];
+function splitAddress(line){
+ const input=line.trim();
+ let rest=input.replace(/[\s　]+/g,'');
+ let zip='';const zm=rest.match(/〒?(\d{3})-?(\d{4})/);
+ if(zm&&rest.indexOf(zm[0])<3){zip=zm[1]+'-'+zm[2];rest=rest.replace(zm[0],'');}
+ if(!/[ぁ-んァ-ヴ一-鿿]/.test(rest))
+  return{input,zip,pref:'',city:'',town:'',banchi:'',building:'',status:'エラー'};
+ let pref='';for(const p of PREFS)if(rest.startsWith(p)){pref=p;rest=rest.slice(p.length);break;}
+ let city='';
+ const cityMatch=rest.match(/^(.{1,12}?(?:市|区|町|村))(?=.{0,30}?(?:\d|丁目|番地|号|$))/);
+ const gunMatch=rest.match(/^([^郡\d]{1,6}郡)(.{1,10}?(?:町|村))/);
+ if(gunMatch&&(!cityMatch||gunMatch[0].length>cityMatch[0].length)){
+  city=gunMatch[1]+gunMatch[2];rest=rest.slice(gunMatch[0].length);}
+ else if(cityMatch){city=cityMatch[1];rest=rest.slice(city.length);
+  // designated-city ward: 市のあとの区
+  if(city.endsWith('市')){const ward=rest.match(/^(.{1,8}?区)/);
+   if(ward){city+=ward[1];rest=rest.slice(ward[1].length);}}}
+ let town='',banchi='',building='';
+ const bm=rest.match(/^(.*?)(\d+丁目(?:\d+(?:[-−]\d+){0,2})?|\d+(?:番地|番|号)?(?:[-−]\d+(?:番地|番|号)?){0,3})(.*)$/);
+ if(bm&&bm[2]){town=bm[1];banchi=bm[2].replace(/−/g,'-');building=bm[3]||'';}
+ else{town=rest;}
+ const status=(pref&&city&&banchi)?'OK':'要確認';
+ return{input,zip,pref,city,town,banchi,building,status};}
+function runAddr(){const lines=$('text').value.split('\n').filter(l=>l.trim());
+ if(!lines.length){$('r').textContent='住所を入力してください。';return;}
+ if(lines.length>1000){$('r').textContent='1,000行を超えています。分けてください。';return;}
+ addrRows=lines.map(l=>splitAddress(l.slice(0,200)));
+ const cnt=s=>addrRows.filter(r=>r.status===s).length;
+ $('r').innerHTML='<p>'+addrRows.length+'件（OK '+cnt('OK')+' / 要確認 '+cnt('要確認')
+  +' / エラー '+cnt('エラー')+'）</p>'
+  +'<div class="twrap"><table><tr><th>郵便番号</th><th>都道府県</th><th>市区町村</th><th>町域</th><th>番地</th><th>建物名</th><th>状態</th></tr>'
+  +addrRows.map(r=>'<tr><td>'+eh(r.zip)+'</td><td>'+eh(r.pref)+'</td><td>'+eh(r.city)+'</td><td>'
+   +eh(r.town)+'</td><td>'+eh(r.banchi)+'</td><td>'+eh(r.building)+'</td><td>'+eh(r.status)
+   +'</td></tr>').join('')+'</table></div>'
+  +'<p><button onclick="copyAddr(this)">TSVでコピー（スプレッドシート用）</button> '
+  +'<button onclick="downloadAddr()">CSVで保存</button></p>';}
+function addrTable(){return [['郵便番号','都道府県','市区町村','町域','番地','建物名','状態'],
+ ...addrRows.map(r=>[r.zip,r.pref,r.city,r.town,r.banchi,r.building,r.status])];}
+function copyAddr(btn){copyText(addrTable().map(r=>r.join('\t')).join('\n'),btn);}
+function downloadAddr(){dlText('address-split.csv','\ufeff'+addrTable()
+ .map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),
+ 'text/csv;charset=utf-8');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の住所解析ロジック（47都道府県名を内蔵）（前提条件をページ内に表示）</p>
+<p>市区町村は簡易判定です。</p></footer>
+</body></html>

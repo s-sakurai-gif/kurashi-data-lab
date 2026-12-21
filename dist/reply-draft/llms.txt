@@ -1,0 +1,7 @@
+# 返信文の下書き
+
+> AI生成ではなく定型文の組み合わせです。
+
+- URL: https://kurashidatalab.com/reply-draft/
+- データ出典: 自前の定型文・分類ルール（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

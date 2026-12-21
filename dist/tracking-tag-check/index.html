@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTMLに書かれた計測・広告タグを一覧にする | 計測タグ確認</title>
+<meta name="description" content="HTMLソースを貼ると、GA4・GTM・Metaなどのタグを種類とIDつきで一覧にする">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTMLに書かれた計測・広告タグを一覧にする | 計測タグ確認">
+<meta property="og:description" content="HTMLソースを貼ると、GA4・GTM・Metaなどのタグを種類とIDつきで一覧にする">
+<meta property="og:url" content="https://kurashidatalab.com/tracking-tag-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/tracking-tag-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "計測タグ確認", "url": "https://kurashidatalab.com/tracking-tag-check/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "HTMLに書かれた計測・広告タグを一覧にする | 計測タグ確認", "description": "HTMLソースを貼ると、GA4・GTM・Metaなどのタグを種類とIDつきで一覧にする", "url": "https://kurashidatalab.com/tracking-tag-check/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "計測タグ確認"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "HTMLソースを貼ると、GA4・GTM・Metaなどのタグを種類とIDつきで一覧にする"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "計測タグ確認", "item": "https://kurashidatalab.com/tracking-tag-check/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">計測タグ確認</a></nav></header>
+<main><article><p class="summary">HTMLソースを貼ると、GA4・GTM・Metaなどのタグを種類とIDつきで一覧にする</p><h1>計測タグ確認</h1><p>ページのHTMLソースを貼ると、書かれている計測・広告タグ（GA4、GTM、Meta、TikTok、LINEなど）を種類・ID・書かれていた場所つきで一覧にします。URLを入れて他サイトを取得する機能はこのページにはありません。自分のサイトのソースを貼って確認する使い方を想定しています。</p><p><label for="src">HTMLソースを貼り付け（ブラウザの「ページのソースを表示」の内容）</label><br><textarea id="src" rows="7" style="width:100%;box-sizing:border-box">&lt;script async src=&quot;https://www.googletagmanager.com/gtag/js?id=G-ABC123XYZ9&quot;&gt;&lt;/script&gt;
+&lt;script&gt;gtag(&quot;config&quot;,&quot;G-ABC123XYZ9&quot;);&lt;/script&gt;
+&lt;script src=&quot;https://www.googletagmanager.com/gtm.js?id=GTM-ABC1234&quot;&gt;&lt;/script&gt;</textarea></p><p><button type="button" onclick="run67()">タグを探す</button></p><span class="result" id="r"></span><h2>計算例</h2><p>初期表示のHTMLでは、GA4（G-ABC123XYZ9）がスクリプトURLと初期化コードの2か所、GTM（GTM-ABC1234）が1か所検出され、GTMとgtagの併用の注意が出ます。</p><h2>前提と出典</h2><ul><li>表示するのは「HTMLの中に書かれていたもの」だけです。ページを開いた後に動くタグ、実際にデータを送れているか、同意バナー後の挙動は確認できません。</li><li>対応していないタグ（Clarity・Hotjarなど）は検出されません。</li><li>他人のサイトのソースを扱う場合は、公開ページの範囲で、自分用の確認にとどめてください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[,，\s円]/g,''));return isNaN(v)?0:v;};
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=2)=>{if(!isFinite(v))return '—';return Number(v.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+function parseTable(text){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return[];
+  const delim=lines[0].includes('\t')?'\t':(lines[0].includes(';')&&!lines[0].includes(',')?';':',');
+  return lines.map(line=>{
+    if(delim!=='"'&&delim!==',')return line.split(delim).map(c=>c.trim());
+    const cells=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c==='"')q=true;
+      else if(c===delim){cells.push(cur.trim());cur='';}
+      else cur+=c;}
+    cells.push(cur.trim());return cells;});
+}
+function tbl(head,rows){
+  return '<div class="twrap"><table><tr>'+head.map(h=>'<th>'+escH(h)+'</th>').join('')+'</tr>'
+    +rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function outBox(id,label,text,rows){
+  return '<p><label for="'+id+'">'+escH(label)+'</label><br><textarea id="'+id+'" rows="'+(rows||6)
+    +'" style="width:100%;box-sizing:border-box">'+escH(text)+'</textarea></p>'
+    +'<p><button type="button" onclick="copyBox(\''+id+'\')">コピーする</button> '
+    +'<button type="button" onclick="dlBox(\''+id+'\')">テキストで保存する</button></p>';
+}
+function copyBox(id){const e=$(id);e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value);else document.execCommand('copy');}
+function dlBox(id){const b=new Blob(['\ufeff'+$(id).value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.txt';a.click();URL.revokeObjectURL(a.href);}
+const median=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function quantile(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);
+  const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.min(lo+1,s.length-1);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+const normNFKC=s=>String(s||'').normalize('NFKC');
+
+function run67(){
+  const s=$('src').value;
+  if(!s.trim()){$('r').textContent='HTMLソースを貼ってください。';return;}
+  if(s.length>1000000){$('r').textContent='入力が長すぎます。100万字以内にしてください。';return;}
+  const found=new Map();
+  function addHit(kind,id,via){
+    const key=kind+'|'+id;
+    if(!found.has(key))found.set(key,{kind:kind,id:id,via:new Set(),count:0});
+    const f=found.get(key);f.via.add(via);f.count++;}
+  const rules=[
+    ['GA4（gtag.js）',/gtag\/js\?id=(G-[A-Z0-9]{6,})/g,'スクリプトURL'],
+    ['GA4（gtag config）',/gtag\(\s*['"]config['"]\s*,\s*['"](G-[A-Z0-9]{6,})['"]/g,'初期化コード'],
+    ['Googleタグマネージャー',/gtm\.js\?id=(GTM-[A-Z0-9]{4,})/g,'スクリプトURL'],
+    ['Googleタグマネージャー',/['"](GTM-[A-Z0-9]{4,})['"]/g,'初期化コード'],
+    ['旧Universal Analytics',/\b(UA-\d{4,}-\d+)\b/g,'IDの記載'],
+    ['Google広告',/\b(AW-\d{6,})\b/g,'IDの記載'],
+    ['Metaピクセル',/fbq\(\s*['"]init['"]\s*,\s*['"](\d{10,})['"]/g,'初期化コード'],
+    ['Metaピクセル',/connect\.facebook\.net/g,'スクリプトURL'],
+    ['TikTokピクセル',/ttq\.load\(\s*['"]([A-Z0-9]{10,})['"]/g,'初期化コード'],
+    ['TikTokピクセル',/analytics\.tiktok\.com/g,'スクリプトURL'],
+    ['LINEタグ',/_lt\(\s*['"]init['"][\s\S]{0,80}?tagId\s*:\s*['"]([0-9a-f-]{20,})['"]/g,'初期化コード'],
+    ['LINEタグ',/d\.line-scdn\.net/g,'スクリプトURL'],
+    ['Yahoo!広告',/yjad|yads/g,'スクリプトURL'],
+  ];
+  for(const [kind,re,via] of rules){
+    let m;re.lastIndex=0;
+    while((m=re.exec(s))!==null)addHit(kind,m[1]||'（IDは読み取れませんでした）',via);}
+  const rows=[...found.values()].map(f=>[escH(f.kind),escH(f.id),
+    escH([...f.via].join('・')),String(f.count)]);
+  const notes=[];
+  const kinds=new Set([...found.values()].map(f=>f.kind));
+  if(kinds.has('旧Universal Analytics'))
+    notes.push('旧Universal Analytics（UA-）の記載が残っています。現在のGA4とは別物です。');
+  if([...kinds].some(k=>k.includes('タグマネージャー'))
+     &&[...kinds].some(k=>k.startsWith('GA4')))
+    notes.push('GTMとgtagの両方が書かれています。同じGA4を二重に送っていないか確認してください。');
+  for(const f of found.values())if(f.count>=3)
+    notes.push(f.kind+'（'+f.id+'）が'+f.count+'か所に書かれています。重複していないか確認してください。');
+  $('r').innerHTML=(rows.length
+      ?'<p>HTMLの中に書かれていたタグの一覧です。「動いている」ことの確認ではありません。</p>'
+        +tbl(['種類','ID','書かれていた場所','検出数'],rows)
+      :'<p>対応しているタグは見つかりませんでした。GTM経由で後から読み込むタグは、この方法では見えません。</p>')
+    +(notes.length?'<h3>注意</h3><ul>'+notes.map(n=>'<li>'+escH(n)+'</li>').join('')+'</ul>':'');
+}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の検出パターン（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>URL取得はしません。HTMLの貼り付けで使います。</p></footer>
+</body></html>

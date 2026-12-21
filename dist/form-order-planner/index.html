@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フォームの項目順と雛形を作る | フォーム設計ツール</title>
+<meta name="description" content="聞きたい項目から負担の軽い順のフォーム案とHTML雛形を生成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="フォームの項目順と雛形を作る | フォーム設計ツール">
+<meta property="og:description" content="聞きたい項目から負担の軽い順のフォーム案とHTML雛形を生成">
+<meta property="og:url" content="https://kurashidatalab.com/form-order-planner/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/form-order-planner/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "フォーム設計ツール", "url": "https://kurashidatalab.com/form-order-planner/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "フォームの項目順と雛形を作る | フォーム設計ツール", "description": "聞きたい項目から負担の軽い順のフォーム案とHTML雛形を生成", "url": "https://kurashidatalab.com/form-order-planner/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "フォーム設計ツール"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "聞きたい項目から負担の軽い順のフォーム案とHTML雛形を生成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "フォーム設計ツール", "item": "https://kurashidatalab.com/form-order-planner/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">フォーム設計ツール</a></nav></header>
+<main><article><p class="summary">聞きたい項目から負担の軽い順のフォーム案とHTML雛形を生成</p><h1>フォーム設計ツール</h1><p>問い合わせ・資料請求・予約などのフォームで聞きたい項目を選ぶと、入力の負担が軽い順に並んだフォーム案、各項目の入力部品、見直しメモ、そのまま貼れるHTMLの雛形を出します。</p><p><label for="purpose">フォームの目的</label> <select id="purpose"><option value="inquiry" selected>問い合わせ</option><option value="document">資料請求</option><option value="booking">予約・申込</option></select></p><p>聞きたい項目を選んでください（必須にする項目は右のチェック）。</p><p><label for="item-name"><input id="item-name" type="checkbox" checked> 氏名（負担1）</label> <label for="req-name"><input id="req-name" type="checkbox" checked> 必須</label></p><p><label for="item-kana"><input id="item-kana" type="checkbox"> ふりがな（負担1）</label> <label for="req-kana"><input id="req-kana" type="checkbox"> 必須</label></p><p><label for="item-email"><input id="item-email" type="checkbox" checked> メールアドレス（負担1）</label> <label for="req-email"><input id="req-email" type="checkbox" checked> 必須</label></p><p><label for="item-tel"><input id="item-tel" type="checkbox" checked> 電話番号（負担2）</label> <label for="req-tel"><input id="req-tel" type="checkbox"> 必須</label></p><p><label for="item-company"><input id="item-company" type="checkbox"> 会社名（負担1）</label> <label for="req-company"><input id="req-company" type="checkbox"> 必須</label></p><p><label for="item-dept"><input id="item-dept" type="checkbox"> 部署・役職（負担1）</label> <label for="req-dept"><input id="req-dept" type="checkbox"> 必須</label></p><p><label for="item-zip"><input id="item-zip" type="checkbox"> 郵便番号（負担1）</label> <label for="req-zip"><input id="req-zip" type="checkbox"> 必須</label></p><p><label for="item-address"><input id="item-address" type="checkbox"> 住所（負担2）</label> <label for="req-address"><input id="req-address" type="checkbox"> 必須</label></p><p><label for="item-date"><input id="item-date" type="checkbox"> 希望日（負担2）</label> <label for="req-date"><input id="req-date" type="checkbox"> 必須</label></p><p><label for="item-time"><input id="item-time" type="checkbox"> 希望時間帯（負担1）</label> <label for="req-time"><input id="req-time" type="checkbox"> 必須</label></p><p><label for="item-menu"><input id="item-menu" type="checkbox"> 希望メニュー・プラン（負担1）</label> <label for="req-menu"><input id="req-menu" type="checkbox"> 必須</label></p><p><label for="item-people"><input id="item-people" type="checkbox"> 人数（負担1）</label> <label for="req-people"><input id="req-people" type="checkbox"> 必須</label></p><p><label for="item-budget"><input id="item-budget" type="checkbox"> 予算（負担2）</label> <label for="req-budget"><input id="req-budget" type="checkbox"> 必須</label></p><p><label for="item-source"><input id="item-source" type="checkbox"> 知ったきっかけ（負担1）</label> <label for="req-source"><input id="req-source" type="checkbox"> 必須</label></p><p><label for="item-category"><input id="item-category" type="checkbox" checked> 問い合わせ種別（負担1）</label> <label for="req-category"><input id="req-category" type="checkbox"> 必須</label></p><p><label for="item-body"><input id="item-body" type="checkbox" checked> 本文・ご要望（負担3）</label> <label for="req-body"><input id="req-body" type="checkbox" checked> 必須</label></p><p><label for="item-birth"><input id="item-birth" type="checkbox"> 生年月日（負担2）</label> <label for="req-birth"><input id="req-birth" type="checkbox"> 必須</label></p><p><label for="item-gender"><input id="item-gender" type="checkbox"> 性別（負担1）</label> <label for="req-gender"><input id="req-gender" type="checkbox"> 必須</label></p><p><label for="item-url"><input id="item-url" type="checkbox"> WebサイトURL（負担2）</label> <label for="req-url"><input id="req-url" type="checkbox"> 必須</label></p><p><label for="item-file"><input id="item-file" type="checkbox"> 添付ファイル（負担3）</label> <label for="req-file"><input id="req-file" type="checkbox"> 必須</label></p><p><label for="custom">追加項目（任意。カンマ区切りで最大3つ）</label> <input id="custom" type="text" value="" > </p><p><button type="button" onclick="run009()">フォーム案を作る</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>初期表示（氏名・メール・電話・種別・本文）で実行すると、種別→氏名→連絡先→本文→同意の順に並び、負担点数とHTML雛形が表示されます。</p><h2>前提・出典・できないこと</h2><ul><li>並び順と負担点数は、一般的な設計の考え方にもとづく自前の目安です。離脱率の改善を保証・予測するものではありません。</li><li>個人情報の取り扱いへの同意欄は自動で追加します。プライバシーポリシーへのリンクなど、表示内容はご自身で確認してください。</li><li>送信先の設定やスパム対策は含まれません。雛形は出発点としてお使いください。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+const CAT009=[{key:'name',label:'氏名',burden:1,type:'text',ac:'name'},{key:'kana',label:'ふりがな',burden:1,type:'text',ac:'name'},{key:'email',label:'メールアドレス',burden:1,type:'email',ac:'email'},{key:'tel',label:'電話番号',burden:2,type:'tel',ac:'tel'},{key:'company',label:'会社名',burden:1,type:'text',ac:'organization'},{key:'dept',label:'部署・役職',burden:1,type:'text',ac:'organization-title'},{key:'zip',label:'郵便番号',burden:1,type:'text',ac:'postal-code'},{key:'address',label:'住所',burden:2,type:'text',ac:'street-address'},{key:'date',label:'希望日',burden:2,type:'date',ac:''},{key:'time',label:'希望時間帯',burden:1,type:'select',ac:''},{key:'menu',label:'希望メニュー・プラン',burden:1,type:'select',ac:''},{key:'people',label:'人数',burden:1,type:'number',ac:''},{key:'budget',label:'予算',burden:2,type:'select',ac:''},{key:'source',label:'知ったきっかけ',burden:1,type:'select',ac:''},{key:'category',label:'問い合わせ種別',burden:1,type:'select',ac:''},{key:'body',label:'本文・ご要望',burden:3,type:'textarea',ac:''},{key:'birth',label:'生年月日',burden:2,type:'date',ac:'bday'},{key:'gender',label:'性別',burden:1,type:'select',ac:'sex'},{key:'url',label:'WebサイトURL',burden:2,type:'url',ac:'url'},{key:'file',label:'添付ファイル',burden:3,type:'file',ac:''}];
+const GROUP009={category:0,menu:0,date:1,time:1,people:1,name:2,kana:2,company:2,dept:2,
+ email:3,tel:3,zip:4,address:4,birth:4,gender:4,url:4,budget:5,source:6,file:7,body:8};
+const REASON009=['最初に用件を選ぶと、後の入力の見通しが立ちます','希望条件は、連絡先より先に聞くと答えやすくなります',
+ '名前などの基本情報は早めに置きます','連絡先は、入力の山場として中盤に置きます',
+ '住所などの詳しい情報は後半に置きます','金額の質問は、負担が大きいため後半に置きます',
+ 'きっかけの質問は任意にして最後の方に置きます','添付は手間が大きいため最後の方に置きます',
+ '自由記述は最後に置くと、途中で止まりにくくなります'];
+function run009(){const purpose=$('purpose').value;const items=[];
+ for(const c of CAT009){if($('item-'+c.key).checked)
+  items.push({...c,req:$('req-'+c.key).checked,group:GROUP009[c.key]});}
+ const customs=$('custom').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3);
+ customs.forEach((label,i)=>items.push({key:'custom'+i,label,burden:2,type:'text',ac:'',req:false,group:7}));
+ if(!items.length){$('r').innerHTML='<p>項目を1つ以上選んでください。</p>';return;}
+ items.sort((a,b)=>a.group-b.group||a.burden-b.burden);
+ items.push({key:'agree',label:'個人情報の取り扱いへの同意',burden:1,type:'checkbox',ac:'',req:true,group:9});
+ const totalBurden=items.reduce((s,i)=>s+i.burden,0);
+ const reqCount=items.filter(i=>i.req).length;
+ let t='<p>項目数 '+items.length+'件（同意欄を含む）、必須 '+reqCount+'件、負担点数の合計 '+totalBurden+'点です。</p>'
+  +'<div class="twrap"><table><tr><th>順番</th><th>項目</th><th>入力部品</th><th>必須・任意</th><th>負担</th><th>並べた理由</th></tr>';
+ items.forEach((it,i)=>{t+='<tr><td>'+(i+1)+'</td><td>'+escH(it.label)+'</td><td>'+escH(it.type)
+  +(it.ac?'（autocomplete='+escH(it.ac)+'）':'')+'</td><td>'+(it.req?'必須':'任意')+'</td><td>'+it.burden+'</td><td>'
+  +escH(it.group===9?'送信直前に確認してもらいます':REASON009[it.group])+'</td></tr>';});
+ t+='</table></div><h2>見直しメモ</h2><ul>';
+ const notes=[];
+ if(items.length>10)notes.push('項目が10件を超えています。本当に必要な項目か、後から聞ける項目がないか確認してください。');
+ if(reqCount>6)notes.push('必須項目が多めです。任意にできる項目がないか確認してください。');
+ if(items.some(i=>i.key==='tel')&&purpose==='document')
+  notes.push('資料請求で電話番号を聞くと離脱の要因になりやすいため、必要性を確認してください。');
+ if(items.some(i=>i.key==='address')&&!items.some(i=>i.key==='zip'))
+  notes.push('住所を聞く場合は、郵便番号からの自動入力があると負担が下がります。');
+ if(!items.some(i=>i.key==='email')&&!items.some(i=>i.key==='tel'))
+  notes.push('連絡手段（メールまたは電話）が選ばれていません。返信方法を確認してください。');
+ if(!notes.length)notes.push('大きな見直し点は見つかりませんでした。');
+ t+=notes.map(n=>'<li>'+escH(n)+'</li>').join('')+'</ul>';
+ let html='<form method="post" action="">\n';
+ for(const it of items){const id='f-'+it.key;
+  html+='  <p><label for="'+id+'">'+it.label+(it.req?'（必須）':'')+'</label><br>\n';
+  if(it.type==='textarea')html+='  <textarea id="'+id+'" name="'+it.key+'" rows="5"'+(it.req?' required':'')+'></textarea></p>\n';
+  else if(it.type==='select')html+='  <select id="'+id+'" name="'+it.key+'"'+(it.req?' required':'')+'><option value="">選択してください</option></select></p>\n';
+  else if(it.type==='checkbox')html+='  <input id="'+id+'" name="'+it.key+'" type="checkbox" required></p>\n';
+  else html+='  <input id="'+id+'" name="'+it.key+'" type="'+it.type+'"'
+   +(it.ac?' autocomplete="'+it.ac+'"':'')+(it.req?' required':'')+'></p>\n';}
+ html+='  <p><button type="submit">送信する</button></p>\n</form>';
+ window._html009=html;
+ t+='<p><label for="snippet">HTMLの雛形（label付き）</label><br>'
+  +'<textarea id="snippet" rows="12" style="width:100%;box-sizing:border-box">'+escH(html)+'</textarea></p>'
+  +'<p><button type="button" onclick="copyText(window._html009,\'msg\')">HTMLをコピー</button> '
+  +'<button type="button" onclick="dlText(window._html009,\'form.html\',\'text/html;charset=utf-8\')">HTMLを保存</button> '
+  +'<span id="msg"></span></p>';
+ $('r').innerHTML=t;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の項目カタログ（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>離脱率の改善は保証しません。</p></footer>
+</body></html>

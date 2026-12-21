@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社内資料から用語集の下書きを作成 | 社内用語集の自動作成</title>
+<meta name="description" content="資料中の定義文・略称を拾い説明つき用語表の下書きを作成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="社内資料から用語集の下書きを作成 | 社内用語集の自動作成">
+<meta property="og:description" content="資料中の定義文・略称を拾い説明つき用語表の下書きを作成">
+<meta property="og:url" content="https://kurashidatalab.com/internal-glossary-maker/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/internal-glossary-maker/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "社内用語集の自動作成", "url": "https://kurashidatalab.com/internal-glossary-maker/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "社内資料から用語集の下書きを作成 | 社内用語集の自動作成", "description": "資料中の定義文・略称を拾い説明つき用語表の下書きを作成", "url": "https://kurashidatalab.com/internal-glossary-maker/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "社内用語集の自動作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "資料中の定義文・略称を拾い説明つき用語表の下書きを作成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "社内用語集の自動作成", "item": "https://kurashidatalab.com/internal-glossary-maker/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">社内用語集の自動作成</a></nav></header>
+<main><article><p class="summary">資料中の定義文・略称を拾い説明つき用語表の下書きを作成</p><h1>社内用語集の自動作成</h1><p>社内の資料（議事録・マニュアルなど）から、社内独自の言葉・略語を拾い、資料に書かれている説明を添えた用語集の下書きを作ります。</p><p><label for="txt">社内資料の文章（貼り付け）</label><br><textarea id="txt" rows="6" style="width:100%;max-width:640px">BOTCHAN Engagement（以下、ENG）は離脱防止ポップアップの機能である。CSとはカスタマーサクセスの略で、顧客の成功支援を担当する。ENGの配信設定は管理画面から行う。KPIは重要業績評価指標のことである。</textarea></p><p><button onclick="calcGloss()">用語集の下書きを作る</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例ではENG（BOTCHAN Engagementの略称）、CS（カスタマーサクセスの略…）、KPI（重要業績評価指標のことである）が用語表に出ます。</p><h2>前提と出典</h2><ul><li>「○○とは…」「（以下、○○）」などの定義の書き方を規則で拾います。説明が無い語は空欄にします。</li><li>スキャン画像の読み取り（OCR）は行いません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcGloss(){const text=val('txt');if(text.trim().length<20){
+  $('r').textContent='資料の文章を貼り付けてください';return;}
+ const found={};
+ const add=(term,desc,kind)=>{term=term.trim();if(term.length<2||term.length>30)return;
+  if(!found[term]||(!found[term].desc&&desc))found[term]={term,desc:desc||'',kind};};
+ let m;const re1=/([A-Za-z][A-Za-z0-9 ]{1,30}|[一-龠ァ-ヶー]{2,15})とは([^。]{2,60})/g;
+ while((m=re1.exec(text)))add(m[1],m[2].trim(),'定義文');
+ const re2=/([^\s、。]{2,20})（以下、?([^）]{1,15})）/g;
+ while((m=re2.exec(text)))add(m[2],m[1]+'の略称','括弧');
+ const re3=/([A-Z]{2,8})は([^。]{2,50})/g;
+ while((m=re3.exec(text)))add(m[1],m[2].trim(),'定義文');
+ const counts={};(text.match(/[A-Z]{2,8}/g)||[]).forEach(w=>counts[w]=(counts[w]||0)+1);
+ Object.entries(counts).filter(([,c])=>c>=2).forEach(([w])=>add(w,'','説明なし'));
+ const rows=Object.values(found).map(x=>({...x,
+  count:(text.split(x.term).length-1)}));
+ if(!rows.length){$('r').textContent='用語の候補が見つかりませんでした。定義文（○○とは…）を含む文章でお試しください。';return;}
+ window._gloss='\ufeff用語,説明,種別,回数\r\n'+rows.map(x=>
+  [x.term,x.desc,x.kind,x.count].map(csvCell).join(',')).join('\r\n');
+ $('r').innerHTML='<div class="twrap"><table><tr><th>用語</th><th>説明（資料中の記載）</th><th>種別</th><th>回数</th></tr>'
+  +rows.map(x=>'<tr><td>'+escH(x.term)+'</td><td>'+(escH(x.desc)||'（説明が見つかりません。入力してください）')
+   +'</td><td>'+x.kind+'</td><td>'+x.count+'</td></tr>').join('')+'</table></div>'
+  +'<p><button onclick="dl(\'glossary.csv\',window._gloss,\'text/csv\')">CSVをダウンロード</button></p>'
+  +'<p>資料に説明が無い語の意味は推測しません。意味の正誤は人が確認してください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の定義抽出ルール（前提条件をページ内に表示）</p>
+<p>意味の推測はしません。</p></footer>
+</body></html>

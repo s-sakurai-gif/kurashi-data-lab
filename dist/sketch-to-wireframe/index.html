@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手描きスケッチをワイヤーフレームに変換 | ワイヤーフレーム変換</title>
+<meta name="description" content="スケッチ写真の線から白黒の画面設計図を作るツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="手描きスケッチをワイヤーフレームに変換 | ワイヤーフレーム変換">
+<meta property="og:description" content="スケッチ写真の線から白黒の画面設計図を作るツール">
+<meta property="og:url" content="https://kurashidatalab.com/sketch-to-wireframe/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/sketch-to-wireframe/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ワイヤーフレーム変換", "url": "https://kurashidatalab.com/sketch-to-wireframe/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "手描きスケッチをワイヤーフレームに変換 | ワイヤーフレーム変換", "description": "スケッチ写真の線から白黒の画面設計図を作るツール", "url": "https://kurashidatalab.com/sketch-to-wireframe/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ワイヤーフレーム変換"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "スケッチ写真の線から白黒の画面設計図を作るツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "ワイヤーフレーム変換", "item": "https://kurashidatalab.com/sketch-to-wireframe/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">ワイヤーフレーム変換</a></nav></header>
+<main><article><p class="summary">スケッチ写真の線から白黒の画面設計図を作るツール</p><h1>ワイヤーフレーム変換</h1><p>紙に描いたページの下書きを撮影した写真から、線の集まりを四角・棒などの部品候補として検出し、白黒の画面設計図（SVG・PNG）を作ります。</p><p><label for="f">手描きスケッチの写真（20MBまで）</label> <input id="f" type="file" accept="image/png,image/jpeg,image/webp"></p><p>選ぶだけではアップロードされません。処理はこの端末の中で行います。</p><p><label for="sens">線の濃さ</label> <select id="sens"><option value="140">うすい</option><option value="180" selected>ふつう</option><option value="215">こい</option></select></p><p><label for="outw">出力の幅</label> <select id="outw"><option value="375" selected>スマホ 375px</option><option value="1280">PC 1280px</option></select></p><p><button type="button" onclick="run003()">ワイヤーフレームに変換する</button></p><div id="r" aria-live="polite"></div><h2>使い方と使用例</h2><p>太めの黒いペンで四角を閉じて描き、紙全体が写るよう真上から明るい場所で撮ると検出しやすくなります。ボタンは横長の四角、画像は大きな四角、文章は細い横線で描いてください。</p><h2>前提・出典・できないこと</h2><ul><li>手書き文字は読み取りません。部品の名前は、結果の表を見ながら別途付けてください。</li><li>精度は線の濃さ、影、撮影の傾きに左右されます。うまくいかないときは線の濃さの設定を変えてください。</li><li>検出は明るさのしきい値と連結成分による自前の簡易処理です。図形の意味を理解するAI処理ではありません。</li></ul><p>入力内容はこの端末の中で処理し、送信しません（URLを開くリンクを押した場合を除きます）。更新日: 2026-12-22。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(t,n,type){dlBlob(new Blob([t],{type:type||'text/plain;charset=utf-8'}),n);}
+function copyText(t,msg){const done=()=>{if(msg)$(msg).textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));}
+ else fallbackCopy(t,done);}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function loadImgFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('画像を読み込めませんでした。別の画像を選んでください。'));im.src=u;});}
+function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function canvasBlob(c,type,q){return new Promise(res=>c.toBlob(res,type||'image/png',q));}
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_T[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function zipDl(files,name){
+ const enc=new TextEncoder();const parts=[];const central=[];let offset=0;
+ for(const f of files){const data=new Uint8Array(await f.blob.arrayBuffer());const fn=enc.encode(f.name);const crc=crc32(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x800,true);
+  lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+  lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,fn.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),fn,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+  ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,fn.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),fn);offset+=30+fn.length+data.length;}
+ let csize=0;for(const p of central)csize+=p.length;
+ const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);
+ eo.setUint16(10,files.length,true);eo.setUint32(12,csize,true);eo.setUint32(16,offset,true);
+ dlBlob(new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:'application/zip'}),name);}
+function hex2(n){return n.toString(16).padStart(2,'0');}
+function rgbHex(r,g,b){return '#'+hex2(Math.round(r))+hex2(Math.round(g))+hex2(Math.round(b));}
+function lum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrast(c1,c2){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const l1=lum(...p(c1)),l2=lum(...p(c2));return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+
+async function run003(){const f=$('f').files[0];if(!f){$('r').innerHTML='<p>画像を選んでください。</p>';return;}
+ if(f.size>20*1024*1024){$('r').innerHTML='<p>20MBを超えています。</p>';return;}
+ try{const im=await loadImgFile(f);const W=400,scale=W/im.naturalWidth,H=Math.max(1,Math.round(im.naturalHeight*scale));
+ const c=cv(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data;const th=parseInt($('sens').value);
+ const dark=new Uint8Array(W*H);
+ for(let i=0;i<W*H;i++){const g=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];dark[i]=g<th?1:0;}
+ const seen=new Uint8Array(W*H);const boxes=[];
+ for(let s=0;s<W*H;s++){if(!dark[s]||seen[s])continue;
+  let minx=W,maxx=0,miny=H,maxy=0,count=0;const stack=[s];seen[s]=1;
+  while(stack.length){const p=stack.pop();const px=p%W,py=(p/W)|0;count++;
+   if(px<minx)minx=px;if(px>maxx)maxx=px;if(py<miny)miny=py;if(py>maxy)maxy=py;
+   const nb=[p-1,p+1,p-W,p+W];
+   for(const q of nb){if(q<0||q>=W*H||seen[q]||!dark[q])continue;
+    if(Math.abs((q%W)-px)>1)continue;seen[q]=1;stack.push(q);}}
+  const bw=maxx-minx+1,bh=maxy-miny+1;
+  if(count>=30&&bw>=12&&bh>=4&&!(bw>W*0.96&&bh>H*0.96))boxes.push({x:minx,y:miny,w:bw,h:bh,count});}
+ boxes.sort((a,b)=>a.y-b.y||a.x-b.x);
+ const parts=boxes.slice(0,80).map(b=>{let kind;
+  if(b.h<=10&&b.w>=40)kind='文字の行';
+  else if(b.w>=120&&b.h>=70)kind='画像枠・大きな区画';
+  else if(b.w>=70&&b.h>=18&&b.h<=55)kind='ボタン・入力欄候補';
+  else if(b.w<=45&&b.h<=45)kind='アイコン・丸候補';
+  else kind='区画';
+  return {...b,kind};});
+ const outW=parseInt($('outw').value),k=outW/W,outH=Math.round(H*k);
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+outW+'" height="'+outH+'" viewBox="0 0 '+outW+' '+outH+'">'
+  +'<rect width="100%" height="100%" fill="#ffffff"/>';
+ for(const p of parts){const px=Math.round(p.x*k),py=Math.round(p.y*k),pw=Math.round(p.w*k),ph=Math.max(3,Math.round(p.h*k));
+  if(p.kind==='文字の行')svg+='<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" fill="#bbbbbb"/>';
+  else{svg+='<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#333333" stroke-width="2"/>';
+   if(p.kind==='画像枠・大きな区画')svg+='<line x1="'+px+'" y1="'+py+'" x2="'+(px+pw)+'" y2="'+(py+ph)+'" stroke="#999999"/>'
+    +'<line x1="'+(px+pw)+'" y1="'+py+'" x2="'+px+'" y2="'+(py+ph)+'" stroke="#999999"/>';}}
+ svg+='</svg>';window._svg003=svg;window._parts003={parts,k,outW,outH};
+ let t='<p>部品候補 '+parts.length+'件を検出しました。手書き文字は読み取らず、文字の行は灰色の棒で表します。</p>'
+  +'<div style="overflow-x:auto;border:1px solid #999">'+svg+'</div>'
+  +'<div class="twrap"><table><tr><th>番号</th><th>種類（推定）</th><th>位置 x,y</th><th>大きさ</th></tr>';
+ parts.forEach((p,i)=>{t+='<tr><td>'+(i+1)+'</td><td>'+escH(p.kind)+'</td><td>'+Math.round(p.x*k)+','+Math.round(p.y*k)
+  +'</td><td>'+Math.round(p.w*k)+'×'+Math.round(p.h*k)+'</td></tr>';});
+ t+='</table></div><p><button type="button" onclick="copyText(window._svg003,\'msg\')">SVGをコピー</button> '
+  +'<button type="button" onclick="dlText(window._svg003,\'wireframe.svg\',\'image/svg+xml\')">SVGを保存</button> '
+  +'<button type="button" onclick="png003()">PNGを保存</button> <span id="msg"></span></p>';
+ $('r').innerHTML=t;
+ }catch(e){$('r').innerHTML='<p>'+escH(e.message)+'</p>';}}
+async function png003(){const s=window._parts003;if(!s)return;const c=cv(s.outW,s.outH),x=c.getContext('2d');
+ const im=new Image();im.onload=async()=>{x.drawImage(im,0,0);dlBlob(await canvasBlob(c),'wireframe.png');};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window._svg003);}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の画像処理ロジック（前提条件をページ内に表示）</p>
+<p>手書き文字は読み取りません。</p></footer>
+</body></html>

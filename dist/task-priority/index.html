@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>やることを影響・緊急・手間で優先順位付け | やることの優先順位付け</title>
+<meta name="description" content="やることを貼ると影響・緊急・手間を推定し点数順に並べ替え">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="やることを影響・緊急・手間で優先順位付け | やることの優先順位付け">
+<meta property="og:description" content="やることを貼ると影響・緊急・手間を推定し点数順に並べ替え">
+<meta property="og:url" content="https://kurashidatalab.com/task-priority/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/task-priority/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "やることの優先順位付け", "url": "https://kurashidatalab.com/task-priority/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "やることを影響・緊急・手間で優先順位付け | やることの優先順位付け", "description": "やることを貼ると影響・緊急・手間を推定し点数順に並べ替え", "url": "https://kurashidatalab.com/task-priority/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "やることの優先順位付け"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "やることを貼ると影響・緊急・手間を推定し点数順に並べ替え"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "やることの優先順位付け", "item": "https://kurashidatalab.com/task-priority/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">やることの優先順位付け</a></nav></header>
+<main><article><p class="summary">やることを貼ると影響・緊急・手間を推定し点数順に並べ替え</p><h1>やることの優先順位付け</h1><p>やることを1行1件で貼ると、「影響」「緊急」「手間」を各1〜5点で見積もり、点数の高い順に並べ替えます。上位の項目には区分（今すぐやる／計画してやる／手早く片付ける／後回し）を付けます。</p><p><label for="tasks">やること（1行1件）</label><br><textarea id="tasks" rows="6" style="width:100%;max-width:640px">クライアントへ見積書を送る（明日まで）
+資料の整理
+来月の企画を考える
+障害対応：顧客から問い合わせ
+部屋の掃除</textarea></p><p><button onclick="calcTask()">優先順位を付ける</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では見積書送付（影響5・緊急4・手間1で28点）と障害対応（影響5・緊急5・手間3で28点）が同点で上位となり、同点は入力順に並びます。</p><h2>前提と出典</h2><ul><li>期限表現（今日中・明日・来週など）と影響・手間を示す語のルール表で推定します。最大100件まで処理します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcTask(){const items=lines('tasks').map(t=>t.replace(/^[・\-*□☐\d.、\s]+/,'')).slice(0,100);
+ if(!items.length){$('r').textContent='やることを入れてください';return;}
+ const scored=items.map(t=>{let impact=3,urgent=3,effort=3;const why=[];
+  if(/顧客|クライアント|売上|契約|障害|クレーム/.test(t)){impact=5;why.push('影響:顧客・売上');}
+  else if(/企画|改善|提案/.test(t)){impact=4;why.push('影響:企画・改善');}
+  else if(/整理|掃除|片付け/.test(t)){impact=2;why.push('影響:整理系');}
+  if(/今日|至急|障害/.test(t)){urgent=5;why.push('緊急:今日・至急');}
+  else if(/明日/.test(t)){urgent=4;why.push('緊急:明日');}
+  else if(/来週|来月/.test(t)){urgent=2;why.push('緊急:来週以降');}
+  if(/整理|掃除|送る|返信/.test(t)){effort=1;why.push('手間:軽い');}
+  else if(/考える|企画|作成|開発/.test(t)){effort=4;why.push('手間:重い');}
+  const score=impact*3+urgent*2+(6-effort);
+  const cat=urgent>=4&&impact>=4?'今すぐやる':impact>=4?'計画してやる'
+   :effort<=2?'手早く片付ける':'後回し';
+  return {t,impact,urgent,effort,score,cat,why};}).sort((a,b)=>b.score-a.score);
+ window._tasks=scored;
+ $('r').innerHTML='<div class="twrap"><table><tr><th>順位</th><th>やること</th><th>影響</th><th>緊急</th><th>手間</th><th>点数</th><th>区分</th><th>根拠</th></tr>'
+  +scored.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escH(x.t)+'</td><td>'+x.impact+'</td><td>'+x.urgent
+   +'</td><td>'+x.effort+'</td><td>'+x.score+'</td><td>'+x.cat+'</td><td>'+escH(x.why.join('、'))+'</td></tr>').join('')
+  +'</table></div>'
+  +'<p><button onclick="cp(window._tasks.map((x,i)=>(i+1)+\'. 〔\'+x.cat+\'〕\'+x.t+\'（影響\'+x.impact+\'/緊急\'+x.urgent+\'/手間\'+x.effort+\'/\'+x.score+\'点）\').join(\'\\n\'))">順位つきテキストをコピー</button></p>'
+  +'<p>点数＝影響×3＋緊急×2＋（6−手間）です。内容の意味を理解する判定ではないため、たたき台として最終判断はご自身で行ってください。</p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のルール表・点数式（前提条件をページ内に表示）</p>
+<p>たたき台としてご利用ください。</p></footer>
+</body></html>

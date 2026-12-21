@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>契約書から期限・金額・解約条件を抜き出す | 契約書の要点抜き出し</title>
+<meta name="description" content="契約書の文章から期限・金額・解約条件の文を条番号つきで一覧表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="契約書から期限・金額・解約条件を抜き出す | 契約書の要点抜き出し">
+<meta property="og:description" content="契約書の文章から期限・金額・解約条件の文を条番号つきで一覧表示">
+<meta property="og:url" content="https://kurashidatalab.com/contract-key-points/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/contract-key-points/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "契約書の要点抜き出し", "url": "https://kurashidatalab.com/contract-key-points/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "契約書から期限・金額・解約条件を抜き出す | 契約書の要点抜き出し", "description": "契約書の文章から期限・金額・解約条件の文を条番号つきで一覧表示", "url": "https://kurashidatalab.com/contract-key-points/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "契約書の要点抜き出し"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "契約書の文章から期限・金額・解約条件の文を条番号つきで一覧表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "契約書の要点抜き出し", "item": "https://kurashidatalab.com/contract-key-points/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">契約書の要点抜き出し</a></nav></header>
+<main><article><p class="summary">契約書の文章から期限・金額・解約条件の文を条番号つきで一覧表示</p><h1>契約書の要点抜き出し</h1><p>契約書の文章を貼ると、「期限」「金額」「解約条件」に当たる文を条番号つきで原文のまま一覧にします。判断（有利か・問題ないか）は出しません。</p><p><label for="txt">契約書の文章（貼り付け）</label><br><textarea id="txt" rows="7" style="width:100%;max-width:640px">第3条（契約期間）本契約の期間は2026年4月1日から2027年3月31日までとする。期間満了の1か月前までに解約の申し出がない場合、本契約は自動的に更新される。
+第5条（利用料）利用料は月額50,000円とし、毎月末日までに支払うものとする。
+第8条（中途解約）契約者は30日前までに通知することで本契約を解約できる。ただし違約金として残期間の利用料の50%を支払う。</textarea></p><p><button onclick="calcContract()">要点を抜き出す</button></p><span class="result" id="r"></span><h2>計算例</h2><p>使用例では第3条が期限（2026年4月1日・2027年3月31日・1か月前）、第5条が金額（50,000円）、第8条が解約条件（30日前・50%）として抜き出されます。</p><h2>前提と出典</h2><ul><li>参考情報であり、専門家の判断に代わるものではありません。法的助言は行いません。</li><li>画像だけのPDF・写真の読み取りは行いません。語彙表と正規表現による抽出のため、拾えない表現があります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const val=id=>$(id).value;const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=id=>val(id).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const yen=n=>Math.round(n).toLocaleString()+'円';function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);}const csvCell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function calcContract(){const text=val('txt').trim();
+ if(!text){$('r').textContent='契約書の文章を貼り付けてください';return;}
+ const sents=text.split(/(?<=[。\n])/).map(s=>s.trim()).filter(s=>s.length>=6);
+ let article='条番号不明';const groups={'期限':[],'金額':[],'解約条件':[]};
+ sents.forEach(s=>{const am=s.match(/第\d+条(?:（[^）]*）)?/);if(am)article=am[0];
+  const dates=[...(s.match(/\d{4}年\d{1,2}月\d{1,2}日/g)||[]),
+   ...(s.match(/\d+\s*(?:か月|ヶ月|日|年)前/g)||[])];
+  const money=[...(s.match(/[\d,]+\s*円/g)||[]),...(s.match(/\d+(?:\.\d+)?\s*%/g)||[])];
+  if(/期間|期限|満了|更新|までとする|開始日|終了日/.test(s))
+   groups['期限'].push({article,s,vals:dates});
+  if(/利用料|料金|金額|支払|円|%/.test(s)&&money.length)
+   groups['金額'].push({article,s,vals:money});
+  if(/解約|解除|違約金|自動.*更新|申し出|通知/.test(s))
+   groups['解約条件'].push({article,s,vals:[...dates,...money]});});
+ let html='<p>参考情報として原文から該当箇所を抜き出したものです。契約内容の評価や法的助言ではありません。判断が必要な場合は専門家にご相談ください。</p>';
+ Object.entries(groups).forEach(([k,xs])=>{html+='<h3>'+k+'（'+xs.length+'件）</h3>'
+  +(xs.length?'<ul>'+xs.map(x=>'<li>【'+escH(x.article)+'】'+escH(x.s)
+   +(x.vals.length?'（読み取った値: '+escH([...new Set(x.vals)].join('、'))+'）':'')+'</li>').join('')+'</ul>'
+   :'<p>該当箇所が見つかりませんでした。</p>');});
+ $('r').innerHTML=html;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の語彙表・正規表現（前提条件をページ内に表示）</p>
+<p>参考情報です。法的助言ではありません。</p></footer>
+</body></html>

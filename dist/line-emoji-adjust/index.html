@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE配信文の絵文字を足す・減らす | LINE配信文の絵文字調整</title>
+<meta name="description" content="配信文の内容に合う絵文字を足したり、多すぎる絵文字を減らしたりする">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINE配信文の絵文字を足す・減らす | LINE配信文の絵文字調整">
+<meta property="og:description" content="配信文の内容に合う絵文字を足したり、多すぎる絵文字を減らしたりする">
+<meta property="og:url" content="https://kurashidatalab.com/line-emoji-adjust/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/line-emoji-adjust/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "LINE配信文の絵文字調整", "url": "https://kurashidatalab.com/line-emoji-adjust/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "LINE配信文の絵文字を足す・減らす | LINE配信文の絵文字調整", "description": "配信文の内容に合う絵文字を足したり、多すぎる絵文字を減らしたりする", "url": "https://kurashidatalab.com/line-emoji-adjust/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "LINE配信文の絵文字調整"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "配信文の内容に合う絵文字を足したり、多すぎる絵文字を減らしたりする"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "LINE配信文の絵文字調整", "item": "https://kurashidatalab.com/line-emoji-adjust/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">LINE配信文の絵文字調整</a></nav></header>
+<main><article><p class="summary">配信文の内容に合う絵文字を足したり、多すぎる絵文字を減らしたりする</p><h1>LINE配信文の絵文字調整</h1><p>LINE公式アカウントの配信文を貼ると、キーワードに合う絵文字を足す、または多すぎる絵文字を減らします。変更一覧つきで、そのまま貼れる文章を返します。</p><p><label for="text">LINE配信文（5,000字まで）</label><br><textarea id="text" rows="5" style="width:100%;box-sizing:border-box">週末クーポンのお知らせです。
+新メニューが登場しました。ご予約はこちらからどうぞ。</textarea></p><p><label for="mode">操作</label> <select id="mode"><option value="auto" selected>おまかせ</option><option value="add">足す</option><option value="reduce">減らす</option></select></p><p><label for="amount">量</label> <select id="amount"><option value="low">控えめ</option><option value="mid" selected>ふつう</option><option value="high">にぎやか</option></select></p><p><button onclick="runLine()">絵文字を調整する</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示の文では「クーポン」に🎫、「新メニュー」に✨、「予約」に📅が付きます。量を「控えめ」にすると1行1個までになります。</p><h2>前提・出典・できないこと</h2><ul><li>LINE独自のスタンプ絵文字は扱いません（Unicode絵文字のみ）。出典: https://developers.line.biz/en/docs/messaging-api/emoji-list/</li><li>お詫びや障害のお知らせらしい文には絵文字を足しません。文の雰囲気に合うか、送信前に確認してください。</li><li>配信文は送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+const LINE_EMOJI=[[/クーポン|割引|セール|お得/,'🎫'],[/予約|申込|申し込み/,'📅'],
+ [/新メニュー|新商品|新発売|登場/,'✨'],[/ありがとう|感謝/,'🙏'],[/お知らせ|ご案内/,'📢'],
+ [/期間限定|今だけ|締切|まで/,'⏰'],[/プレゼント|特典|無料/,'🎁'],[/おすすめ|人気/,'⭐'],
+ [/春|桜/,'🌸'],[/夏|海/,'🌻'],[/秋|紅葉/,'🍁'],[/冬|雪|クリスマス/,'❄️'],
+ [/誕生日|お祝い/,'🎂'],[/写真|動画/,'📷'],[/電話|お問い合わせ/,'📞'],
+ [/住所|アクセス|店舗|来店/,'📍'],[/おいしい|美味しい|グルメ|ランチ|ディナー/,'🍽️'],
+ [/美容|エステ|サロン/,'💆'],[/健康|体|運動/,'💪'],[/子ども|キッズ|家族/,'👨‍👩‍👧']];
+const EMOJI_RE=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
+let lineOut='';
+function countEmoji(s){return (s.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu)||[]).length;}
+function runLine(){const t=$('text').value;
+ if(!t.trim()){$('r').textContent='配信文を入力してください。';return;}
+ if([...t].length>5000){$('r').textContent='5,000字を超えています。';return;}
+ const mode=$('mode').value,amount=$('amount').value;
+ const perLine={low:1,mid:2,high:3}[amount];
+ const before=countEmoji(t);const changes=[];const notes=[];
+ const apology=/申し訳|お詫び|謝罪|不具合|障害/.test(t);
+ const lines=t.split('\n').map((line,li)=>{
+  if(!line.trim())return line;
+  const existing=countEmoji(line);
+  let modeLine=mode;
+  if(mode==='auto')modeLine=existing>perLine?'reduce':'add';
+  if(modeLine==='reduce'){
+   let kept=0;const removed=[];
+   const out=line.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu,m=>{
+    kept++;if(kept<=perLine)return m;removed.push(m);return '';});
+   removed.forEach(e=>changes.push('減らした: '+e+'（行'+(li+1)+'）'));
+   return out.replace(/ {2,}/g,' ').trimEnd();}
+  if(apology){notes.push('お詫びや障害のお知らせらしい文のため、絵文字は足しませんでした。');return line;}
+  let out=line,added=existing;
+  for(const[re,emoji]of LINE_EMOJI){if(added>=perLine)break;
+   const m=line.match(re);
+   if(m&&!out.includes(emoji)){out=out.replace(m[0],m[0]+emoji);added++;
+    changes.push('足した: '+emoji+'（行'+(li+1)+'「'+m[0]+'」に反応）');}}
+  return out;});
+ lineOut=lines.join('\n');const after=countEmoji(lineOut);
+ const lineCount=lines.filter(l=>l.trim()).length;
+ $('r').innerHTML='<h3>調整後の文章</h3><pre style="white-space:pre-wrap">'+eh(lineOut)+'</pre>'
+  +'<p>絵文字の数: '+before+' → '+after+'（目安の上限: 1行あたり'+perLine+'個 × '+lineCount+'行）</p>'
+  +(changes.length?'<h3>変更一覧</h3><ul>'+changes.map(c=>'<li>'+eh(c)+'</li>').join('')+'</ul>'
+   :'<p>変更はありませんでした。</p>')
+  +(notes.length?'<p>'+notes.map(eh).join('<br>')+'</p>':'')
+  +'<p><button onclick="copyText(lineOut,this)">調整後の文章をコピー</button></p>';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前のキーワード辞書（前提条件をページ内に表示）</p>
+<p>Unicode絵文字のみ扱います。</p></footer>
+</body></html>

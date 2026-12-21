@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTMLの画像を分類してalt案を作る | 画像の代替テキスト作成</title>
+<meta name="description" content="貼り付けたHTMLのimgを装飾・リンク内・説明が要る画像に分け、alt案入りのHTMLを出す">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTMLの画像を分類してalt案を作る | 画像の代替テキスト作成">
+<meta property="og:description" content="貼り付けたHTMLのimgを装飾・リンク内・説明が要る画像に分け、alt案入りのHTMLを出す">
+<meta property="og:url" content="https://kurashidatalab.com/alt-text-generator/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/alt-text-generator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "画像の代替テキスト作成", "url": "https://kurashidatalab.com/alt-text-generator/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "HTMLの画像を分類してalt案を作る | 画像の代替テキスト作成", "description": "貼り付けたHTMLのimgを装飾・リンク内・説明が要る画像に分け、alt案入りのHTMLを出す", "url": "https://kurashidatalab.com/alt-text-generator/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "画像の代替テキスト作成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "貼り付けたHTMLのimgを装飾・リンク内・説明が要る画像に分け、alt案入りのHTMLを出す"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "画像の代替テキスト作成", "item": "https://kurashidatalab.com/alt-text-generator/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">画像の代替テキスト作成</a></nav></header>
+<main><article><p class="summary">貼り付けたHTMLのimgを装飾・リンク内・説明が要る画像に分け、alt案入りのHTMLを出す</p><h1>画像の代替テキスト作成</h1><p>HTMLを貼ると、画像ごとに「装飾（空のalt）／リンク・ボタン内／説明が要る画像」に分類し、ファイル名やfigcaptionなど周辺の文字からalt案を作ります。画像そのものは取得しません。</p><p><label for="html">HTMLを貼り付け</label><br><textarea id="html" rows="8" style="width:100%;box-sizing:border-box">&lt;a href=&quot;/menu&quot;&gt;&lt;img src=&quot;img/menu-icon.png&quot;&gt;&lt;/a&gt;
+&lt;img src=&quot;img/shop-front.jpg&quot; alt=&quot;&quot;&gt;
+&lt;figure&gt;&lt;img src=&quot;img/cake.jpg&quot;&gt;&lt;figcaption&gt;いちごのショートケーキ&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;img src=&quot;img/deco-line.png&quot; role=&quot;presentation&quot;&gt;</textarea></p><p><label for="file">またはHTMLファイルを選ぶ</label> <input id="file" type="file" value="" accept=".html,.htm,text/html"></p><p><button onclick="runAlt()">画像を分類してalt案を作る</button></p><div class="result" id="r" aria-live="polite"></div><h2>使い方・使用例</h2><p>初期表示のHTMLで実行すると、4件の画像が分類され、ケーキの画像にはfigcaptionから「いちごのショートケーキ」という案が出ます。</p><h2>前提・出典・できないこと</h2><ul><li>分類はW3C WAIの画像の判断手順（装飾か、リンク内か、説明が要るか）の考え方に沿った簡易判定です。出典: https://www.w3.org/WAI/tutorials/images/decision-tree/</li><li>画像の中身は読めません。説明文は画像を見られる人が確認・追記してください。</li><li>HTMLは送信されません。</li></ul><p>入力内容はこの端末のブラウザ内で処理し、送信しません。個人情報・秘密情報の入力は避けてください。</p><script>
+const $=id=>document.getElementById(id);
+const eh=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent='コピーしました';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();if(btn)btn.textContent='コピーしました';}}
+const sentences=t=>String(t).replace(/\r\n?/g,'\n').split(/(?<=[。！？!?])|\n+/).map(s=>s.trim()).filter(Boolean);
+
+let altRows=[],altDoc=null;
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(f.size>2*1024*1024){$('r').textContent='ファイルが2MBを超えています。';return;}
+ $('html').value=await f.text();});
+function fileStem(src){try{const p=src.split(/[?#]/)[0].split('/').pop()||'';
+ return decodeURIComponent(p).replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ').trim();}catch(e){return '';}}
+function runAlt(){const src=$('html').value;
+ if(!src.trim()){$('r').textContent='HTMLを貼り付けてください。';return;}
+ if(src.length>500000){$('r').textContent='HTMLが500,000字を超えています。部分に分けてください。';return;}
+ altDoc=new DOMParser().parseFromString(src,'text/html');
+ const imgs=[...altDoc.querySelectorAll('img')];
+ if(!imgs.length){$('r').textContent='img要素が見つかりませんでした。';return;}
+ altRows=imgs.map((img,i)=>{const alt=img.getAttribute('alt');
+  const link=img.closest('a,button');
+  const decorative=img.getAttribute('role')==='presentation'||img.getAttribute('aria-hidden')==='true'
+   ||/deco|spacer|line|bg[-_]/i.test(img.getAttribute('src')||'');
+  const fig=img.closest('figure');const cap=fig?fig.querySelector('figcaption'):null;
+  let cat,proposal,basis,state;
+  if(decorative){cat='装飾（空のalt）';proposal='';basis='装飾らしい指定・ファイル名';state=alt===''?'空alt（装飾指定済み）':'alt未設定';}
+  else if(link){cat='リンク・ボタン内';const lt=(link.textContent||'').trim();
+   proposal=lt?'':(img.getAttribute('title')||fileStem(img.getAttribute('src')||''));
+   basis=lt?'リンク内に文字があるため空でよい':'行き先や動作を書く';state=alt===null?'alt未設定':(alt===''?(lt?'空alt（装飾指定済み）':'要確認（リンク名なし）'):'設定済み');}
+  else{cat='説明が要る画像';
+   proposal=img.getAttribute('title')||(cap?cap.textContent.trim():'')||fileStem(img.getAttribute('src')||'');
+   basis=cap?'figcaptionから':'title・ファイル名から';
+   state=alt===null?'alt未設定':(alt===''?'空alt（装飾指定済み）':'設定済み');}
+  if(state==='alt未設定'&&!proposal&&cat==='説明が要る画像')state='alt未設定（要入力）';
+  return{img,src:(img.getAttribute('src')||'').slice(0,60),cat,alt:alt===null?'(なし)':alt,proposal,basis,state};});
+ const count=s=>altRows.filter(r=>r.state.startsWith(s)).length;
+ const needInput=altRows.filter(r=>r.state.includes('要入力')).length;
+ $('r').innerHTML='<p>画像 '+altRows.length+'件: alt未設定 '+count('alt未設定')+'件（うち要入力 '+needInput+'件）'
+  +' / 空alt '+count('空alt')+'件 / 設定済み '+count('設定済み')+'件 / 要確認 '+count('要確認')+'件</p>'
+  +'<div class="twrap"><table><tr><th>#</th><th>画像の場所</th><th>分類</th><th>現在のalt</th><th>alt案（編集可）</th><th>根拠</th><th>状態</th><th>適用</th></tr>'
+  +altRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+eh(r.src)+'</td><td>'+eh(r.cat)+'</td><td>'+eh(r.alt)
+   +'</td><td><input id="alt-'+i+'" value="'+eh(r.proposal)+'" size="24"></td><td>'+eh(r.basis)+'</td><td>'+eh(r.state)
+   +'</td><td><input type="checkbox" id="use-'+i+'" checked></td></tr>').join('')
+  +'</table></div>'
+  +'<p><button onclick="applyAlt(this)">alt案を入れたHTMLをコピー</button> '
+  +'<button onclick="downloadAlt()">HTMLを保存</button> '
+  +'<button onclick="downloadAltCsv()">表をCSVで保存</button></p>'
+  +'<p>alt案はファイル名や周辺の文字からの下書きです。画像を見て、内容に合うか確かめてから使ってください。</p>';}
+function appliedHtml(){altRows.forEach((r,i)=>{if($('use-'+i).checked)r.img.setAttribute('alt',$('alt-'+i).value);});
+ return '<!DOCTYPE html>\n'+altDoc.documentElement.outerHTML;}
+function applyAlt(btn){copyText(appliedHtml(),btn);}
+function downloadAlt(){dlText('with-alt.html',appliedHtml(),'text/html;charset=utf-8');}
+function downloadAltCsv(){const rows=[['番号','画像の場所','分類','現在のalt','alt案','根拠','状態']];
+ altRows.forEach((r,i)=>rows.push([i+1,r.src,r.cat,r.alt,$('alt-'+i).value,r.basis,r.state]));
+ dlText('alt-list.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: W3C WAIの判断手順を参考にした自前ロジック（前提条件をページ内に表示）</p>
+<p>画像の中身は読みません。</p></footer>
+</body></html>
