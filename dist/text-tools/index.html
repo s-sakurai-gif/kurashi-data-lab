@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字数・原稿用紙換算・読了時間 | 文字ツール集</title>
+<meta name="description" content="文字数カウントと原稿用紙換算、読了時間の目安">
+<link rel="canonical" href="https://kurashidatalab.com/text-tools/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "文字ツール集", "url": "https://kurashidatalab.com/text-tools/"}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><p><a href="./">文字ツール集</a></p></header>
+<main><h1>文字ツール集</h1>
+<p>文字数・原稿用紙換算・読了時間の目安をブラウザ内で計算します。入力した文章は送信されません。</p>
+<p><label for="tt">文章</label><br>
+<textarea id="tt" rows="8" cols="60" style="max-width:100%"></textarea></p>
+<button onclick="calcText()">数える</button> <span class="result" id="text-r"></span>
+<p>計算例: 800文字なら原稿用紙（400字詰め）2枚分です。読了時間は1分あたり400文字として換算した自前の目安です。</p>
+<script>
+function calcText(){const t=document.getElementById('tt').value;
+ const noSpace=t.replace(/\s/g,'').length;
+ const lines=t?t.split('\n').length:0;
+ document.getElementById('text-r').textContent=
+  `文字数 ${t.length}字（空白除く ${noSpace}字）/ 行数 ${lines}行 / 原稿用紙 ${Math.ceil(noSpace/400)}枚分 / 読了目安 約${Math.ceil(noSpace/400)}分`;}
+</script></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>入力文章は送信されません。</p></footer>
+</body></html>

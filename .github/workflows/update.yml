@@ -31,7 +31,7 @@ jobs:
         id: game
         continue-on-error: true
         run: python3 fetch.py game-sale
-      - name: Fetch anime (AniList) (failure keeps previous snapshot)
+      - name: Fetch anime (Kitsu) (failure keeps previous snapshot)
         id: anime
         continue-on-error: true
         run: python3 fetch.py anime
@@ -51,6 +51,42 @@ jobs:
         id: holiday
         continue-on-error: true
         run: python3 fetch.py holiday
+      - name: Fetch sakura (JMA) (failure keeps previous snapshot)
+        id: sakura
+        continue-on-error: true
+        run: python3 fetch.py sakura
+      - name: Fetch ISS position (failure keeps previous snapshot)
+        id: iss
+        continue-on-error: true
+        run: python3 fetch.py iss
+      - name: Fetch npm downloads (failure keeps previous snapshot)
+        id: npm
+        continue-on-error: true
+        run: python3 fetch.py npm-trend
+      - name: Fetch MLB standings (failure keeps previous snapshot)
+        id: mlb
+        continue-on-error: true
+        run: python3 fetch.py mlb
+      - name: Fetch castles (Wikidata) (failure keeps previous snapshot)
+        id: castle
+        continue-on-error: true
+        run: python3 fetch.py castle
+      - name: Fetch nature observations (failure keeps previous snapshot)
+        id: nature
+        continue-on-error: true
+        run: python3 fetch.py nature-obs
+      - name: Fetch recalls (CAA) (failure keeps previous snapshot)
+        id: recall
+        continue-on-error: true
+        run: python3 fetch.py recall
+      - name: Fetch coworking (OSM) (failure keeps previous snapshot)
+        id: coworking
+        continue-on-error: true
+        run: python3 fetch.py coworking
+      - name: Fetch lessons (OSM) (failure keeps previous snapshot)
+        id: lessons
+        continue-on-error: true
+        run: python3 fetch.py lessons
       - name: Build all sites (fails rather than shipping a broken page)
         run: python3 build.py
       - name: Commit refreshed snapshots
@@ -61,7 +97,7 @@ jobs:
           git diff --cached --quiet || git commit -m "data update $(date -u +%FT%TZ)"
           git push
       - name: Notify on fetch failure (GitHub issue = free notification)
-        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure'
+        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure' || steps.sakura.outcome == 'failure' || steps.iss.outcome == 'failure' || steps.npm.outcome == 'failure' || steps.mlb.outcome == 'failure' || steps.castle.outcome == 'failure' || steps.nature.outcome == 'failure' || steps.recall.outcome == 'failure' || steps.coworking.outcome == 'failure' || steps.lessons.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kurashidatalab.com/shikaku/sitemap.xml

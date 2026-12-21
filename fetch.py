@@ -192,7 +192,7 @@ def fetch_books_ndl():
     for idx in range(1, 2001, 200):
         url = (f"https://ndlsearch.ndl.go.jp/api/opensearch?cnt=200&idx={idx}"
                f"&from={frm.isoformat()}&until={until.isoformat()}")
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 req = urllib.request.Request(url, headers=UA)
                 with urllib.request.urlopen(req, timeout=120) as r:
@@ -282,33 +282,26 @@ def fetch_game_sale():
     print(f"game-sale: epic {len(epic)}, steam {len(steam)}")
 
 
-# ---------------- anime (AniList GraphQL, no key) ----------------
+# ---------------- anime (Kitsu API, no key; AniList/syoboi returned 403) ----------------
 def fetch_anime():
-    now = int(datetime.now(timezone.utc).timestamp())
-    query = ("query($from:Int,$to:Int,$page:Int){Page(page:$page,perPage:50){"
-             "airingSchedules(airingAt_greater:$from,airingAt_lesser:$to,sort:TIME){"
-             "airingAt episode media{title{romaji native} siteUrl}}}}")
     items = []
-    for page_no in (1, 2):
-        payload = json.dumps({"query": query, "variables": {
-            "from": now, "to": now + 7 * 86400, "page": page_no}}).encode()
-        req = urllib.request.Request("https://graphql.anilist.co", data=payload,
-                                     headers={**UA, "Content-Type": "application/json",
-                                              "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            d = json.load(r)
-        rows = d["data"]["Page"]["airingSchedules"]
-        for row in rows:
-            t = row["media"]["title"]
-            items.append({"airing_at": row["airingAt"], "episode": row.get("episode"),
-                          "title": t.get("native") or t.get("romaji") or "",
-                          "url": row["media"].get("siteUrl", "")})
-        if len(rows) < 50:
-            break
-    if not items:
-        raise RuntimeError("AniList returned no airing schedules")
-    save_snapshot("anime", {"fetched_at": now_jst(), "items": items, "source": "AniList GraphQL API"})
-    print(f"anime: {len(items)} schedules")
+    for status in ("current", "upcoming"):
+        url = ("https://kitsu.io/api/edge/anime?filter[status]=" + status +
+               "&page[limit]=20&sort=-userCount"
+               "&fields[anime]=titles,startDate,endDate,episodeCount,averageRating,userCount,status,subtype")
+        d = get_json(url, timeout=60)
+        for a in d.get("data", []):
+            at = a.get("attributes", {})
+            titles = at.get("titles") or {}
+            items.append({"title": titles.get("ja_jp") or titles.get("en_jp") or titles.get("en", ""),
+                          "status": status, "start_date": at.get("startDate"),
+                          "end_date": at.get("endDate"), "episodes": at.get("episodeCount"),
+                          "rating": at.get("averageRating"), "users": at.get("userCount"),
+                          "subtype": at.get("subtype", "")})
+    if len(items) < 10:
+        raise RuntimeError(f"Kitsu anime suspiciously few: {len(items)}")
+    save_snapshot("anime", {"fetched_at": now_jst(), "items": items, "source": "Kitsu API"})
+    print(f"anime: {len(items)} titles (Kitsu current+upcoming)")
 
 
 # ---------------- Open-Meteo helpers (no key, CC BY 4.0) ----------------
@@ -417,11 +410,279 @@ def fetch_holiday():
                               "source": "内閣府「国民の祝日」CSV"})
     print(f"holiday: {len(holidays)} rows, last {holidays[-1]}")
 
+# ---------------- sakura (JMA biological season, preformatted table) ----------------
+def fetch_sakura():
+    req = urllib.request.Request("https://www.data.jma.go.jp/sakura/data/sakura003_06.html", headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        text = r.read().decode("utf-8", "ignore")
+    text = re.sub(r"<[^>]+>", " ", text)
+    spots = []
+    for line in text.splitlines():
+        # 地点名 [*] 2011..2020 values (月 日 pairs or -) 平年値(月 日) [代替種目]
+        m = re.match(r"\s*(\S+)\s+(\*?)\s+(.*)$", line)
+        if not m or "地点名" in line or "平年値" in line:
+            continue
+        tokens = m.group(3).split()
+        # last numeric pair before optional species name = 平年値
+        nums = [t for t in tokens if re.fullmatch(r"\d{1,2}#?", t)]
+        if len(nums) < 4:
+            continue
+        # validate: months 1-12, days 1-31 for the final pair
+        try:
+            mo, dy = int(nums[-2].rstrip("#")), int(nums[-1].rstrip("#"))
+        except ValueError:
+            continue
+        if not (1 <= mo <= 6 and 1 <= dy <= 31):
+            continue
+        species = tokens[-1] if tokens and not re.fullmatch(r"[\d#-]+", tokens[-1]) else "そめいよしの"
+        spots.append({"name": m.group(1), "normal_month": mo, "normal_day": dy, "species": species})
+    # de-duplicate keeping first
+    seen, uniq = set(), []
+    for s in spots:
+        if s["name"] not in seen:
+            seen.add(s["name"]); uniq.append(s)
+    if len(uniq) < 30:
+        raise RuntimeError(f"sakura spots suspiciously few: {len(uniq)}")
+    uniq.sort(key=lambda s: (s["normal_month"], s["normal_day"]))
+    save_snapshot("sakura", {"fetched_at": now_jst(), "spots": uniq,
+                             "source": "気象庁 生物季節観測（さくらの開花日 平年値1991-2020）"})
+    print(f"sakura: {len(uniq)} spots")
+
+
+# ---------------- ISS (wheretheiss.at + CelesTrak TLE, no key) ----------------
+def fetch_iss():
+    pos = get_json("https://api.wheretheiss.at/v1/satellites/25544", timeout=30)
+    tle = {}
+    try:
+        req = urllib.request.Request(
+            "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE", headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            lines = r.read().decode("utf-8", "ignore").strip().splitlines()
+        if len(lines) >= 3:
+            tle = {"name": lines[0].strip(), "line1": lines[1].strip(), "line2": lines[2].strip(),
+                   "inclination_deg": float(lines[2][8:16]),
+                   "mean_motion_rev_day": float(lines[2][52:63])}
+    except Exception as ex:
+        print(f"celestrak failed: {ex}", file=sys.stderr)
+    if pos.get("latitude") is None:
+        raise RuntimeError("ISS position missing")
+    save_snapshot("iss", {"fetched_at": now_jst(), "position": pos, "tle": tle,
+                          "source": "Where The ISS At API / CelesTrak TLE"})
+    print(f"iss: lat {pos['latitude']:.2f} lon {pos['longitude']:.2f} alt {pos['altitude']:.0f}km")
+
+
+# ---------------- npm downloads (no key) ----------------
+NPM_PACKAGES = ["react", "vue", "@angular/core", "next", "typescript", "express", "lodash",
+                "axios", "vite", "webpack", "tailwindcss", "jest", "eslint", "prettier",
+                "three", "chart.js", "dayjs", "zod", "prisma", "electron"]
+
+
+def fetch_npm_trend():
+    pkgs = []
+    for i in range(0, len(NPM_PACKAGES), 10):
+        batch = NPM_PACKAGES[i:i + 10]
+        # scoped packages must be queried individually
+        plain = [p for p in batch if not p.startswith("@")]
+        scoped = [p for p in batch if p.startswith("@")]
+        if plain:
+            d = get_json("https://api.npmjs.org/downloads/point/last-week/" + ",".join(plain), timeout=30)
+            for name, v in d.items():
+                if v:
+                    pkgs.append({"name": name, "downloads_week": v["downloads"],
+                                 "start": v["start"], "end": v["end"]})
+        for name in scoped:
+            d = get_json("https://api.npmjs.org/downloads/point/last-week/" +
+                         urllib.parse.quote(name, safe=""), timeout=30)
+            pkgs.append({"name": name, "downloads_week": d["downloads"],
+                         "start": d["start"], "end": d["end"]})
+    if len(pkgs) < 10:
+        raise RuntimeError(f"npm packages suspiciously few: {len(pkgs)}")
+    pkgs.sort(key=lambda p: -p["downloads_week"])
+    save_snapshot("npm-trend", {"fetched_at": now_jst(), "packages": pkgs,
+                                "source": "npm downloads API（直近1週間のダウンロード数）"})
+    print(f"npm-trend: {len(pkgs)} packages, top {pkgs[0]['name']} {pkgs[0]['downloads_week']:,}")
+
+
+# ---------------- MLB (Stats API, no key) ----------------
+def fetch_mlb():
+    from datetime import date
+    year = datetime.now(JST).year
+    standings = []
+    for season in (year, year - 1):
+        try:
+            d = get_json(f"https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season={season}",
+                         timeout=60)
+            for rec in d.get("records", []):
+                for tr in rec.get("teamRecords", []):
+                    standings.append({"season": season, "division_id": rec.get("division", {}).get("id"),
+                                      "team": tr["team"]["name"], "wins": tr.get("wins"),
+                                      "losses": tr.get("losses"), "pct": tr.get("winningPercentage"),
+                                      "games_back": tr.get("gamesBack"), "rank": tr.get("divisionRank")})
+            if standings:
+                break
+        except Exception as ex:
+            print(f"mlb standings {season} failed: {ex}", file=sys.stderr)
+    games = []
+    today = datetime.now(JST).date()
+    try:
+        d = get_json("https://statsapi.mlb.com/api/v1/schedule?sportId=1"
+                     f"&startDate={today.isoformat()}&endDate={(today + timedelta(days=14)).isoformat()}",
+                     timeout=60)
+        for day in d.get("dates", []):
+            for g in day.get("games", []):
+                games.append({"date": day["date"], "away": g["teams"]["away"]["team"]["name"],
+                              "home": g["teams"]["home"]["team"]["name"],
+                              "status": g.get("status", {}).get("detailedState", "")})
+    except Exception as ex:
+        print(f"mlb schedule failed: {ex}", file=sys.stderr)
+    if not standings and not games:
+        raise RuntimeError("MLB standings and schedule both empty")
+    save_snapshot("mlb", {"fetched_at": now_jst(), "standings": standings, "games": games[:60],
+                          "source": "MLB Stats API"})
+    print(f"mlb: standings {len(standings)}, games {len(games)}")
+
+
+# ---------------- castles (Wikidata SPARQL, CC0) ----------------
+def fetch_castle():
+    q = ("SELECT ?item ?itemLabel ?coord ?inception WHERE {"
+         " ?item wdt:P31/wdt:P279* wd:Q23413; wdt:P17 wd:Q17."
+         " OPTIONAL{?item wdt:P625 ?coord.} OPTIONAL{?item wdt:P571 ?inception.}"
+         " SERVICE wikibase:label{bd:serviceParam wikibase:language 'ja'.}} LIMIT 400")
+    d = get_json("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q),
+                 timeout=90)
+    castles, seen = [], set()
+    for b in d["results"]["bindings"]:
+        name = b.get("itemLabel", {}).get("value", "")
+        if not name or name in seen or re.fullmatch(r"Q\d+", name):
+            continue
+        seen.add(name)
+        coord = b.get("coord", {}).get("value", "")
+        m = re.match(r"Point\(([\d.]+) ([\d.]+)\)", coord)
+        inc = b.get("inception", {}).get("value", "")[:4]
+        castles.append({"name": name, "lon": float(m[1]) if m else None,
+                        "lat": float(m[2]) if m else None,
+                        "inception_year": int(inc) if inc.isdigit() else None,
+                        "url": b["item"]["value"]})
+    if len(castles) < 50:
+        raise RuntimeError(f"castles suspiciously few: {len(castles)}")
+    castles.sort(key=lambda c: (c["inception_year"] is None, c["inception_year"] or 9999))
+    save_snapshot("castle", {"fetched_at": now_jst(), "castles": castles,
+                             "source": "Wikidata（CC0）城郭データ"})
+    print(f"castle: {len(castles)} castles")
+
+
+# ---------------- nature observations (iNaturalist, no key) ----------------
+def fetch_nature_obs():
+    today = datetime.now(JST).date()
+    d1 = (today - timedelta(days=30)).isoformat()
+    d = get_json("https://api.inaturalist.org/v1/observations/species_counts"
+                 f"?place_id=6737&d1={d1}&per_page=30&locale=ja", timeout=60)
+    species = []
+    for r in d.get("results", []):
+        t = r.get("taxon", {})
+        species.append({"name": t.get("preferred_common_name") or t.get("name", ""),
+                        "scientific": t.get("name", ""), "count": r.get("count"),
+                        "iconic": t.get("iconic_taxon_name", "")})
+    if len(species) < 10:
+        raise RuntimeError(f"nature species suspiciously few: {len(species)}")
+    save_snapshot("nature-obs", {"fetched_at": now_jst(), "species": species, "since": d1,
+                                 "source": "iNaturalist（日本国内の観察記録、直近30日）"})
+    print(f"nature-obs: {len(species)} species since {d1}")
+
+
+# ---------------- recalls (Consumer Affairs Agency) ----------------
+def fetch_recall():
+    req = urllib.request.Request("https://www.recall.caa.go.jp/", headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        text = r.read().decode("utf-8", "ignore")
+    items, seen = [], set()
+    for m in re.finditer(
+            r'new_list_date">(20\d\d/\d{1,2}/\d{1,2})</span>'
+            r'<span class="new_list_category[^"]*">([^<]+)</span>.*?'
+            r'result/detail\.php\?rcl=(\d+)&screenkbn=06"[^>]*>(.*?)</a>', text, re.S):
+        date, category, rcl = m.group(1), m.group(2).strip(), m.group(3)
+        title = re.sub(r"<[^>]+>", "", m.group(4)).strip()
+        if rcl in seen or not title:
+            continue
+        seen.add(rcl)
+        items.append({"date": date, "category": category, "title": title,
+                      "url": f"https://www.recall.caa.go.jp/result/detail.php?rcl={rcl}&screenkbn=06"})
+    if len(items) < 5:
+        raise RuntimeError(f"recall items suspiciously few: {len(items)}")
+    save_snapshot("recall", {"fetched_at": now_jst(), "items": items[:40],
+                             "source": "消費者庁 リコール情報サイト"})
+    print(f"recall: {len(items)} items")
+
+
+# ---------------- OSM POI via Overpass (ODbL) ----------------
+OSM_CITIES = [("東京", 35.65, 139.68, 35.75, 139.82), ("大阪", 34.64, 135.46, 34.72, 135.55),
+              ("名古屋", 35.14, 136.88, 35.20, 136.96), ("福岡", 33.57, 130.38, 33.62, 130.45),
+              ("札幌", 43.04, 141.32, 43.09, 141.38), ("仙台", 38.24, 140.85, 38.29, 140.90)]
+
+
+OVERPASS_HOSTS = ["https://overpass-api.de/api/interpreter",
+                  "https://z.overpass-api.de/api/interpreter"]
+
+
+def overpass(query):
+    for attempt, host in enumerate(OVERPASS_HOSTS):
+        try:
+            data = urllib.parse.urlencode({"data": query}).encode()
+            req = urllib.request.Request(host, data=data, headers=UA)
+            with urllib.request.urlopen(req, timeout=70) as r:
+                return json.load(r)
+        except Exception as ex:
+            print(f"overpass attempt {attempt + 1} failed: {ex}", file=sys.stderr)
+            time.sleep(5)
+    raise RuntimeError("Overpass failed on all hosts")
+
+
+def fetch_osm_poi(name, amenity_regex, label_map):
+    places = []
+    for city, s, w, n, e in OSM_CITIES:
+        parts = "".join(f'node["amenity"="{a}"]({s},{w},{n},{e});'
+                        for a in amenity_regex.split("|"))
+        q = f"[out:json][timeout:50];({parts});out 60;"
+        try:
+            d = overpass(q)
+        except RuntimeError as ex:
+            print(f"{name} {city}: {ex}", file=sys.stderr)
+            continue
+        for el in d.get("elements", []):
+            tags = el.get("tags", {})
+            if not tags.get("name"):
+                continue
+            lat = el.get("lat") or el.get("center", {}).get("lat")
+            lon = el.get("lon") or el.get("center", {}).get("lon")
+            places.append({"city": city, "name": tags["name"],
+                           "kind": label_map.get(tags.get("amenity"), tags.get("amenity", "")),
+                           "lat": lat, "lon": lon,
+                           "website": tags.get("website") or tags.get("contact:website", "")})
+        time.sleep(8)
+    if len(places) < 20:
+        raise RuntimeError(f"{name} places suspiciously few: {len(places)}")
+    save_snapshot(name, {"fetched_at": now_jst(), "places": places,
+                         "source": "OpenStreetMap（ODbL）Overpass API"})
+    print(f"{name}: {len(places)} places")
+
+
+def fetch_coworking():
+    fetch_osm_poi("coworking", "coworking_space", {"coworking_space": "コワーキング"})
+
+
+def fetch_lessons():
+    fetch_osm_poi("lessons", "music_school|language_school|driving_school",
+                  {"music_school": "音楽教室", "language_school": "語学教室",
+                   "driving_school": "自動車学校"})
+
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target", choices=["bikeshare", "books-demo", "books-seed", "books-diff", "books-ndl",
-                          "game-sale", "anime", "ski-snow", "star-sky", "tide", "holiday"])
+                          "game-sale", "anime", "ski-snow", "star-sky", "tide", "holiday",
+                          "sakura", "iss", "npm-trend", "mlb", "castle", "nature-obs",
+                          "recall", "coworking", "lessons"])
     ap.add_argument("--max-batches", type=int, default=0)
     a = ap.parse_args()
     try:
@@ -429,7 +690,10 @@ def main():
          "books-seed": lambda: fetch_books_seed(a.max_batches),
          "books-diff": fetch_books_diff, "books-ndl": fetch_books_ndl,
          "game-sale": fetch_game_sale, "anime": fetch_anime, "ski-snow": fetch_ski_snow,
-         "star-sky": fetch_star_sky, "tide": fetch_tide, "holiday": fetch_holiday}[a.target]()
+         "star-sky": fetch_star_sky, "tide": fetch_tide, "holiday": fetch_holiday,
+         "sakura": fetch_sakura, "iss": fetch_iss, "npm-trend": fetch_npm_trend,
+         "mlb": fetch_mlb, "castle": fetch_castle, "nature-obs": fetch_nature_obs,
+         "recall": fetch_recall, "coworking": fetch_coworking, "lessons": fetch_lessons}[a.target]()
     except Exception as e:
         print(f"FETCH FAILED ({a.target}): {e} -- previous snapshot kept", file=sys.stderr)
         return 2

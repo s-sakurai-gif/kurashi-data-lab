@@ -410,25 +410,31 @@ def build_game_sale(site):
                                "Steamの割引率順セールとEpic Games Storeの無料配布まとめ", body, "")}
 
 
-# ---------------- 4. anime ----------------
+# ---------------- 4. anime (Kitsu; AniList/syoboi returned 403) ----------------
 def build_anime(site):
     snap = load_snap("anime")
     if not snap or not snap.get("items"):
         body = ("<h1>アニメ放送スケジュール</h1>"
-                "<p>取得できませんでした。AniListへの接続に失敗したため、放送予定を表示できません。"
-                "次回更新で再取得します。</p>")
-        return {"index.html": page(site, "今後7日間の放送予定", "AniListの放送スケジュールによるアニメ放送予定一覧", body, "")}
-    from datetime import datetime, timezone, timedelta
-    rows = ""
-    for it in snap["items"]:
-        d = datetime.fromtimestamp(it["airing_at"], timezone(timedelta(hours=9)))
-        rows += (f"<tr><td>{d.strftime('%m/%d %H:%M')}</td><td>{esc(it['title'])}</td>"
-                 f"<td>{esc(it.get('episode') or '—')}話</td></tr>")
+                "<p>取得できませんでした。次回更新で再取得します。</p>")
+        return {"index.html": page(site, "今期・次期アニメ一覧", "Kitsuによる今期・次期アニメ一覧", body, "")}
+    def rows(items):
+        return "".join(
+            f"<tr><td>{esc(i['title'])}</td><td>{esc(i.get('start_date') or '未定')}</td>"
+            f"<td>{esc(i.get('episodes') or '未確認')}</td>"
+            f"<td>{esc(i.get('rating') or '未確認')}</td><td>{esc(i.get('subtype') or '')}</td></tr>"
+            for i in items)
+    current = [i for i in snap["items"] if i.get("status") == "current"]
+    upcoming = [i for i in snap["items"] if i.get("status") == "upcoming"]
+    head = "<tr><th>タイトル</th><th>開始日</th><th>話数</th><th>評価（Kitsu）</th><th>形式</th></tr>"
     body = f"""<h1>アニメ放送スケジュール</h1>
-<p>{snap_note(snap)}。AniListに登録された放送予定（日本時間）です。国内の放送局・配信先とは異なる場合があります。</p>
-<div class="twrap"><table><tr><th>放送日時</th><th>タイトル</th><th>話数</th></tr>{rows}</table></div>"""
-    return {"index.html": page(site, "今後7日間の放送予定一覧",
-                               "AniListの放送スケジュールによるアニメ放送予定一覧", body, "")}
+<p>{snap_note(snap)}。Kitsuに登録された今期・次期アニメの一覧です（人気順）。
+国内の放送局・配信先や放送時刻とは異なる場合があります。視聴前に各配信サービスの表示を確認してください。</p>
+<h2>今期アニメ（{len(current)}件）</h2>
+<div class="twrap"><table>{head}{rows(current) or '<tr><td colspan="5">取得できませんでした</td></tr>'}</table></div>
+<h2>次期アニメ（{len(upcoming)}件）</h2>
+<div class="twrap"><table>{head}{rows(upcoming) or '<tr><td colspan="5">取得できませんでした</td></tr>'}</table></div>"""
+    return {"index.html": page(site, "今期・次期アニメ一覧",
+                               "Kitsuによる今期・次期アニメの一覧（開始日・話数）", body, "")}
 
 
 # ---------------- 5. ski-snow ----------------
@@ -613,6 +619,460 @@ function calcBiz(){{const s=new Date(document.getElementById('hs').value),e=new 
                                "内閣府CSVによる祝日一覧と営業日計算", body, "")}
 
 
+# ---------------- 11. sakura ----------------
+def build_sakura(site):
+    snap = load_snap("sakura")
+    if not snap:
+        body = "<h1>桜開花・紅葉前線</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "地点別の開花平年値", "気象庁の生物季節観測による桜開花日の平年値一覧", body, "")}
+    rows = "".join(
+        f"<tr><td>{esc(s['name'])}</td><td>{s['normal_month']}月{s['normal_day']}日頃</td>"
+        f"<td>{esc(s['species'])}</td></tr>" for s in snap["spots"])
+    body = f"""<h1>桜開花・紅葉前線</h1>
+<p>{snap_note(snap)}。気象庁の生物季節観測による、さくらの開花日の平年値（1991〜2020年の平均）です。
+実際の開花日はその年の気温で前後します。開花予想・実況は気象庁や各気象会社の発表を確認してください。</p>
+<p>紅葉の見頃は標高と気温で大きく変わるため、このページでは数値を断定せず、桜の平年値のみを掲載しています。</p>
+<h2>地点別の開花平年値（早い順・{len(snap['spots'])}地点）</h2>
+<div class="twrap"><table><tr><th>地点</th><th>開花日の平年値</th><th>観測種目</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "地点別の桜開花平年値一覧",
+                               "気象庁の生物季節観測による桜開花日の平年値（地点別）", body, "")}
+
+
+# ---------------- 12. iss ----------------
+def iss_period_min(mean_motion_rev_day):
+    return 1440 / mean_motion_rev_day if mean_motion_rev_day else None
+
+
+def build_iss(site):
+    snap = load_snap("iss")
+    if not snap:
+        body = "<h1>ISS・人工衛星 通過予測</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "ISSの現在位置と軌道", "ISSの現在位置・高度・速度と軌道要素", body, "")}
+    p = snap["position"]; tle = snap.get("tle") or {}
+    period = iss_period_min(tle.get("mean_motion_rev_day"))
+    period_txt = f"約{period:.1f}分" if period else "取得できませんでした"
+    ex = iss_period_min(15.5)
+    body = f"""<h1>ISS・人工衛星 通過予測</h1>
+<p>{snap_note(snap)}。国際宇宙ステーション（ISS）の取得時点の位置です。ISSは約90分で地球を1周するため、表示位置はすぐに変わります。</p>
+<div class="twrap"><table>
+<tr><th>緯度</th><td>{p['latitude']:.2f}度</td></tr>
+<tr><th>経度</th><td>{p['longitude']:.2f}度</td></tr>
+<tr><th>高度</th><td>約{p['altitude']:.0f}km</td></tr>
+<tr><th>速度</th><td>約{p['velocity']:,.0f}km/h</td></tr>
+<tr><th>軌道傾斜角</th><td>{esc(tle.get('inclination_deg', '取得できませんでした'))}度</td></tr>
+<tr><th>公転周期（軌道要素から計算）</th><td>{period_txt}</td></tr>
+</table></div>
+<h2>計算の前提</h2>
+<p>公転周期は「1440分 ÷ 1日あたりの公転数（平均運動）」で計算しています。計算例: 平均運動15.5回/日なら周期は約{ex:.1f}分です。
+地上から見えるかどうかは、通過時刻が日没後・日の出前で、ISSに太陽光が当たっている条件で決まります。
+正確な可視通過時刻はJAXA「きぼう」を見よう等の公式案内を確認してください。</p>"""
+    return {"index.html": page(site, "ISSの現在位置・高度・公転周期",
+                               "ISSの現在位置と軌道要素から計算する公転周期", body, "")}
+
+
+# ---------------- 13. npm-trend ----------------
+def build_npm(site):
+    snap = load_snap("npm-trend")
+    if not snap:
+        body = "<h1>npm 人気推移</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "週間ダウンロード数ランキング", "npmパッケージの週間ダウンロード数ランキング", body, "")}
+    rows = "".join(
+        f"<tr><td>{i + 1}</td><td>{esc(p['name'])}</td><td>{p['downloads_week']:,}</td></tr>"
+        for i, p in enumerate(snap["packages"]))
+    period = f"{snap['packages'][0]['start']}〜{snap['packages'][0]['end']}" if snap["packages"] else ""
+    body = f"""<h1>npm 人気推移</h1>
+<p>{snap_note(snap)}。主要パッケージの直近1週間（{esc(period)}）のダウンロード数です。
+ダウンロード数にはCI等の自動取得も含まれるため、利用者数そのものではありません。</p>
+<div class="twrap"><table><tr><th>順位</th><th>パッケージ</th><th>週間ダウンロード数</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "週間ダウンロード数ランキング",
+                               "npm主要パッケージの週間ダウンロード数ランキング", body, "")}
+
+
+# ---------------- 14. mlb ----------------
+MLB_DIVISIONS = {200: "ア・リーグ西地区", 201: "ア・リーグ東地区", 202: "ア・リーグ中地区",
+                 203: "ナ・リーグ西地区", 204: "ナ・リーグ東地区", 205: "ナ・リーグ中地区"}
+
+
+def build_mlb(site):
+    snap = load_snap("mlb")
+    if not snap:
+        body = "<h1>MLB順位・日程まとめ</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "地区別順位と今後の試合", "MLB Stats APIによる地区別順位と試合日程", body, "")}
+    season = snap["standings"][0]["season"] if snap["standings"] else ""
+    sections = ""
+    for div_id, div_name in MLB_DIVISIONS.items():
+        teams = sorted([t for t in snap["standings"] if t["division_id"] == div_id],
+                       key=lambda t: int(t["rank"] or 99))
+        if not teams:
+            continue
+        rows = "".join(
+            f"<tr><td>{esc(t['rank'])}</td><td>{esc(t['team'])}</td><td>{esc(t['wins'])}</td>"
+            f"<td>{esc(t['losses'])}</td><td>{esc(t['pct'])}</td><td>{esc(t['games_back'])}</td></tr>"
+            for t in teams)
+        sections += (f"<h2>{esc(div_name)}（{season}年シーズン）</h2>"
+                     f'<div class="twrap"><table><tr><th>順位</th><th>チーム</th><th>勝</th><th>敗</th>'
+                     f"<th>勝率</th><th>ゲーム差</th></tr>{rows}</table></div>")
+    games = snap.get("games") or []
+    game_rows = "".join(
+        f"<tr><td>{esc(g['date'])}</td><td>{esc(g['away'])}</td><td>{esc(g['home'])}</td>"
+        f"<td>{esc(g['status'])}</td></tr>" for g in games)
+    games_html = (f'<div class="twrap"><table><tr><th>日付</th><th>ビジター</th><th>ホーム</th>'
+                  f"<th>状態</th></tr>{game_rows}</table></div>") if games else \
+        "<p>今後14日間の試合予定は取得できませんでした（オフシーズンの可能性があります）。</p>"
+    body = f"""<h1>MLB順位・日程まとめ</h1>
+<p>{snap_note(snap)}。MLB Stats APIの順位表と今後14日間の試合予定です。日付は米国現地基準です。</p>
+{sections}
+<h2>今後の試合予定</h2>
+{games_html}"""
+    return {"index.html": page(site, "地区別順位表と試合日程",
+                               "MLB Stats APIによる地区別順位と試合日程", body, "")}
+
+
+# ---------------- 15. castle ----------------
+def build_castle(site):
+    snap = load_snap("castle")
+    if not snap:
+        body = "<h1>城ガイド</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "日本の城一覧", "Wikidataによる日本の城郭一覧（築城年順）", body, "")}
+    shown = snap["castles"][:150]
+    def coord_txt(c):
+        return f"{c['lat']:.3f}, {c['lon']:.3f}" if c["lat"] is not None else "未確認"
+    rows = "".join(
+        f"<tr><td>{esc(c['name'])}</td>"
+        f"<td>{esc(c['inception_year']) + '年頃' if c['inception_year'] else '未確認'}</td>"
+        f"<td>{coord_txt(c)}</td>"
+        f'<td><a href="{esc(c["url"])}" target="_blank" rel="noopener">Wikidata</a></td></tr>'
+        for c in shown)
+    body = f"""<h1>城ガイド</h1>
+<p>{snap_note(snap)}。Wikidataに登録された日本の城郭{len(snap['castles'])}件のうち、築城年（成立年）の古い順に{len(shown)}件を表示しています。
+築城年・座標はWikidataの登録値で、諸説ある城もあります。見学可否・開館時間は各施設の公式情報を確認してください。</p>
+<p><label for="cq">城名で検索</label> <input id="cq" size="24" placeholder="例: 姫路">
+<button onclick="filterCastle()">検索する</button></p>
+<div class="twrap"><table id="castle-table"><tr><th>城名</th><th>築城年</th><th>座標（緯度, 経度）</th><th>出典</th></tr>{rows}</table></div>
+<script>
+function filterCastle(){{const q=document.getElementById('cq').value.trim();
+ document.querySelectorAll('#castle-table tr').forEach((tr,i)=>{{
+  if(i===0)return;tr.style.display=tr.textContent.includes(q)?'':'none';}});}}
+</script>"""
+    return {"index.html": page(site, "日本の城一覧（築城年順）",
+                               "Wikidataによる日本の城郭一覧と築城年", body, "")}
+
+
+# ---------------- 16. nature-obs ----------------
+def build_nature(site):
+    snap = load_snap("nature-obs")
+    if not snap:
+        body = "<h1>自然観察マップ</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "直近30日の観察種ランキング", "iNaturalistによる日本国内の観察記録ランキング", body, "")}
+    rows = "".join(
+        f"<tr><td>{i + 1}</td><td>{esc(s['name'])}</td><td>{esc(s['scientific'])}</td>"
+        f"<td>{esc(s['iconic'])}</td><td>{s['count']:,}</td></tr>"
+        for i, s in enumerate(snap["species"]))
+    body = f"""<h1>自然観察マップ</h1>
+<p>{snap_note(snap)}。iNaturalistに投稿された日本国内の観察記録（{esc(snap['since'])}以降、直近30日）で、観察件数の多い種の一覧です。
+同定が確定していない記録も含まれます。希少種の正確な位置情報は掲載していません。</p>
+<div class="twrap"><table><tr><th>順位</th><th>種名</th><th>学名</th><th>分類</th><th>観察件数</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "直近30日の観察件数ランキング",
+                               "iNaturalistによる日本国内の自然観察記録ランキング", body, "")}
+
+
+# ---------------- 17. recall ----------------
+def build_recall(site):
+    snap = load_snap("recall")
+    if not snap:
+        body = "<h1>製品・食品リコール検索</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, "最新の回収情報", "消費者庁リコール情報サイトの新着回収情報", body, "")}
+    rows = "".join(
+        f"<tr><td>{esc(i['date'])}</td><td>{esc(i.get('category', ''))}</td>"
+        f'<td><a href="{esc(i["url"])}" target="_blank" rel="noopener">{esc(i["title"])}</a></td></tr>'
+        for i in snap["items"])
+    body = f"""<h1>製品・食品リコール検索</h1>
+<p>{snap_note(snap)}。消費者庁リコール情報サイトの新着情報です。対象製品・ロットや対応方法は、リンク先の公式発表を確認してください。</p>
+<p><label for="rq">製品名・事業者名で検索</label> <input id="rq" size="24" placeholder="例: 冷蔵庫">
+<button onclick="filterRecall()">検索する</button></p>
+<div class="twrap"><table id="recall-table"><tr><th>公表日</th><th>分類</th><th>件名（公式ページへ）</th></tr>{rows}</table></div>
+<script>
+function filterRecall(){{const q=document.getElementById('rq').value.trim();
+ document.querySelectorAll('#recall-table tr').forEach((tr,i)=>{{
+  if(i===0)return;tr.style.display=tr.textContent.includes(q)?'':'none';}});}}
+</script>"""
+    return {"index.html": page(site, "最新の回収・リコール情報",
+                               "消費者庁リコール情報サイトの新着回収情報一覧", body, "")}
+
+
+# ---------------- 18/19. OSM POI (coworking / lessons) ----------------
+def build_osm_poi(site, snap_name, heading, intro):
+    snap = load_snap(snap_name)
+    if not snap:
+        body = f"<h1>{esc(heading)}</h1><p>取得できませんでした（次回更新で再取得します）</p>"
+        return {"index.html": page(site, heading, intro, body, "")}
+    rows = ""
+    for p in snap["places"][:200]:
+        coord = f"{p['lat']:.4f}, {p['lon']:.4f}" if p.get("lat") is not None else "未確認"
+        web = (f'<a href="{esc(p["website"])}" target="_blank" rel="noopener">公式サイト</a>'
+               if p.get("website") else "—")
+        rows += (f"<tr><td>{esc(p['city'])}</td><td>{esc(p['name'])}</td><td>{esc(p['kind'])}</td>"
+                 f"<td>{coord}</td><td>{web}</td></tr>")
+    body = f"""<h1>{esc(heading)}</h1>
+<p>{snap_note(snap)}。{esc(intro)}OpenStreetMapに登録された施設{len(snap['places'])}件（主要6都市）です。
+登録漏れ・閉業・移転が反映されていない場合があります。料金・営業時間は各施設の公式情報を確認してください。</p>
+<p><label for="pq">施設名・都市で検索</label> <input id="pq" size="24" placeholder="例: 東京">
+<button onclick="filterPoi()">検索する</button></p>
+<div class="twrap"><table id="poi-table"><tr><th>都市</th><th>施設名</th><th>種別</th><th>座標（緯度, 経度）</th><th>リンク</th></tr>{rows}</table></div>
+<script>
+function filterPoi(){{const q=document.getElementById('pq').value.trim();
+ document.querySelectorAll('#poi-table tr').forEach((tr,i)=>{{
+  if(i===0)return;tr.style.display=tr.textContent.includes(q)?'':'none';}});}}
+</script>"""
+    return {"index.html": page(site, heading, intro, body, "")}
+
+
+def build_coworking(site):
+    return build_osm_poi(site, "coworking", "コワーキング・自習室マップ",
+                         "主要都市のコワーキングスペース一覧です。")
+
+
+def build_lessons(site):
+    return build_osm_poi(site, "lessons", "習い事・教室マップ",
+                         "主要都市の音楽教室・語学教室・自動車学校の一覧です。")
+
+
+
+# ---------------- 20. shikaku (self-made schedule table) ----------------
+SHIKAKU = [
+    ("FP技能士（2級・3級）", "年3回（1月・5月・9月頃）", "試験の約2か月前", "日本FP協会 / 金融財政事情研究会"),
+    ("簿記検定（日商2級・3級）", "年3回（2月・6月・11月頃）", "試験の約1〜2か月前", "日本商工会議所"),
+    ("宅地建物取引士", "年1回（10月頃）", "7月頃", "不動産適正取引推進機構"),
+    ("基本情報技術者", "通年（CBT方式）", "随時", "情報処理推進機構（IPA）"),
+    ("応用情報技術者", "年2回（4月・10月頃）", "試験の約3か月前", "情報処理推進機構（IPA）"),
+    ("TOEIC L&R", "年10回程度", "試験の約2か月前", "国際ビジネスコミュニケーション協会"),
+    ("漢字検定", "年3回（2月・6月・10月頃）", "試験の約1〜2か月前", "日本漢字能力検定協会"),
+    ("秘書検定", "年3回（2月・6月・11月頃）", "試験の約1〜2か月前", "実務技能検定協会"),
+    ("危険物取扱者（乙種）", "都道府県ごとに年数回", "試験の約1か月前", "消防試験研究センター"),
+    ("第二種電気工事士", "年2回（上期・下期）", "3月頃・8月頃", "電気技術者試験センター"),
+    ("介護福祉士", "年1回（1月頃）", "8〜9月頃", "社会福祉振興・試験センター"),
+    ("保育士", "年2回（4月・10月頃）", "1月頃・7月頃", "全国保育士養成協議会"),
+]
+
+
+def build_shikaku(site):
+    rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>"
+                   for a, b, c, d in SHIKAKU)
+    body = f"""<h1>資格試験 日程・申込締切カレンダー</h1>
+<p>主要な資格試験の例年の実施時期と申込時期の目安を自前で整理した表です。
+年度により日程は変わります。申込前に各試験団体の公式発表を確認してください。</p>
+<div class="twrap"><table><tr><th>資格・検定</th><th>例年の試験時期</th><th>例年の申込時期</th><th>実施団体</th></tr>{rows}</table></div>
+<p>この表は「いつ頃申し込むか」の見通し用です。合格のしやすさや取得の要否を判断するものではありません。</p>"""
+    return {"index.html": page(site, "主要資格の例年の試験・申込時期",
+                               "主要資格試験の例年の実施時期と申込時期の一覧", body, "")}
+
+
+# ---------------- 21. onsen (self-made table) ----------------
+ONSEN = [
+    ("草津温泉", "群馬県", "酸性泉", "バスターミナルから湯畑まで徒歩圏"),
+    ("箱根湯本温泉", "神奈川県", "単純泉・塩化物泉など", "箱根湯本駅から徒歩圏"),
+    ("熱海温泉", "静岡県", "塩化物泉・硫酸塩泉", "熱海駅から徒歩・バス"),
+    ("有馬温泉", "兵庫県", "含鉄泉・放射能泉", "有馬温泉駅から徒歩圏"),
+    ("道後温泉", "愛媛県", "単純泉", "道後温泉駅から徒歩圏"),
+    ("別府温泉", "大分県", "多様（塩化物泉ほか）", "別府駅からバス"),
+    ("由布院温泉", "大分県", "単純泉", "由布院駅から徒歩圏"),
+    ("黒川温泉", "熊本県", "単純泉・硫酸塩泉など", "バス中心（車が便利）"),
+    ("登別温泉", "北海道", "硫黄泉・食塩泉など", "登別駅からバス"),
+    ("銀山温泉", "山形県", "含硫黄泉", "大石田駅からバス"),
+    ("城崎温泉", "兵庫県", "塩化物泉", "城崎温泉駅から徒歩圏"),
+    ("下呂温泉", "岐阜県", "単純泉", "下呂駅から徒歩圏"),
+]
+
+
+def build_onsen(site):
+    rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>"
+                   for a, b, c, d in ONSEN)
+    body = f"""<h1>温泉地・日帰り入浴ガイド</h1>
+<p>代表的な温泉地を、所在地・泉質の傾向・アクセスの目安で整理した自前の表です。
+泉質は源泉ごとに異なります。効能をうたうものではなく、入浴可否や体調面の判断は各施設・医師の案内に従ってください。
+日帰り入浴の営業時間・料金は各施設の公式情報を確認してください。</p>
+<div class="twrap"><table><tr><th>温泉地</th><th>所在地</th><th>泉質の傾向</th><th>アクセス目安</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "代表的な温泉地の泉質とアクセス",
+                               "代表的な温泉地の所在地・泉質傾向・アクセス目安の一覧", body, "")}
+
+
+# ---------------- 22. camp (self-made table) ----------------
+CAMP = [
+    ("ふもとっぱら", "静岡県富士宮市", "草原サイト・富士山の眺望", "要予約（公式サイト）"),
+    ("浩庵キャンプ場", "山梨県身延町", "本栖湖畔・林間サイト", "要予約（公式サイト）"),
+    ("ほったらかしキャンプ場", "山梨県山梨市", "夜景・温泉併設エリア", "要予約（公式サイト）"),
+    ("スノーピーク奥日田", "大分県日田市", "高原サイト", "要予約（公式サイト）"),
+    ("大洗サンビーチキャンプ場", "茨城県大洗町", "海辺・松林", "要予約（公式サイト）"),
+    ("休暇村南淡路オートキャンプ場", "兵庫県南あわじ市", "海辺サイト", "要予約（公式サイト）"),
+    ("蒜山高原キャンプ場", "岡山県真庭市", "高原・林間", "要予約（公式サイト）"),
+    ("支笏湖モラップキャンプ場", "北海道千歳市", "湖畔サイト", "期間・予約は公式確認"),
+]
+
+
+def build_camp(site):
+    rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>"
+                   for a, b, c, d in CAMP)
+    body = f"""<h1>キャンプ場ガイド</h1>
+<p>代表的なキャンプ場を所在地と特徴で整理した自前の表です。営業期間・料金・予約方法・設備は変わるため、
+利用前に各施設の公式情報を確認してください。天気は出発前に気象庁等の予報を確認してください。</p>
+<div class="twrap"><table><tr><th>キャンプ場</th><th>所在地</th><th>特徴</th><th>予約</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "代表的なキャンプ場の一覧",
+                               "代表的なキャンプ場の所在地と特徴の一覧", body, "")}
+
+
+# ---------------- 23. garden (self-made sowing calendar) ----------------
+GARDEN = [
+    ("トマト", "3〜4月（育苗）", "5月頃", "7〜9月", "暖かくなってから定植"),
+    ("きゅうり", "4月（育苗）", "5月頃", "6〜8月", "つるの支柱が必要"),
+    ("なす", "2〜3月（育苗）", "5月頃", "7〜10月", "高温を好む"),
+    ("ピーマン", "2〜3月（育苗）", "5月頃", "7〜10月", "高温を好む"),
+    ("枝豆", "4〜6月", "—（直播き可）", "7〜9月", "直播きが一般的"),
+    ("大根", "9〜10月", "—（直播き）", "11〜1月", "秋まきが一般的"),
+    ("にんじん", "3〜4月 / 7〜8月", "—（直播き）", "6〜7月 / 11〜12月", "発芽まで乾燥に注意"),
+    ("ほうれん草", "3〜5月 / 9〜11月", "—（直播き）", "播種後約1〜2か月", "暑さに弱い"),
+    ("レタス", "2〜3月 / 8〜9月（育苗）", "3〜4月 / 9〜10月", "定植後約1か月", "高温で抽苔しやすい"),
+    ("じゃがいも", "2〜3月（植付け）", "—", "6〜7月", "種芋を植える"),
+    ("玉ねぎ", "9月（育苗）", "11月頃", "5〜6月", "収穫まで長期間"),
+    ("いちご", "—", "10〜11月", "4〜6月", "秋に苗を植える"),
+]
+
+
+def build_garden(site):
+    from datetime import date
+    month = date.today().month
+    rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td><td>{esc(e)}</td></tr>"
+                   for a, b, c, d, e in GARDEN)
+    body = f"""<h1>家庭菜園 播種カレンダー</h1>
+<p>代表的な野菜の種まき・植付け・収穫時期の目安（関東平野部を想定した自前の表）です。現在は{month}月です。
+地域・品種・その年の気温で時期は前後します。種袋や苗の表示を優先してください。</p>
+<div class="twrap"><table><tr><th>野菜</th><th>種まき時期</th><th>植付け時期</th><th>収穫時期</th><th>補足</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "野菜別の種まき・植付け時期",
+                               "家庭菜園の野菜別播種・植付け・収穫時期の目安", body, "")}
+
+
+# ---------------- 24. chord (self calculation) ----------------
+NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+CHORD_TYPES = {"major": [0, 4, 7], "minor": [0, 3, 7], "7": [0, 4, 7, 10],
+               "maj7": [0, 4, 7, 11], "m7": [0, 3, 7, 10], "dim": [0, 3, 6],
+               "aug": [0, 4, 8], "sus4": [0, 5, 7]}
+
+
+def chord_notes(root_idx, chord_type):
+    return [NOTE_NAMES[(root_idx + iv) % 12] for iv in CHORD_TYPES[chord_type]]
+
+
+def build_chord(site):
+    ex = chord_notes(0, "major")
+    root_opts = "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(NOTE_NAMES))
+    type_opts = "".join(f'<option value="{t}">{t}</option>' for t in CHORD_TYPES)
+    body = f"""<h1>ギター・ピアノ コード生成</h1>
+<p>ルート音とコードの種類を選ぶと、構成音を表示します。計算はブラウザ内で完結します。</p>
+<p><label for="cr">ルート音</label> <select id="cr">{root_opts}</select>
+<label for="ct2">種類</label> <select id="ct2">{type_opts}</select>
+<button onclick="genChord()">構成音を表示</button></p>
+<span class="result" id="chord-r"></span>
+<p>計算例: C major の構成音は {'・'.join(ex)} です。前提: major=長3度+完全5度、minor=短3度+完全5度、
+7=長3度+完全5度+短7度など、平均律の半音数で計算しています。押さえ方は楽器・手の大きさで異なります。</p>
+<script>
+const NOTES={json.dumps(NOTE_NAMES)}, TYPES={json.dumps(CHORD_TYPES)};
+function genChord(){{const r=parseInt(document.getElementById('cr').value),
+ t=document.getElementById('ct2').value;
+ const notes=TYPES[t].map(iv=>NOTES[(r+iv)%12]);
+ document.getElementById('chord-r').textContent=NOTES[r]+t+' の構成音: '+notes.join('・');}}
+</script>"""
+    return {"index.html": page(site, "コードの構成音を生成",
+                               "ルート音と種類からコードの構成音を生成", body, "")}
+
+
+# ---------------- 25. text-tools (self calculation) ----------------
+def text_stats(text):
+    chars = len(text)
+    no_space = len(re.sub(r"\s", "", text))
+    lines = text.count("\n") + 1 if text else 0
+    return chars, no_space, lines, math.ceil(no_space / 400) if no_space else 0
+
+
+def build_text_tools(site):
+    ex = text_stats("あ" * 800)
+    body = f"""<h1>文字ツール集</h1>
+<p>文字数・原稿用紙換算・読了時間の目安をブラウザ内で計算します。入力した文章は送信されません。</p>
+<p><label for="tt">文章</label><br>
+<textarea id="tt" rows="8" cols="60" style="max-width:100%"></textarea></p>
+<button onclick="calcText()">数える</button> <span class="result" id="text-r"></span>
+<p>計算例: 800文字なら原稿用紙（400字詰め）{ex[3]}枚分です。読了時間は1分あたり400文字として換算した自前の目安です。</p>
+<script>
+function calcText(){{const t=document.getElementById('tt').value;
+ const noSpace=t.replace(/\\s/g,'').length;
+ const lines=t?t.split('\\n').length:0;
+ document.getElementById('text-r').textContent=
+  `文字数 ${{t.length}}字（空白除く ${{noSpace}}字）/ 行数 ${{lines}}行 / 原稿用紙 ${{Math.ceil(noSpace/400)}}枚分 / 読了目安 約${{Math.ceil(noSpace/400)}}分`;}}
+</script>"""
+    return {"index.html": page(site, "文字数・原稿用紙換算・読了時間",
+                               "文字数カウントと原稿用紙換算、読了時間の目安", body, "")}
+
+
+# ---------------- 26. drill (self generation) ----------------
+def build_drill(site):
+    body = """<h1>学習ドリル生成</h1>
+<p>四則演算の計算問題をランダム生成します。生成はブラウザ内で完結します。印刷して使う場合はブラウザの印刷機能を利用してください。</p>
+<p><label for="dl">レベル</label> <select id="dl">
+<option value="1">1: 1桁の足し算・引き算</option>
+<option value="2">2: 2桁の足し算・引き算</option>
+<option value="3">3: 九九・割り算</option>
+</select>
+<label for="dn">問題数</label> <input id="dn" type="number" value="20" min="1" max="100">
+<button onclick="genDrill()">問題を作る</button>
+<button onclick="toggleAns()">答えを表示/隠す</button></p>
+<div id="drill-out"></div>
+<p>前提: 引き算は答えが負にならない範囲、割り算は割り切れる問題のみを生成します。</p>
+<script>
+let answers=[];
+function rnd(n){return Math.floor(Math.random()*n);}
+function genDrill(){const lv=document.getElementById('dl').value,
+ n=Math.min(100,Math.max(1,parseInt(document.getElementById('dn').value)||20));
+ answers=[];let html='<ol>';
+ for(let i=0;i<n;i++){let q,a;
+  if(lv==='1'){const x=rnd(9)+1,y=rnd(9)+1;
+   if(rnd(2)){q=x+' + '+y;a=x+y;}else{const hi=Math.max(x,y),lo=Math.min(x,y);q=hi+' - '+lo;a=hi-lo;}}
+  else if(lv==='2'){const x=rnd(90)+10,y=rnd(90)+10;
+   if(rnd(2)){q=x+' + '+y;a=x+y;}else{const hi=Math.max(x,y),lo=Math.min(x,y);q=hi+' - '+lo;a=hi-lo;}}
+  else{const x=rnd(9)+1,y=rnd(9)+1;
+   if(rnd(2)){q=x+' × '+y;a=x*y;}else{q=(x*y)+' ÷ '+x;a=y;}}
+  answers.push(a);html+='<li>'+q+' = <span class="ans" style="display:none">'+a+'</span></li>';}
+ document.getElementById('drill-out').innerHTML=html+'</ol>';}
+function toggleAns(){document.querySelectorAll('.ans').forEach(s=>{
+ s.style.display=s.style.display==='none'?'inline':'none';});}
+</script>"""
+    return {"index.html": page(site, "四則演算ドリルを自動生成",
+                               "レベル別の計算ドリルをランダム生成（答え表示付き）", body, "")}
+
+
+# ---------------- 27. hyakumeizan (self-made table) ----------------
+HYAKUMEIZAN = [
+    ("富士山", "静岡・山梨", 3776), ("北岳", "山梨", 3193), ("奥穂高岳", "長野・岐阜", 3190),
+    ("間ノ岳", "山梨・静岡", 3190), ("槍ヶ岳", "長野・岐阜", 3180), ("悪沢岳", "静岡", 3141),
+    ("赤石岳", "長野・静岡", 3121), ("涸沢岳", "長野・岐阜", 3110), ("北穂高岳", "長野・岐阜", 3106),
+    ("大喰岳", "長野・岐阜", 3101), ("前穂高岳", "長野", 3090), ("中岳", "長野・岐阜", 3084),
+    ("荒川中岳", "静岡", 3084), ("御嶽山", "長野・岐阜", 3067), ("農鳥岳", "山梨", 3051),
+    ("塩見岳", "長野・静岡", 3052), ("南岳", "長野・岐阜", 3033), ("仙丈ヶ岳", "山梨・長野", 3033),
+    ("乗鞍岳", "長野・岐阜", 3026), ("立山", "富山", 3015), ("聖岳", "長野・静岡", 3013),
+    ("剱岳", "富山", 2999), ("水晶岳", "富山", 2986), ("鷲羽岳", "富山", 2924),
+]
+
+
+def build_hyakumeizan(site):
+    rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{c:,}m</td></tr>"
+                   for a, b, c in sorted(HYAKUMEIZAN, key=lambda h: -h[2]))
+    body = f"""<h1>登山・百名山ガイド</h1>
+<p>日本百名山のうち標高の高い山を中心に、所在地と標高を整理した自前の表です（{len(HYAKUMEIZAN)}座）。
+標高は一般に公表されている値の目安です。登山の可否・装備・天候の判断は行いません。
+入山前に気象庁の予報、自治体・山小屋の公式案内、登山届の要否を確認してください。</p>
+<div class="twrap"><table><tr><th>山名</th><th>所在地</th><th>標高</th></tr>{rows}</table></div>"""
+    return {"index.html": page(site, "標高の高い百名山の一覧",
+                               "日本百名山の所在地と標高の一覧", body, "")}
+
+
+
 SITES = [
     {"slug": "diy-calc", "name": "DIY計算ツール集", "build": build_diy, "needs": None,
      "source": "自前の計算ロジック（壁紙幅92cm・切りしろ10cm等の前提を各計算欄に明示）",
@@ -633,8 +1093,8 @@ SITES = [
      "source": "Epic Games Store / Steam 公開エンドポイント",
      "licence": "出典を表示して利用", "note": "価格・配布期間は変更される場合があります。各ストアの表示を確認してください。"},
     {"slug": "anime", "name": "アニメ放送スケジュール", "build": build_anime, "needs": None,
-     "source": "AniList GraphQL API",
-     "licence": "出典を表示して利用", "note": "放送予定はAniList登録情報です。国内の放送局・配信先とは異なる場合があります。"},
+     "source": "Kitsu API",
+     "licence": "出典を表示して利用", "note": "作品情報はKitsu登録情報です。国内の放送局・配信先とは異なる場合があります。"},
     {"slug": "ski-snow", "name": "スキー場 積雪・天気", "build": build_ski, "needs": None,
      "source": "Open-Meteo（気象モデル値）",
      "licence": "CC BY 4.0", "note": "積雪深はモデル値でゲレンデ実測ではありません。公式情報を確認してください。"},
@@ -653,6 +1113,57 @@ SITES = [
     {"slug": "holiday-calc", "name": "祝日・営業日計算", "build": build_holiday, "needs": None,
      "source": "内閣府「国民の祝日」CSV",
      "licence": "出典を表示して利用", "note": "営業日は土日・祝日を除いた日数です。会社の休業日は含みません。"},
+    {"slug": "sakura", "name": "桜開花・紅葉前線", "build": build_sakura, "needs": None,
+     "source": "気象庁 生物季節観測（さくらの開花日 平年値1991-2020）",
+     "licence": "出典を表示して利用", "note": "平年値であり、その年の開花日を保証するものではありません。"},
+    {"slug": "iss", "name": "ISS・人工衛星 通過予測", "build": build_iss, "needs": None,
+     "source": "Where The ISS At API / CelesTrak TLE",
+     "licence": "出典を表示して利用", "note": "位置は取得時点の値です。可視通過は公式案内を確認してください。"},
+    {"slug": "npm-trend", "name": "npm 人気推移", "build": build_npm, "needs": None,
+     "source": "npm downloads API", "licence": "出典を表示して利用",
+     "note": "ダウンロード数には自動取得も含まれます。"},
+    {"slug": "mlb", "name": "MLB順位・日程まとめ", "build": build_mlb, "needs": None,
+     "source": "MLB Stats API", "licence": "出典を表示して利用",
+     "note": "日付は米国現地基準です。"},
+    {"slug": "castle", "name": "城ガイド", "build": build_castle, "needs": None,
+     "source": "Wikidata（CC0）", "licence": "CC0",
+     "note": "築城年・座標はWikidata登録値です。見学情報は公式確認してください。"},
+    {"slug": "nature-obs", "name": "自然観察マップ", "build": build_nature, "needs": None,
+     "source": "iNaturalist（日本国内の観察記録）", "licence": "出典を表示して利用",
+     "note": "同定未確定の記録も含まれます。希少種の位置は掲載していません。"},
+    {"slug": "recall", "name": "製品・食品リコール検索", "build": build_recall, "needs": None,
+     "source": "消費者庁 リコール情報サイト", "licence": "出典を表示して利用",
+     "note": "対象・対応は公式発表を確認してください。"},
+    {"slug": "coworking", "name": "コワーキング・自習室マップ", "build": build_coworking, "needs": None,
+     "source": "OpenStreetMap（ODbL）", "licence": "ODbL",
+     "note": "登録漏れ・閉業が反映されていない場合があります。"},
+    {"slug": "lessons", "name": "習い事・教室マップ", "build": build_lessons, "needs": None,
+     "source": "OpenStreetMap（ODbL）", "licence": "ODbL",
+     "note": "登録漏れ・閉業が反映されていない場合があります。"},
+    {"slug": "shikaku", "name": "資格試験 日程・申込締切カレンダー", "build": build_shikaku, "needs": None,
+     "source": "自前作成の例年時期表", "licence": "年度で変わる旨をページ内に表示",
+     "note": "申込前に各試験団体の公式発表を確認してください。"},
+    {"slug": "onsen", "name": "温泉地・日帰り入浴ガイド", "build": build_onsen, "needs": None,
+     "source": "自前作成の温泉地表", "licence": "泉質は源泉で異なる旨をページ内に表示",
+     "note": "効能をうたうものではありません。営業情報は公式確認してください。"},
+    {"slug": "camp", "name": "キャンプ場ガイド", "build": build_camp, "needs": None,
+     "source": "自前作成のキャンプ場表", "licence": "公式確認が必要な旨をページ内に表示",
+     "note": "営業期間・料金・予約方法は公式情報を確認してください。"},
+    {"slug": "garden", "name": "家庭菜園 播種カレンダー", "build": build_garden, "needs": None,
+     "source": "自前作成の播種時期表（関東平野部想定）", "licence": "地域差をページ内に表示",
+     "note": "種袋・苗の表示を優先してください。"},
+    {"slug": "chord", "name": "ギター・ピアノ コード生成", "build": build_chord, "needs": None,
+     "source": "自前の計算ロジック（平均律）", "licence": "前提条件をページ内に表示",
+     "note": "押さえ方は楽器・手の大きさで異なります。"},
+    {"slug": "text-tools", "name": "文字ツール集", "build": build_text_tools, "needs": None,
+     "source": "自前の計算ロジック", "licence": "前提条件をページ内に表示",
+     "note": "入力文章は送信されません。"},
+    {"slug": "drill", "name": "学習ドリル生成", "build": build_drill, "needs": None,
+     "source": "自前の問題生成ロジック", "licence": "前提条件をページ内に表示",
+     "note": "生成はブラウザ内で完結します。"},
+    {"slug": "hyakumeizan", "name": "登山・百名山ガイド", "build": build_hyakumeizan, "needs": None,
+     "source": "自前作成の百名山表", "licence": "標高は目安である旨をページ内に表示",
+     "note": "登山判断は行いません。公式案内と予報を確認してください。"},
 ]
 
 
@@ -676,13 +1187,30 @@ def main():
             "bousai-calc": ("防災備蓄計算", "家族人数と日数から水・食料・簡易トイレの備蓄量を計算"),
             "manner": ("冠婚葬祭 表書き生成", "結婚祝い・香典など用途別の表書きと水引の目安"),
             "game-sale": ("ゲームセール・無料配布まとめ", "Steamセール割引率順とEpic無料配布の一覧"),
-            "anime": ("アニメ放送スケジュール", "今後7日間のアニメ放送予定一覧"),
+            "anime": ("アニメ放送スケジュール", "今期・次期アニメ一覧"),
             "ski-snow": ("スキー場 積雪・天気", "主要ゲレンデ周辺の積雪深・気温・降雪予報"),
             "star-sky": ("星空・日の出指数", "都市別の星空指数と日の出・日の入り時刻"),
             "tide": ("潮汐・潮干狩り目安", "月齢・潮回りと波高の目安"),
             "aquarium": ("水槽計算", "水量・換水量・ヒーター容量の目安を計算"),
             "moving-calc": ("引っ越し・収納計算", "家財から荷物容量と段ボール換算を計算"),
-            "holiday-calc": ("祝日・営業日計算", "祝日一覧と営業日数の計算")}
+            "holiday-calc": ("祝日・営業日計算", "祝日一覧と営業日数の計算"),
+            "sakura": ("桜開花・紅葉前線", "気象庁の地点別・桜開花平年値一覧"),
+            "iss": ("ISS・人工衛星 通過予測", "ISSの現在位置・高度・公転周期"),
+            "npm-trend": ("npm 人気推移", "主要パッケージの週間ダウンロード数"),
+            "mlb": ("MLB順位・日程まとめ", "地区別順位表と今後の試合予定"),
+            "castle": ("城ガイド", "日本の城郭一覧（築城年順）"),
+            "nature-obs": ("自然観察マップ", "直近30日の観察件数ランキング"),
+            "recall": ("製品・食品リコール検索", "消費者庁の新着回収情報"),
+            "coworking": ("コワーキング・自習室マップ", "主要都市のコワーキング一覧"),
+            "lessons": ("習い事・教室マップ", "音楽・語学教室と自動車学校の一覧"),
+            "shikaku": ("資格試験 日程・申込締切カレンダー", "主要資格の例年の試験・申込時期"),
+            "onsen": ("温泉地・日帰り入浴ガイド", "代表的な温泉地の泉質とアクセス"),
+            "camp": ("キャンプ場ガイド", "代表的なキャンプ場の一覧"),
+            "garden": ("家庭菜園 播種カレンダー", "野菜別の種まき・植付け時期"),
+            "chord": ("ギター・ピアノ コード生成", "コードの構成音を生成"),
+            "text-tools": ("文字ツール集", "文字数・原稿用紙換算・読了時間"),
+            "drill": ("学習ドリル生成", "四則演算ドリルを自動生成"),
+            "hyakumeizan": ("登山・百名山ガイド", "標高の高い百名山の一覧")}
     cards = "".join(f'<li><a href="{slug}/"><strong>{desc[slug][0]}</strong>{desc[slug][1]}</a></li>'
                     for slug in built)
     body = ("<h1>くらしデータラボ</h1><p>暮らしの調べ物に使う、データと計算ツールのサイト集です。"
@@ -705,7 +1233,9 @@ def main():
 
     # ---- admin dashboard (noindex, excluded from sitemap) ----
     freshness = {}
-    for name in ["bikeshare", "books", "game-sale", "ski-snow", "star-sky", "tide", "holiday"]:
+    for name in ["bikeshare", "books", "game-sale", "anime", "ski-snow", "star-sky", "tide", "holiday",
+                 "sakura", "iss", "npm-trend", "mlb", "castle", "nature-obs", "recall",
+                 "coworking", "lessons"]:
         fp = DATA / f"{name}.json"
         if fp.exists():
             try:
