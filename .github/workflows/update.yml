@@ -23,10 +23,34 @@ jobs:
         id: bike
         continue-on-error: true
         run: python3 fetch.py bikeshare
-      - name: Fetch books diff (failure keeps previous snapshot)
+      - name: Fetch books (NDL Search) (failure keeps previous snapshot)
         id: books
         continue-on-error: true
-        run: python3 fetch.py books-diff
+        run: python3 fetch.py books-ndl
+      - name: Fetch game sale (Epic/Steam) (failure keeps previous snapshot)
+        id: game
+        continue-on-error: true
+        run: python3 fetch.py game-sale
+      - name: Fetch anime (AniList) (failure keeps previous snapshot)
+        id: anime
+        continue-on-error: true
+        run: python3 fetch.py anime
+      - name: Fetch ski snow (Open-Meteo) (failure keeps previous snapshot)
+        id: ski
+        continue-on-error: true
+        run: python3 fetch.py ski-snow
+      - name: Fetch star sky (Open-Meteo) (failure keeps previous snapshot)
+        id: star
+        continue-on-error: true
+        run: python3 fetch.py star-sky
+      - name: Fetch tide (Open-Meteo Marine) (failure keeps previous snapshot)
+        id: tide
+        continue-on-error: true
+        run: python3 fetch.py tide
+      - name: Fetch holidays (Cabinet Office CSV) (failure keeps previous snapshot)
+        id: holiday
+        continue-on-error: true
+        run: python3 fetch.py holiday
       - name: Build all sites (fails rather than shipping a broken page)
         run: python3 build.py
       - name: Commit refreshed snapshots
@@ -37,7 +61,7 @@ jobs:
           git diff --cached --quiet || git commit -m "data update $(date -u +%FT%TZ)"
           git push
       - name: Notify on fetch failure (GitHub issue = free notification)
-        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure'
+        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
