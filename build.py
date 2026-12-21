@@ -1173,7 +1173,48 @@ def build_hyakumeizan(site):
 def build_url_mock(site):
     body = """<h1>URLからモックアップ作成ツール</h1>
 <p>サイトのURLを入れると、見た目とリンク・メニューの動きをまねたモックアップを作成するツールの配布ページです。作成したモックはZIPでダウンロードでき、解凍して自社サーバーに置くだけで動作します。</p>
-<p><a href="url-mock-tool.zip" download><strong>ツール一式をダウンロード（ZIP）</strong></a></p>
+<section style="border:1px solid #e2e5ea;border-radius:12px;padding:20px;margin:18px 0">
+<h2 style="margin-top:0">その場でモックを作る</h2>
+<form id="mock-form" style="display:flex;flex-wrap:wrap;gap:10px">
+<input type="url" id="mock-url" placeholder="https://example.com" required style="flex:1 1 300px;padding:12px 14px;font-size:16px;border:1px solid #ccc;border-radius:8px">
+<button type="submit" id="mock-go" style="padding:12px 20px;border:0;border-radius:8px;background:#2457e6;color:#fff;font-weight:600;cursor:pointer">モックを作る</button>
+</form>
+<p id="mock-status" role="status"></p>
+<div id="mock-result" style="display:none">
+<p><a id="mock-dl" href="#" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#12805c;color:#fff;font-weight:600;text-decoration:none">ZIPをダウンロード</a></p>
+<iframe id="mock-pv" title="モックのプレビュー" style="width:100%;height:520px;border:1px solid #e2e5ea;border-radius:8px;background:#fff"></iframe>
+<p style="color:#5d6573;font-size:13px">作ったものは24時間で消えます。ZIPを解凍して自社サーバーに置けば、そのまま動作します。</p>
+</div>
+</section>
+<script>
+document.getElementById("mock-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var btn=document.getElementById("mock-go"), st=document.getElementById("mock-status");
+  btn.disabled=true; st.textContent="受付中です…";
+  document.getElementById("mock-result").style.display="none";
+  try{
+    var r=await fetch("submit.php",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({url:document.getElementById("mock-url").value})});
+    var j=await r.json();
+    if(!r.ok) throw new Error(j.error||"失敗しました");
+    st.textContent="作成中です…（最大で数分かかります）";
+    var timer=setInterval(async function(){
+      try{
+        var s=await (await fetch("status.php?id="+j.id)).json();
+        if(s.status==="done"){
+          clearInterval(timer); btn.disabled=false;
+          st.textContent="できました（画像・CSS "+s.assets+"点、ZIP "+(s.zipBytes/1048576).toFixed(1)+"MB）";
+          var dl=document.getElementById("mock-dl"); dl.href=s.download; dl.download=s.zipName;
+          document.getElementById("mock-pv").src=s.preview;
+          document.getElementById("mock-result").style.display="block";
+        }else if(s.status==="error"){
+          clearInterval(timer); btn.disabled=false; st.textContent=s.error||"失敗しました";
+        }
+      }catch(x){}
+    },3000);
+  }catch(x){ st.textContent=x.message; btn.disabled=false; }
+});
+</script>
 <h2>使い方（3ステップ）</h2>
 <ol>
 <li><strong>準備（最初の1回だけ）</strong>: ZIPを解凍し、フォルダの中で <code>npm install</code> と <code>npx playwright install chromium</code> を実行します（Node.js 18以上が必要）。</li>
