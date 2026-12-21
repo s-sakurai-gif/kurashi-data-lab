@@ -73,7 +73,7 @@ CATEGORIES = [
  ]),
  ("学び・仕事", [
    ("学習・資格", ["shikaku","drill","lessons","reading-pace"]),
-   ("仕事・開発ツール", ["text-tools","json-base64","regex-tester","qr-code","password-gen","color-code","image-print-size","paper-envelope","depth-of-field","npm-trend","pypi-trend","github-trending"]),
+   ("仕事・開発ツール", ["text-tools","json-base64","regex-tester","qr-code","password-gen","color-code","image-print-size","paper-envelope","depth-of-field","npm-trend","pypi-trend","github-trending","url-mock"]),
  ]),
  ("暦・時間", [
    ("暦・日付", ["wareki","holiday-calc","world-holidays","rokuyo-calendar","world-clock"]),
@@ -1170,6 +1170,32 @@ def build_hyakumeizan(site):
 
 
 
+def build_url_mock(site):
+    body = """<h1>URLからモックアップ作成ツール</h1>
+<p>サイトのURLを入れると、見た目とリンク・メニューの動きをまねたモックアップを作成するツールの配布ページです。作成したモックはZIPでダウンロードでき、解凍して自社サーバーに置くだけで動作します。</p>
+<p><a href="url-mock-tool.zip" download><strong>ツール一式をダウンロード（ZIP）</strong></a></p>
+<h2>使い方（3ステップ）</h2>
+<ol>
+<li><strong>準備（最初の1回だけ）</strong>: ZIPを解凍し、フォルダの中で <code>npm install</code> と <code>npx playwright install chromium</code> を実行します（Node.js 18以上が必要）。</li>
+<li><strong>起動してURLを入れる</strong>: <code>npm start</code> で起動し、<code>http://127.0.0.1:4173/</code> を開いて、真似たいサイトのURLを入力します。取り込むページ数と、メニュー・タブ等の動きの記録を選べます。</li>
+<li><strong>ZIPをダウンロードして置く</strong>: プレビュー確認後「ZIPをダウンロード」でソース一式を受け取り、解凍して自社サーバーの公開フォルダにアップロードすれば、そのままモックが動作します。</li>
+</ol>
+<h2>他の人にも使わせるとき</h2>
+<p><code>HOST=0.0.0.0 URL_MOCK_PASSWORD=パスワード npm start</code> で、パスワード付きで起動できます。</p>
+<h2>できること・できないこと</h2>
+<ul>
+<li>トップページ＋リンク先（最大10ページ）のデザインと、記録できたメニュー・タブ・開閉の動きを再現します。</li>
+<li>モックは静的ファイル（HTML/CSS/画像）のみで、データベースやプログラムの設置は不要です。</li>
+<li>元サイトのログイン・検索・決済・フォーム送信は動きません（参考用モックのため）。</li>
+</ul>
+<h2>使うときの約束</h2>
+<p>「こういうサイトを作りたい」を形にする参考用です。他社サイトを取り込んでもかまいませんが、誰でも見られる公開サーバーには置かないでください。置き場所は自分のPC・社内だけが見られるサーバー・パスワードをかけた確認用の場所までにしてください。実際に公開するサイトは、文章・画像・デザインを自社のものに作り直してください。</p>
+"""
+    return {"index.html": page(site, "URLからモックアップ作成ツール",
+        "サイトURLからデザインと挙動をまねたモックアップを作成し、ZIPでダウンロードできるツールの配布ページ。解凍してサーバーに置くだけで動作します。",
+        body, "")}
+
+
 SITES = [
     {"slug": "diy-calc", "name": "DIY計算ツール集", "build": build_diy, "needs": None,
      "source": "自前の計算ロジック（壁紙幅92cm・切りしろ10cm等の前提を各計算欄に明示）",
@@ -1272,7 +1298,9 @@ for _mod in (sites100_a, sites100_b, sites100_c, sites100_d):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)
-SITES = SITES + SITES100
+SITES = SITES + SITES100 + [{"slug": "url-mock", "name": "URLからモックアップ作成ツール", "build": build_url_mock, "needs": None,
+     "source": "自前作成のツール（Node.js + Playwright）", "licence": "参考用・非公開利用の約束をページ内に表示",
+     "note": "他社サイトのモックは公開サーバーに置かないでください。"}]
 
 
 def main():
@@ -1317,6 +1345,7 @@ def main():
             "garden": ("家庭菜園 播種カレンダー", "野菜別の種まき・植付け時期"),
             "chord": ("ギター・ピアノ コード生成", "コードの構成音を生成"),
             "text-tools": ("文字ツール集", "文字数・原稿用紙換算・読了時間"),
+            "url-mock": ("URLからモックアップ作成ツール", "サイトURLからモックを作成しZIPでダウンロードできるツールの配布"),
             "drill": ("学習ドリル生成", "四則演算ドリルを自動生成"),
             "hyakumeizan": ("登山・百名山ガイド", "標高の高い百名山の一覧")}
     desc.update(DESC100)
@@ -1379,6 +1408,10 @@ def main():
     for slug in built:
         llms_lines.append(f"- [{desc[slug][0]}]({BASE}/{slug}/): {desc[slug][1]}")
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+    import shutil as _sh
+    _zip = Path(__file__).parent / "url-mock-tool.zip"
+    if _zip.exists() and (DIST / "url-mock").exists():
+        _sh.copy(_zip, DIST / "url-mock" / "url-mock-tool.zip")
     print("built hub index.html")
 
     # ---- admin dashboard (noindex, excluded from sitemap) ----

@@ -162,4 +162,5 @@ Sitemap: https://kurashidatalab.com/unit-convert/sitemap.xml
 Sitemap: https://kurashidatalab.com/bpm-calc/sitemap.xml
 Sitemap: https://kurashidatalab.com/depth-of-field/sitemap.xml
 Sitemap: https://kurashidatalab.com/world-heritage/sitemap.xml
+Sitemap: https://kurashidatalab.com/url-mock/sitemap.xml
 Sitemap: https://kurashidatalab.com/sitemap.xml

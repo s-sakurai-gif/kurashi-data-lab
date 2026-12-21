@@ -132,3 +132,4 @@
 - [BPM・メトロノーム計算](https://kurashidatalab.com/bpm-calc/): BPMから1拍・小節の秒数とディレイタイムを計算、タップ計測付き
 - [写真の被写界深度・露出計算](https://kurashidatalab.com/depth-of-field/): 焦点距離・絞り・距離から被写界深度とEVを計算
 - [世界遺産の一覧](https://kurashidatalab.com/world-heritage/): 日本の世界遺産27件を登録年順に一覧化
+- [URLからモックアップ作成ツール](https://kurashidatalab.com/url-mock/): サイトURLからモックを作成しZIPでダウンロードできるツールの配布
