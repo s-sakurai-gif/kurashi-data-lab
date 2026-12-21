@@ -1314,16 +1314,28 @@ def main():
                 freshness[name] = "取得できませんでした"
     ga = "https://analytics.google.com/analytics/web/#/a421632453p571107326/reports/intelligenthome"
     sc = "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Akurashidatalab.com"
-    site_cards = "".join(
-        f'<article class="site"><div class="site-head"><span class="dot" data-dot="{slug}"></span>'
-        f'<a class="site-name" href="../{slug}/">{esc(desc[slug][0])}</a>'
-        f'<span class="badge" data-health="{slug}">確認中</span></div>'
-        f'<p class="slug">/{slug}/</p>'
-        f'<p class="fresh">{esc(freshness.get(slug, "計算・生成（データ取得なし）"))}</p>'
-        f'<div class="site-links"><a href="{ga}" target="_blank" rel="noopener">GA4</a>'
-        f'<a href="{sc}" target="_blank" rel="noopener">Search Console</a>'
-        f'<a href="../{slug}/" target="_blank" rel="noopener">サイトを開く</a></div></article>'
-        for slug in built)
+    aff_count = sum(1 for slug in built if AFFILIATE.get(slug))
+    auto_count = sum(1 for slug in built if slug in freshness)
+    def card(slug):
+        aff = AFFILIATE.get(slug, [])
+        aff_badge = (f'<span class="badge aff">広告 {len(aff)}件</span>' if aff
+                     else '<span class="badge noaff">広告なし</span>')
+        aff_list = ("".join(f'<li>{esc(a[0])}</li>' for a in aff) if aff else "<li>未設置</li>")
+        kind = "自動更新" if slug in freshness else "計算・固定"
+        return (f'<article class="site" data-name="{esc(desc[slug][0])}" data-slug="{slug}" '
+                f'data-aff="{"1" if aff else "0"}" data-kind="{kind}">'
+                f'<div class="site-head"><span class="dot" data-dot="{slug}"></span>'
+                f'<a class="site-name" href="../{slug}/">{esc(desc[slug][0])}</a>'
+                f'<span class="badge" data-health="{slug}">確認中</span></div>'
+                f'<p class="slug">/{slug}/ ・ {kind}</p>'
+                f'<p class="fresh" data-fresh="{esc(freshness.get(slug, ""))}">{esc(freshness.get(slug, "計算・生成（データ取得なし）"))}</p>'
+                f'<div class="affrow">{aff_badge}<ul class="afflist">{aff_list}</ul></div>'
+                f'<div class="site-links"><a href="{ga}" target="_blank" rel="noopener">GA4</a>'
+                f'<a href="{sc}" target="_blank" rel="noopener">Search Console</a>'
+                f'<a href="../{slug}/" target="_blank" rel="noopener">サイトを開く</a>'
+                f'<a href="../{slug}/sitemap.xml" target="_blank" rel="noopener">sitemap</a>'
+                f'<a href="../{slug}/llms.txt" target="_blank" rel="noopener">llms.txt</a></div></article>')
+    site_cards = "".join(card(slug) for slug in built)
     admin_css = """
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0b1220;color:#e6edf7}
 a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
@@ -1349,7 +1361,15 @@ h1{font-size:1.5rem;margin:0}h2{font-size:1.05rem;margin:2rem 0 .8rem;color:#c7d
 .badge{font-size:.72rem;background:#1d3a5f;color:#bae6fd;padding:.15rem .5rem;border-radius:999px;white-space:nowrap}
 .slug{color:#64748b;font-size:.8rem;margin:.4rem 0 0;font-family:ui-monospace,monospace}
 .fresh{color:#8aa0bd;font-size:.82rem;margin:.3rem 0 0;word-break:break-all}
-.site-links{display:flex;gap:.9rem;margin-top:.7rem;font-size:.85rem}
+.site-links{display:flex;gap:.9rem;margin-top:.7rem;font-size:.85rem;flex-wrap:wrap}
+.badge.aff{background:#064e3b;color:#6ee7b7}.badge.noaff{background:#5b1a1a;color:#fca5a5}
+.affrow{margin-top:.6rem}.afflist{list-style:none;margin:.4rem 0 0;padding:0;color:#8aa0bd;font-size:.82rem}
+.afflist li::before{content:"・"}
+.fresh.stale{color:#fca5a5;font-weight:700}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.toolbar input,.toolbar select{background:#101c33;color:#e6edf7;border:1px solid #22355a;border-radius:.6rem;padding:.55rem .8rem;font-size:.9rem;min-height:44px}
+.toolbar button{background:#16233c;color:#e6edf7;border:1px solid #22355a;border-radius:.6rem;padding:.55rem .9rem;cursor:pointer;min-height:44px}
+.toolbar button.active{background:#1d3a5f}
 .panel{background:#101c33;border:1px solid #22355a;border-radius:1rem;padding:1rem;overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:.55rem .6rem;text-align:left;border-bottom:1px solid #1e2b45}
@@ -1390,6 +1410,22 @@ fetch('https://api.github.com/repos/s-sakurai-gif/kurashi-data-lab/issues?state=
    :'<li>未解決のIssueはありません</li>';})
  .catch(()=>{$('#issues').innerHTML='<li>取得できませんでした</li>';});
 $('#updated').textContent=new Date().toLocaleString('ja-JP');
+// data staleness: warn if fetched_at older than 48h
+let stale=0;document.querySelectorAll('[data-fresh]').forEach(el=>{const v=el.dataset.fresh;
+ if(!v)return;const t=Date.parse(v);if(!isNaN(t)&&Date.now()-t>48*3600*1000){el.classList.add('stale');el.textContent+='（48時間以上前）';stale++;}});
+$('#kpi-stale').textContent=stale;
+// filter / search
+const q=$('#q'),grid=$('#grid');let mode='all';
+function applyFilter(){const kw=q.value.trim().toLowerCase();let shown=0;
+ grid.querySelectorAll('.site').forEach(c=>{const hit=(!kw||c.dataset.name.toLowerCase().includes(kw)||c.dataset.slug.includes(kw))
+  &&(mode==='all'||(mode==='aff'&&c.dataset.aff==='1')||(mode==='noaff'&&c.dataset.aff==='0')
+     ||(mode==='auto'&&c.dataset.kind==='自動更新')||(mode==='calc'&&c.dataset.kind!=='自動更新'));
+  c.style.display=hit?'':'none';if(hit)shown++;});
+ $('#shown').textContent=shown;}
+q.addEventListener('input',applyFilter);
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');mode=b.dataset.mode;applyFilter();}));
 """
     gtm_head = (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
                 f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],"
@@ -1419,10 +1455,21 @@ $('#updated').textContent=new Date().toLocaleString('ja-JP');
 <div class="kpi"><div class="label">公開中サイト</div><div class="value" id="kpi-live">- / {len(built)}</div><div class="note" id="kpi-live-note">確認中</div></div>
 <div class="kpi"><div class="label">未解決Issue</div><div class="value" id="kpi-issues">-</div><div class="note">データ取得失敗の通知</div></div>
 <div class="kpi"><div class="label">直近の自動更新</div><div class="value" id="kpi-run" style="font-size:1.25rem;padding-top:.45rem">-</div><div class="note" id="kpi-run-note">GitHub Actions</div></div>
+<div class="kpi"><div class="label">広告リンク設置</div><div class="value">{aff_count} / {len(built)}</div><div class="note">未設置 {len(built)-aff_count}サイト</div></div>
+<div class="kpi"><div class="label">自動更新サイト</div><div class="value">{auto_count}</div><div class="note">データ鮮度48時間超: <span id="kpi-stale">-</span>件</div></div>
 <div class="kpi"><div class="label">計測</div><div class="value" style="font-size:1.25rem;padding-top:.45rem">GA4 / GTM</div><div class="note">G-QVF51NFFB2 / GTM-TQ5J6KHQ</div></div>
 </section>
-<h2>サイト一覧</h2>
-<section class="grid">{site_cards}</section>
+<h2>サイト一覧（<span id="shown">{len(built)}</span> / {len(built)}）</h2>
+<div class="toolbar"><input id="q" type="search" placeholder="サイト名・slugで検索" aria-label="検索">
+<button data-mode="all" class="active">すべて</button><button data-mode="aff">広告あり</button>
+<button data-mode="noaff">広告なし</button><button data-mode="auto">自動更新</button><button data-mode="calc">計算・固定</button></div>
+<section class="grid" id="grid">{site_cards}</section>
+<h2>審査中・未設置メモ</h2>
+<div class="panel"><ul class="issues">
+<li>A8審査中: 引越し侍（moving-calc）、OM SYSTEM（iss）、DMM英会話（lessons）、ユーキャン・四谷学院（shikaku）、ヒマラヤ（camp）、スマイルゼミ・Z会（drill）、アルペン（hyakumeizan）</li>
+<li>もしもアフィリエイト: メディア審査中（承認後に楽天リンク等を設置）</li>
+<li>運営者情報ページの連絡先: 未決定</li>
+</ul></div>
 <h2>自動更新の実行履歴（GitHub Actions 直近10件）</h2>
 <div class="panel"><table><thead><tr><th>実行</th><th>ワークフロー</th><th>結果</th><th>日時</th></tr></thead>
 <tbody id="runs"><tr><td colspan="4">取得中</td></tr></tbody></table></div>
