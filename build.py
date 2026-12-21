@@ -682,47 +682,126 @@ def main():
                 freshness[name] = json.loads(fp.read_text(encoding="utf-8")).get("fetched_at", "")
             except Exception:
                 freshness[name] = "取得できませんでした"
-    site_rows = "".join(
-        f'<tr><td><a href="../{slug}/">{slug}</a></td><td data-health="{slug}">確認中</td>'
-        f'<td>{esc(freshness.get(slug, "計算・生成（データ取得なし）"))}</td>'
-        f'<td><a href="https://analytics.google.com/analytics/web/#/a421632453p571107326/reports/intelligenthome" target="_blank" rel="noopener">GA4</a> / '
-        f'<a href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Akurashidatalab.com" target="_blank" rel="noopener">Search Console</a></td></tr>'
+    ga = "https://analytics.google.com/analytics/web/#/a421632453p571107326/reports/intelligenthome"
+    sc = "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Akurashidatalab.com"
+    site_cards = "".join(
+        f'<article class="site"><div class="site-head"><span class="dot" data-dot="{slug}"></span>'
+        f'<a class="site-name" href="../{slug}/">{esc(desc[slug][0])}</a>'
+        f'<span class="badge" data-health="{slug}">確認中</span></div>'
+        f'<p class="slug">/{slug}/</p>'
+        f'<p class="fresh">{esc(freshness.get(slug, "計算・生成（データ取得なし）"))}</p>'
+        f'<div class="site-links"><a href="{ga}" target="_blank" rel="noopener">GA4</a>'
+        f'<a href="{sc}" target="_blank" rel="noopener">Search Console</a>'
+        f'<a href="../{slug}/" target="_blank" rel="noopener">サイトを開く</a></div></article>'
         for slug in built)
-    admin_body = f"""<h1>管理者ページ（全サイト集計）</h1>
-<p>アクセス集計はGA4（測定ID G-QVF51NFFB2）とSearch Console、エラー管理はGitHub Actionsの実行結果とIssueで確認します。
-このページは検索エンジンに登録されません（noindex）。</p>
-<h2>サイト別 状態・データ鮮度</h2>
-<div class="twrap"><table><tr><th>サイト</th><th>公開状態</th><th>データ取得日時</th><th>アクセス集計</th></tr>{site_rows}</table></div>
-<h2>エラー管理（GitHub Actions 直近の実行）</h2>
-<div class="twrap"><table><thead><tr><th>実行</th><th>結果</th><th>日時</th></tr></thead><tbody id="runs"><tr><td colspan="3">取得中</td></tr></tbody></table></div>
-<h2>未解決のエラーIssue</h2>
-<ul id="issues"><li>取得中</li></ul>
-<p><a href="https://github.com/s-sakurai-gif/kurashi-data-lab/actions" target="_blank" rel="noopener">GitHub Actions</a> /
-<a href="https://github.com/s-sakurai-gif/kurashi-data-lab/issues" target="_blank" rel="noopener">GitHub Issues</a> /
-<a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></p>
-<script>
-document.querySelectorAll('[data-health]').forEach(async td=>{{
- try{{const r=await fetch('../'+td.dataset.health+'/',{{method:'HEAD'}});
- td.textContent=r.ok?'公開中 ('+r.status+')':'エラー ('+r.status+')';}}
- catch(e){{td.textContent='取得できませんでした';}}}});
+    admin_css = """
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0b1220;color:#e6edf7}
+a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:#0e1628;border-right:1px solid #1e2b45;padding:1.2rem 1rem;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:.02em}.logo span{color:#38bdf8}
+.sub{color:#8aa0bd;font-size:.8rem;margin:.3rem 0 1.4rem}
+nav a{display:block;padding:.55rem .7rem;border-radius:.5rem;color:#c7d5ea;margin-bottom:.25rem}
+nav a:hover{background:#16233c;text-decoration:none}nav a.active{background:#1d3a5f;color:#fff}
+main{padding:1.6rem;max-width:1200px;width:100%;margin:0 auto}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.05rem;margin:2rem 0 .8rem;color:#c7d5ea}
+.lead{color:#8aa0bd;margin:.4rem 0 0;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:1.4rem}
+.kpi{background:linear-gradient(160deg,#13203a,#0e1830);border:1px solid #22355a;border-radius:1rem;padding:1rem 1.1rem}
+.kpi .label{color:#8aa0bd;font-size:.8rem}.kpi .value{font-size:1.9rem;font-weight:800;margin-top:.2rem}
+.kpi .note{color:#8aa0bd;font-size:.8rem;margin-top:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.site{background:#101c33;border:1px solid #22355a;border-radius:1rem;padding:1rem}
+.site-head{display:flex;align-items:center;gap:.5rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#64748b;flex:none}
+.dot.ok{background:#34d399;box-shadow:0 0 8px #34d39988}.dot.ng{background:#f87171;box-shadow:0 0 8px #f8717188}
+.site-name{font-weight:700;color:#e6edf7;flex:1}
+.badge{font-size:.72rem;background:#1d3a5f;color:#bae6fd;padding:.15rem .5rem;border-radius:999px;white-space:nowrap}
+.slug{color:#64748b;font-size:.8rem;margin:.4rem 0 0;font-family:ui-monospace,monospace}
+.fresh{color:#8aa0bd;font-size:.82rem;margin:.3rem 0 0;word-break:break-all}
+.site-links{display:flex;gap:.9rem;margin-top:.7rem;font-size:.85rem}
+.panel{background:#101c33;border:1px solid #22355a;border-radius:1rem;padding:1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:.55rem .6rem;text-align:left;border-bottom:1px solid #1e2b45}
+th{color:#8aa0bd;font-weight:600}
+.pill{font-size:.75rem;padding:.15rem .55rem;border-radius:999px;background:#1d3a5f;color:#bae6fd}
+.pill.ok{background:#064e3b;color:#6ee7b7}.pill.ng{background:#5b1a1a;color:#fca5a5}.pill.run{background:#4a3a08;color:#fcd34d}
+ul.issues{list-style:none;margin:0;padding:0}ul.issues li{padding:.5rem 0;border-bottom:1px solid #1e2b45}
+.links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.links a{background:#16233c;border:1px solid #22355a;padding:.6rem 1rem;border-radius:.7rem;color:#e6edf7}
+footer{color:#64748b;font-size:.8rem;margin-top:2.5rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;flex-wrap:wrap;gap:.4rem}}
+"""
+    admin_js = """
+const $=s=>document.querySelector(s);
+let okCount=0,checked=0;const total=document.querySelectorAll('[data-health]').length;
+document.querySelectorAll('[data-health]').forEach(async el=>{
+ const slug=el.dataset.health,dot=document.querySelector('[data-dot="'+slug+'"]');
+ try{const r=await fetch('../'+slug+'/',{method:'HEAD'});
+  el.textContent=r.ok?'公開中':'エラー '+r.status;dot.className='dot '+(r.ok?'ok':'ng');if(r.ok)okCount++;}
+ catch(e){el.textContent='取得不可';dot.className='dot ng';}
+ checked++;$('#kpi-live').textContent=okCount+' / '+total;
+ if(checked===total)$('#kpi-live-note').textContent=okCount===total?'全サイト正常':'要確認のサイトがあります';});
 fetch('https://api.github.com/repos/s-sakurai-gif/kurashi-data-lab/actions/runs?per_page=10')
- .then(r=>r.json()).then(d=>{{
-  document.getElementById('runs').innerHTML=(d.workflow_runs||[]).map(r=>
-   `<tr><td><a href="${{r.html_url}}" target="_blank" rel="noopener">#${{r.run_number}}</a></td><td>${{r.conclusion||r.status}}</td><td>${{r.created_at}}</td></tr>`).join('')
-   ||'<tr><td colspan="3">取得できませんでした</td></tr>';}})
- .catch(()=>{{document.getElementById('runs').innerHTML='<tr><td colspan="3">取得できませんでした</td></tr>';}});
+ .then(r=>r.json()).then(d=>{const runs=d.workflow_runs||[];
+  $('#runs').innerHTML=runs.map(r=>{const c=r.conclusion||r.status;
+   const cls=c==='success'?'ok':(c==='failure'?'ng':'run');
+   return '<tr><td><a href="'+r.html_url+'" target="_blank" rel="noopener">#'+r.run_number+'</a></td>'
+   +'<td>'+r.name+'</td><td><span class="pill '+cls+'">'+c+'</span></td>'
+   +'<td>'+new Date(r.created_at).toLocaleString('ja-JP')+'</td></tr>';}).join('')
+   ||'<tr><td colspan="4">取得できませんでした</td></tr>';
+  const last=runs[0];if(last){$('#kpi-run').textContent='#'+last.run_number+' '+(last.conclusion||last.status);
+   $('#kpi-run-note').textContent=new Date(last.created_at).toLocaleString('ja-JP');}})
+ .catch(()=>{$('#runs').innerHTML='<tr><td colspan="4">取得できませんでした</td></tr>';});
 fetch('https://api.github.com/repos/s-sakurai-gif/kurashi-data-lab/issues?state=open&per_page=20')
- .then(r=>r.json()).then(d=>{{
-  const items=Array.isArray(d)?d.filter(i=>!i.pull_request):[];
-  document.getElementById('issues').innerHTML=items.length?items.map(i=>
-   `<li><a href="${{i.html_url}}" target="_blank" rel="noopener">#${{i.number}} ${{i.title}}</a>（${{i.created_at}}）</li>`).join('')
-   :'<li>未解決のIssueはありません</li>';}})
- .catch(()=>{{document.getElementById('issues').innerHTML='<li>取得できませんでした</li>';}});
-</script>"""
-    admin_site = dict(hub_site, slug="admin", name="管理者ページ")
-    admin_html = page(admin_site, "全サイト集計・エラー管理", "くらしデータラボ管理者ページ", admin_body, "")
-    admin_html = admin_html.replace('<meta name="viewport"',
-        '<meta name="robots" content="noindex,nofollow"><meta name="viewport"')
+ .then(r=>r.json()).then(d=>{const items=Array.isArray(d)?d.filter(i=>!i.pull_request):[];
+  $('#kpi-issues').textContent=items.length;
+  $('#issues').innerHTML=items.length?items.map(i=>'<li><a href="'+i.html_url+'" target="_blank" rel="noopener">#'+i.number+' '+i.title+'</a> <span class="fresh">'+new Date(i.created_at).toLocaleString('ja-JP')+'</span></li>').join('')
+   :'<li>未解決のIssueはありません</li>';})
+ .catch(()=>{$('#issues').innerHTML='<li>取得できませんでした</li>';});
+$('#updated').textContent=new Date().toLocaleString('ja-JP');
+"""
+    gtm_head = (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
+                f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],"
+                f"j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src="
+                f"'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+                f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>") if GTM_ID else ""
+    admin_html = f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">{gtm_head}
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理ダッシュボード | くらしデータラボ</title>
+<style>{admin_css}</style></head><body>
+<div class="layout">
+<aside><div class="logo">くらし<span>データ</span>ラボ</div><p class="sub">Admin Console</p>
+<nav><a class="active" href="./">ダッシュボード</a><a href="../">サイトトップ</a>
+<a href="{ga}" target="_blank" rel="noopener">GA4</a>
+<a href="{sc}" target="_blank" rel="noopener">Search Console</a>
+<a href="https://github.com/s-sakurai-gif/kurashi-data-lab/actions" target="_blank" rel="noopener">GitHub Actions</a>
+<a href="https://github.com/s-sakurai-gif/kurashi-data-lab/issues" target="_blank" rel="noopener">GitHub Issues</a>
+<a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a>
+<a href="https://media-console.a8.net/" target="_blank" rel="noopener">A8.net</a>
+<a href="https://af.moshimo.com/af/shop/index" target="_blank" rel="noopener">もしも</a></nav></aside>
+<main>
+<h1>ダッシュボード</h1>
+<p class="lead">全{len(built)}サイトの公開状態・データ鮮度・自動更新エラーを一画面で確認します。アクセス集計はGA4 / Search Console、エラー管理はGitHub ActionsとIssueです。最終表示: <span id="updated">-</span></p>
+<section class="kpis">
+<div class="kpi"><div class="label">公開中サイト</div><div class="value" id="kpi-live">- / {len(built)}</div><div class="note" id="kpi-live-note">確認中</div></div>
+<div class="kpi"><div class="label">未解決Issue</div><div class="value" id="kpi-issues">-</div><div class="note">データ取得失敗の通知</div></div>
+<div class="kpi"><div class="label">直近の自動更新</div><div class="value" id="kpi-run" style="font-size:1.25rem;padding-top:.45rem">-</div><div class="note" id="kpi-run-note">GitHub Actions</div></div>
+<div class="kpi"><div class="label">計測</div><div class="value" style="font-size:1.25rem;padding-top:.45rem">GA4 / GTM</div><div class="note">G-QVF51NFFB2 / GTM-TQ5J6KHQ</div></div>
+</section>
+<h2>サイト一覧</h2>
+<section class="grid">{site_cards}</section>
+<h2>自動更新の実行履歴（GitHub Actions 直近10件）</h2>
+<div class="panel"><table><thead><tr><th>実行</th><th>ワークフロー</th><th>結果</th><th>日時</th></tr></thead>
+<tbody id="runs"><tr><td colspan="4">取得中</td></tr></tbody></table></div>
+<h2>未解決のエラーIssue</h2>
+<div class="panel"><ul class="issues" id="issues"><li>取得中</li></ul></div>
+<footer>このページは検索エンジンに登録されません（noindex）。広告・PRを含みます（管理用ページ）。</footer>
+</main></div>
+<script>{admin_js}</script>
+</body></html>"""
     (DIST / "admin").mkdir(exist_ok=True)
     (DIST / "admin" / "index.html").write_text(admin_html, encoding="utf-8")
     print("built admin/index.html")
