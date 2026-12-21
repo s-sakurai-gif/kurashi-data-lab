@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 DATA, DIST = ROOT / "data", ROOT / "dist"
 BASE = "https://kurashidatalab.com"
+GTM_ID = "GTM-TQ5J6KHQ"  # set to GTM-XXXXXXX to enable Google Tag Manager (GA4 via GTM)
 
 CSS = ("body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#222}"
        "header,footer{font-size:.85rem;color:#555}table{border-collapse:collapse;width:100%}"
@@ -30,14 +31,21 @@ def page(site, title, desc, body, path, jsonld=None):
     url = f"{BASE}/{site['slug']}/{path}"
     ld = json.dumps(jsonld or {"@context": "https://schema.org", "@type": "WebSite",
                                "name": site["name"], "url": url}, ensure_ascii=False)
+    gtm_head = (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
+                f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],"
+                f"j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src="
+                f"'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+                f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>") if GTM_ID else ""
+    gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+                f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>') if GTM_ID else ""
     return f"""<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">
+<html lang="ja"><head><meta charset="utf-8">{gtm_head}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | {esc(site['name'])}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
 <script type="application/ld+json">{ld}</script>
-<style>{CSS}</style></head><body>
+<style>{CSS}</style></head><body>{gtm_body}
 <header><p class="pr">広告・PRを含みます</p><p><a href="./">{esc(site['name'])}</a></p></header>
 <main>{body}</main>
 <footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
