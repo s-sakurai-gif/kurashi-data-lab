@@ -45,6 +45,48 @@ AI_ROBOTS = ("User-agent: *\nAllow: /\n\n"
              "User-agent: Google-Extended\nAllow: /\n\n"
              "User-agent: CCBot\nAllow: /\n\n")
 
+CATEGORIES = [
+ ("暮らし・住まい", [
+   ("住まい・DIY", ["diy-calc","tsubo-tatami","curtain-size","lumen-tatami","detergent-amount","electricity-cost","dew-point","garbage-dictionary","moving-calc"]),
+   ("お金・家計", ["tax-discount","warikan","furusato-tax","mortgage-calc","wage-convert","commuter-pass","gasoline-price","fuel-cost"]),
+   ("家族・ペット", ["anniversary-counter","baby-months","due-date","pet-age","aquarium","sleep-cycle","pure-alcohol"]),
+   ("冠婚葬祭・マナー", ["manner","kanji-numbers"]),
+ ]),
+ ("料理・食", [
+   ("料理の計算", ["cooking-measure","rice-water","bakers-percent","coffee-ratio","bbq-amount","party-drinks"]),
+   ("食材・栄養", ["seasonal-food","nutrition-search","food-additives","recall"]),
+ ]),
+ ("天気・防災・自然", [
+   ("天気・気象", ["weekly-weather","heat-index","pm25-air","typhoon-track","sea-temperature","power-supply"]),
+   ("防災・災害", ["bousai-calc","earthquake-japan","earthquake-world","evacuation-map","river-water","volcano-level"]),
+   ("自然・季節", ["sakura","flower-calendar","garden","nature-obs","tide","sekki-calendar"]),
+ ]),
+ ("旅行・おでかけ", [
+   ("旅行・観光", ["onsen","castle","world-heritage","michi-no-eki","shrine-temple","festival-calendar","beach-water","sento-map"]),
+   ("アウトドア", ["camp","camp-supplies","hyakumeizan","hiking-time","ski-snow","star-sky"]),
+   ("移動・地図", ["bikeshare","station-search","ev-charging","wifi-spots","public-toilets","coin-laundry","coworking","library-museum"]),
+ ]),
+ ("エンタメ・趣味", [
+   ("本・映画・アニメ", ["books","ndl-new-books","aozora-new","anime","game-sale"]),
+   ("音楽・スポーツ", ["chord","bpm-calc","mlb","marathon-pace","bike-gear","tire-size"]),
+   ("クイズ・雑学", ["kanji-quiz","country-quiz","periodic-table","birthstone-flower","on-this-day","wikipedia-ranking"]),
+ ]),
+ ("学び・仕事", [
+   ("学習・資格", ["shikaku","drill","lessons","reading-pace"]),
+   ("仕事・開発ツール", ["text-tools","json-base64","regex-tester","qr-code","password-gen","color-code","image-print-size","paper-envelope","depth-of-field","npm-trend","pypi-trend","github-trending"]),
+ ]),
+ ("暦・時間", [
+   ("暦・日付", ["wareki","holiday-calc","world-holidays","rokuyo-calendar","world-clock"]),
+ ]),
+ ("社会・経済データ", [
+   ("統計・経済", ["exchange-rate","cpi-trend","population-trend","jobs-trend","subsidy-list","law-updates"]),
+   ("地域・コード早見", ["municipality-code","postal-code","area-code","size-convert","unit-convert"]),
+ ]),
+ ("宇宙・科学", [
+   ("宇宙・天文", ["iss","asteroid-approach","rocket-launches","solar-activity","meteor-calendar"]),
+ ]),
+]
+
 AFFILIATE = {
  "moving-calc": [("ハコブ引っ越しサービス", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C3TEOI+4HN6+TS3OI", "引っ越し業者の見積もり・予約サービス")],
  "bousai-calc": [("Jackery ポータブル電源", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI", "停電・防災用のポータブル電源"),
@@ -1278,11 +1320,47 @@ def main():
             "drill": ("学習ドリル生成", "四則演算ドリルを自動生成"),
             "hyakumeizan": ("登山・百名山ガイド", "標高の高い百名山の一覧")}
     desc.update(DESC100)
-    cards = "".join(f'<li><a href="{slug}/"><strong>{desc[slug][0]}</strong>{desc[slug][1]}</a></li>'
-                    for slug in built)
+    categorized = [slug for _, subs in CATEGORIES for _, slugs in subs for slug in slugs]
+    rest = [slug for slug in built if slug not in categorized]
+    nav = "".join(f'<a href="#cat-{i}">{esc(name)}</a>' for i, (name, _) in enumerate(CATEGORIES))
+    sections = ""
+    for i, (name, subs) in enumerate(CATEGORIES):
+        sections += f'<section class="cat" id="cat-{i}"><h2>{esc(name)}</h2>'
+        for sub_name, slugs in subs:
+            items = "".join(
+                f'<li data-name="{esc(desc[slug][0])}" data-slug="{slug}"><a href="{slug}/">'
+                f'<strong>{esc(desc[slug][0])}</strong><span>{esc(desc[slug][1])}</span></a></li>'
+                for slug in slugs if slug in built)
+            if items:
+                sections += f'<h3>{esc(sub_name)}</h3><ul class="cards">{items}</ul>'
+        sections += "</section>"
+    if rest:
+        items = "".join(
+            f'<li data-name="{esc(desc[slug][0])}" data-slug="{slug}"><a href="{slug}/">'
+            f'<strong>{esc(desc[slug][0])}</strong><span>{esc(desc[slug][1])}</span></a></li>'
+            for slug in rest)
+        sections += f'<section class="cat"><h2>その他</h2><ul class="cards">{items}</ul></section>'
+    hub_css = ("<style>.catnav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}"
+               ".catnav a{border:1px solid #999;border-radius:999px;padding:.45rem .9rem;color:#1a1a1a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}"
+               ".catnav a:hover{border-color:#1a1a1a;background:#f3f6fb}"
+               ".cat{margin-top:2.2rem}.cat h2{border-bottom:3px solid #2563eb;padding-bottom:.3rem}"
+               ".cat h3{color:#374151;margin:1.2rem 0 .5rem}"
+               ".cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}"
+               ".cards a span{color:#444;font-size:.92rem}"
+               "#hubq{width:100%;padding:.7rem;border:1px solid #999;border-radius:.6rem;font-size:1rem;min-height:44px;box-sizing:border-box}</style>")
+    hub_js = ("<script>const q=document.getElementById('hubq');"
+              "q.addEventListener('input',()=>{const kw=q.value.trim().toLowerCase();"
+              "document.querySelectorAll('.cards li').forEach(li=>{"
+              "li.style.display=(!kw||li.dataset.name.toLowerCase().includes(kw)||li.dataset.slug.includes(kw))?'':'none';});"
+              "document.querySelectorAll('.cat').forEach(sec=>{"
+              "const any=[...sec.querySelectorAll('.cards li')].some(li=>li.style.display!=='none');"
+              "sec.style.display=any?'':'none';});});</script>")
     body = ("<h1>くらしデータラボ</h1><p>暮らしの調べ物に使う、データと計算ツールのサイト集です。"
-            "必要な答えに最短で着けるよう、入力と結果を同じページに置いています。</p>"
-            f'<ul class="cards">{cards}</ul>')
+            f"全{len(built)}サイトをカテゴリ別にまとめています。必要な答えに最短で着けるよう、入力と結果を同じページに置いています。</p>"
+            + hub_css
+            + '<input id="hubq" type="search" placeholder="サイト名で検索（例: 割り勘、地震、QR）" aria-label="サイト検索">'
+            + f'<nav class="catnav" aria-label="カテゴリ">{nav}</nav>'
+            + sections + hub_js)
     hub = page(hub_site, "暮らしのデータと計算ツール集", "DIY計算・シェアサイクル空き検索・書籍発売日カレンダー", body, "")
     hub = hub.replace(f"{BASE}//", f"{BASE}/")
     (DIST / "index.html").write_text(hub, encoding="utf-8")
