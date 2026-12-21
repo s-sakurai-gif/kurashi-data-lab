@@ -1,0 +1,7 @@
+# 登山・百名山ガイド
+
+> 登山判断は行いません。公式案内と予報を確認してください。
+
+- URL: https://kurashidatalab.com/hyakumeizan/
+- データ出典: 自前作成の百名山表（標高は目安である旨をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

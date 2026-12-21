@@ -1,0 +1,7 @@
+# 祝日・営業日計算
+
+> 営業日は土日・祝日を除いた日数です。会社の休業日は含みません。
+
+- URL: https://kurashidatalab.com/holiday-calc/
+- データ出典: 内閣府「国民の祝日」CSV（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# 引っ越し・収納計算
+
+> 容量は目安です。見積もり時は業者に家財リストを提示してください。
+
+- URL: https://kurashidatalab.com/moving-calc/
+- データ出典: 自前作成の家財容量目安表（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# MLB順位・日程まとめ
+
+> 日付は米国現地基準です。
+
+- URL: https://kurashidatalab.com/mlb/
+- データ出典: MLB Stats API（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

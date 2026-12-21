@@ -1,0 +1,7 @@
+# アニメ放送スケジュール
+
+> 作品情報はKitsu登録情報です。国内の放送局・配信先とは異なる場合があります。
+
+- URL: https://kurashidatalab.com/anime/
+- データ出典: Kitsu API（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

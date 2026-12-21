@@ -1,0 +1,7 @@
+# npm 人気推移
+
+> ダウンロード数には自動取得も含まれます。
+
+- URL: https://kurashidatalab.com/npm-trend/
+- データ出典: npm downloads API（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

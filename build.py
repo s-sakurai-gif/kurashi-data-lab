@@ -33,6 +33,16 @@ def esc(x):
 
 
 # A8.net affiliate links (partnered 2026-12-21, site: くらしデータラボ)
+AI_ROBOTS = ("User-agent: *\nAllow: /\n\n"
+             "User-agent: GPTBot\nAllow: /\n\n"
+             "User-agent: OAI-SearchBot\nAllow: /\n\n"
+             "User-agent: ChatGPT-User\nAllow: /\n\n"
+             "User-agent: ClaudeBot\nAllow: /\n\n"
+             "User-agent: Claude-Web\nAllow: /\n\n"
+             "User-agent: PerplexityBot\nAllow: /\n\n"
+             "User-agent: Google-Extended\nAllow: /\n\n"
+             "User-agent: CCBot\nAllow: /\n\n")
+
 AFFILIATE = {
  "moving-calc": [("ハコブ引っ越しサービス", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C3TEOI+4HN6+TS3OI", "引っ越し業者の見積もり・予約サービス")],
  "bousai-calc": [("Jackery ポータブル電源", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI", "停電・防災用のポータブル電源"),
@@ -63,9 +73,22 @@ def affiliate_block(slug):
 
 
 def page(site, title, desc, body, path, jsonld=None):
-    url = f"{BASE}/{site['slug']}/{path}"
-    ld = json.dumps(jsonld or {"@context": "https://schema.org", "@type": "WebSite",
-                               "name": site["name"], "url": url}, ensure_ascii=False)
+    url = f"{BASE}/{site['slug']}/{path}" if site["slug"] else f"{BASE}/{path}"
+    org = {"@type": "Organization", "name": "くらしデータラボ", "url": BASE + "/"}
+    graph = [
+        {"@type": "WebSite", "name": site["name"], "url": f"{BASE}/{site['slug']}/" if site["slug"] else BASE + "/",
+         "inLanguage": "ja", "publisher": org},
+        {"@type": "WebPage", "name": f"{title} | {site['name']}", "description": desc, "url": url,
+         "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": site["name"]},
+         "publisher": org, "about": desc},
+    ]
+    if site["slug"]:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": site["name"], "item": f"{BASE}/{site['slug']}/"}]})
+    if jsonld:
+        graph.append(jsonld)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     gtm_head = (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
                 f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],"
                 f"j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src="
@@ -73,21 +96,29 @@ def page(site, title, desc, body, path, jsonld=None):
                 f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>") if GTM_ID else ""
     gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
                 f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>') if GTM_ID else ""
+    summary = f'<p class="summary">{esc(desc)}</p>' if not path else ""
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">{gtm_head}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | {esc(site['name'])}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(title)} | {esc(site['name'])}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="{esc(url)}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
-<header><p class="pr">広告・PRを含みます</p><p><a href="./">{esc(site['name'])}</a></p></header>
-<main>{body}{affiliate_block(site['slug']) if not path else ''}</main>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">{esc(site['name'])}</a></nav></header>
+<main><article>{summary}{body}{affiliate_block(site['slug']) if not path else ''}</article></main>
 <footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
 </body></html>"""
-
 
 def write_site(site, pages):
     """pages: {relative_path: html}. Returns list of urls."""
@@ -136,7 +167,8 @@ def write_site(site, pages):
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                + "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/{site['slug']}/sitemap.xml\n", encoding="utf-8")
+    (out / "robots.txt").write_text(AI_ROBOTS + f"Sitemap: {BASE}/{site['slug']}/sitemap.xml\n", encoding="utf-8")
+    (out / "llms.txt").write_text(f"# {site['name']}\n\n> {site['note']}\n\n- URL: {BASE}/{site['slug']}/\n- データ出典: {site['source']}（{site['licence']}）\n- 運営: くらしデータラボ（{BASE}/）\n", encoding="utf-8")
     return urls
 
 
@@ -1227,8 +1259,13 @@ def main():
         + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in all_urls)
         + "</urlset>", encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nDisallow: /admin/\n" + "".join(f"Sitemap: {BASE}/{slug}/sitemap.xml\n" for slug in built)
+        AI_ROBOTS + "Disallow: /admin/\n" + "".join(f"Sitemap: {BASE}/{slug}/sitemap.xml\n" for slug in built)
         + f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    llms_lines = ["# くらしデータラボ", "",
+                  "> 暮らしの調べ物に使う、データと計算ツールのサイト集です。各サイトは公開データの一覧・検索・計算機能で構成され、定期的に自動更新されます。", ""]
+    for slug in built:
+        llms_lines.append(f"- [{desc[slug][0]}]({BASE}/{slug}/): {desc[slug][1]}")
+    (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
     print("built hub index.html")
 
     # ---- admin dashboard (noindex, excluded from sitemap) ----

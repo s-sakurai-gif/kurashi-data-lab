@@ -1,0 +1,7 @@
+# シェアサイクル空きポート検索
+
+> 空き台数は取得時点の値です。利用前に各事業者アプリで確認してください。
+
+- URL: https://kurashidatalab.com/bikeshare/
+- データ出典: 公共交通オープンデータセンター GBFS（ドコモ・バイクシェア / HELLO CYCLING）（CC BY 4.0）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

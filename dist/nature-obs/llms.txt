@@ -1,0 +1,7 @@
+# 自然観察マップ
+
+> 同定未確定の記録も含まれます。希少種の位置は掲載していません。
+
+- URL: https://kurashidatalab.com/nature-obs/
+- データ出典: iNaturalist（日本国内の観察記録）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

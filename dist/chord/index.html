@@ -3,11 +3,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>コードの構成音を生成 | ギター・ピアノ コード生成</title>
 <meta name="description" content="ルート音と種類からコードの構成音を生成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="コードの構成音を生成 | ギター・ピアノ コード生成">
+<meta property="og:description" content="ルート音と種類からコードの構成音を生成">
+<meta property="og:url" content="https://kurashidatalab.com/chord/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://kurashidatalab.com/chord/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ギター・ピアノ コード生成", "url": "https://kurashidatalab.com/chord/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ギター・ピアノ コード生成", "url": "https://kurashidatalab.com/chord/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "コードの構成音を生成 | ギター・ピアノ コード生成", "description": "ルート音と種類からコードの構成音を生成", "url": "https://kurashidatalab.com/chord/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ギター・ピアノ コード生成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "ルート音と種類からコードの構成音を生成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "ギター・ピアノ コード生成", "item": "https://kurashidatalab.com/chord/"}]}]}</script>
 <style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header><p class="pr">広告・PRを含みます</p><p><a href="./">ギター・ピアノ コード生成</a></p></header>
-<main><h1>ギター・ピアノ コード生成</h1>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">ギター・ピアノ コード生成</a></nav></header>
+<main><article><p class="summary">ルート音と種類からコードの構成音を生成</p><h1>ギター・ピアノ コード生成</h1>
 <p>ルート音とコードの種類を選ぶと、構成音を表示します。計算はブラウザ内で完結します。</p>
 <p><label for="cr">ルート音</label> <select id="cr"><option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option><option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option><option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option></select>
 <label for="ct2">種類</label> <select id="ct2"><option value="major">major</option><option value="minor">minor</option><option value="7">7</option><option value="maj7">maj7</option><option value="m7">m7</option><option value="dim">dim</option><option value="aug">aug</option><option value="sus4">sus4</option></select>
@@ -21,7 +29,7 @@ function genChord(){const r=parseInt(document.getElementById('cr').value),
  t=document.getElementById('ct2').value;
  const notes=TYPES[t].map(iv=>NOTES[(r+iv)%12]);
  document.getElementById('chord-r').textContent=NOTES[r]+t+' の構成音: '+notes.join('・');}
-</script></main>
+</script></article></main>
 <footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: 自前の計算ロジック（平均律）（前提条件をページ内に表示）</p>
 <p>押さえ方は楽器・手の大きさで異なります。</p></footer>

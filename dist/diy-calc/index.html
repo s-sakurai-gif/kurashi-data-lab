@@ -3,11 +3,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>壁紙・ペンキ・コンクリート・木材カット計算 | DIY計算ツール集</title>
 <meta name="description" content="DIYの材料必要量を寸法から計算する無料ツール集">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="壁紙・ペンキ・コンクリート・木材カット計算 | DIY計算ツール集">
+<meta property="og:description" content="DIYの材料必要量を寸法から計算する無料ツール集">
+<meta property="og:url" content="https://kurashidatalab.com/diy-calc/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://kurashidatalab.com/diy-calc/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "DIY計算ツール集", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "DIY計算ツール集", "url": "https://kurashidatalab.com/diy-calc/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "壁紙・ペンキ・コンクリート・木材カット計算 | DIY計算ツール集", "description": "DIYの材料必要量を寸法から計算する無料ツール集", "url": "https://kurashidatalab.com/diy-calc/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "DIY計算ツール集"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "DIYの材料必要量を寸法から計算する無料ツール集"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "DIY計算ツール集", "item": "https://kurashidatalab.com/diy-calc/"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "DIY計算ツール集", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web"}]}</script>
 <style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header><p class="pr">広告・PRを含みます</p><p><a href="./">DIY計算ツール集</a></p></header>
-<main><h1>DIY計算ツール集</h1>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">DIY計算ツール集</a></nav></header>
+<main><article><p class="summary">DIYの材料必要量を寸法から計算する無料ツール集</p><h1>DIY計算ツール集</h1>
 <p>壁紙・ペンキ・コンクリート・木材カットの必要量を、入力した寸法からその場で計算します。計算はブラウザ内で完結し、入力値は送信されません。</p>
 <h2>壁紙の必要量</h2>
 <p><label for="ww">壁の幅</label> <input id="ww" type="number" step="0.1" value="3.6"> m × <label for="wh">高さ</label> <input id="wh" type="number" step="0.1" value="2.4"> m、
@@ -36,7 +44,7 @@ function calcConc(){const v=num('ca')*num('ct');$('conc-r').textContent=`体積 
 function calcWood(){const stock=num('ws'),pieces=$('wp').value.split(/[\s,]+/).map(Number).filter(x=>x>0).sort((a,b)=>b-a);
  const bins=[];for(const p of pieces){let placed=false;for(const b of bins){if(b.reduce((s,x)=>s+x,0)+3*b.length+p<=stock){b.push(p);placed=true;break;}}if(!placed)bins.push([p]);}
  $('wood-r').textContent=`${stock}mm材 ${bins.length}本： `+bins.map((b,i)=>`[${i+1}] ${b.join('+')}`).join(' / ');}
-</script><h2>関連サービス</h2><ul><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIW04+CJAOEQ+39BC+5YJRM" rel="nofollow sponsored" target="_blank">俺の合鍵</a> — 合鍵の作成サービス<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+CJAOEQ+39BC+5YJRM" alt=""></li><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM" rel="nofollow sponsored" target="_blank">BRIGHT DIY</a> — DIY用品の通販<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+CPUG2A+5A3M+5YJRM" alt=""></li></ul></main>
+</script><h2>関連サービス</h2><ul><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIW04+CJAOEQ+39BC+5YJRM" rel="nofollow sponsored" target="_blank">俺の合鍵</a> — 合鍵の作成サービス<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+CJAOEQ+39BC+5YJRM" alt=""></li><li><a href="https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM" rel="nofollow sponsored" target="_blank">BRIGHT DIY</a> — DIY用品の通販<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+CPUG2A+5A3M+5YJRM" alt=""></li></ul></article></main>
 <footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: 自前の計算ロジック（壁紙幅92cm・切りしろ10cm等の前提を各計算欄に明示）（前提条件をページ内に表示）</p>
 <p>計算結果は目安です。施工前に実測と製品表示を確認してください。</p></footer>

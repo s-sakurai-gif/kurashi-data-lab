@@ -1,0 +1,7 @@
+# 城ガイド
+
+> 築城年・座標はWikidata登録値です。見学情報は公式確認してください。
+
+- URL: https://kurashidatalab.com/castle/
+- データ出典: Wikidata（CC0）（CC0）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

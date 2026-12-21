@@ -1,0 +1,7 @@
+# 書籍・漫画 発売日カレンダー
+
+> 発売日・書誌情報は変更される場合があります。
+
+- URL: https://kurashidatalab.com/books/
+- データ出典: 国立国会図書館サーチ（NDL Search）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# 製品・食品リコール検索
+
+> 対象・対応は公式発表を確認してください。
+
+- URL: https://kurashidatalab.com/recall/
+- データ出典: 消費者庁 リコール情報サイト（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

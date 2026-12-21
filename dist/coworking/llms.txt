@@ -1,0 +1,7 @@
+# コワーキング・自習室マップ
+
+> 登録漏れ・閉業が反映されていない場合があります。
+
+- URL: https://kurashidatalab.com/coworking/
+- データ出典: OpenStreetMap（ODbL）（ODbL）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

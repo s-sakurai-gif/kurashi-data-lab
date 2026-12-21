@@ -1,0 +1,7 @@
+# ISS・人工衛星 通過予測
+
+> 位置は取得時点の値です。可視通過は公式案内を確認してください。
+
+- URL: https://kurashidatalab.com/iss/
+- データ出典: Where The ISS At API / CelesTrak TLE（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

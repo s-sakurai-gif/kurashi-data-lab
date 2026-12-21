@@ -1,0 +1,7 @@
+# ゲームセール・無料配布まとめ
+
+> 価格・配布期間は変更される場合があります。各ストアの表示を確認してください。
+
+- URL: https://kurashidatalab.com/game-sale/
+- データ出典: Epic Games Store / Steam 公開エンドポイント（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
