@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カラーコード変換・コントラスト比計算 | カラーコード変換・コントラスト比</title>
+<meta name="description" content="HEX・RGB・HSL変換と、2色のコントラスト比（WCAG式）を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カラーコード変換・コントラスト比計算 | カラーコード変換・コントラスト比">
+<meta property="og:description" content="HEX・RGB・HSL変換と、2色のコントラスト比（WCAG式）を計算">
+<meta property="og:url" content="https://kurashidatalab.com/color-code/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/color-code/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "カラーコード変換・コントラスト比", "url": "https://kurashidatalab.com/color-code/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "カラーコード変換・コントラスト比計算 | カラーコード変換・コントラスト比", "description": "HEX・RGB・HSL変換と、2色のコントラスト比（WCAG式）を計算", "url": "https://kurashidatalab.com/color-code/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "カラーコード変換・コントラスト比"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "HEX・RGB・HSL変換と、2色のコントラスト比（WCAG式）を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "カラーコード変換・コントラスト比", "item": "https://kurashidatalab.com/color-code/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">カラーコード変換・コントラスト比</a></nav></header>
+<main><article><p class="summary">HEX・RGB・HSL変換と、2色のコントラスト比（WCAG式）を計算</p><h1>カラーコード変換・コントラスト比</h1><p>カラーコード（#RRGGBB）をRGB・HSLに変換し、2色のコントラスト比を計算します。文字色と背景色の組み合わせ確認に使えます。</p><p><label for="cc-a">色1（#RRGGBB）</label> <input id="cc-a" value="#336699" size="9"> <label for="cc-b">色2（背景など）</label> <input id="cc-b" value="#FFFFFF" size="9"> <button onclick="calcColor()">変換・コントラスト比を計算</button></p><p><span id="cc-sw-a" style="display:inline-block;width:3rem;height:2rem;border:1px solid #888"></span> <span id="cc-sw-b" style="display:inline-block;width:3rem;height:2rem;border:1px solid #888"></span></p><span class="result" id="color-r"></span><h2>計算例</h2><p>#336699はRGB(51, 102, 153)、HSL(210, 50%, 40%)です。白（#FFFFFF）とのコントラスト比は約6.00:1、黒との比は約3.50:1です。</p><h2>前提と出典</h2><ul><li>コントラスト比はWCAGの相対輝度式で計算しています（比は1:1〜21:1）。</li><li>WCAGでは通常の文字で4.5:1、大きな文字で3:1が目安とされています。達成を保証するものではありません。</li><li>画面の表示色は端末・設定で変わります。印刷物の色はCMYK変換と色校正を別途確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,fmt=n=>Math.round(n).toLocaleString('ja-JP');
+function parseHex(s){s=s.trim().replace(/^#/,'');
+ if(/^[0-9a-fA-F]{3}$/.test(s))s=s.split('').map(c=>c+c).join('');
+ if(!/^[0-9a-fA-F]{6}$/.test(s))return null;
+ return [0,2,4].map(i=>parseInt(s.slice(i,i+2),16));}
+function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+ let h=0;const l=(mx+mn)/2,d=mx-mn;
+ if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}
+ const s=d?d/(1-Math.abs(2*l-1)):0;
+ return [Math.round(h),Math.round(s*100),Math.round(l*100)];}
+function luminance(rgb){const f=c=>{c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);};
+ return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);}
+function calcColor(){const a=parseHex($('cc-a').value),b=parseHex($('cc-b').value);
+ if(!a||!b){$('color-r').textContent='#RRGGBB形式で入力してください';return;}
+ const hsl=toHsl(...a),la=luminance(a),lb=luminance(b);
+ const ratio=(Math.max(la,lb)+0.05)/(Math.min(la,lb)+0.05);
+ $('cc-sw-a').style.background=`rgb(${a.join(',')})`;
+ $('cc-sw-b').style.background=`rgb(${b.join(',')})`;
+ $('color-r').textContent=`色1 RGB(${a.join(', ')}) / HSL(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%) / 色2とのコントラスト比 ${ratio.toFixed(2)}:1`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（WCAGの相対輝度式）（前提条件をページ内に表示）</p>
+<p>表示色は端末で変わります。印刷物の色は別途色校正を確認してください。</p></footer>
+</body></html>

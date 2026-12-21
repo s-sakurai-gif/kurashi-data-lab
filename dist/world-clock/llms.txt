@@ -1,0 +1,7 @@
+# 時差・世界時計
+
+> 夏時間の判定はブラウザの時刻情報によります。重要な予定は相手先でも確認してください。
+
+- URL: https://kurashidatalab.com/world-clock/
+- データ出典: ブラウザ標準の時刻情報（Intl）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

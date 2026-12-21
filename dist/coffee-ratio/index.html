@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コーヒーの粉と湯の比率を計算 | コーヒーの粉と湯の比率</title>
+<meta name="description" content="豆の量と比率から湯の量と杯数を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="コーヒーの粉と湯の比率を計算 | コーヒーの粉と湯の比率">
+<meta property="og:description" content="豆の量と比率から湯の量と杯数を計算">
+<meta property="og:url" content="https://kurashidatalab.com/coffee-ratio/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/coffee-ratio/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "コーヒーの粉と湯の比率", "url": "https://kurashidatalab.com/coffee-ratio/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "コーヒーの粉と湯の比率を計算 | コーヒーの粉と湯の比率", "description": "豆の量と比率から湯の量と杯数を計算", "url": "https://kurashidatalab.com/coffee-ratio/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "コーヒーの粉と湯の比率"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "豆の量と比率から湯の量と杯数を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "コーヒーの粉と湯の比率", "item": "https://kurashidatalab.com/coffee-ratio/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">コーヒーの粉と湯の比率</a></nav></header>
+<main><article><p class="summary">豆の量と比率から湯の量と杯数を計算</p><h1>コーヒーの粉と湯の比率</h1><p>豆（粉）の量と湯の比率を入れると、必要な湯の量と杯数を表示します。比率は湯÷粉で、15倍なら粉20gに湯300mlです。</p><p><label for="bean">コーヒー豆（粉）の量</label> <input id="bean" type="number" value="20" step="any"> g</p><p><label for="ratio">湯と粉の比率（湯÷粉）</label> <input id="ratio" type="number" value="15" step="any"> 倍</p><p><label for="cup">1杯の量</label> <input id="cup" type="number" value="150" step="any"> ml</p><p><button onclick="calcCoffee()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>粉20g・比率15倍の場合、湯は約300mlで150mlカップ2.0杯分、抽出液の目安は約260mlです。</p><h2>前提と出典</h2><ul><li>比率は湯の重さ（ml）÷粉の重さ（g）です。好みや抽出器具で調整してください。</li><li>抽出液の目安は、粉が自重の約2倍の湯を含むとして差し引いた概算です。器具や挽き目で変わります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcCoffee(){const b=num('bean'),r=num('ratio'),c=num('cup')||150;
+ const water=b*r,extract=Math.max(0,water-b*2);
+ $('r').textContent=`湯は約 ${water.toFixed(0)}ml（${(water/c).toFixed(1)}杯分）`
+  +` / 抽出液の目安は約 ${extract.toFixed(0)}ml です`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>抽出液量は概算です。</p></footer>
+</body></html>

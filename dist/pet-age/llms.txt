@@ -1,0 +1,7 @@
+# 犬・猫の年齢換算
+
+> 個体差のある目安換算です。
+
+- URL: https://kurashidatalab.com/pet-age/
+- データ出典: 一般的な目安式（AVMAなどが紹介する換算）を基に自前で整理（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

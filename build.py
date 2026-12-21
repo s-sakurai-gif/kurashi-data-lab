@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Common static-site builder for the 30-site project. Stdlib only.
+"""Common static-site builder for the 130-site project. Stdlib only.
 
 Guarantees enforced at build time (build fails rather than shipping a bad page):
 - 「広告・PRを含みます」 disclosure on every page
@@ -38,6 +38,8 @@ AI_ROBOTS = ("User-agent: *\nAllow: /\n\n"
              "User-agent: OAI-SearchBot\nAllow: /\n\n"
              "User-agent: ChatGPT-User\nAllow: /\n\n"
              "User-agent: ClaudeBot\nAllow: /\n\n"
+             "User-agent: Claude-SearchBot\nAllow: /\n\n"
+             "User-agent: Claude-User\nAllow: /\n\n"
              "User-agent: Claude-Web\nAllow: /\n\n"
              "User-agent: PerplexityBot\nAllow: /\n\n"
              "User-agent: Google-Extended\nAllow: /\n\n"
@@ -1220,6 +1222,17 @@ SITES = [
 ]
 
 
+# ---- 100-site expansion modules ----
+import sites100_a, sites100_b, sites100_c, sites100_d
+_CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
+SITES100, DESC100 = [], {}
+for _mod in (sites100_a, sites100_b, sites100_c, sites100_d):
+    _sites, _desc = _mod.register(_CTX)
+    SITES100 += _sites
+    DESC100.update(_desc)
+SITES = SITES + SITES100
+
+
 def main():
     built = []
     for site in SITES:
@@ -1264,6 +1277,7 @@ def main():
             "text-tools": ("文字ツール集", "文字数・原稿用紙換算・読了時間"),
             "drill": ("学習ドリル生成", "四則演算ドリルを自動生成"),
             "hyakumeizan": ("登山・百名山ガイド", "標高の高い百名山の一覧")}
+    desc.update(DESC100)
     cards = "".join(f'<li><a href="{slug}/"><strong>{desc[slug][0]}</strong>{desc[slug][1]}</a></li>'
                     for slug in built)
     body = ("<h1>くらしデータラボ</h1><p>暮らしの調べ物に使う、データと計算ツールのサイト集です。"
@@ -1291,9 +1305,7 @@ def main():
 
     # ---- admin dashboard (noindex, excluded from sitemap) ----
     freshness = {}
-    for name in ["bikeshare", "books", "game-sale", "anime", "ski-snow", "star-sky", "tide", "holiday",
-                 "sakura", "iss", "npm-trend", "mlb", "castle", "nature-obs", "recall",
-                 "coworking", "lessons"]:
+    for name in [fp.stem for fp in DATA.glob("*.json")]:
         fp = DATA / f"{name}.json"
         if fp.exists():
             try:

@@ -1,0 +1,7 @@
+# パンのベーカーズパーセント
+
+> 水分を含む材料の扱いはレシピに合わせてください。
+
+- URL: https://kurashidatalab.com/bakers-percent/
+- データ出典: 自前の計算ロジック（粉=100％）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# BPM・メトロノーム計算
+
+> タップ計測はブラウザ内の時刻差による目安です。
+
+- URL: https://kurashidatalab.com/bpm-calc/
+- データ出典: 自前の計算ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

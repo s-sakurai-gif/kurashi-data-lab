@@ -1,0 +1,7 @@
+# 洗剤・柔軟剤の量
+
+> 製品表示を優先してください。
+
+- URL: https://kurashidatalab.com/detergent-amount/
+- データ出典: 自前の比例計算ロジック（基準量は入力式）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

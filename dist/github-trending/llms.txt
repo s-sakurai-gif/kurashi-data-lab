@@ -1,0 +1,7 @@
+# GitHubスター急上昇
+
+> 「直近30日に作成＋スター数順」という独自の切り口で、GitHub公式のトレンドではありません。
+
+- URL: https://kurashidatalab.com/github-trending/
+- データ出典: GitHub REST API（リポジトリ検索）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

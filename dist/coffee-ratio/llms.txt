@@ -1,0 +1,7 @@
+# コーヒーの粉と湯の比率
+
+> 抽出液量は概算です。
+
+- URL: https://kurashidatalab.com/coffee-ratio/
+- データ出典: 自前の計算ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

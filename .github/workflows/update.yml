@@ -13,7 +13,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -87,6 +87,118 @@ jobs:
         id: lessons
         continue-on-error: true
         run: python3 fetch.py lessons
+      - name: Fetch earthquake-japan (failure keeps previous snapshot)
+        id: f100-earthquake-japan
+        continue-on-error: true
+        run: python3 fetch.py earthquake-japan
+      - name: Fetch earthquake-world (failure keeps previous snapshot)
+        id: f100-earthquake-world
+        continue-on-error: true
+        run: python3 fetch.py earthquake-world
+      - name: Fetch weekly-weather (failure keeps previous snapshot)
+        id: f100-weekly-weather
+        continue-on-error: true
+        run: python3 fetch.py weekly-weather
+      - name: Fetch heat-index (failure keeps previous snapshot)
+        id: f100-heat-index
+        continue-on-error: true
+        run: python3 fetch.py heat-index
+      - name: Fetch pm25-air (failure keeps previous snapshot)
+        id: f100-pm25-air
+        continue-on-error: true
+        run: python3 fetch.py pm25-air
+      - name: Fetch typhoon-track (failure keeps previous snapshot)
+        id: f100-typhoon-track
+        continue-on-error: true
+        run: python3 fetch.py typhoon-track
+      - name: Fetch exchange-rate (failure keeps previous snapshot)
+        id: f100-exchange-rate
+        continue-on-error: true
+        run: python3 fetch.py exchange-rate
+      - name: Fetch cpi-trend (failure keeps previous snapshot)
+        id: f100-cpi-trend
+        continue-on-error: true
+        run: python3 fetch.py cpi-trend
+      - name: Fetch population-trend (failure keeps previous snapshot)
+        id: f100-population-trend
+        continue-on-error: true
+        run: python3 fetch.py population-trend
+      - name: Fetch jobs-trend (failure keeps previous snapshot)
+        id: f100-jobs-trend
+        continue-on-error: true
+        run: python3 fetch.py jobs-trend
+      - name: Fetch ndl-new-books (failure keeps previous snapshot)
+        id: f100-ndl-new-books
+        continue-on-error: true
+        run: python3 fetch.py ndl-new-books
+      - name: Fetch aozora-new (failure keeps previous snapshot)
+        id: f100-aozora-new
+        continue-on-error: true
+        run: python3 fetch.py aozora-new
+      - name: Fetch subsidy-list (failure keeps previous snapshot)
+        id: f100-subsidy-list
+        continue-on-error: true
+        run: python3 fetch.py subsidy-list
+      - name: Fetch law-updates (failure keeps previous snapshot)
+        id: f100-law-updates
+        continue-on-error: true
+        run: python3 fetch.py law-updates
+      - name: Fetch pypi-trend (failure keeps previous snapshot)
+        id: f100-pypi-trend
+        continue-on-error: true
+        run: python3 fetch.py pypi-trend
+      - name: Fetch github-trending (failure keeps previous snapshot)
+        id: f100-github-trending
+        continue-on-error: true
+        run: python3 fetch.py github-trending
+      - name: Fetch wikipedia-ranking (failure keeps previous snapshot)
+        id: f100-wikipedia-ranking
+        continue-on-error: true
+        run: python3 fetch.py wikipedia-ranking
+      - name: Fetch on-this-day (failure keeps previous snapshot)
+        id: f100-on-this-day
+        continue-on-error: true
+        run: python3 fetch.py on-this-day
+      - name: Fetch rocket-launches (failure keeps previous snapshot)
+        id: f100-rocket-launches
+        continue-on-error: true
+        run: python3 fetch.py rocket-launches
+      - name: Fetch asteroid-approach (failure keeps previous snapshot)
+        id: f100-asteroid-approach
+        continue-on-error: true
+        run: python3 fetch.py asteroid-approach
+      - name: Fetch solar-activity (failure keeps previous snapshot)
+        id: f100-solar-activity
+        continue-on-error: true
+        run: python3 fetch.py solar-activity
+      - name: Fetch meteor-calendar (failure keeps previous snapshot)
+        id: f100-meteor-calendar
+        continue-on-error: true
+        run: python3 fetch.py meteor-calendar
+      - name: Fetch sea-temperature (failure keeps previous snapshot)
+        id: f100-sea-temperature
+        continue-on-error: true
+        run: python3 fetch.py sea-temperature
+      - name: Fetch ev-charging (failure keeps previous snapshot)
+        id: f100-ev-charging
+        continue-on-error: true
+        run: python3 fetch.py ev-charging
+      - name: Fetch wifi-spots (failure keeps previous snapshot)
+        id: f100-wifi-spots
+        continue-on-error: true
+        run: python3 fetch.py wifi-spots
+      - name: Fetch public-toilets (failure keeps previous snapshot)
+        id: f100-public-toilets
+        continue-on-error: true
+        run: python3 fetch.py public-toilets
+      - name: Fetch coin-laundry (failure keeps previous snapshot)
+        id: f100-coin-laundry
+        continue-on-error: true
+        run: python3 fetch.py coin-laundry
+      - name: Fetch sento-map (failure keeps previous snapshot)
+        id: f100-sento-map
+        continue-on-error: true
+        run: python3 fetch.py sento-map
       - name: Build all sites (fails rather than shipping a broken page)
         run: python3 build.py
       - name: Commit refreshed snapshots
@@ -97,7 +209,7 @@ jobs:
           git diff --cached --quiet || git commit -m "data update $(date -u +%FT%TZ)"
           git push
       - name: Notify on fetch failure (GitHub issue = free notification)
-        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure' || steps.sakura.outcome == 'failure' || steps.iss.outcome == 'failure' || steps.npm.outcome == 'failure' || steps.mlb.outcome == 'failure' || steps.castle.outcome == 'failure' || steps.nature.outcome == 'failure' || steps.recall.outcome == 'failure' || steps.coworking.outcome == 'failure' || steps.lessons.outcome == 'failure'
+        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure' || steps.sakura.outcome == 'failure' || steps.iss.outcome == 'failure' || steps.npm.outcome == 'failure' || steps.mlb.outcome == 'failure' || steps.castle.outcome == 'failure' || steps.nature.outcome == 'failure' || steps.recall.outcome == 'failure' || steps.coworking.outcome == 'failure' || steps.lessons.outcome == 'failure' || steps.f100-earthquake-japan.outcome == 'failure' || steps.f100-earthquake-world.outcome == 'failure' || steps.f100-weekly-weather.outcome == 'failure' || steps.f100-heat-index.outcome == 'failure' || steps.f100-pm25-air.outcome == 'failure' || steps.f100-typhoon-track.outcome == 'failure' || steps.f100-exchange-rate.outcome == 'failure' || steps.f100-cpi-trend.outcome == 'failure' || steps.f100-population-trend.outcome == 'failure' || steps.f100-jobs-trend.outcome == 'failure' || steps.f100-ndl-new-books.outcome == 'failure' || steps.f100-aozora-new.outcome == 'failure' || steps.f100-subsidy-list.outcome == 'failure' || steps.f100-law-updates.outcome == 'failure' || steps.f100-pypi-trend.outcome == 'failure' || steps.f100-github-trending.outcome == 'failure' || steps.f100-wikipedia-ranking.outcome == 'failure' || steps.f100-on-this-day.outcome == 'failure' || steps.f100-rocket-launches.outcome == 'failure' || steps.f100-asteroid-approach.outcome == 'failure' || steps.f100-solar-activity.outcome == 'failure' || steps.f100-meteor-calendar.outcome == 'failure' || steps.f100-sea-temperature.outcome == 'failure' || steps.f100-ev-charging.outcome == 'failure' || steps.f100-wifi-spots.outcome == 'failure' || steps.f100-public-toilets.outcome == 'failure' || steps.f100-coin-laundry.outcome == 'failure' || steps.f100-sento-map.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

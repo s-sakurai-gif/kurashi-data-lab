@@ -1,0 +1,7 @@
+# 元素周期表
+
+> 原子番号順の一覧です。性質や用途は専門資料を確認してください。
+
+- URL: https://kurashidatalab.com/periodic-table/
+- データ出典: IUPACの命名に基づく一般的な元素記号・名前（自前整理）（時点をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

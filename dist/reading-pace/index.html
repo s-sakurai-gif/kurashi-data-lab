@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>読書・勉強の1日あたりペース計算 | 読書・勉強ペース計算</title>
+<meta name="description" content="残りページ数と日数から、1日あたりのページ数と所要時間を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="読書・勉強の1日あたりペース計算 | 読書・勉強ペース計算">
+<meta property="og:description" content="残りページ数と日数から、1日あたりのページ数と所要時間を計算">
+<meta property="og:url" content="https://kurashidatalab.com/reading-pace/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/reading-pace/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "読書・勉強ペース計算", "url": "https://kurashidatalab.com/reading-pace/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "読書・勉強の1日あたりペース計算 | 読書・勉強ペース計算", "description": "残りページ数と日数から、1日あたりのページ数と所要時間を計算", "url": "https://kurashidatalab.com/reading-pace/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "読書・勉強ペース計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "残りページ数と日数から、1日あたりのページ数と所要時間を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "読書・勉強ペース計算", "item": "https://kurashidatalab.com/reading-pace/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">読書・勉強ペース計算</a></nav></header>
+<main><article><p class="summary">残りページ数と日数から、1日あたりのページ数と所要時間を計算</p><h1>読書・勉強ペース計算</h1><p>本や参考書の残りページ数を残りの日数で割り、1日あたりのペースと所要時間を計算します。</p><p><label for="rd-total">全体のページ数（または問題数）</label> <input id="rd-total" type="number" value="360" step="1" min="1"> <label for="rd-done">済んだ分</label> <input id="rd-done" type="number" value="60" step="1" min="0"> <label for="rd-days">残りの日数</label> <input id="rd-days" type="number" value="30" step="1" min="1"> <label for="rd-speed">1時間あたりのペース（ページ）</label> <input id="rd-speed" type="number" value="20" step="1" min="1"> <button onclick="calcReading()">1日あたりを計算</button></p><span class="result" id="rd-r"></span><h2>計算例</h2><p>全360ページ中60ページ済み、残り30日なら、残り300ページを1日10ページずつ進める計算です。1時間20ページのペースなら1日約30分です。</p><h2>前提と出典</h2><ul><li>1日あたりは切り上げで計算しています。休む日を作る場合は、その分を残りの日数から引いて入力してください。</li><li>ページごとの難易度や復習の時間は含みません。ペースは自分の実測に合わせて調整してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,fmt=n=>Math.round(n).toLocaleString('ja-JP');
+function calcReading(){const total=num('rd-total'),done=num('rd-done'),
+ days=Math.max(1,num('rd-days')),speed=Math.max(1,num('rd-speed'));
+ const rest=Math.max(0,total-done),perDay=Math.ceil(rest/days);
+ $('rd-r').textContent=`残り${fmt(rest)}ページ。1日あたり${perDay}ページ（1時間${speed}ページなら約${Math.ceil(perDay/speed*60)}分）で${days}日後に終わる計算です。`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>難易度や復習時間は含みません。自分のペースに合わせて調整してください。</p></footer>
+</body></html>

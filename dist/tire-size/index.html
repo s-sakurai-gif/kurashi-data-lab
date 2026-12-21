@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>タイヤ外径と速度計誤差を計算 | タイヤサイズの外径・速度計誤差</title>
+<meta name="description" content="タイヤサイズ表記から外径と速度計の誤差を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="タイヤ外径と速度計誤差を計算 | タイヤサイズの外径・速度計誤差">
+<meta property="og:description" content="タイヤサイズ表記から外径と速度計の誤差を計算">
+<meta property="og:url" content="https://kurashidatalab.com/tire-size/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/tire-size/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "タイヤサイズの外径・速度計誤差", "url": "https://kurashidatalab.com/tire-size/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "タイヤ外径と速度計誤差を計算 | タイヤサイズの外径・速度計誤差", "description": "タイヤサイズ表記から外径と速度計の誤差を計算", "url": "https://kurashidatalab.com/tire-size/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "タイヤサイズの外径・速度計誤差"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "タイヤサイズ表記から外径と速度計の誤差を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "タイヤサイズの外径・速度計誤差", "item": "https://kurashidatalab.com/tire-size/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">タイヤサイズの外径・速度計誤差</a></nav></header>
+<main><article><p class="summary">タイヤサイズ表記から外径と速度計の誤差を計算</p><h1>タイヤサイズの外径・速度計誤差</h1><p>現在と交換後のタイヤサイズ（幅・扁平率・リム径）を入れると、外径の差と速度計表示とのずれの目安を表示します。例: 195/65R15 は幅195mm・扁平率65％・15インチです。</p><p><label for="ow">現在のタイヤ幅</label> <input id="ow" type="number" value="195" step="any"> mm</p><p><label for="oa">現在の扁平率</label> <input id="oa" type="number" value="65" step="any"> ％</p><p><label for="orim">現在のリム径</label> <input id="orim" type="number" value="15" step="any"> インチ</p><p><label for="nw">交換後のタイヤ幅</label> <input id="nw" type="number" value="205" step="any"> mm</p><p><label for="na">交換後の扁平率</label> <input id="na" type="number" value="55" step="any"> ％</p><p><label for="nrim">交換後のリム径</label> <input id="nrim" type="number" value="16" step="any"> インチ</p><p><button onclick="calcTire()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>195/65R15の外径は約634.5mm、205/55R16は約631.9mmで、差は-2.6mm（-0.41％）です。速度計60km/h表示時の実際の速度は約59.8km/hです。</p><h2>前提と出典</h2><ul><li>外径は「リム径×25.4＋幅×扁平率×2」で求める計算値です。実際のタイヤは銘柄・空気圧・摩耗で変わります。</li><li>本ページは寸法の計算のみで、装着の可否は判断しません。荷重指数や車両側の指定はメーカー・販売店の表示を確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcTire(){const dia=(w,a,r)=>r*25.4+2*w*a/100;
+ const o=dia(num('ow'),num('oa'),num('orim')),n=dia(num('nw'),num('na'),num('nrim'));
+ $('r').textContent=`外径は現在 約${o.toFixed(1)}mm → 交換後 約${n.toFixed(1)}mm`
+  +`（差 ${(n-o).toFixed(1)}mm、${((n/o-1)*100).toFixed(2)}％）`
+  +` / 速度計60km/h表示時の実際の速度は約 ${(60*n/o).toFixed(1)}km/h です`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>装着可否は判断しません。メーカー・販売店の表示を確認してください。</p></footer>
+</body></html>

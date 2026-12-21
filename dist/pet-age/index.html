@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>犬・猫の年齢を人間に換算 | 犬・猫の年齢換算</title>
+<meta name="description" content="一般的な目安式で犬・猫の年齢を人間の年齢に換算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="犬・猫の年齢を人間に換算 | 犬・猫の年齢換算">
+<meta property="og:description" content="一般的な目安式で犬・猫の年齢を人間の年齢に換算">
+<meta property="og:url" content="https://kurashidatalab.com/pet-age/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/pet-age/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "犬・猫の年齢換算", "url": "https://kurashidatalab.com/pet-age/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "犬・猫の年齢を人間に換算 | 犬・猫の年齢換算", "description": "一般的な目安式で犬・猫の年齢を人間の年齢に換算", "url": "https://kurashidatalab.com/pet-age/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "犬・猫の年齢換算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "一般的な目安式で犬・猫の年齢を人間の年齢に換算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "犬・猫の年齢換算", "item": "https://kurashidatalab.com/pet-age/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">犬・猫の年齢換算</a></nav></header>
+<main><article><p class="summary">一般的な目安式で犬・猫の年齢を人間の年齢に換算</p><h1>犬・猫の年齢換算</h1><p>種類・大きさと年齢を入れると、人間の年齢に換算した目安を表示します。</p><p><label for="kind">種類・大きさ</label> <select id="kind"><option value="4d">犬・小型</option><option value="5" selected>犬・中型</option><option value="6">犬・大型</option><option value="4c">猫</option></select></p><p><label for="age">年齢</label> <input id="age" type="number" value="5" step="any"> 歳（小数可）</p><p><button onclick="calcPet()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>中型犬5歳の場合、24＋(5−2)×5＝39.0歳相当です。猫5歳の場合は24＋(5−2)×4＝36.0歳相当です。</p><h2>前提と出典</h2><ul><li>換算式は、米国獣医師会（AVMA）などが紹介する一般的な目安式（1歳で約15歳相当、2歳で約24歳相当、その後は1年ごとに数歳分を加算）を基にしています。犬は大きさで加算分を変える自前の目安です。</li><li>個体差が大きく、健康状態を示す数値ではありません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcPet(){const inc=parseFloat($('kind').value),a=num('age');let h;
+ if(a<=1)h=a*15;else if(a<=2)h=15+(a-1)*9;else h=24+(a-2)*inc;
+ $('r').textContent=`人間の年齢に換算すると約 ${h.toFixed(1)}歳 相当です（目安式による換算）`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 一般的な目安式（AVMAなどが紹介する換算）を基に自前で整理（前提条件をページ内に表示）</p>
+<p>個体差のある目安換算です。</p></footer>
+</body></html>

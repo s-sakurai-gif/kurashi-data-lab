@@ -1,0 +1,7 @@
+# Wikipedia閲覧数ランキング
+
+> 閲覧数はWikimediaの集計値です。特別ページ等は除いています。
+
+- URL: https://kurashidatalab.com/wikipedia-ranking/
+- データ出典: Wikimedia Pageviews API（日本語版Wikipedia）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

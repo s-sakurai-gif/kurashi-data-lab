@@ -1,0 +1,7 @@
+# マラソンのペース・完走タイム
+
+> 均等ペース前提の計算です。
+
+- URL: https://kurashidatalab.com/marathon-pace/
+- データ出典: 自前の計算ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

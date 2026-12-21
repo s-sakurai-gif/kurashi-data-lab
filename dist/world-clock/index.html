@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>時差計算・世界時計（会議時間の調整に） | 時差・世界時計</title>
+<meta name="description" content="基準日時と都市を選ぶと主要都市の現地時刻と東京との時差を一覧表示">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="時差計算・世界時計（会議時間の調整に） | 時差・世界時計">
+<meta property="og:description" content="基準日時と都市を選ぶと主要都市の現地時刻と東京との時差を一覧表示">
+<meta property="og:url" content="https://kurashidatalab.com/world-clock/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/world-clock/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "時差・世界時計", "url": "https://kurashidatalab.com/world-clock/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "時差計算・世界時計（会議時間の調整に） | 時差・世界時計", "description": "基準日時と都市を選ぶと主要都市の現地時刻と東京との時差を一覧表示", "url": "https://kurashidatalab.com/world-clock/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "時差・世界時計"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "基準日時と都市を選ぶと主要都市の現地時刻と東京との時差を一覧表示"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "時差・世界時計", "item": "https://kurashidatalab.com/world-clock/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">時差・世界時計</a></nav></header>
+<main><article><p class="summary">基準日時と都市を選ぶと主要都市の現地時刻と東京との時差を一覧表示</p><h1>時差・世界時計</h1><p>海外との会議時間の調整に使える時差計算です。基準日時とその都市を選ぶと、主要15都市の現地時刻を一覧表示します。</p><p><label for="wc-dt">基準日時</label> <input id="wc-dt" type="datetime-local"> <label for="wc-tz">基準の都市</label> <select id="wc-tz"><option value="Asia/Tokyo">東京</option><option value="Asia/Seoul">ソウル</option><option value="Asia/Shanghai">北京・上海</option><option value="Asia/Taipei">台北</option><option value="Asia/Bangkok">バンコク</option><option value="Asia/Kolkata">デリー</option><option value="Asia/Dubai">ドバイ</option><option value="Europe/London">ロンドン</option><option value="Europe/Paris">パリ・ベルリン</option><option value="America/New_York">ニューヨーク</option><option value="America/Chicago">シカゴ</option><option value="America/Los_Angeles">ロサンゼルス</option><option value="Australia/Sydney">シドニー</option><option value="Pacific/Auckland">オークランド</option><option value="Pacific/Honolulu">ホノルル</option></select> <button onclick="calcClock()">各都市の時刻を表示</button></p><div class="twrap"><table id="wc-table"><tr><th>都市</th><th>現地時刻</th><th>東京との時差</th></tr></table></div><span class="result" id="clock-r"></span><h2>計算例</h2><p>東京の2026年1月1日12:00は、ロンドン同日03:00（東京比-9時間）、ニューヨーク前日22:00（東京比-14時間）、ロサンゼルス前日19:00（東京比-17時間）、シドニー同日14:00（東京比+2時間、夏時間中）です。</p><h2>前提と出典</h2><ul><li>時刻換算と夏時間の判定はブラウザ標準の時刻情報（Intl）を使っています。</li><li>夏時間の開始・終了日は国ごとに異なり、法改正で変わる場合があります。重要な予定は相手先でも確認してください。</li><li>表示は分単位です。日付が前後する都市は月日もあわせて確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,fmt=n=>Math.round(n).toLocaleString('ja-JP');
+const CITIES=[["東京", "Asia/Tokyo"], ["ソウル", "Asia/Seoul"], ["北京・上海", "Asia/Shanghai"], ["台北", "Asia/Taipei"], ["バンコク", "Asia/Bangkok"], ["デリー", "Asia/Kolkata"], ["ドバイ", "Asia/Dubai"], ["ロンドン", "Europe/London"], ["パリ・ベルリン", "Europe/Paris"], ["ニューヨーク", "America/New_York"], ["シカゴ", "America/Chicago"], ["ロサンゼルス", "America/Los_Angeles"], ["シドニー", "Australia/Sydney"], ["オークランド", "Pacific/Auckland"], ["ホノルル", "Pacific/Honolulu"]];
+function tzOffsetMs(date,tz){const s=date.toLocaleString('en-US',{timeZone:tz,hour12:false});
+ return new Date(s)-date;}
+function calcClock(){const v=$('wc-dt').value;if(!v){$('clock-r').textContent='日時を入力してください';return;}
+ const baseTz=$('wc-tz').value;
+ const naive=new Date(v);
+ const utc=new Date(naive.getTime()-tzOffsetMs(naive,baseTz));
+ const tokyoOff=tzOffsetMs(utc,'Asia/Tokyo');
+ let rows='<tr><th>都市</th><th>現地時刻</th><th>東京との時差</th></tr>';
+ for(const [name,tz] of CITIES){const t=utc.toLocaleString('ja-JP',{timeZone:tz,month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+  const diff=(tzOffsetMs(utc,tz)-tokyoOff)/3600000;
+  rows+=`<tr><td>${name}</td><td>${t}</td><td>${diff===0?'±0時間':(diff>0?'+':'')+diff+'時間'}</td></tr>`;}
+ $('wc-table').innerHTML=rows;
+ $('clock-r').textContent='基準日時を各都市の現地時刻に換算しました（夏時間はブラウザの時刻情報で判定）。';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: ブラウザ標準の時刻情報（Intl）（前提条件をページ内に表示）</p>
+<p>夏時間の判定はブラウザの時刻情報によります。重要な予定は相手先でも確認してください。</p></footer>
+</body></html>

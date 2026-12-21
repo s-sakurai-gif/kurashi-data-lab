@@ -1,0 +1,7 @@
+# 季節の花の見頃カレンダー
+
+> 見頃は地域・年により前後します。
+
+- URL: https://kurashidatalab.com/flower-calendar/
+- データ出典: 自前作成の花の見頃表（地域差がある旨をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

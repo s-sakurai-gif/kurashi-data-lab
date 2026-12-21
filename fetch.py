@@ -679,10 +679,12 @@ def fetch_lessons():
 
 def main():
     ap = argparse.ArgumentParser()
+    import fetch100_c, fetch100_d
+    extra = {**fetch100_c.FETCHERS, **fetch100_d.FETCHERS}
     ap.add_argument("target", choices=["bikeshare", "books-demo", "books-seed", "books-diff", "books-ndl",
                           "game-sale", "anime", "ski-snow", "star-sky", "tide", "holiday",
                           "sakura", "iss", "npm-trend", "mlb", "castle", "nature-obs",
-                          "recall", "coworking", "lessons"])
+                          "recall", "coworking", "lessons"] + sorted(extra))
     ap.add_argument("--max-batches", type=int, default=0)
     a = ap.parse_args()
     try:
@@ -693,7 +695,8 @@ def main():
          "star-sky": fetch_star_sky, "tide": fetch_tide, "holiday": fetch_holiday,
          "sakura": fetch_sakura, "iss": fetch_iss, "npm-trend": fetch_npm_trend,
          "mlb": fetch_mlb, "castle": fetch_castle, "nature-obs": fetch_nature_obs,
-         "recall": fetch_recall, "coworking": fetch_coworking, "lessons": fetch_lessons}[a.target]()
+         "recall": fetch_recall, "coworking": fetch_coworking, "lessons": fetch_lessons,
+         **extra}[a.target]()
     except Exception as e:
         print(f"FETCH FAILED ({a.target}): {e} -- previous snapshot kept", file=sys.stderr)
         return 2

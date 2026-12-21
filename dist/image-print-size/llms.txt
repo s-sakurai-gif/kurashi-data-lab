@@ -1,0 +1,7 @@
+# 画像の解像度・印刷サイズ換算
+
+> 必要ピクセル数は目安です。仕上がりは印刷機・用紙で変わります。
+
+- URL: https://kurashidatalab.com/image-print-size/
+- データ出典: 自前の計算ロジック（1インチ=25.4mm）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

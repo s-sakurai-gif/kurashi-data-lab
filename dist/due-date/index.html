@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出産予定日と妊娠週数を日付計算 | 出産予定日・妊娠週数の日付計算</title>
+<meta name="description" content="最終月経開始日と周期から予定日と週数を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="出産予定日と妊娠週数を日付計算 | 出産予定日・妊娠週数の日付計算">
+<meta property="og:description" content="最終月経開始日と周期から予定日と週数を計算">
+<meta property="og:url" content="https://kurashidatalab.com/due-date/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/due-date/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "出産予定日・妊娠週数の日付計算", "url": "https://kurashidatalab.com/due-date/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "出産予定日と妊娠週数を日付計算 | 出産予定日・妊娠週数の日付計算", "description": "最終月経開始日と周期から予定日と週数を計算", "url": "https://kurashidatalab.com/due-date/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "出産予定日・妊娠週数の日付計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "最終月経開始日と周期から予定日と週数を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "出産予定日・妊娠週数の日付計算", "item": "https://kurashidatalab.com/due-date/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">出産予定日・妊娠週数の日付計算</a></nav></header>
+<main><article><p class="summary">最終月経開始日と周期から予定日と週数を計算</p><h1>出産予定日・妊娠週数の日付計算</h1><p>最終月経の開始日と月経周期を入れると、出産予定日（40週0日）と、基準日の週数・日数を表示します。本ページは日付の計算のみを行います。</p><p><label for="lmp">最終月経の開始日</label> <input id="lmp" type="date" value="2026-04-01" step="any"> </p><p><label for="cycle">月経周期</label> <input id="cycle" type="number" value="28" step="any"> 日</p><p><label for="ref">週数を求める基準日</label> <input id="ref" type="date" value="2026-12-22" step="any"> </p><p><button onclick="calcDue()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>最終月経開始日2026-04-01・周期28日の場合、出産予定日は2027-01-06、基準日2026-12-22は37週6日で、予定日まで15日です。</p><h2>前提と出典</h2><ul><li>予定日は最終月経開始日に280日を加える数え方（ネーゲレ法則）で、周期が28日と異なる場合はその差分だけずらします。</li><li>本ページは日付計算のみです。実際の予定日は医療機関の診断で決まります。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcDue(){const l=dval('lmp'),r=dval('ref'),c=num('cycle')||28;
+ if(!l||!r){$('r').textContent='日付を入力してください';return;}
+ const adj=addD(l,c-28),due=addD(adj,280),el=Math.round((r-adj)/86400000);
+ $('r').textContent=`出産予定日（40週0日）は ${fmtD(due)} / 基準日は ${Math.floor(el/7)}週${el%7}日`
+  +`（経過 ${el}日、予定日まで ${Math.round((due-r)/86400000)}日）`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の日付計算ロジック（280日加算）（前提条件をページ内に表示）</p>
+<p>日付計算のみです。予定日は医療機関の診断を確認してください。</p></footer>
+</body></html>

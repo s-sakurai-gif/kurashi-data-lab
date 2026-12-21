@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登山のコースタイムを計算 | 登山のコースタイム</title>
+<meta name="description" content="距離と標高差から行動時間と休憩込みの目安を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="登山のコースタイムを計算 | 登山のコースタイム">
+<meta property="og:description" content="距離と標高差から行動時間と休憩込みの目安を計算">
+<meta property="og:url" content="https://kurashidatalab.com/hiking-time/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/hiking-time/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "登山のコースタイム", "url": "https://kurashidatalab.com/hiking-time/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "登山のコースタイムを計算 | 登山のコースタイム", "description": "距離と標高差から行動時間と休憩込みの目安を計算", "url": "https://kurashidatalab.com/hiking-time/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "登山のコースタイム"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "距離と標高差から行動時間と休憩込みの目安を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "登山のコースタイム", "item": "https://kurashidatalab.com/hiking-time/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">登山のコースタイム</a></nav></header>
+<main><article><p class="summary">距離と標高差から行動時間と休憩込みの目安を計算</p><h1>登山のコースタイム</h1><p>コースの距離、累積の登り・下り、休憩の割合を入れると、行動時間と休憩込みの所要時間の目安を表示します。</p><p><label for="dist">コースの距離（片道または周回）</label> <input id="dist" type="number" value="10" step="any"> km</p><p><label for="up">累積の登り</label> <input id="up" type="number" value="800" step="any"> m</p><p><label for="down">累積の下り</label> <input id="down" type="number" value="600" step="any"> m</p><p><label for="rest">休憩の割合</label> <input id="rest" type="number" value="20" step="any"> ％（行動時間に対して）</p><p><button onclick="calcHiking()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>距離10km・登り800m・下り600m・休憩20％の場合、行動時間は約4時間20分、休憩込みは約5時間12分です。</p><h2>前提と出典</h2><ul><li>計算式は「距離÷4km/h＋登り÷600m/h＋下り÷1200m/h」の自前の目安式です。体力・天候・路面・混雑で大きく変わります。</li><li>本ページは時間の計算のみで、登山の可否や安全の判断は行いません。公式のコースタイム案内や現地の情報を確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function hm(h){const m=Math.round(h*60);return Math.floor(m/60)+'時間'+String(m%60).padStart(2,'0')+'分';}
+function calcHiking(){const walk=num('dist')/4+num('up')/600+num('down')/1200;
+ const total=walk*(1+num('rest')/100);
+ $('r').textContent=`行動時間の目安 約${hm(walk)} / 休憩込み 約${hm(total)} です`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の目安式（ページ内に表示）（前提条件をページ内に表示）</p>
+<p>安全判断は行いません。公式案内を確認してください。</p></footer>
+</body></html>

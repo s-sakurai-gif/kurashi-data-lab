@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃費とガソリン代を計算 | 燃費・ガソリン代</title>
+<meta name="description" content="距離・燃費・燃料価格から使用量と費用を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="燃費とガソリン代を計算 | 燃費・ガソリン代">
+<meta property="og:description" content="距離・燃費・燃料価格から使用量と費用を計算">
+<meta property="og:url" content="https://kurashidatalab.com/fuel-cost/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/fuel-cost/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "燃費・ガソリン代", "url": "https://kurashidatalab.com/fuel-cost/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "燃費とガソリン代を計算 | 燃費・ガソリン代", "description": "距離・燃費・燃料価格から使用量と費用を計算", "url": "https://kurashidatalab.com/fuel-cost/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "燃費・ガソリン代"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "距離・燃費・燃料価格から使用量と費用を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "燃費・ガソリン代", "item": "https://kurashidatalab.com/fuel-cost/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">燃費・ガソリン代</a></nav></header>
+<main><article><p class="summary">距離・燃費・燃料価格から使用量と費用を計算</p><h1>燃費・ガソリン代</h1><p>走行距離、燃費、燃料の価格を入れると、必要な燃料の量と費用の目安を表示します。ドライブの予算見積もりに使えます。</p><p><label for="dist">走行距離</label> <input id="dist" type="number" value="300" step="any"> km</p><p><label for="eco">燃費</label> <input id="eco" type="number" value="15" step="any"> km/L</p><p><label for="price">燃料の価格</label> <input id="price" type="number" value="170" step="any"> 円/L</p><p><button onclick="calcFuel()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>300kmを燃費15km/L・170円/Lで走る場合、燃料は約20.0L、費用は約3,400円（1kmあたり約11.3円）です。</p><h2>前提と出典</h2><ul><li>燃費は走行条件で変わります。実際の給油量と走行距離から求めた実燃費を使うと見積もりに近づきます。</li><li>高速料金・駐車場代などは含みません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcFuel(){const d=num('dist'),e=num('eco')||1,p=num('price');const l=d/e;
+ $('r').textContent=`燃料は約 ${l.toFixed(1)}L / 費用は約 ${Math.round(l*p).toLocaleString()}円`
+  +`（1kmあたり約${(l*p/d).toFixed(1)}円）です`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>燃費は走行条件で変わります。</p></footer>
+</body></html>

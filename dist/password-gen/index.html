@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パスワード・ユーザー名生成（送信なし） | パスワード・ユーザー名生成</title>
+<meta name="description" content="ブラウザの暗号用乱数でパスワードとユーザー名候補を生成">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="パスワード・ユーザー名生成（送信なし） | パスワード・ユーザー名生成">
+<meta property="og:description" content="ブラウザの暗号用乱数でパスワードとユーザー名候補を生成">
+<meta property="og:url" content="https://kurashidatalab.com/password-gen/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/password-gen/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "パスワード・ユーザー名生成", "url": "https://kurashidatalab.com/password-gen/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "パスワード・ユーザー名生成（送信なし） | パスワード・ユーザー名生成", "description": "ブラウザの暗号用乱数でパスワードとユーザー名候補を生成", "url": "https://kurashidatalab.com/password-gen/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "パスワード・ユーザー名生成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "ブラウザの暗号用乱数でパスワードとユーザー名候補を生成"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "パスワード・ユーザー名生成", "item": "https://kurashidatalab.com/password-gen/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">パスワード・ユーザー名生成</a></nav></header>
+<main><article><p class="summary">ブラウザの暗号用乱数でパスワードとユーザー名候補を生成</p><h1>パスワード・ユーザー名生成</h1><p>パスワードとユーザー名候補を生成します。乱数はブラウザの暗号用乱数（crypto.getRandomValues）を使い、生成結果は送信されません。</p><p><label for="pw-l">長さ（文字）</label> <input id="pw-l" type="number" value="16" step="1" min="4"> <label for="pw-n">個数</label> <input id="pw-n" type="number" value="5" step="1" min="1"> <label for="pw-sym">記号を含める</label> <input id="pw-sym" type="checkbox"> <label for="pw-amb">紛らわしい文字（l,1,O,0等）を除く</label> <input id="pw-amb" type="checkbox" checked> <button onclick="genPw()">パスワードを生成する</button></p><p><button onclick="genUser()">ユーザー名候補を生成する</button></p><div id="pw-out"></div><span class="result" id="pw-r"></span><h2>計算例</h2><p>英大小文字と数字62種から16文字を選ぶ場合、組み合わせは2の約95乗通りです。長くするほど組み合わせは増えます。</p><h2>前提と出典</h2><ul><li>生成はブラウザ内で完結し、結果は送信・保存されません。ページを閉じると表示も消えます。</li><li>同じパスワードを複数のサービスで使い回さないでください。保管はパスワード管理ツールの利用を検討してください。</li><li>サービスごとに使える文字種・長さの制限があります。登録画面の条件を確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,fmt=n=>Math.round(n).toLocaleString('ja-JP');
+function randInt(n){const a=new Uint32Array(1);const limit=Math.floor(4294967296/n)*n;
+ do{crypto.getRandomValues(a);}while(a[0]>=limit);return a[0]%n;}
+function genPw(){let chars='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ if(!$('pw-amb').checked)chars='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+ if($('pw-sym').checked)chars+='!#$%&*+-=?@_';
+ const len=Math.min(128,Math.max(4,parseInt($('pw-l').value)||16));
+ const count=Math.min(50,Math.max(1,parseInt($('pw-n').value)||5));
+ const lines=[];
+ for(let i=0;i<count;i++){let s='';for(let j=0;j<len;j++)s+=chars[randInt(chars.length)];lines.push(s);}
+ const bits=(len*Math.log2(chars.length)).toFixed(0);
+ $('pw-out').innerHTML='<pre>'+lines.join('\n')+'</pre>';
+ $('pw-r').textContent=`文字種${chars.length}種・${len}文字で、組み合わせの大きさは約2の${bits}乗通りです。`;}
+function genUser(){const a=['ao','sora','hana','yuki','kaze','umi','mori','hoshi','tsuki','ame','haru','natsu','aki','fuyu','kawa','yama'];
+ const b=['lab','note','works','base','log','room','field','craft','days','line'];
+ const lines=[];for(let i=0;i<5;i++)lines.push(a[randInt(a.length)]+'_'+b[randInt(b.length)]+randInt(100));
+ $('pw-out').innerHTML='<pre>'+lines.join('\n')+'</pre>';
+ $('pw-r').textContent='ユーザー名候補を生成しました。利用可否は各サービスで確認してください。';}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: ブラウザの暗号用乱数（crypto.getRandomValues）（生成結果は送信されない旨をページ内に表示）</p>
+<p>同じパスワードを使い回さないでください。保管はパスワード管理ツールの利用を検討してください。</p></footer>
+</body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>露点温度と結露の目安計算 | 露点・結露の計算</title>
+<meta name="description" content="気温・相対湿度から露点温度を計算するツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="露点温度と結露の目安計算 | 露点・結露の計算">
+<meta property="og:description" content="気温・相対湿度から露点温度を計算するツール">
+<meta property="og:url" content="https://kurashidatalab.com/dew-point/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/dew-point/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "露点・結露の計算", "url": "https://kurashidatalab.com/dew-point/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "露点温度と結露の目安計算 | 露点・結露の計算", "description": "気温・相対湿度から露点温度を計算するツール", "url": "https://kurashidatalab.com/dew-point/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "露点・結露の計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "気温・相対湿度から露点温度を計算するツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "露点・結露の計算", "item": "https://kurashidatalab.com/dew-point/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">露点・結露の計算</a></nav></header>
+<main><article><p class="summary">気温・相対湿度から露点温度を計算するツール</p><h1>露点・結露の計算</h1><p>気温と相対湿度から露点温度を計算します。窓や壁の表面温度が露点を下回ると結露しやすくなります。</p><p><label for="dt">気温（℃）</label> <input id="dt" type="number" step="0.1" value="25"> <label for="dh">相対湿度（%）</label> <input id="dh" type="number" step="1" value="60"> <label for="ds">表面温度（℃・任意）</label> <input id="ds" type="number" step="0.1" value="15"> <button onclick="calcDew()">計算する</button></p><span class="result" id="dew-r"></span><h2>計算例</h2><p>気温25℃・相対湿度60%では露点は約16.7℃です。表面温度15℃は露点を下回るため、その面では結露しやすい状態です。</p><h2>前提と出典</h2><ul><li>露点はMagnus式（a=17.27、b=237.7℃）による近似です。出典: Alduchov &amp; Eskridge (1996) の係数に基づく一般的な近似式。</li><li>相対湿度は水面に対する値として扱います。氷点下では霜点との差が出ます。</li><li>結露の有無は表面温度の実測値で判断してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+function calcDew(){const t=parseFloat(document.getElementById('dt').value);
+ const rh=parseFloat(document.getElementById('dh').value);
+ const surf=parseFloat(document.getElementById('ds').value);
+ const r=document.getElementById('dew-r');
+ if(!(rh>0&&rh<=100)||isNaN(t)){r.textContent='気温と湿度（1〜100%）を入力してください';return;}
+ const a=17.27,b=237.7,alpha=Math.log(rh/100)+a*t/(b+t),dew=b*alpha/(a-alpha);
+ let s='露点温度 約 '+dew.toFixed(1)+' ℃';
+ if(!isNaN(surf))s+=' / 表面温度 '+surf.toFixed(1)+' ℃ は露点より '+(surf<dew?'低いため結露しやすい状態です':'高いため結露しにくい状態です');
+ r.textContent=s;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: Magnus式（露点近似式）による自前の計算（式の出典をページ内に表示）</p>
+<p>計算結果は目安です。結露の発生は表面温度・換気・断熱条件でも変わります。</p></footer>
+</body></html>

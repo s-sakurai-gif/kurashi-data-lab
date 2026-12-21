@@ -1,0 +1,7 @@
+# 台風の進路まとめ
+
+> 進路・強さの最新情報は気象庁の公式発表を確認してください。
+
+- URL: https://kurashidatalab.com/typhoon-track/
+- データ出典: 気象庁 台風情報JSON（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

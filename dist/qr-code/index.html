@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRコード生成（ブラウザ内・送信なし） | QRコード生成</title>
+<meta name="description" content="テキストやURLからQRコードをブラウザ内で生成。容量早見表付き">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QRコード生成（ブラウザ内・送信なし） | QRコード生成">
+<meta property="og:description" content="テキストやURLからQRコードをブラウザ内で生成。容量早見表付き">
+<meta property="og:url" content="https://kurashidatalab.com/qr-code/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/qr-code/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "QRコード生成", "url": "https://kurashidatalab.com/qr-code/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "QRコード生成（ブラウザ内・送信なし） | QRコード生成", "description": "テキストやURLからQRコードをブラウザ内で生成。容量早見表付き", "url": "https://kurashidatalab.com/qr-code/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "QRコード生成"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "テキストやURLからQRコードをブラウザ内で生成。容量早見表付き"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "QRコード生成", "item": "https://kurashidatalab.com/qr-code/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">QRコード生成</a></nav></header>
+<main><article><p class="summary">テキストやURLからQRコードをブラウザ内で生成。容量早見表付き</p><h1>QRコード生成</h1><p>テキストやURLをQRコードに変換します。生成処理はこのページ内の自前実装で完結し、入力内容は送信されません。外部ライブラリも読み込んでいません。</p><p><label for="qr-t">QRコードにするテキスト・URL</label><br><textarea id="qr-t" rows="3" cols="50" style="max-width:100%" oninput="qrCapacity()">https://kurashidatalab.com/</textarea></p><p id="qr-cap"></p><p><button onclick="makeQr()">QRコードを生成する</button> <a id="qr-dl" download="qrcode.png" style="display:none">PNGを保存</a></p><p><canvas id="qr-cv" width="232" height="232" aria-label="生成したQRコード"></canvas></p><h2>容量早見（バイトモード・誤り訂正レベルM）</h2><div class="twrap"><table><tr><th>型番</th><th>モジュール数</th><th>入るバイト数</th></tr><tr><td>版1</td><td>21×21</td><td>14バイト</td></tr><tr><td>版2</td><td>25×25</td><td>26バイト</td></tr><tr><td>版3</td><td>29×29</td><td>42バイト</td></tr><tr><td>版4</td><td>33×33</td><td>62バイト</td></tr><tr><td>版5</td><td>37×37</td><td>84バイト</td></tr><tr><td>版6</td><td>41×41</td><td>106バイト</td></tr><tr><td>版7</td><td>45×45</td><td>122バイト</td></tr><tr><td>版8</td><td>49×49</td><td>152バイト</td></tr><tr><td>版9</td><td>53×53</td><td>180バイト</td></tr><tr><td>版10</td><td>57×57</td><td>213バイト</td></tr></table></div><span class="result" id="qr-r"></span><h2>計算例</h2><p>「https://kurashidatalab.com/」は27バイトで、版3（29×29モジュール、容量42バイト）に収まります。日本語はUTF-8で1文字3バイト程度になるため、文字数ではなくバイト数で容量を数えます。</p><h2>前提と出典</h2><ul><li>方式: バイトモード・誤り訂正レベルM・型番1〜10を自動選択・マスクは固定（形式情報に明記されるため読み取り可）。</li><li>上限はUTF-8で213バイトです。それより長い内容は短縮URL等で短くしてください。</li><li>生成後はスマートフォン等で実際に読み取れるか確認してから印刷・配布してください。</li><li>QRコードはデンソーウェーブ株式会社の登録商標です。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+// Hand-written QR encoder: byte mode, error-correction level M, versions 1-10,
+// fixed mask 0 (mask choice is an optimisation; any mask is readable when the
+// format bits name it). No external library, no network.
+const QR_TBL={1:[26,10,[[1,16]]],2:[44,16,[[1,28]]],3:[70,26,[[1,44]]],4:[100,18,[[2,32]]],
+5:[134,24,[[2,43]]],6:[172,16,[[4,27]]],7:[196,18,[[4,31]]],8:[242,22,[[2,38],[2,39]]],
+9:[292,22,[[3,36],[2,37]]],10:[346,26,[[4,43],[1,44]]]};
+const QR_ALIGN={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+const QR_REM={1:0,2:7,3:7,4:7,5:7,6:7,7:0,8:0,9:0,10:0};
+const GF_EXP=new Array(512),GF_LOG=new Array(256);
+(function(){let x=1;for(let i=0;i<255;i++){GF_EXP[i]=x;GF_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d;}
+ for(let i=255;i<512;i++)GF_EXP[i]=GF_EXP[i-255];})();
+function gfMul(a,b){return(a&&b)?GF_EXP[GF_LOG[a]+GF_LOG[b]]:0;}
+function rsDivisor(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+ for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=gfMul(r[j],root);
+  if(j+1<r.length)r[j]^=r[j+1];}root=gfMul(root,2);}return r;}
+function rsRemainder(data,div){const r=new Array(div.length).fill(0);
+ for(const b of data){const f=b^r.shift();r.push(0);
+  for(let i=0;i<div.length;i++)r[i]^=gfMul(div[i],f);}return r;}
+function qrDataCodewords(bytes,ver,totalData){
+ const bits=[];const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1);};
+ push(0x4,4);push(bytes.length,ver<=9?8:16);
+ for(const b of bytes)push(b,8);
+ const cap=totalData*8;
+ for(let i=0;i<4&&bits.length<cap;i++)bits.push(0);
+ while(bits.length%8)bits.push(0);
+ for(let pad=0xec;bits.length<cap;pad^=0xec^0x11)push(pad,8);
+ const out=[];for(let i=0;i<bits.length;i+=8){let v=0;
+  for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];out.push(v);}return out;}
+function qrEncode(text){
+ const bytes=Array.from(new TextEncoder().encode(text));
+ let ver=0,totalData=0;
+ for(let v=1;v<=10;v++){const td=QR_TBL[v][2].reduce((s,[n,d])=>s+n*d,0);
+  const need=4+(v<=9?8:16)+bytes.length*8;
+  if(need<=td*8){ver=v;totalData=td;break;}}
+ if(!ver)return null;
+ const data=qrDataCodewords(bytes,ver,totalData);
+ const [total,eccLen,groups]=QR_TBL[ver];
+ const div=rsDivisor(eccLen),blocks=[];let k=0;
+ for(const [n,dlen] of groups)for(let i=0;i<n;i++){
+  const block=data.slice(k,k+dlen);k+=dlen;
+  blocks.push([block,rsRemainder(block,div)]);}
+ const result=[];
+ const maxData=Math.max(...blocks.map(b=>b[0].length));
+ for(let i=0;i<maxData;i++)for(const b of blocks)if(i<b[0].length)result.push(b[0][i]);
+ for(let i=0;i<eccLen;i++)for(const b of blocks)result.push(b[1][i]);
+ // matrix
+ const size=ver*4+17;
+ const mod=Array.from({length:size},()=>new Array(size).fill(false));
+ const fn=Array.from({length:size},()=>new Array(size).fill(false));
+ const setF=(x,y,v)=>{if(0<=x&&x<size&&0<=y&&y<size){mod[y][x]=!!v;fn[y][x]=true;}};
+ for(let i=0;i<size;i++){setF(6,i,i%2===0);setF(i,6,i%2===0);}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+   const d=Math.max(Math.abs(dx),Math.abs(dy));
+   setF(cx+dx,cy+dy,d!==2&&d!==4);}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const align=QR_ALIGN[ver];
+ for(let i=0;i<align.length;i++)for(let j=0;j<align.length;j++){
+  if((i===0&&j===0)||(i===0&&j===align.length-1)||(i===align.length-1&&j===0))continue;
+  const cx=align[j],cy=align[i];
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
+   setF(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+ const drawFormat=mask=>{
+  const data5=(0<<3)|mask;let rem=data5;
+  for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)*0x537);
+  const bits=((data5<<10)|(rem&0x3ff))^0x5412;
+  const bit=i=>((bits>>>i)&1)!==0;
+  for(let i=0;i<=5;i++)setF(8,i,bit(i));
+  setF(8,7,bit(6));setF(8,8,bit(7));setF(7,8,bit(8));
+  for(let i=9;i<15;i++)setF(14-i,8,bit(i));
+  for(let i=0;i<8;i++)setF(size-1-i,8,bit(i));
+  for(let i=8;i<15;i++)setF(8,size-15+i,bit(i));
+  setF(8,size-8,true);};
+ drawFormat(0);
+ if(ver>=7){let rem=ver;
+  for(let i=0;i<12;i++)rem=(rem<<1)^(((rem>>>11)&1)*0x1f25);
+  const bits=(ver<<12)|(rem&0xfff);
+  for(let i=0;i<18;i++){const b=((bits>>>i)&1)!==0;
+   setF(size-11+(i%3),Math.floor(i/3),b);
+   setF(Math.floor(i/3),size-11+(i%3),b);}}
+ // place data bits (mask 0: invert where (x+y) even)
+ const allBits=[];
+ for(const b of result)for(let i=7;i>=0;i--)allBits.push((b>>>i)&1);
+ for(let i=0;i<QR_REM[ver];i++)allBits.push(0);
+ let idx=0;
+ for(let right=size-1;right>=1;right-=2){
+  if(right===6)right=5;
+  for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){
+   const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+   if(!fn[y][x]&&idx<allBits.length){
+    let v=allBits[idx++]===1;
+    if((x+y)%2===0)v=!v;
+    mod[y][x]=v;}}}
+ return {size:mod.length,modules:mod,version:ver,bytes:bytes.length};
+}
+function makeQr(){const text=document.getElementById('qr-t').value;
+ const out=document.getElementById('qr-r'),cv=document.getElementById('qr-cv');
+ if(!text){out.textContent='テキストを入力してください';return;}
+ const qr=qrEncode(text);
+ if(!qr){out.textContent='長すぎます（誤り訂正M・最大版10ではUTF-8で約213バイトまで）。短くしてください。';return;}
+ const scale=8,quiet=4,dim=(qr.size+quiet*2)*scale;
+ cv.width=dim;cv.height=dim;
+ const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,dim,dim);g.fillStyle='#000';
+ for(let y=0;y<qr.size;y++)for(let x=0;x<qr.size;x++)
+  if(qr.modules[y][x])g.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+ const link=document.getElementById('qr-dl');
+ link.href=cv.toDataURL('image/png');link.style.display='inline';
+ out.textContent=`生成しました（版${qr.version}・${qr.size}×${qr.size}モジュール・UTF-8 ${qr.bytes}バイト）。読み取りテストをしてから使ってください。`;}
+function qrCapacity(){const t=document.getElementById('qr-t').value;
+ const n=new TextEncoder().encode(t).length;
+ document.getElementById('qr-cap').textContent=
+  `現在の入力はUTF-8で${n}バイトです（上限の目安213バイト）。`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前実装のQRエンコーダ（バイトモード・誤り訂正M）（入力は送信されない旨をページ内に表示）</p>
+<p>生成後は読み取りテストをしてから使ってください。QRコードはデンソーウェーブ株式会社の登録商標です。</p></footer>
+</body></html>

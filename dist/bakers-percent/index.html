@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ベーカーズパーセントから分量を計算 | パンのベーカーズパーセント</title>
+<meta name="description" content="粉の重さと各材料の％からグラム数を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ベーカーズパーセントから分量を計算 | パンのベーカーズパーセント">
+<meta property="og:description" content="粉の重さと各材料の％からグラム数を計算">
+<meta property="og:url" content="https://kurashidatalab.com/bakers-percent/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/bakers-percent/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "パンのベーカーズパーセント", "url": "https://kurashidatalab.com/bakers-percent/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "ベーカーズパーセントから分量を計算 | パンのベーカーズパーセント", "description": "粉の重さと各材料の％からグラム数を計算", "url": "https://kurashidatalab.com/bakers-percent/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "パンのベーカーズパーセント"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "粉の重さと各材料の％からグラム数を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "パンのベーカーズパーセント", "item": "https://kurashidatalab.com/bakers-percent/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">パンのベーカーズパーセント</a></nav></header>
+<main><article><p class="summary">粉の重さと各材料の％からグラム数を計算</p><h1>パンのベーカーズパーセント</h1><p>粉の重さを100％として、各材料のベーカーズパーセントを入れるとグラム数と生地の合計を表示します。レシピの倍量・半量にも使えます。</p><p><label for="flour">粉の重さ</label> <input id="flour" type="number" value="500" step="any"> g</p><p><label for="water">水（ベーカーズ％）</label> <input id="water" type="number" value="65" step="any"> ％</p><p><label for="salt">塩（ベーカーズ％）</label> <input id="salt" type="number" value="2" step="any"> ％</p><p><label for="yeast">イースト（ベーカーズ％）</label> <input id="yeast" type="number" value="1" step="any"> ％</p><p><label for="sugar">砂糖（ベーカーズ％）</label> <input id="sugar" type="number" value="5" step="any"> ％</p><p><label for="butter">バター等の油脂（ベーカーズ％）</label> <input id="butter" type="number" value="5" step="any"> ％</p><p><button onclick="calcBakers()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>粉500g、水65％・塩2％・イースト1％・砂糖5％・油脂5％の場合、水325.0g、塩10.0g、イースト5.0g、砂糖25.0g、油脂25.0g、生地の合計は約890.0gです。</p><h2>前提と出典</h2><ul><li>ベーカーズパーセントは粉の総量を100％とする製パンで一般的な表し方です。</li><li>全粒粉など粉を混ぜる場合は、粉の合計を「粉の重さ」に入れてください。</li><li>卵や牛乳などの水分を含む材料は、レシピの指示に合わせて水の％に含めるかどうかを決めてください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcBakers(){const f=num('flour');const p=id=>num(id);
+ const g=id=>Math.round(f*p(id)/100*10)/10;
+ const tot=f*(1+(p('water')+p('salt')+p('yeast')+p('sugar')+p('butter'))/100);
+ $('r').textContent=`水 ${g('water')}g / 塩 ${g('salt')}g / イースト ${g('yeast')}g / 砂糖 ${g('sugar')}g`
+  +` / 油脂 ${g('butter')}g / 生地の合計 約${tot.toFixed(1)}g（加水率 ${p('water')}％）`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（粉=100％）（前提条件をページ内に表示）</p>
+<p>水分を含む材料の扱いはレシピに合わせてください。</p></footer>
+</body></html>

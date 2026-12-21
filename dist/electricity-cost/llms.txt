@@ -1,0 +1,7 @@
+# 家電の電気代
+
+> 単価は契約内容で確認してください。
+
+- URL: https://kurashidatalab.com/electricity-cost/
+- データ出典: 自前の計算ロジック（単価は入力式）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

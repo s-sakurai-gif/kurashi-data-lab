@@ -1,0 +1,7 @@
+# 難読漢字クイズ
+
+> 食品名など当て字の表記にはゆれがあります。
+
+- URL: https://kurashidatalab.com/kanji-quiz/
+- データ出典: 自作（読みは一般的な辞書表記に基づく）（出典をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

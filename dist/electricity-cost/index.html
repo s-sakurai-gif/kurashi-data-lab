@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家電の電気代を計算 | 家電の電気代</title>
+<meta name="description" content="消費電力・使用時間・単価から電気代を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="家電の電気代を計算 | 家電の電気代">
+<meta property="og:description" content="消費電力・使用時間・単価から電気代を計算">
+<meta property="og:url" content="https://kurashidatalab.com/electricity-cost/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/electricity-cost/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "家電の電気代", "url": "https://kurashidatalab.com/electricity-cost/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "家電の電気代を計算 | 家電の電気代", "description": "消費電力・使用時間・単価から電気代を計算", "url": "https://kurashidatalab.com/electricity-cost/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "家電の電気代"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "消費電力・使用時間・単価から電気代を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "家電の電気代", "item": "https://kurashidatalab.com/electricity-cost/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">家電の電気代</a></nav></header>
+<main><article><p class="summary">消費電力・使用時間・単価から電気代を計算</p><h1>家電の電気代</h1><p>消費電力（W）、使用時間、電気料金の単価を入れると、使用量（kWh）と電気代の目安を表示します。</p><p><label for="watt">消費電力</label> <input id="watt" type="number" value="1000" step="any"> W</p><p><label for="hours">1日の使用時間</label> <input id="hours" type="number" value="5" step="any"> 時間</p><p><label for="days">使用日数</label> <input id="days" type="number" value="30" step="any"> 日</p><p><label for="price">電気料金の単価</label> <input id="price" type="number" value="31" step="any"> 円/kWh（検針票などで確認）</p><p><button onclick="calcElec()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>1000Wを1日5時間・30日使い単価31円/kWhの場合、使用量は約150.00kWh、電気代は約4,650円です。</p><h2>前提と出典</h2><ul><li>単価は契約プラン・燃料費調整・再エネ賦課金などで変わるため、入力式にしています。検針票や契約内容で確認してください。</li><li>消費電力は定格値と実際の使用時の値が異なる場合があります（エアコン・冷蔵庫など）。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcElec(){const w=num('watt'),h=num('hours'),d=num('days'),p=num('price');
+ const kwh=w/1000*h*d;
+ $('r').textContent=`使用量 約${kwh.toFixed(2)}kWh / 電気代 約${Math.round(kwh*p).toLocaleString()}円`
+  +`（1時間あたり 約${(w/1000*p).toFixed(1)}円）`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（単価は入力式）（前提条件をページ内に表示）</p>
+<p>単価は契約内容で確認してください。</p></footer>
+</body></html>

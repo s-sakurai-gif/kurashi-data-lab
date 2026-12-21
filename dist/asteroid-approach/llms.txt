@@ -1,0 +1,7 @@
+# 地球に接近する小惑星
+
+> 距離0.05au（約19.5月距離）以内の接近のみ掲載しています。危険度の判断は行いません。
+
+- URL: https://kurashidatalab.com/asteroid-approach/
+- データ出典: NASA/JPL SBDB Close Approach Data API（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

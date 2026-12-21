@@ -1,0 +1,7 @@
+# 青空文庫の新着作品
+
+> 公開日は青空文庫への掲載日です。本文の利用条件は各作品の図書カードを確認してください。
+
+- URL: https://kurashidatalab.com/aozora-new/
+- データ出典: 青空文庫 公開作品一覧データ（CSV）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

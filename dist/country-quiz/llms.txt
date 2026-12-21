@@ -1,0 +1,7 @@
+# 国名・首都・通貨クイズ
+
+> 首都機能が分かれる国は注記しています。通貨は改称等で変わる場合があります。
+
+- URL: https://kurashidatalab.com/country-quiz/
+- データ出典: 一般的な公表情報に基づく自前の表（時点をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

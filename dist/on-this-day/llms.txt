@@ -1,0 +1,7 @@
+# 今日は何の日
+
+> Wikipediaの記述に基づきます。記念日の制定根拠などは各出典を確認してください。
+
+- URL: https://kurashidatalab.com/on-this-day/
+- データ出典: 日本語版Wikipediaの日付ページ（CC BY-SA）（CC BY-SA（出典表示））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

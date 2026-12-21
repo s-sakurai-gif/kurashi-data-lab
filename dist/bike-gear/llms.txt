@@ -1,0 +1,7 @@
+# 自転車のギア比・速度
+
+> タイヤ外周は実測で変わります。
+
+- URL: https://kurashidatalab.com/bike-gear/
+- データ出典: 自前の計算ロジック（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

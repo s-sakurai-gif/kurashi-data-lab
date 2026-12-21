@@ -1,0 +1,7 @@
+# 郵便番号検索
+
+> 正確な郵便番号は日本郵便の公式検索で確認してください。
+
+- URL: https://kurashidatalab.com/postal-code/
+- データ出典: 自前作成の代表地点表（網羅でない旨をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

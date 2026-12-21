@@ -1,0 +1,7 @@
+# ゴミ分別の品目辞典
+
+> 自治体の公式分別表ではありません。捨てる前に自治体の案内を確認してください。
+
+- URL: https://kurashidatalab.com/garbage-dictionary/
+- データ出典: 一般的な分類傾向を自前で整理（自治体で異なる旨をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# 熱中症・暑さ指数の一覧
+
+> WBGTは近似値で環境省の公式値ではありません。
+
+- URL: https://kurashidatalab.com/heat-index/
+- データ出典: Open-Meteo（気温・湿度）＋WBGT近似は自前計算（CC BY 4.0（Open-Meteo））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

@@ -1,0 +1,7 @@
+# 為替レート推移
+
+> 参照レートであり取引レートとは異なります。
+
+- URL: https://kurashidatalab.com/exchange-rate/
+- データ出典: 欧州中央銀行（ECB）ユーロ参照レート（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

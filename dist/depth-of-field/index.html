@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>被写界深度と露出（EV）計算 | 写真の被写界深度・露出計算</title>
+<meta name="description" content="焦点距離・絞り・撮影距離から被写界深度を計算するツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="被写界深度と露出（EV）計算 | 写真の被写界深度・露出計算">
+<meta property="og:description" content="焦点距離・絞り・撮影距離から被写界深度を計算するツール">
+<meta property="og:url" content="https://kurashidatalab.com/depth-of-field/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/depth-of-field/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "写真の被写界深度・露出計算", "url": "https://kurashidatalab.com/depth-of-field/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "被写界深度と露出（EV）計算 | 写真の被写界深度・露出計算", "description": "焦点距離・絞り・撮影距離から被写界深度を計算するツール", "url": "https://kurashidatalab.com/depth-of-field/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "写真の被写界深度・露出計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "焦点距離・絞り・撮影距離から被写界深度を計算するツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "写真の被写界深度・露出計算", "item": "https://kurashidatalab.com/depth-of-field/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">写真の被写界深度・露出計算</a></nav></header>
+<main><article><p class="summary">焦点距離・絞り・撮影距離から被写界深度を計算するツール</p><h1>写真の被写界深度・露出計算</h1><p>焦点距離・絞り・撮影距離・センサーサイズから、ピントが合って見える範囲（被写界深度）と過焦点距離、露出値EVを計算します。</p><p><label for="df-f">焦点距離（mm）</label> <input id="df-f" type="number" step="1" value="50"> <label for="df-n">絞り（F値）</label> <input id="df-n" type="number" step="0.1" value="2.8"> <label for="df-s">撮影距離（m）</label> <input id="df-s" type="number" step="0.1" value="3"> <label for="df-c">センサー</label> <select id="df-c"><option value="0.029">フルサイズ</option><option value="0.019">APS-C</option><option value="0.015">マイクロフォーサーズ</option></select> <label for="df-t">シャッター速度（秒の分母）</label> <input id="df-t" type="number" step="1" value="250"> <label for="df-iso">ISO</label> <input id="df-iso" type="number" step="1" value="100"> <button onclick="calcDof()">計算する</button></p><span class="result" id="dof-r"></span><h2>計算例</h2><p>50mm・F2.8・撮影距離3m・フルサイズでは、被写界深度は約2.73m〜3.31m、過焦点距離は約30.8mです。</p><h2>前提と出典</h2><ul><li>許容錯乱円はフルサイズ0.029mm、APS-C 0.019mm、マイクロフォーサーズ0.015mmとしています。</li><li>薄レンズ近似による計算で、回折やレンズ収差は含みません。</li><li>EV（ISO100換算）= log2(F値² ÷ シャッター秒数) − log2(ISO ÷ 100) で計算します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+function calcDof(){const f=parseFloat(document.getElementById('df-f').value);
+ const n=parseFloat(document.getElementById('df-n').value);
+ const s=parseFloat(document.getElementById('df-s').value)*1000;
+ const c=parseFloat(document.getElementById('df-c').value);
+ const t=1/(parseFloat(document.getElementById('df-t').value)||250);
+ const iso=parseFloat(document.getElementById('df-iso').value)||100;
+ const r=document.getElementById('dof-r');
+ if(!(f>0&&n>0&&s>f)){r.textContent='焦点距離・F値・撮影距離を入力してください';return;}
+ const h=f*f/(n*c)+f,near=s*(h-f)/(h+s-2*f);
+ const far=s<h?s*(h-f)/(h-s):Infinity;
+ const ev=Math.log2(n*n/t)-Math.log2(iso/100);
+ r.textContent='被写界深度 約 '+(near/1000).toFixed(2)+' m 〜 '
+  +(far===Infinity?'無限遠':(far/1000).toFixed(2)+' m')
+  +' / 過焦点距離 約 '+(h/1000).toFixed(1)+' m / EV(ISO100換算) 約 '+ev.toFixed(1);}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（薄レンズ近似）（前提条件をページ内に表示）</p>
+<p>計算結果は目安です。実際のボケ量はレンズ・センサー・表示サイズでも変わります。</p></footer>
+</body></html>

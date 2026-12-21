@@ -1,0 +1,7 @@
+# 有効求人倍率・失業率の推移
+
+> ILOモデル推計です。国内公式値は総務省統計局・厚生労働省を確認してください。
+
+- URL: https://kurashidatalab.com/jobs-trend/
+- データ出典: World Bank Open Data（SL.UEM.TOTL.ZS）（CC BY 4.0（World Bank））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

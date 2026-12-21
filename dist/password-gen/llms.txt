@@ -1,0 +1,7 @@
+# パスワード・ユーザー名生成
+
+> 同じパスワードを使い回さないでください。保管はパスワード管理ツールの利用を検討してください。
+
+- URL: https://kurashidatalab.com/password-gen/
+- データ出典: ブラウザの暗号用乱数（crypto.getRandomValues）（生成結果は送信されない旨をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

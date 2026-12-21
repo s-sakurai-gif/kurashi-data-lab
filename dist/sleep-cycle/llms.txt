@@ -1,0 +1,7 @@
+# 睡眠サイクル時刻計算
+
+> 時刻の目安のみで、健康に関する助言は行いません。
+
+- URL: https://kurashidatalab.com/sleep-cycle/
+- データ出典: 自前の計算ロジック（90分周期の目安）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

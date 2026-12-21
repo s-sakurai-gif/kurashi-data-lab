@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人数と時間から飲み会・パーティーの飲食量を計算 | 飲み会・パーティーの飲食量計算</title>
+<meta name="description" content="人数・時間・飲酒割合からドリンク本数、料理の重さ、氷の量の目安を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="人数と時間から飲み会・パーティーの飲食量を計算 | 飲み会・パーティーの飲食量計算">
+<meta property="og:description" content="人数・時間・飲酒割合からドリンク本数、料理の重さ、氷の量の目安を計算">
+<meta property="og:url" content="https://kurashidatalab.com/party-drinks/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/party-drinks/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "飲み会・パーティーの飲食量計算", "url": "https://kurashidatalab.com/party-drinks/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "人数と時間から飲み会・パーティーの飲食量を計算 | 飲み会・パーティーの飲食量計算", "description": "人数・時間・飲酒割合からドリンク本数、料理の重さ、氷の量の目安を計算", "url": "https://kurashidatalab.com/party-drinks/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "飲み会・パーティーの飲食量計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "人数・時間・飲酒割合からドリンク本数、料理の重さ、氷の量の目安を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "飲み会・パーティーの飲食量計算", "item": "https://kurashidatalab.com/party-drinks/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">飲み会・パーティーの飲食量計算</a></nav></header>
+<main><article><p class="summary">人数・時間・飲酒割合からドリンク本数、料理の重さ、氷の量の目安を計算</p><h1>飲み会・パーティーの飲食量計算</h1><p>飲み会やホームパーティーの買い出し量の目安を、人数と時間から計算します。飲み物の種類をビール缶とソフトドリンクに換算して表示します。</p><p><label for="pd-a">大人（人）</label> <input id="pd-a" type="number" value="8" step="1" min="0"> <label for="pd-k">子ども（人）</label> <input id="pd-k" type="number" value="2" step="1" min="0"> <label for="pd-h">時間（時間）</label> <input id="pd-h" type="number" value="3" step="0.5" min="0"> <label for="pd-r">大人の飲酒割合（%）</label> <input id="pd-r" type="number" value="60" step="5" min="0"> <button onclick="calcParty()">量を計算する</button></p><span class="result" id="party-r"></span><h2>計算例</h2><p>大人8人・子ども2人・3時間・飲酒割合60%なら、ビール350ml缶換算約21本、ソフトドリンク500ml約14本、料理約4.1kg、氷約4.5kgです。</p><h2>前提と出典</h2><ul><li>飲み物は大人1人1時間あたり500ml、子ども300mlとして計算しています（自前の目安）。</li><li>料理は大人450g・子ども250g（前菜から主食まで含む総量の目安）、氷は飲み物量の3割として計算しています。</li><li>季節・料理の品数・参加者の好みで量は変わります。余りやすいものは少なめから調整してください。</li><li>お酒の量の判断は行いません。飲酒は20歳になってから、体調と場のルールに合わせてください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,fmt=n=>Math.round(n).toLocaleString('ja-JP');
+function calcParty(){const a=num('pd-a'),k=num('pd-k'),h=num('pd-h'),r=Math.min(100,Math.max(0,num('pd-r')))/100;
+ const beer=Math.ceil(a*r*500*h/350),soft=Math.ceil((a*(1-r)*500+k*300)*h/500);
+ const food=(a*450+k*250)/1000,ice=Math.ceil((a*500+k*300)*h/1000*0.3*2)/2;
+ $('party-r').textContent=`ビール350ml缶換算 約${beer}本 / ソフトドリンク500ml 約${soft}本 / 料理 約${food.toFixed(1)}kg / 氷 約${ice.toFixed(1)}kg（予備は別途）`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（1人あたり飲み物・料理量の目安をページ内に明示）（前提条件をページ内に表示）</p>
+<p>量は目安です。参加者と料理内容に合わせて調整してください。お酒の量の判断は行いません。</p></footer>
+</body></html>

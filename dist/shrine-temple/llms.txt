@@ -1,0 +1,7 @@
+# 神社・寺院の検索
+
+> 参拝時間・行事は各神社・寺院の公式案内を確認してください。
+
+- URL: https://kurashidatalab.com/shrine-temple/
+- データ出典: 代表的な神社・寺院を自前の表で整理（網羅でない旨をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

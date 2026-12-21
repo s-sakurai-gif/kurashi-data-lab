@@ -1,0 +1,7 @@
+# 人口推計の推移
+
+> 年次データです。公式統計は総務省統計局を確認してください。
+
+- URL: https://kurashidatalab.com/population-trend/
+- データ出典: World Bank Open Data（SP.POP.TOTL）（CC BY 4.0（World Bank））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

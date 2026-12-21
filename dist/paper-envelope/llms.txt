@@ -1,0 +1,7 @@
+# 紙・封筒サイズ早見
+
+> 寸法はメーカーにより数mm差があります。郵便条件は日本郵便の公式案内を確認してください。
+
+- URL: https://kurashidatalab.com/paper-envelope/
+- データ出典: JIS規格の紙寸法と一般的な封筒規格寸法（自前整理）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

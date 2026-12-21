@@ -1,0 +1,7 @@
+# 直近の地震情報
+
+> 防災の最新情報は気象庁・自治体の公式発表を確認してください。
+
+- URL: https://kurashidatalab.com/earthquake-japan/
+- データ出典: 気象庁 地震情報JSON（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

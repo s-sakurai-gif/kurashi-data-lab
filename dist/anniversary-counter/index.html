@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>○日目と次の節目日を計算 | 記念日カウンター</title>
+<meta name="description" content="起点日から何日目か、次の100日・1000日などの節目日を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="○日目と次の節目日を計算 | 記念日カウンター">
+<meta property="og:description" content="起点日から何日目か、次の100日・1000日などの節目日を計算">
+<meta property="og:url" content="https://kurashidatalab.com/anniversary-counter/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/anniversary-counter/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "記念日カウンター", "url": "https://kurashidatalab.com/anniversary-counter/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "○日目と次の節目日を計算 | 記念日カウンター", "description": "起点日から何日目か、次の100日・1000日などの節目日を計算", "url": "https://kurashidatalab.com/anniversary-counter/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "記念日カウンター"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "起点日から何日目か、次の100日・1000日などの節目日を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "記念日カウンター", "item": "https://kurashidatalab.com/anniversary-counter/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">記念日カウンター</a></nav></header>
+<main><article><p class="summary">起点日から何日目か、次の100日・1000日などの節目日を計算</p><h1>記念日カウンター</h1><p>付き合い始めた日や結婚した日などを入れると、基準日が何日目かと、次の節目日の日付を表示します。</p><p><label for="start">記念日の起点日</label> <input id="start" type="date" value="2025-01-01" step="any"> </p><p><label for="target">数える基準日（空欄なら今日）</label> <input id="target" type="date" value="2026-12-22" step="any"> </p><p><button onclick="calcAnniv()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>起点日2025-01-01、基準日2026-12-22の場合、720日経過で721日目、次の節目1000日目は2027-09-27、次の年次記念日は2027-01-01です。</p><h2>前提と出典</h2><ul><li>「○日目」は起点日を1日目として数えます。経過日数はその値から1を引いた数です。</li><li>節目は100・200・300・500・1000・1500・2000・3000・5000・10000日目を表示します。</li><li>うるう日を含む実際の暦日数で計算します。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcAnniv(){const s=dval('start');let t=dval('target');
+ if(!t){const n=new Date();t=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()));}
+ if(!s){$('r').textContent='起点日を入力してください';return;}
+ const diff=Math.round((t-s)/86400000);
+ const miles=[100,200,300,500,1000,1500,2000,3000,5000,10000];
+ const next=miles.find(m=>m>diff+1);
+ let ann=new Date(Date.UTC(t.getUTCFullYear(),s.getUTCMonth(),s.getUTCDate()));
+ if(ann<=t)ann=new Date(Date.UTC(t.getUTCFullYear()+1,s.getUTCMonth(),s.getUTCDate()));
+ $('r').textContent=`起点日から ${diff}日経過（起点日を1日目として ${diff+1}日目、約${(diff/7).toFixed(1)}週間）`
+  +(next?` / 次の節目 ${next}日目は ${fmtD(addD(s,next-1))}`:'')
+  +` / 次の年次記念日は ${fmtD(ann)}`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の日付計算ロジック（前提条件をページ内に表示）</p>
+<p>日数は起点日を1日目として数えます。</p></footer>
+</body></html>

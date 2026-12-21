@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マラソンのペースと完走タイムを計算 | マラソンのペース・完走タイム</title>
+<meta name="description" content="距離と目標タイムから1kmペースと5kmラップを計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="マラソンのペースと完走タイムを計算 | マラソンのペース・完走タイム">
+<meta property="og:description" content="距離と目標タイムから1kmペースと5kmラップを計算">
+<meta property="og:url" content="https://kurashidatalab.com/marathon-pace/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/marathon-pace/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "マラソンのペース・完走タイム", "url": "https://kurashidatalab.com/marathon-pace/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "マラソンのペースと完走タイムを計算 | マラソンのペース・完走タイム", "description": "距離と目標タイムから1kmペースと5kmラップを計算", "url": "https://kurashidatalab.com/marathon-pace/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "マラソンのペース・完走タイム"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "距離と目標タイムから1kmペースと5kmラップを計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "マラソンのペース・完走タイム", "item": "https://kurashidatalab.com/marathon-pace/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">マラソンのペース・完走タイム</a></nav></header>
+<main><article><p class="summary">距離と目標タイムから1kmペースと5kmラップを計算</p><h1>マラソンのペース・完走タイム</h1><p>距離と目標タイムを入れると、1kmあたりのペース、5kmごとのラップ、平均速度を表示します。</p><p><label for="dist">距離</label> <input id="dist" type="number" value="42.195" step="any"> km（フル42.195／ハーフ21.0975）</p><p><label for="hours">目標タイム（時間）</label> <input id="hours" type="number" value="4" step="any"> 時間</p><p><label for="mins">目標タイム（分）</label> <input id="mins" type="number" value="0" step="any"> 分</p><p><label for="secs">目標タイム（秒）</label> <input id="secs" type="number" value="0" step="any"> 秒</p><p><button onclick="calcMarathon()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>フルマラソン42.195kmを4時間で走る場合、1kmあたり5分41秒ペース、5kmごとに28分26秒、平均速度は10.55km/hです。</p><h2>前提と出典</h2><ul><li>全区間を均等なペースで走る前提の計算です。給水や坂での減速は含みません。</li><li>距離は入力式です。大会のコース距離は主催者の案内を確認してください。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function calcMarathon(){const d=num('dist')||1,total=num('hours')*3600+num('mins')*60+num('secs');
+ const pace=total/d,mm=Math.floor(pace/60),ss=Math.round(pace%60);
+ const five=pace*5,fm=Math.floor(five/60),fs=Math.round(five%60);
+ $('r').textContent=`1kmあたり ${mm}分${String(ss).padStart(2,'0')}秒ペース`
+  +` / 5kmごとに ${fm}分${String(fs).padStart(2,'0')}秒 / 平均速度 ${(d/(total/3600)).toFixed(2)}km/h です`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>均等ペース前提の計算です。</p></footer>
+</body></html>

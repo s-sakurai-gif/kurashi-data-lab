@@ -1,0 +1,7 @@
+# オーロラ・太陽活動の予報
+
+> Kp指数は地磁気活動の目安です。オーロラの見え方は場所・天気・月明かりでも変わります。
+
+- URL: https://kurashidatalab.com/solar-activity/
+- データ出典: NOAA Space Weather Prediction Center（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

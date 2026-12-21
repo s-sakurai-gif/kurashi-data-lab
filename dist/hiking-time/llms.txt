@@ -1,0 +1,7 @@
+# 登山のコースタイム
+
+> 安全判断は行いません。公式案内を確認してください。
+
+- URL: https://kurashidatalab.com/hiking-time/
+- データ出典: 自前の目安式（ページ内に表示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

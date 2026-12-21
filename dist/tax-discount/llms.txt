@@ -1,0 +1,7 @@
+# 税込・税抜・割引の計算
+
+> 端数処理は店舗により異なる場合があります。
+
+- URL: https://kurashidatalab.com/tax-discount/
+- データ出典: 自前の計算ロジック（税率10％・8％）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

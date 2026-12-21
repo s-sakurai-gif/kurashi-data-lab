@@ -1,0 +1,7 @@
+# PM2.5・大気の状況
+
+> モデル値です。公式の測定値は環境省の発表を確認してください。
+
+- URL: https://kurashidatalab.com/pm25-air/
+- データ出典: Open-Meteo Air Quality API（モデル値）（CC BY 4.0（Open-Meteo））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

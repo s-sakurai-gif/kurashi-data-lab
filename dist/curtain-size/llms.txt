@@ -1,0 +1,7 @@
+# カーテンのサイズ計算
+
+> 注文前に実測と販売店の案内を確認してください。
+
+- URL: https://kurashidatalab.com/curtain-size/
+- データ出典: 自前の計算目安（幅はレールの1.05倍等）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

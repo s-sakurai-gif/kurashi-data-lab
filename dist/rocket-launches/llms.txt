@@ -1,0 +1,7 @@
+# ロケット打ち上げスケジュール
+
+> 打ち上げ日時は変更・延期される場合があります。時刻はUTC表示です。
+
+- URL: https://kurashidatalab.com/rocket-launches/
+- データ出典: Launch Library 2（The Space Devs）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）

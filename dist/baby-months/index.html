@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月齢と節目の日付を計算 | 離乳食・月齢カレンダー</title>
+<meta name="description" content="生年月日から月齢・日数・節目の日付を計算">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="月齢と節目の日付を計算 | 離乳食・月齢カレンダー">
+<meta property="og:description" content="生年月日から月齢・日数・節目の日付を計算">
+<meta property="og:url" content="https://kurashidatalab.com/baby-months/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/baby-months/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "離乳食・月齢カレンダー", "url": "https://kurashidatalab.com/baby-months/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "月齢と節目の日付を計算 | 離乳食・月齢カレンダー", "description": "生年月日から月齢・日数・節目の日付を計算", "url": "https://kurashidatalab.com/baby-months/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "離乳食・月齢カレンダー"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "生年月日から月齢・日数・節目の日付を計算"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "離乳食・月齢カレンダー", "item": "https://kurashidatalab.com/baby-months/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">離乳食・月齢カレンダー</a></nav></header>
+<main><article><p class="summary">生年月日から月齢・日数・節目の日付を計算</p><h1>離乳食・月齢カレンダー</h1><p>生年月日と基準日を入れると、生後日数、月齢（○か月○日）、次の月齢の節目や生後100日・1歳の誕生日の日付を表示します。本ページは日付の計算のみを行います。</p><p><label for="birth">生年月日</label> <input id="birth" type="date" value="2026-01-15" step="any"> </p><p><label for="ref">基準日</label> <input id="ref" type="date" value="2026-12-22" step="any"> </p><p><button onclick="calcBaby()">計算する</button></p><span class="result" id="r"></span><h2>計算例</h2><p>生年月日2026-01-15、基準日2026-12-22の場合、生後341日で11か月7日、12か月の節目は2027-01-15、生後100日は2026-04-25です。</p><h2>前提と出典</h2><ul><li>月齢は生年月日の同日を1か月の節目として数えます。月末生まれは月末日に繰り上げて数えます。</li><li>本ページは日付計算のみで、育児や離乳食の進め方に関する助言は行いません。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;const dval=id=>{const v=$(id).value;return v?new Date(v+'T00:00:00Z'):null;};const fmtD=d=>d.toISOString().slice(0,10);const addD=(d,n)=>new Date(d.getTime()+n*86400000);
+function addMonths(d,m){const y=d.getUTCFullYear(),mo=d.getUTCMonth()+m;
+ const last=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+ return new Date(Date.UTC(y,mo,Math.min(d.getUTCDate(),last)));}
+function calcBaby(){const b=dval('birth'),r=dval('ref');if(!b||!r){$('r').textContent='日付を入力してください';return;}
+ const days=Math.round((r-b)/86400000);
+ let months=(r.getUTCFullYear()-b.getUTCFullYear())*12+(r.getUTCMonth()-b.getUTCMonth());
+ if(addMonths(b,months)>r)months--;
+ const rest=Math.round((r-addMonths(b,months))/86400000);
+ $('r').textContent=`生後 ${days}日 / ${months}か月${rest}日`
+  +` / 次の月齢の節目（${months+1}か月）は ${fmtD(addMonths(b,months+1))}`
+  +` / 生後100日は ${fmtD(addD(b,100))} / 1歳の誕生日は ${fmtD(addMonths(b,12))}`;}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の日付計算ロジック（前提条件をページ内に表示）</p>
+<p>日付計算のみで、育児の助言は行いません。</p></footer>
+</body></html>

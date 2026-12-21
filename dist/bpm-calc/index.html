@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPM換算とタップテンポ計測 | BPM・メトロノーム計算</title>
+<meta name="description" content="BPMから拍・小節の秒数とディレイタイムを計算するツール">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BPM換算とタップテンポ計測 | BPM・メトロノーム計算">
+<meta property="og:description" content="BPMから拍・小節の秒数とディレイタイムを計算するツール">
+<meta property="og:url" content="https://kurashidatalab.com/bpm-calc/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/bpm-calc/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "BPM・メトロノーム計算", "url": "https://kurashidatalab.com/bpm-calc/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "BPM換算とタップテンポ計測 | BPM・メトロノーム計算", "description": "BPMから拍・小節の秒数とディレイタイムを計算するツール", "url": "https://kurashidatalab.com/bpm-calc/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "BPM・メトロノーム計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "BPMから拍・小節の秒数とディレイタイムを計算するツール"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "BPM・メトロノーム計算", "item": "https://kurashidatalab.com/bpm-calc/"}]}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">BPM・メトロノーム計算</a></nav></header>
+<main><article><p class="summary">BPMから拍・小節の秒数とディレイタイムを計算するツール</p><h1>BPM・メトロノーム計算</h1><p>BPM（1分間の拍数）から1拍・1小節の長さと、付点・3連のディレイタイムを計算します。タップボタンでテンポを測ることもできます。</p><p><label for="bpm">BPM</label> <input id="bpm" type="number" step="0.1" value="120"> <label for="beats">1小節の拍数</label> <input id="beats" type="number" step="1" value="4"> <button onclick="calcBpm()">計算する</button> <button onclick="tapTempo()">タップで測る</button></p><span class="result" id="bpm-r"></span><h2>計算例</h2><p>BPM120では1拍=0.5秒（500ms）、4/4拍子の1小節=2秒、付点8分=375msです。</p><h2>前提と出典</h2><ul><li>1拍の秒数 = 60 ÷ BPM で計算します。</li><li>タップ計測は直近のタップ間隔の平均です。2秒以上空けるとリセットされます。</li></ul><p>計算はブラウザ内で完結し、入力値は送信されません。</p><script>
+function calcBpm(){const bpm=parseFloat(document.getElementById('bpm').value);
+ const beats=parseFloat(document.getElementById('beats').value)||4;
+ const r=document.getElementById('bpm-r');
+ if(!(bpm>0)){r.textContent='BPMを入力してください';return;}
+ const beat=60/bpm;
+ r.textContent='1拍 '+(beat*1000).toFixed(0)+' ms / 1小節 '+(beat*beats).toFixed(2)+' 秒'
+  +' / 付点8分 '+(beat*750).toFixed(0)+' ms / 8分3連 '+(beat*1000/3).toFixed(0)+' ms';}
+let taps=[];
+function tapTempo(){const now=performance.now();
+ if(taps.length&&now-taps[taps.length-1]>2000)taps=[];
+ taps.push(now);if(taps.length>9)taps.shift();
+ if(taps.length>=2){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);
+  document.getElementById('bpm').value=(60000/iv).toFixed(1);calcBpm();}}
+</script></article></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
+<p>タップ計測はブラウザ内の時刻差による目安です。</p></footer>
+</body></html>

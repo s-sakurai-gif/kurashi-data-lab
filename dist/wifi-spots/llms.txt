@@ -1,0 +1,7 @@
+# 公衆Wi-Fiスポットマップ
+
+> 登録漏れ・閉業・移転が反映されていない場合があります。網羅的な一覧ではありません。
+
+- URL: https://kurashidatalab.com/wifi-spots/
+- データ出典: OpenStreetMap（ODbL）Overpass API（ODbL）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
