@@ -207,7 +207,8 @@ jobs:
           git config user.email "github-actions@github.com"
           git add data/ dist/
           git diff --cached --quiet || git commit -m "data update $(date -u +%FT%TZ)"
-          git push
+          git pull --rebase origin main || true
+          git push || (git pull --rebase origin main && git push)
       - name: Notify on fetch failure (GitHub issue = free notification)
         if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure' || steps.sakura.outcome == 'failure' || steps.iss.outcome == 'failure' || steps.npm.outcome == 'failure' || steps.mlb.outcome == 'failure' || steps.castle.outcome == 'failure' || steps.nature.outcome == 'failure' || steps.recall.outcome == 'failure' || steps.coworking.outcome == 'failure' || steps.lessons.outcome == 'failure' || steps.f100-earthquake-japan.outcome == 'failure' || steps.f100-earthquake-world.outcome == 'failure' || steps.f100-weekly-weather.outcome == 'failure' || steps.f100-heat-index.outcome == 'failure' || steps.f100-pm25-air.outcome == 'failure' || steps.f100-typhoon-track.outcome == 'failure' || steps.f100-exchange-rate.outcome == 'failure' || steps.f100-cpi-trend.outcome == 'failure' || steps.f100-population-trend.outcome == 'failure' || steps.f100-jobs-trend.outcome == 'failure' || steps.f100-ndl-new-books.outcome == 'failure' || steps.f100-aozora-new.outcome == 'failure' || steps.f100-subsidy-list.outcome == 'failure' || steps.f100-law-updates.outcome == 'failure' || steps.f100-pypi-trend.outcome == 'failure' || steps.f100-github-trending.outcome == 'failure' || steps.f100-wikipedia-ranking.outcome == 'failure' || steps.f100-on-this-day.outcome == 'failure' || steps.f100-rocket-launches.outcome == 'failure' || steps.f100-asteroid-approach.outcome == 'failure' || steps.f100-solar-activity.outcome == 'failure' || steps.f100-meteor-calendar.outcome == 'failure' || steps.f100-sea-temperature.outcome == 'failure' || steps.f100-ev-charging.outcome == 'failure' || steps.f100-wifi-spots.outcome == 'failure' || steps.f100-public-toilets.outcome == 'failure' || steps.f100-coin-laundry.outcome == 'failure' || steps.f100-sento-map.outcome == 'failure'
         env:
@@ -216,6 +217,7 @@ jobs:
           gh issue create --title "データ取得失敗 $(date -u +%F)" \
             --body "fetch が失敗し、前回スナップショットで公開を継続しています。Actions ログを確認してください: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Deploy to Xserver (rsync over SSH)
+        if: always()
         env:
           XSERVER_SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
         run: |
