@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kurashidatalab.com/star-sky/sitemap.xml

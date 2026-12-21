@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://kurashidatalab.com/diy-calc/sitemap.xml
+Sitemap: https://kurashidatalab.com/bikeshare/sitemap.xml
+Sitemap: https://kurashidatalab.com/books/sitemap.xml
+Sitemap: https://kurashidatalab.com/bousai-calc/sitemap.xml
+Sitemap: https://kurashidatalab.com/manner/sitemap.xml
+Sitemap: https://kurashidatalab.com/game-sale/sitemap.xml
+Sitemap: https://kurashidatalab.com/anime/sitemap.xml
+Sitemap: https://kurashidatalab.com/ski-snow/sitemap.xml
+Sitemap: https://kurashidatalab.com/star-sky/sitemap.xml
+Sitemap: https://kurashidatalab.com/tide/sitemap.xml
+Sitemap: https://kurashidatalab.com/aquarium/sitemap.xml
+Sitemap: https://kurashidatalab.com/moving-calc/sitemap.xml
+Sitemap: https://kurashidatalab.com/holiday-calc/sitemap.xml
+Sitemap: https://kurashidatalab.com/sitemap.xml

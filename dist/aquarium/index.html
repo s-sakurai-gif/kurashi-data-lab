@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水量・換水量・ヒーター容量の計算 | 水槽計算</title>
+<meta name="description" content="水槽寸法から水量・換水量・ヒーター容量の目安を計算">
+<link rel="canonical" href="https://kurashidatalab.com/aquarium/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "水槽計算", "url": "https://kurashidatalab.com/aquarium/"}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><p><a href="./">水槽計算</a></p></header>
+<main><h1>水槽計算</h1>
+<p>水槽の寸法から水量・換水量・ヒーター容量の目安を計算します。計算はブラウザ内で完結し、入力値は送信されません。</p>
+<p><label for="aw">幅</label> <input id="aw" type="number" value="60"> cm ×
+<label for="ad">奥行</label> <input id="ad" type="number" value="30"> cm ×
+<label for="ah">高さ</label> <input id="ah" type="number" value="36"> cm</p>
+<button onclick="calcAqua()">計算する</button> <span class="result" id="aqua-r"></span>
+<p>計算例: 60×30×36cmなら総水量64.8L、実水量（水位9割）約58.3L、1/3換水で約19.4L、ヒーター目安59W。</p>
+<h2>前提</h2>
+<ul>
+<li>実水量は総水量の9割として換算しています（底砂・レイアウト分は含みません）。</li>
+<li>換水量は実水量の1/3を1回の目安としています。生体の種類・飼育密度で適量は異なります。</li>
+<li>ヒーター容量は実水量1Lあたり1Wの自前の目安です。室温との差が大きい場合は製品表示を確認してください。</li>
+</ul>
+<h2>規格サイズの目安表（自前作成）</h2>
+<div class="twrap"><table><tr><th>サイズ</th><th>総水量</th><th>実水量</th><th>1/3換水</th><th>ヒーター目安</th></tr><tr><td>30×18×24cm</td><td>13.0L</td><td>11.7L</td><td>3.9L</td><td>12W</td></tr><tr><td>45×27×30cm</td><td>36.5L</td><td>32.8L</td><td>10.9L</td><td>33W</td></tr><tr><td>60×30×36cm</td><td>64.8L</td><td>58.3L</td><td>19.4L</td><td>59W</td></tr><tr><td>90×45×45cm</td><td>182.2L</td><td>164.0L</td><td>54.7L</td><td>165W</td></tr><tr><td>120×45×45cm</td><td>243.0L</td><td>218.7L</td><td>72.9L</td><td>219W</td></tr></table></div>
+<script>
+function calcAqua(){const g=document.getElementById('aw').value*document.getElementById('ad').value*document.getElementById('ah').value/1000;
+ const n=g*0.9;document.getElementById('aqua-r').textContent=`総水量 ${g.toFixed(1)}L / 実水量約${n.toFixed(1)}L / 1/3換水約${(n/3).toFixed(1)}L / ヒーター目安${Math.ceil(n)}W`;}
+</script></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算ロジックと規格サイズ目安表（前提条件をページ内に表示）</p>
+<p>換水量・ヒーター容量は目安です。生体と製品表示に合わせて調整してください。</p></footer>
+</body></html>

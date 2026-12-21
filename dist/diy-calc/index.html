@@ -5,25 +5,25 @@
 <meta name="description" content="DIYの材料必要量を寸法から計算する無料ツール集">
 <link rel="canonical" href="https://kurashidatalab.com/diy-calc/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "DIY計算ツール集", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web"}</script>
-<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#222}header,footer{font-size:.85rem;color:#555}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.35rem .5rem;text-align:left}input,select{padding:.4rem;margin:.2rem}.pr{background:#fff7d6;border:1px solid #e5cf7a;padding:.3rem .6rem;border-radius:.3rem}button{padding:.45rem 1rem;cursor:pointer}.result{font-weight:700;font-size:1.15rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header><p class="pr">広告・PRを含みます</p><p><a href="./">DIY計算ツール集</a></p></header>
 <main><h1>DIY計算ツール集</h1>
 <p>壁紙・ペンキ・コンクリート・木材カットの必要量を、入力した寸法からその場で計算します。計算はブラウザ内で完結し、入力値は送信されません。</p>
 <h2>壁紙の必要量</h2>
-<p>壁の幅 <input id="ww" type="number" step="0.1" value="3.6"> m × 高さ <input id="wh" type="number" step="0.1" value="2.4"> m、
-柄リピート <input id="wr" type="number" step="0.01" value="0"> m（無地は0）</p>
+<p><label for="ww">壁の幅</label> <input id="ww" type="number" step="0.1" value="3.6"> m × <label for="wh">高さ</label> <input id="wh" type="number" step="0.1" value="2.4"> m、
+<label for="wr">柄リピート</label> <input id="wr" type="number" step="0.01" value="0"> m（無地は0）</p>
 <button onclick="calcWall()">計算する</button> <span class="result" id="wall-r"></span>
 <p>計算例: 幅3.6m×高さ2.4m・無地なら 4幅、50m巻き 1本。壁紙幅92cm、切りしろ10cmで計算しています。窓・ドアの開口部は差し引いていません。</p>
 <h2>ペンキの必要量</h2>
-<p>塗る面積 <input id="pa" type="number" step="0.1" value="20"> ㎡ × <input id="pc" type="number" value="2"> 回塗り</p>
+<p><label for="pa">塗る面積</label> <input id="pa" type="number" step="0.1" value="20"> ㎡ × <label for="pc">回塗り</label> <input id="pc" type="number" value="2"> 回塗り</p>
 <button onclick="calcPaint()">計算する</button> <span class="result" id="paint-r"></span>
 <p>1Lで約8㎡（1回塗り）換算の目安です。製品ごとの塗布量表示を優先してください。</p>
 <h2>コンクリートの必要量</h2>
-<p>面積 <input id="ca" type="number" step="0.1" value="2"> ㎡ × 厚さ <input id="ct" type="number" step="0.01" value="0.1"> m</p>
+<p><label for="ca">面積</label> <input id="ca" type="number" step="0.1" value="2"> ㎡ × <label for="ct">厚さ</label> <input id="ct" type="number" step="0.01" value="0.1"> m</p>
 <button onclick="calcConc()">計算する</button> <span class="result" id="conc-r"></span>
 <p>25kg袋1袋で約0.012㎥として換算した概算です。</p>
 <h2>木材カット割り付け</h2>
-<p>元の材の長さ <input id="ws" type="number" value="1820"> mm、切りたい長さ（mm、カンマ区切り）<input id="wp" size="40" value="900,900,600,450,450"></p>
+<p><label for="ws">元の材の長さ</label> <input id="ws" type="number" value="1820"> mm、<label for="wp">切りたい長さ（mm、カンマ区切り）</label><input id="wp" size="40" value="900,900,600,450,450"></p>
 <button onclick="calcWood()">計算する</button> <p class="result" id="wood-r"></p>
 <p>のこぎりの切り幅3mmを含めて割り付けます。</p>
 <script>
@@ -39,5 +39,5 @@ function calcWood(){const stock=num('ws'),pieces=$('wp').value.split(/[\s,]+/).m
 </script></main>
 <footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: 自前の計算ロジック（壁紙幅92cm・切りしろ10cm等の前提を各計算欄に明示）（前提条件をページ内に表示）</p>
-<p>計算結果は目安です。施工前に実測と製品表示を確認してください。</p><p>運営者情報・プライバシーポリシーは公開前に設置します（試作）。</p></footer>
+<p>計算結果は目安です。施工前に実測と製品表示を確認してください。</p></footer>
 </body></html>

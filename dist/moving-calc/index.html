@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家財から荷物容量と段ボール数を計算 | 引っ越し・収納計算</title>
+<meta name="description" content="家財リストから引っ越し荷物の容量と段ボール換算を計算">
+<link rel="canonical" href="https://kurashidatalab.com/moving-calc/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "引っ越し・収納計算", "url": "https://kurashidatalab.com/moving-calc/"}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><p><a href="./">引っ越し・収納計算</a></p></header>
+<main><h1>引っ越し・収納計算</h1>
+<p>家財の点数から荷物の総容量と段ボール換算の目安を計算します。計算はブラウザ内で完結し、入力値は送信されません。</p>
+<p><label for="mv0">本・書類（段ボール小1箱分）（約0.03㎥）</label> <input id="mv0" type="number" value="0" min="0"> 点</p><p><label for="mv1">衣類（段ボール大1箱分）（約0.06㎥）</label> <input id="mv1" type="number" value="0" min="0"> 点</p><p><label for="mv2">食器・キッチン用品（1箱分）（約0.04㎥）</label> <input id="mv2" type="number" value="0" min="0"> 点</p><p><label for="mv3">寝具1組（約0.15㎥）</label> <input id="mv3" type="number" value="0" min="0"> 点</p><p><label for="mv4">テレビ・モニター1台（約0.08㎥）</label> <input id="mv4" type="number" value="0" min="0"> 点</p><p><label for="mv5">自転車1台（約0.35㎥）</label> <input id="mv5" type="number" value="0" min="0"> 点</p><p><label for="mv6">冷蔵庫（小型）（約0.35㎥）</label> <input id="mv6" type="number" value="0" min="0"> 点</p><p><label for="mv7">洗濯機（約0.3㎥）</label> <input id="mv7" type="number" value="0" min="0"> 点</p><p><label for="mv8">ソファ（2人掛け）（約0.9㎥）</label> <input id="mv8" type="number" value="0" min="0"> 点</p><p><label for="mv9">ベッド（シングル・マットレス込み）（約0.8㎥）</label> <input id="mv9" type="number" value="0" min="0"> 点</p><p><label for="mv10">机・テーブル1台（約0.25㎥）</label> <input id="mv10" type="number" value="0" min="0"> 点</p><p><label for="mv11">椅子1脚（約0.08㎥）</label> <input id="mv11" type="number" value="0" min="0"> 点</p>
+<button onclick="calcMoving()">計算する</button> <span class="result" id="moving-r"></span>
+<p>計算例: 本4・衣類6・食器3・寝具2・テレビ1・自転車1・冷蔵庫1・洗濯機1・ソファ1・ベッド1・机1・椅子2なら総容量約4.09㎥、段ボール大（約0.06㎥）換算で約69箱分です。</p>
+<p>各家財の容量は自前の目安です。実際の引っ越しでは、家具の分解可否や搬出経路で必要車両が変わります。見積もり時は業者に家財リストを提示してください。</p>
+<script>
+const VOLS=[0.03, 0.06, 0.04, 0.15, 0.08, 0.35, 0.35, 0.3, 0.9, 0.8, 0.25, 0.08];
+function calcMoving(){let vol=0;VOLS.forEach((v,i)=>{vol+=v*(parseFloat(document.getElementById('mv'+i).value)||0);});
+ document.getElementById('moving-r').textContent=`総容量約${vol.toFixed(2)}㎥ / 段ボール大換算 約${Math.ceil(vol/0.06)}箱分`;}
+</script></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前作成の家財容量目安表（前提条件をページ内に表示）</p>
+<p>容量は目安です。見積もり時は業者に家財リストを提示してください。</p></footer>
+</body></html>

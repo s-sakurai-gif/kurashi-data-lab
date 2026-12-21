@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家族人数と日数から備蓄量を計算 | 防災備蓄計算</title>
+<meta name="description" content="防災備蓄の水・食料・簡易トイレの必要量を人数と日数から計算">
+<link rel="canonical" href="https://kurashidatalab.com/bousai-calc/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "防災備蓄計算", "url": "https://kurashidatalab.com/bousai-calc/"}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}.twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}.result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}.cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}.cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><p class="pr">広告・PRを含みます</p><p><a href="./">防災備蓄計算</a></p></header>
+<main><h1>防災備蓄計算</h1>
+<p>家族の人数と備える日数から、水・食料などの備蓄量の目安を計算します。計算はブラウザ内で完結し、入力値は送信されません。</p>
+<p><label for="bp">人数</label> <input id="bp" type="number" value="4" min="1"> 人 ×
+<label for="bd">日数</label> <input id="bd" type="number" value="3" min="1"> 日分</p>
+<button onclick="calcBousai()">計算する</button> <span class="result" id="bousai-r"></span>
+<p>計算例: 4人×3日なら飲料水 36L、食料 36食分、簡易トイレ 60回分、カセットボンベ約2本。</p>
+<h2>前提と出典</h2>
+<ul>
+<li>飲料水は1人1日3Lを目安としています（内閣府・農林水産省等の家庭備蓄の案内で示される目安）。</li>
+<li>食料は1日3食、最低3日分、できれば1週間分という案内が一般的です。</li>
+<li>簡易トイレは1人1日5回、カセットボンベは約6人日で1本として換算した自前の目安です。</li>
+<li>乳幼児・高齢者・服薬中の方がいる場合は、ミルク・おむつ・常備薬など個別の備えを別に用意してください。</li>
+</ul>
+<script>
+function calcBousai(){const p=parseFloat(document.getElementById('bp').value)||0,d=parseFloat(document.getElementById('bd').value)||0;
+ document.getElementById('bousai-r').textContent=`飲料水 ${3*p*d}L / 食料 ${3*p*d}食分 / 簡易トイレ ${5*p*d}回分 / カセットボンベ約${Math.ceil(p*d/6)}本`;}
+</script></main>
+<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 内閣府・農林水産省等の家庭備蓄の案内（飲料水1人1日3L等）＋自前の換算目安（前提条件をページ内に表示）</p>
+<p>備蓄量は目安です。家族構成や持病等に合わせて調整してください。</p></footer>
+</body></html>
