@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 User-agent: GPTBot
 Allow: /
@@ -25,7 +26,6 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Disallow: /admin/
 Sitemap: https://kurashidatalab.com/diy-calc/sitemap.xml
 Sitemap: https://kurashidatalab.com/bikeshare/sitemap.xml
 Sitemap: https://kurashidatalab.com/books/sitemap.xml

@@ -1259,7 +1259,7 @@ def main():
         + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in all_urls)
         + "</urlset>", encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        AI_ROBOTS + "Disallow: /admin/\n" + "".join(f"Sitemap: {BASE}/{slug}/sitemap.xml\n" for slug in built)
+        AI_ROBOTS.replace("User-agent: *\nAllow: /\n", "User-agent: *\nAllow: /\nDisallow: /admin/\n", 1) + "".join(f"Sitemap: {BASE}/{slug}/sitemap.xml\n" for slug in built)
         + f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     llms_lines = ["# くらしデータラボ", "",
                   "> 暮らしの調べ物に使う、データと計算ツールのサイト集です。各サイトは公開データの一覧・検索・計算機能で構成され、定期的に自動更新されます。", ""]
