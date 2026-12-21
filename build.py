@@ -1392,6 +1392,27 @@ def main():
                 freshness[name] = "取得できませんでした"
     ga = "https://analytics.google.com/analytics/web/#/a421632453p571107326/reports/intelligenthome"
     sc = "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Akurashidatalab.com"
+    def ga_page(slug):
+        import urllib.parse as _up
+        filt = json.dumps([{"type": 1, "fieldName": "pagePath", "evaluationType": 4,
+                            "expressionList": [f"/{slug}/"], "complement": False,
+                            "isCaseSensitive": True, "expression": ""}], ensure_ascii=False)
+        params = "%26".join([
+            "_u..nav%3Dmaui",
+            "_r.explorerCard..dimensions%3D" + _up.quote('["pagePath"]', safe=""),
+            "_r.explorerCard..seldim%3D" + _up.quote('["pagePath"]', safe=""),
+            "_r.explorerCard..metrics%3D" + _up.quote('["screenPageViews","activeUsers","sessions"]', safe=""),
+            "_r.explorerCard..selmet%3D" + _up.quote('["screenPageViews","activeUsers","sessions"]', safe=""),
+            "_r..dataFilters%3D" + _up.quote(filt, safe=""),
+            "_r..title%3D" + _up.quote(f"PV: /{slug}/", safe=""),
+        ])
+        return ("https://analytics.google.com/analytics/web/#/a421632453p571107326"
+                f"/assetlibrary/explorer/new?params={params}&r=new-report")
+    def sc_page(slug):
+        import urllib.parse as _up
+        return ("https://search.google.com/search-console/performance/search-analytics"
+                "?resource_id=sc-domain%3Akurashidatalab.com&page=" +
+                _up.quote(f"!{BASE}/{slug}/", safe=""))
     aff_count = sum(1 for slug in built if AFFILIATE.get(slug))
     auto_count = sum(1 for slug in built if slug in freshness)
     def card(slug):
@@ -1408,8 +1429,8 @@ def main():
                 f'<p class="slug">/{slug}/ ・ {kind}</p>'
                 f'<p class="fresh" data-fresh="{esc(freshness.get(slug, ""))}">{esc(freshness.get(slug, "計算・生成（データ取得なし）"))}</p>'
                 f'<div class="affrow">{aff_badge}<ul class="afflist">{aff_list}</ul></div>'
-                f'<div class="site-links"><a href="{ga}" target="_blank" rel="noopener">GA4</a>'
-                f'<a href="{sc}" target="_blank" rel="noopener">Search Console</a>'
+                f'<div class="site-links"><a href="{ga_page(slug)}" target="_blank" rel="noopener">GA4（このページ）</a>'
+                f'<a href="{sc_page(slug)}" target="_blank" rel="noopener">Search Console（このページ）</a>'
                 f'<a href="../{slug}/" target="_blank" rel="noopener">サイトを開く</a>'
                 f'<a href="../{slug}/sitemap.xml" target="_blank" rel="noopener">sitemap</a>'
                 f'<a href="../{slug}/llms.txt" target="_blank" rel="noopener">llms.txt</a></div></article>')
