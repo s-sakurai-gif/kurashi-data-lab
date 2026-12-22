@@ -1189,7 +1189,7 @@ def build_hyakumeizan(site):
 
 def build_url_mock(site):
     body = """<h1>URLからモックアップ作成ツール</h1>
-<p>サイトのURLを入れると、見た目とリンク・メニューの動きをまねたモックアップを作成するツールの配布ページです。作成したモックはZIPでダウンロードでき、解凍して自社サーバーに置くだけで動作します。</p>
+<p>サイトのURLを入れると、このページ上でモックアップを作成できます。</p>
 <section style="border:1px solid #e2e5ea;border-radius:12px;padding:20px;margin:18px 0">
 <h2 style="margin-top:0">その場でモックを作る</h2>
 <form id="mock-form" style="display:flex;flex-wrap:wrap;gap:10px">
@@ -1250,7 +1250,7 @@ document.getElementById("mock-form").addEventListener("submit", async function(e
 <p>「こういうサイトを作りたい」を形にする参考用です。他社サイトを取り込んでもかまいませんが、誰でも見られる公開サーバーには置かないでください。置き場所は自分のPC・社内だけが見られるサーバー・パスワードをかけた確認用の場所までにしてください。実際に公開するサイトは、文章・画像・デザインを自社のものに作り直してください。</p>
 """
     return {"index.html": page(site, "URLからモックアップ作成ツール",
-        "サイトURLからデザインと挙動をまねたモックアップを作成し、ZIPでダウンロードできるツールの配布ページ。解凍してサーバーに置くだけで動作します。",
+        "サイトURLを入れると、このページ上でモックアップを作成できるツール。",
         body, "")}
 
 
