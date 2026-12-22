@@ -615,66 +615,20 @@ def fetch_recall():
 
 
 # ---------------- OSM POI via Overpass (ODbL) ----------------
-OSM_CITIES = [("東京", 35.65, 139.68, 35.75, 139.82), ("大阪", 34.64, 135.46, 34.72, 135.55),
-              ("名古屋", 35.14, 136.88, 35.20, 136.96), ("福岡", 33.57, 130.38, 33.62, 130.45),
-              ("札幌", 43.04, 141.32, 43.09, 141.38), ("仙台", 38.24, 140.85, 38.29, 140.90)]
-
-
-OVERPASS_HOSTS = ["https://overpass-api.de/api/interpreter",
-                  "https://z.overpass-api.de/api/interpreter"]
-
-
-def overpass(query):
-    for attempt, host in enumerate(OVERPASS_HOSTS):
-        try:
-            data = urllib.parse.urlencode({"data": query}).encode()
-            req = urllib.request.Request(host, data=data, headers=UA)
-            with urllib.request.urlopen(req, timeout=70) as r:
-                return json.load(r)
-        except Exception as ex:
-            print(f"overpass attempt {attempt + 1} failed: {ex}", file=sys.stderr)
-            time.sleep(5)
-    raise RuntimeError("Overpass failed on all hosts")
-
-
-def fetch_osm_poi(name, amenity_regex, label_map):
-    places = []
-    for city, s, w, n, e in OSM_CITIES:
-        parts = "".join(f'node["amenity"="{a}"]({s},{w},{n},{e});'
-                        for a in amenity_regex.split("|"))
-        q = f"[out:json][timeout:50];({parts});out 60;"
-        try:
-            d = overpass(q)
-        except RuntimeError as ex:
-            print(f"{name} {city}: {ex}", file=sys.stderr)
-            continue
-        for el in d.get("elements", []):
-            tags = el.get("tags", {})
-            if not tags.get("name"):
-                continue
-            lat = el.get("lat") or el.get("center", {}).get("lat")
-            lon = el.get("lon") or el.get("center", {}).get("lon")
-            places.append({"city": city, "name": tags["name"],
-                           "kind": label_map.get(tags.get("amenity"), tags.get("amenity", "")),
-                           "lat": lat, "lon": lon,
-                           "website": tags.get("website") or tags.get("contact:website", "")})
-        time.sleep(8)
-    if len(places) < 20:
-        raise RuntimeError(f"{name} places suspiciously few: {len(places)}")
-    save_snapshot(name, {"fetched_at": now_jst(), "places": places,
-                         "source": "OpenStreetMap（ODbL）Overpass API"})
-    print(f"{name}: {len(places)} places")
-
-
+# 実装は fetch_common.fetch_osm に一本化（取得間隔ゲート・都市単位の
+# 前回引き継ぎ・ミラーフォールバック付き）。snapshot のキーは従来どおり places。
 def fetch_coworking():
-    fetch_osm_poi("coworking", "coworking_space", {"coworking_space": "コワーキング"})
+    from fetch_common import fetch_osm
+    fetch_osm("coworking", '"amenity"="coworking_space"',
+              {"coworking_space": "コワーキング"}, min_items=20, key="places")
 
 
 def fetch_lessons():
-    fetch_osm_poi("lessons", "music_school|language_school|driving_school",
-                  {"music_school": "音楽教室", "language_school": "語学教室",
-                   "driving_school": "自動車学校"})
-
+    from fetch_common import fetch_osm
+    fetch_osm("lessons",
+              '"amenity"~"^(music_school|language_school|driving_school)$"',
+              {"music_school": "音楽教室", "language_school": "語学教室",
+               "driving_school": "自動車学校"}, min_items=20, key="places")
 
 
 def main():

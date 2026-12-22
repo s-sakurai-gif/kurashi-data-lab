@@ -7,7 +7,8 @@ import csv, io, re, sys, time, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 
-from fetch_common import JST, UA, fetch_osm, get_json, get_text, now_jst, save_items
+from fetch_common import (JST, UA, fetch_osm, get_json, get_text, now_jst,
+                          save_items, snapshot_age_hours)
 
 
 def _today():
@@ -144,11 +145,17 @@ PYPI_PACKAGES = ["requests", "numpy", "pandas", "django", "flask", "fastapi", "p
 
 
 def fetch_pypi_trend():
+    # ダウンロード統計は日次更新のため、20時間以内の再取得はしない
+    # (2時間ごとの24件連続取得が pypistats の429と長時間リトライを招いていた)
+    age = snapshot_age_hours("pypi-trend")
+    if age is not None and age < 20:
+        print(f"pypi-trend: snapshot {age:.0f}h old (<20h), skip refetch")
+        return
     items = []
     for name in PYPI_PACKAGES:
-        for attempt in range(4):  # pypistats rate-limits bursts (429 observed)
+        for attempt in range(2):  # pypistats rate-limits bursts (429 observed)
             try:
-                d = get_json(f"https://pypistats.org/api/packages/{name}/recent", timeout=30)
+                d = get_json(f"https://pypistats.org/api/packages/{name}/recent", timeout=15)
                 v = d.get("data", {})
                 items.append({"name": name, "last_day": v.get("last_day", 0),
                               "last_week": v.get("last_week", 0),
@@ -156,8 +163,8 @@ def fetch_pypi_trend():
                 break
             except Exception as ex:
                 print(f"pypi {name} attempt {attempt + 1}: {ex}", file=sys.stderr)
-                time.sleep(20 * (attempt + 1))
-        time.sleep(4)
+                time.sleep(15)
+        time.sleep(2)
     items.sort(key=lambda x: -x["last_week"])
     save_items("pypi-trend", items, "pypistats API（PyPIダウンロード統計）", min_items=10)
 

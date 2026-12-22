@@ -22,183 +22,183 @@ jobs:
       - name: Fetch bikeshare (failure keeps previous snapshot)
         id: bike
         continue-on-error: true
-        run: python3 fetch.py bikeshare
+        run: python3 fetch.py bikeshare || { echo "bikeshare" >> failed_fetchers.txt; exit 2; }
       - name: Fetch books (NDL Search) (failure keeps previous snapshot)
         id: books
         continue-on-error: true
-        run: python3 fetch.py books-ndl
+        run: python3 fetch.py books-ndl || { echo "books-ndl" >> failed_fetchers.txt; exit 2; }
       - name: Fetch game sale (Epic/Steam) (failure keeps previous snapshot)
         id: game
         continue-on-error: true
-        run: python3 fetch.py game-sale
+        run: python3 fetch.py game-sale || { echo "game-sale" >> failed_fetchers.txt; exit 2; }
       - name: Fetch anime (Kitsu) (failure keeps previous snapshot)
         id: anime
         continue-on-error: true
-        run: python3 fetch.py anime
+        run: python3 fetch.py anime || { echo "anime" >> failed_fetchers.txt; exit 2; }
       - name: Fetch ski snow (Open-Meteo) (failure keeps previous snapshot)
         id: ski
         continue-on-error: true
-        run: python3 fetch.py ski-snow
+        run: python3 fetch.py ski-snow || { echo "ski-snow" >> failed_fetchers.txt; exit 2; }
       - name: Fetch star sky (Open-Meteo) (failure keeps previous snapshot)
         id: star
         continue-on-error: true
-        run: python3 fetch.py star-sky
+        run: python3 fetch.py star-sky || { echo "star-sky" >> failed_fetchers.txt; exit 2; }
       - name: Fetch tide (Open-Meteo Marine) (failure keeps previous snapshot)
         id: tide
         continue-on-error: true
-        run: python3 fetch.py tide
+        run: python3 fetch.py tide || { echo "tide" >> failed_fetchers.txt; exit 2; }
       - name: Fetch holidays (Cabinet Office CSV) (failure keeps previous snapshot)
         id: holiday
         continue-on-error: true
-        run: python3 fetch.py holiday
+        run: python3 fetch.py holiday || { echo "holiday" >> failed_fetchers.txt; exit 2; }
       - name: Fetch sakura (JMA) (failure keeps previous snapshot)
         id: sakura
         continue-on-error: true
-        run: python3 fetch.py sakura
+        run: python3 fetch.py sakura || { echo "sakura" >> failed_fetchers.txt; exit 2; }
       - name: Fetch ISS position (failure keeps previous snapshot)
         id: iss
         continue-on-error: true
-        run: python3 fetch.py iss
+        run: python3 fetch.py iss || { echo "iss" >> failed_fetchers.txt; exit 2; }
       - name: Fetch npm downloads (failure keeps previous snapshot)
         id: npm
         continue-on-error: true
-        run: python3 fetch.py npm-trend
+        run: python3 fetch.py npm-trend || { echo "npm-trend" >> failed_fetchers.txt; exit 2; }
       - name: Fetch MLB standings (failure keeps previous snapshot)
         id: mlb
         continue-on-error: true
-        run: python3 fetch.py mlb
+        run: python3 fetch.py mlb || { echo "mlb" >> failed_fetchers.txt; exit 2; }
       - name: Fetch castles (Wikidata) (failure keeps previous snapshot)
         id: castle
         continue-on-error: true
-        run: python3 fetch.py castle
+        run: python3 fetch.py castle || { echo "castle" >> failed_fetchers.txt; exit 2; }
       - name: Fetch nature observations (failure keeps previous snapshot)
         id: nature
         continue-on-error: true
-        run: python3 fetch.py nature-obs
+        run: python3 fetch.py nature-obs || { echo "nature-obs" >> failed_fetchers.txt; exit 2; }
       - name: Fetch recalls (CAA) (failure keeps previous snapshot)
         id: recall
         continue-on-error: true
-        run: python3 fetch.py recall
+        run: python3 fetch.py recall || { echo "recall" >> failed_fetchers.txt; exit 2; }
       - name: Fetch coworking (OSM) (failure keeps previous snapshot)
         id: coworking
         continue-on-error: true
-        run: python3 fetch.py coworking
+        run: python3 fetch.py coworking || { echo "coworking" >> failed_fetchers.txt; exit 2; }
       - name: Fetch lessons (OSM) (failure keeps previous snapshot)
         id: lessons
         continue-on-error: true
-        run: python3 fetch.py lessons
+        run: python3 fetch.py lessons || { echo "lessons" >> failed_fetchers.txt; exit 2; }
       - name: Fetch earthquake-japan (failure keeps previous snapshot)
         id: f100-earthquake-japan
         continue-on-error: true
-        run: python3 fetch.py earthquake-japan
+        run: python3 fetch.py earthquake-japan || { echo "earthquake-japan" >> failed_fetchers.txt; exit 2; }
       - name: Fetch earthquake-world (failure keeps previous snapshot)
         id: f100-earthquake-world
         continue-on-error: true
-        run: python3 fetch.py earthquake-world
+        run: python3 fetch.py earthquake-world || { echo "earthquake-world" >> failed_fetchers.txt; exit 2; }
       - name: Fetch weekly-weather (failure keeps previous snapshot)
         id: f100-weekly-weather
         continue-on-error: true
-        run: python3 fetch.py weekly-weather
+        run: python3 fetch.py weekly-weather || { echo "weekly-weather" >> failed_fetchers.txt; exit 2; }
       - name: Fetch heat-index (failure keeps previous snapshot)
         id: f100-heat-index
         continue-on-error: true
-        run: python3 fetch.py heat-index
+        run: python3 fetch.py heat-index || { echo "heat-index" >> failed_fetchers.txt; exit 2; }
       - name: Fetch pm25-air (failure keeps previous snapshot)
         id: f100-pm25-air
         continue-on-error: true
-        run: python3 fetch.py pm25-air
+        run: python3 fetch.py pm25-air || { echo "pm25-air" >> failed_fetchers.txt; exit 2; }
       - name: Fetch typhoon-track (failure keeps previous snapshot)
         id: f100-typhoon-track
         continue-on-error: true
-        run: python3 fetch.py typhoon-track
+        run: python3 fetch.py typhoon-track || { echo "typhoon-track" >> failed_fetchers.txt; exit 2; }
       - name: Fetch exchange-rate (failure keeps previous snapshot)
         id: f100-exchange-rate
         continue-on-error: true
-        run: python3 fetch.py exchange-rate
+        run: python3 fetch.py exchange-rate || { echo "exchange-rate" >> failed_fetchers.txt; exit 2; }
       - name: Fetch cpi-trend (failure keeps previous snapshot)
         id: f100-cpi-trend
         continue-on-error: true
-        run: python3 fetch.py cpi-trend
+        run: python3 fetch.py cpi-trend || { echo "cpi-trend" >> failed_fetchers.txt; exit 2; }
       - name: Fetch population-trend (failure keeps previous snapshot)
         id: f100-population-trend
         continue-on-error: true
-        run: python3 fetch.py population-trend
+        run: python3 fetch.py population-trend || { echo "population-trend" >> failed_fetchers.txt; exit 2; }
       - name: Fetch jobs-trend (failure keeps previous snapshot)
         id: f100-jobs-trend
         continue-on-error: true
-        run: python3 fetch.py jobs-trend
+        run: python3 fetch.py jobs-trend || { echo "jobs-trend" >> failed_fetchers.txt; exit 2; }
       - name: Fetch ndl-new-books (failure keeps previous snapshot)
         id: f100-ndl-new-books
         continue-on-error: true
-        run: python3 fetch.py ndl-new-books
+        run: python3 fetch.py ndl-new-books || { echo "ndl-new-books" >> failed_fetchers.txt; exit 2; }
       - name: Fetch aozora-new (failure keeps previous snapshot)
         id: f100-aozora-new
         continue-on-error: true
-        run: python3 fetch.py aozora-new
+        run: python3 fetch.py aozora-new || { echo "aozora-new" >> failed_fetchers.txt; exit 2; }
       - name: Fetch subsidy-list (failure keeps previous snapshot)
         id: f100-subsidy-list
         continue-on-error: true
-        run: python3 fetch.py subsidy-list
+        run: python3 fetch.py subsidy-list || { echo "subsidy-list" >> failed_fetchers.txt; exit 2; }
       - name: Fetch law-updates (failure keeps previous snapshot)
         id: f100-law-updates
         continue-on-error: true
-        run: python3 fetch.py law-updates
+        run: python3 fetch.py law-updates || { echo "law-updates" >> failed_fetchers.txt; exit 2; }
       - name: Fetch pypi-trend (failure keeps previous snapshot)
         id: f100-pypi-trend
         continue-on-error: true
-        run: python3 fetch.py pypi-trend
+        run: python3 fetch.py pypi-trend || { echo "pypi-trend" >> failed_fetchers.txt; exit 2; }
       - name: Fetch github-trending (failure keeps previous snapshot)
         id: f100-github-trending
         continue-on-error: true
-        run: python3 fetch.py github-trending
+        run: python3 fetch.py github-trending || { echo "github-trending" >> failed_fetchers.txt; exit 2; }
       - name: Fetch wikipedia-ranking (failure keeps previous snapshot)
         id: f100-wikipedia-ranking
         continue-on-error: true
-        run: python3 fetch.py wikipedia-ranking
+        run: python3 fetch.py wikipedia-ranking || { echo "wikipedia-ranking" >> failed_fetchers.txt; exit 2; }
       - name: Fetch on-this-day (failure keeps previous snapshot)
         id: f100-on-this-day
         continue-on-error: true
-        run: python3 fetch.py on-this-day
+        run: python3 fetch.py on-this-day || { echo "on-this-day" >> failed_fetchers.txt; exit 2; }
       - name: Fetch rocket-launches (failure keeps previous snapshot)
         id: f100-rocket-launches
         continue-on-error: true
-        run: python3 fetch.py rocket-launches
+        run: python3 fetch.py rocket-launches || { echo "rocket-launches" >> failed_fetchers.txt; exit 2; }
       - name: Fetch asteroid-approach (failure keeps previous snapshot)
         id: f100-asteroid-approach
         continue-on-error: true
-        run: python3 fetch.py asteroid-approach
+        run: python3 fetch.py asteroid-approach || { echo "asteroid-approach" >> failed_fetchers.txt; exit 2; }
       - name: Fetch solar-activity (failure keeps previous snapshot)
         id: f100-solar-activity
         continue-on-error: true
-        run: python3 fetch.py solar-activity
+        run: python3 fetch.py solar-activity || { echo "solar-activity" >> failed_fetchers.txt; exit 2; }
       - name: Fetch meteor-calendar (failure keeps previous snapshot)
         id: f100-meteor-calendar
         continue-on-error: true
-        run: python3 fetch.py meteor-calendar
+        run: python3 fetch.py meteor-calendar || { echo "meteor-calendar" >> failed_fetchers.txt; exit 2; }
       - name: Fetch sea-temperature (failure keeps previous snapshot)
         id: f100-sea-temperature
         continue-on-error: true
-        run: python3 fetch.py sea-temperature
+        run: python3 fetch.py sea-temperature || { echo "sea-temperature" >> failed_fetchers.txt; exit 2; }
       - name: Fetch ev-charging (failure keeps previous snapshot)
         id: f100-ev-charging
         continue-on-error: true
-        run: python3 fetch.py ev-charging
+        run: python3 fetch.py ev-charging || { echo "ev-charging" >> failed_fetchers.txt; exit 2; }
       - name: Fetch wifi-spots (failure keeps previous snapshot)
         id: f100-wifi-spots
         continue-on-error: true
-        run: python3 fetch.py wifi-spots
+        run: python3 fetch.py wifi-spots || { echo "wifi-spots" >> failed_fetchers.txt; exit 2; }
       - name: Fetch public-toilets (failure keeps previous snapshot)
         id: f100-public-toilets
         continue-on-error: true
-        run: python3 fetch.py public-toilets
+        run: python3 fetch.py public-toilets || { echo "public-toilets" >> failed_fetchers.txt; exit 2; }
       - name: Fetch coin-laundry (failure keeps previous snapshot)
         id: f100-coin-laundry
         continue-on-error: true
-        run: python3 fetch.py coin-laundry
+        run: python3 fetch.py coin-laundry || { echo "coin-laundry" >> failed_fetchers.txt; exit 2; }
       - name: Fetch sento-map (failure keeps previous snapshot)
         id: f100-sento-map
         continue-on-error: true
-        run: python3 fetch.py sento-map
+        run: python3 fetch.py sento-map || { echo "sento-map" >> failed_fetchers.txt; exit 2; }
       - name: Build all sites (fails rather than shipping a broken page)
         run: python3 build.py
       - name: Commit refreshed snapshots
@@ -209,13 +209,19 @@ jobs:
           git diff --cached --quiet || git commit -m "data update $(date -u +%FT%TZ)"
           git pull --rebase origin main || true
           git push || (git pull --rebase origin main && git push)
-      - name: Notify on fetch failure (GitHub issue = free notification)
-        if: steps.bike.outcome == 'failure' || steps.books.outcome == 'failure' || steps.game.outcome == 'failure' || steps.anime.outcome == 'failure' || steps.ski.outcome == 'failure' || steps.star.outcome == 'failure' || steps.tide.outcome == 'failure' || steps.holiday.outcome == 'failure' || steps.sakura.outcome == 'failure' || steps.iss.outcome == 'failure' || steps.npm.outcome == 'failure' || steps.mlb.outcome == 'failure' || steps.castle.outcome == 'failure' || steps.nature.outcome == 'failure' || steps.recall.outcome == 'failure' || steps.coworking.outcome == 'failure' || steps.lessons.outcome == 'failure' || steps.f100-earthquake-japan.outcome == 'failure' || steps.f100-earthquake-world.outcome == 'failure' || steps.f100-weekly-weather.outcome == 'failure' || steps.f100-heat-index.outcome == 'failure' || steps.f100-pm25-air.outcome == 'failure' || steps.f100-typhoon-track.outcome == 'failure' || steps.f100-exchange-rate.outcome == 'failure' || steps.f100-cpi-trend.outcome == 'failure' || steps.f100-population-trend.outcome == 'failure' || steps.f100-jobs-trend.outcome == 'failure' || steps.f100-ndl-new-books.outcome == 'failure' || steps.f100-aozora-new.outcome == 'failure' || steps.f100-subsidy-list.outcome == 'failure' || steps.f100-law-updates.outcome == 'failure' || steps.f100-pypi-trend.outcome == 'failure' || steps.f100-github-trending.outcome == 'failure' || steps.f100-wikipedia-ranking.outcome == 'failure' || steps.f100-on-this-day.outcome == 'failure' || steps.f100-rocket-launches.outcome == 'failure' || steps.f100-asteroid-approach.outcome == 'failure' || steps.f100-solar-activity.outcome == 'failure' || steps.f100-meteor-calendar.outcome == 'failure' || steps.f100-sea-temperature.outcome == 'failure' || steps.f100-ev-charging.outcome == 'failure' || steps.f100-wifi-spots.outcome == 'failure' || steps.f100-public-toilets.outcome == 'failure' || steps.f100-coin-laundry.outcome == 'failure' || steps.f100-sento-map.outcome == 'failure'
+      - name: Notify on fetch failure (one open issue, comments on repeat)
+        if: always() && hashFiles('failed_fetchers.txt') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "データ取得失敗 $(date -u +%F)" \
-            --body "fetch が失敗し、前回スナップショットで公開を継続しています。Actions ログを確認してください: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          FAILED=$(sort -u failed_fetchers.txt | paste -sd ', ' -)
+          BODY="fetch が失敗し、前回スナップショットで公開を継続しています。失敗: ${FAILED} / Actions ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          EXISTING=$(gh issue list --state open --search "データ取得失敗 in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "データ取得失敗 $(date -u +%F)" --body "$BODY"
+          fi
       - name: Deploy to Xserver (rsync over SSH)
         if: always()
         env:
