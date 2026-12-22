@@ -1,0 +1,15 @@
+# 画像くっきりメーカー
+
+> 画像は外部に送信されません（処理はこの端末の中だけ）。
+
+## ページ
+
+- [画像くっきりメーカー](https://kurashidatalab.com/image-upscale/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: TensorFlow.js 4.11.0・UpscalerJS 1.0.0（AI超解像モデル）（Apache License 2.0 / MIT（ページ内のオープンソース表示に記載））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

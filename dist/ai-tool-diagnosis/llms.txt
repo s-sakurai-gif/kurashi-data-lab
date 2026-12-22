@@ -1,0 +1,15 @@
+# あなたにマッチ度100%のAIツール診断
+
+> 結果は、あなたの回答との相性の目安です。ツールの優劣を決めるものではありません。
+
+## ページ
+
+- [あなたにマッチ度100%のAIツール診断](https://kurashidatalab.com/ai-tool-diagnosis/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前作成の質問・加点表と、2026年12月時点で一般に知られているツール情報（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

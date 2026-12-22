@@ -109,12 +109,12 @@ CATEGORIES = [
    ("クイズ・雑学", ["kanji-quiz","country-quiz","periodic-table","birthstone-flower","on-this-day","wikipedia-ranking"]),
  ]),
  ("学び・仕事", [
-   ("学習・資格", ["shikaku","drill","lessons","reading-pace"]),
+   ("学習・資格", ["shikaku","drill","lessons","reading-pace","researcher-x"]),
    ("仕事・開発ツール", ["text-tools","json-base64","regex-tester","qr-code","password-gen","color-code","image-print-size","paper-envelope","depth-of-field","npm-trend","pypi-trend","github-trending","url-mock"]),
  ]),
  ("仕事効率化ツール", [
    ("サイト・LP作り", ["screenshot-to-html", "lp-section-breakdown", "sketch-to-wireframe", "color-font-extractor", "site-structure-compare", "first-view-compare", "mobile-preview", "button-copy-ab-maker", "form-order-planner", "sitemap-diagram", "thanks-page-maker", "faq-maker", "pricing-table-builder", "page-speed-check", "kigen-kire-check"]),
-   ("画像・バナー", ["banner-resize", "remove-background", "image-compress", "image-to-text", "line-richmenu-maker", "favicon-maker", "ogp-image-maker", "color-match", "logo-clearspace-check", "qr-code-maker", "photo-product-description", "image-diff", "screenshot-annotate", "gif-maker", "alt-text-generator"]),
+   ("画像・バナー", ["banner-resize", "remove-background", "image-compress", "image-to-text", "line-richmenu-maker", "favicon-maker", "ogp-image-maker", "color-match", "logo-clearspace-check", "qr-code-maker", "photo-product-description", "image-diff", "screenshot-annotate", "gif-maker", "alt-text-generator", "image-upscale"]),
    ("文章・コピー", ["yasashii-nihongo", "yakkiho-keihyoho-check", "headline-ideas", "yomiage-jikan", "keigo-checker", "summary-maker", "title-description-checker", "desumasu-dearu", "hyoki-yure-check", "line-emoji-adjust", "competitor-copy-analysis", "survey-free-text-sorter", "email-subject-ab", "ja-translate-localize", "ad-text-fit"]),
    ("データ・シート", ["table-to-image", "csv-mojibake-fix", "remove-duplicate-rows", "zenkaku-hankaku", "address-split", "date-format-unify", "table-join", "pdf-table-to-sheet", "sheet-diff", "formula-to-japanese", "formula-maker", "meibo-nayose", "outlier-missing-check", "graph-chooser", "unused-columns-sheets"]),
    ("計測・分析", ["weekly-numbers-reader", "ab-test-checker", "sample-size-calculator", "sales-goal-funnel", "utm-link-builder", "utm-rule-check", "tracking-tag-check", "funnel-chart", "seasonality-check", "payback-period", "report-writer", "anomaly-alert"]),
@@ -124,11 +124,11 @@ CATEGORIES = [
  ("AI", [
    ("プロンプト作成", ["prompt-builder","prompt-refine-check","image-prompt-builder","video-prompt-builder","code-review-prompt","debug-prompt","summary-prompt","translate-prompt","meeting-prompt","role-prompt"]),
    ("料金・容量の計算", ["token-estimator","ai-api-cost","context-fit","embedding-cost","rag-chunk-splitter","rag-cost","finetune-cost","batch-api-savings","ai-chat-cost","gpu-memory-calc"]),
-   ("チェック・変換", ["prompt-injection-check","ai-output-json","markdown-table-convert","prompt-variable","few-shot-builder","system-prompt-check","ai-text-cleaner","citation-check","ai-usage-checklist","llm-eval-sheet"]),
+   ("チェック・変換", ["prompt-injection-check","ai-output-json","markdown-table-convert","prompt-variable","few-shot-builder","system-prompt-check","ai-text-cleaner","citation-check","ai-usage-checklist","llm-eval-sheet","ai-tool-diagnosis"]),
  ]),
  ("占い", [
    ("生年月日で調べる", ["numerology","kyusei","shichusuimei","tenchusatsu","moon-sign","sukuyo","yakudoshi","birth-moon"]),
-   ("カレンダー・カード", ["kichijitsu","tarot"]),
+   ("カレンダー・カード", ["kichijitsu","tarot","yume-uranai"]),
  ]),
  ("業界・実務ツール", [
    ("建設・設備", ["rebar-weight","wire-ampacity","pipe-flow"]),
@@ -241,6 +241,10 @@ SEO_EXTRA = {
  "pref-accidents": ("prefecture", "警察庁の統計をもとに、2024年の都道府県別交通事故件数・死亡事故件数・重傷事故件数を一覧にしています。人身事故のみの集計で、物損事故は含まれていません。", ["pref-power-spot", "pref-engi-shops", "municipality-code", "evacuation-map"]),
  "pref-engi-shops": ("prefecture", "門前名物や縁起物で知られる店を、確認できたものだけ都道府県別に紹介します。未掲載の都道府県も明記しています。営業状況は各店の公式情報で確認してください。", ["pref-power-spot", "pref-specialty-restaurants", "michi-no-eki", "pref-accidents"]),
  "pref-specialty-restaurants": ("prefecture", "ジャコウネココーヒーのような希少・高級な食材を扱う特化型の飲食店を、確認できたものだけ都道府県別に紹介します。価格や取り扱いは変わるため、公式情報で確認してください。", ["pref-engi-shops", "pref-power-spot", "coffee-ratio", "onsen"]),
+ "yume-uranai": ("fortune", "見た夢から、いまのこころの天気をそっとのぞいてみましょう。夢に出てきたものを選ぶか、ひとことで書くだけで、天気・メッセージ・ラッキーアクション・ラッキーカラーが届く、娯楽の夢占いです。", ["tarot", "moon-sign", "birth-moon", "numerology"]),
+ "image-upscale": ("work-image", "小さい・ぼやけた画像を、2倍または4倍の大きさで細かく見えるように整えるサイトです。画像はお使いの端末の中だけで処理し、外部へは送りません。", ["image-compress", "remove-background", "banner-resize", "image-diff"]),
+ "ai-tool-diagnosis": ("ai", "6つの質問に答えるだけで、あなたの回答と相性のよいAIツールを3つ紹介する診断です。所要時間は約1分。結果は回答との相性の目安で、ツールの優劣を決めるものではありません。", ["ai-usage-checklist", "prompt-builder", "image-prompt-builder", "ai-api-cost"]),
+ "researcher-x": ("study", "生成AI、機械学習、経済、マーケティング、宇宙・天文学、気候変動の6分野から、参考になる有識者のXアカウントを分野ごとに最大10名、肩書きと選定理由つきで紹介します。", ["lessons", "shikaku", "reading-pace", "star-sky"]),
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
@@ -1580,10 +1584,14 @@ import sites_ai
 import sites_niche_a, sites_niche_b
 import sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5
 import sites_pref
+import sites_new4
+import sites_new1
+import sites_new3
+import sites_new2
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_pref):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)
