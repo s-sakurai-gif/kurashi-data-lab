@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>処方日数から終了日と残薬の日数を計算する | 薬局 調剤日数・残薬計算</title>
+<meta name="description" content="開始日と処方日数から終了日、残量から残薬日数を計算（薬局）">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="処方日数から終了日と残薬の日数を計算する | 薬局 調剤日数・残薬計算">
+<meta property="og:description" content="開始日と処方日数から終了日、残量から残薬日数を計算（薬局）">
+<meta property="og:url" content="https://kurashidatalab.com/pharmacy-days/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/pharmacy-days/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "薬局 調剤日数・残薬計算", "url": "https://kurashidatalab.com/pharmacy-days/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "処方日数から終了日と残薬の日数を計算する | 薬局 調剤日数・残薬計算", "description": "開始日と処方日数から終了日、残量から残薬日数を計算（薬局）", "url": "https://kurashidatalab.com/pharmacy-days/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "薬局 調剤日数・残薬計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "開始日と処方日数から終了日、残量から残薬日数を計算（薬局）"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "薬局 調剤日数・残薬計算", "item": "https://kurashidatalab.com/pharmacy-days/"}]}]}</script>
+<style>:root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}.pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}main{max-width:62rem;margin:0 auto;padding:1rem}article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;box-shadow:0 1px 2px rgba(15,17,17,.08)}h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#f0f2f2;font-weight:700}.twrap{overflow-x:auto;margin:.7rem 0}label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);box-shadow:0 2px 5px rgba(213,217,217,.5)}button:hover{background:var(--btn-h)}button:active{background:#f0b800}.result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}#r{margin:.8rem 0}#r:empty{margin:0}.cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}.cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}.cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}.cards a:hover strong{color:#c7511f;text-decoration:underline}.cards span{color:var(--sub);font-size:.92rem}footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}footer.site a{color:#fff}footer.site p{margin:.35rem 0}ul,ol{padding-left:1.4rem}li{margin:.25rem 0}@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site"><a class="brand" href="../">くらしデータラボ</a><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">薬局 調剤日数・残薬計算</a></nav><p class="pr">広告・PRを含みます</p></header>
+<main><article><p class="summary">開始日と処方日数から終了日、残量から残薬日数を計算（薬局）</p><h1>薬局 調剤日数・残薬計算</h1><p>薬局・服薬管理向けに、服薬開始日と処方日数から終了日を、手元の残薬の量と1日あたりの使用量から残薬が何日分あるかを計算します。</p><p><label for="start">服薬開始日</label> <input id="start" type="date" value="2026-01-01"> </p><p><label for="days">処方日数</label> <input id="days" type="number" value="14"> 日分</p><p><label for="remain">手元の残薬の量</label> <input id="remain" type="number" value="30"> 錠など</p><p><label for="perDay">1日あたりの使用量</label> <input id="perDay" type="number" value="3"> 錠など</p><p><label for="base">残薬を使い始める日</label> <input id="base" type="date" value="2026-01-15"> </p><p><button type="button" onclick="run()">終了日と残薬の日数を計算する</button></p><div id="r" aria-live="polite"></div><h2>使い方と検算例</h2><p>検算例（初期値のまま計算）: 2026-01-01開始・14日分なら終了日は2026-01-14。残薬30錠・1日3錠なら10日分で、2026-01-15から使うと使い終わる日は2026-01-24です。</p><h2>前提・出典・できないこと</h2><ul><li>開始日を1日目として数えます。飲み忘れ、頓服、用量の変更、複数の薬で日数が異なる場合は扱いが変わります。</li><li>服薬の可否や飲み方の指導は行いません。残薬の扱いや受診・再調剤の時期は、処方箋と薬剤師・医師の確認を優先してください。</li><li>結果は目安です。実際の金額・人数・日数は契約書、公式基準、担当者の確認を優先してください。</li><li>出典は自前の計算式です（各ページ内に明示）。入力した値は送信されません。</li></ul><p>入力内容はこの端末の中で処理し、送信しません。結果は目安です。更新日: 2026-12-23。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=id=>$(id)?$(id).value.trim():'';
+const N=id=>{const v=parseFloat(V(id));return isFinite(v)?v:0;};
+const fmt=n=>Number(n).toLocaleString('ja-JP',{maximumFractionDigits:2});
+function out(html){$('r').innerHTML=html;}
+function outText(t,label){window._t=t;out('<p><label for="out">'+escH(label||'結果')+'</label><br>'
+ +'<textarea id="out" rows="14" style="width:100%;box-sizing:border-box;font-size:1rem">'+escH(t)+'</textarea></p>'
+ +'<p><button type="button" onclick="copyT()">コピーする</button> <span id="msg"></span></p>');}
+function copyT(){const t=window._t||'';const done=()=>{$('msg').textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fb(t,done));}else fb(t,done);}
+function fb(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function estTokens(s){let ja=0,other=0;for(const ch of s){if(/[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(ch))ja++;else other++;}
+ return Math.ceil(ja/1.5+other/4);}
+function lines(id){return V(id).split(/\n/).map(s=>s.trim()).filter(Boolean);}
+
+function parseD(s){const p=s.split('-').map(Number);
+ if(p.length!==3||p.some(isNaN))return null;return Date.UTC(p[0],p[1]-1,p[2]);}
+function fmtD(t){const d=new Date(t);const z=n=>String(n).padStart(2,'0');
+ return d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate());}
+function run(){const s=parseD(V('start')),days=N('days');
+ if(s===null||days<=0){out('<p>服薬開始日と処方日数を入力してください。</p>');return;}
+ let h='<p>処方の終了日: <strong>'+fmtD(s+(days-1)*86400000)+'</strong>'
+  +'（開始日を1日目として'+fmt(days)+'日分・目安）</p>';
+ const rem=N('remain'),per=N('perDay'),base=parseD(V('base'));
+ if(rem>0&&per>0){const cover=Math.floor(rem/per),rest=rem-cover*per;
+  h+='<p>残薬は約'+fmt(cover)+'日分（余り約'+fmt(rest)+'）です（目安）。</p>';
+  if(base!==null&&cover>0)h+='<p>残薬を使い始める日を1日目とすると、使い終わる日は <strong>'
+   +fmtD(base+(cover-1)*86400000)+'</strong> です（目安）。</p>';}
+ out(h);}
+</script></article></main>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の日付計算（開始日を1日目）（前提条件をページ内に表示）</p>
+<p>結果は目安です。薬剤師・医師に確認してください。</p></footer>
+</body></html>

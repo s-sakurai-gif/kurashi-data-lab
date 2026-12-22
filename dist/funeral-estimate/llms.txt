@@ -1,0 +1,15 @@
+# 葬儀費用見積もり計算
+
+> 結果は目安です。見積もり書を確認してください。
+
+## ページ
+
+- [葬儀費用見積もり計算](https://kurashidatalab.com/funeral-estimate/): トップページ
+- [運営者情報](https://kurashidatalab.com/funeral-estimate/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/funeral-estimate/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（金額は利用者入力）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

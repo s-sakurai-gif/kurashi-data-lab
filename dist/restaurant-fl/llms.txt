@@ -1,0 +1,15 @@
+# 飲食店FLコスト計算
+
+> 比率は入力定義によります。目標値は自店で設定してください。
+
+## ページ
+
+- [飲食店FLコスト計算](https://kurashidatalab.com/restaurant-fl/): トップページ
+- [運営者情報](https://kurashidatalab.com/restaurant-fl/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/restaurant-fl/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

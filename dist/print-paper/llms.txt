@@ -1,0 +1,15 @@
+# 印刷用紙・断裁計算
+
+> 取り数は幾何計算の目安です。面付けは印刷会社に確認してください。
+
+## ページ
+
+- [印刷用紙・断裁計算](https://kurashidatalab.com/print-paper/): トップページ
+- [運営者情報](https://kurashidatalab.com/print-paper/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/print-paper/privacy.html)
+
+## 出典・運営
+
+- データ出典: 全紙寸法は業界で一般に使われる寸法とJIS P 0138のA0・B0（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

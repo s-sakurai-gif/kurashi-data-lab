@@ -357,6 +357,43 @@
 - [吉日カレンダー（一粒万倍日・天赦日など）](https://kurashidatalab.com/kichijitsu/): 一粒万倍日・天赦日・寅の日・己巳の日などを月のカレンダーと日付指定で調べられます。
 - [タロット78枚の意味と1枚引き](https://kurashidatalab.com/tarot/): 78枚の正位置・逆位置の意味一覧と、端末の中で引く1枚引き
 
+## 業界・実務ツール
+
+### 建設・設備
+
+- [鉄筋重量計算](https://kurashidatalab.com/rebar-weight/): 呼び径・長さ・本数から重量を計算、単位質量早見表付き
+- [電線許容電流早見](https://kurashidatalab.com/wire-ampacity/): IV・VVF等の許容電流表と太さ目安検索
+- [配管流量・流速計算](https://kurashidatalab.com/pipe-flow/): 内径・流速・流量の相互計算と早見表
+
+### 農業・印刷・物流
+
+- [施肥量計算](https://kurashidatalab.com/fertilizer-calc/): 成分量と成分%から必要量と袋数を計算
+- [農薬希釈計算](https://kurashidatalab.com/pesticide-dilution/): 希釈倍率と散布量から薬剤量・水量を計算
+- [印刷用紙・断裁計算](https://kurashidatalab.com/print-paper/): 全紙から取り数と必要枚数を計算
+- [パレット積載計算](https://kurashidatalab.com/pallet-load/): 段あたり個数・段数・総重量・容積重量を計算
+
+### 店舗・サービス
+
+- [飲食店FLコスト計算](https://kurashidatalab.com/restaurant-fl/): 原価率・人件費率・FL比率と目標逆算
+- [美容室カラー配合計算](https://kurashidatalab.com/salon-color/): 混合比と総量から1剤・2剤の量を計算
+- [トルク換算](https://kurashidatalab.com/torque-convert/): N·m・kgf·m・lbf·ftの相互換算と早見表
+- [葬儀費用見積もり計算](https://kurashidatalab.com/funeral-estimate/): 項目別合計と香典返しの目安を計算（葬儀）
+
+### 経営・運用
+
+- [賃料坪単価計算](https://kurashidatalab.com/rent-tsubo/): 賃料と面積から坪単価・㎡単価を計算（不動産）
+- [タクトタイム・OEE計算](https://kurashidatalab.com/takt-oee/): タクトタイムと設備総合効率を計算（工場）
+- [在庫回転率計算](https://kurashidatalab.com/inventory-turnover/): 回転率・回転日数・GMROIを計算（倉庫・小売）
+- [EC手数料・利益計算](https://kurashidatalab.com/ec-fee/): 手数料と利益・損益分岐価格を計算（EC運営）
+- [広告CPA・ROAS損益分岐計算](https://kurashidatalab.com/ad-breakeven/): 許容CPAと損益分岐ROASを計算（広告運用）
+
+### 福祉・医療周辺
+
+- [保育士配置基準計算](https://kurashidatalab.com/childcare-ratio/): 年齢別園児数から必要保育士数の目安を計算（保育）
+- [介護人員配置計算](https://kurashidatalab.com/care-staff/): 入所者数と常勤換算から配置比率の目安を計算（介護）
+- [動物の薬用量計算](https://kurashidatalab.com/vet-dose/): 体重×mg/kgで投与量を計算（獣医・動物）
+- [薬局 調剤日数・残薬計算](https://kurashidatalab.com/pharmacy-days/): 処方日数の終了日と残薬日数を計算（薬局）
+
 ## 暦・時間
 
 ### 暦・日付

@@ -1,0 +1,15 @@
+# 動物の薬用量計算
+
+> 計算のみです。獣医師の指示を確認してください。
+
+## ページ
+
+- [動物の薬用量計算](https://kurashidatalab.com/vet-dose/): トップページ
+- [運営者情報](https://kurashidatalab.com/vet-dose/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/vet-dose/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（用量は利用者入力）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

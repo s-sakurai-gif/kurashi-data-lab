@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パレットへのケース積載数と容積重量を計算する | パレット積載計算</title>
+<meta name="description" content="ケースとパレットの寸法から段あたり個数・段数・総重量・容積重量を計算します">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="パレットへのケース積載数と容積重量を計算する | パレット積載計算">
+<meta property="og:description" content="ケースとパレットの寸法から段あたり個数・段数・総重量・容積重量を計算します">
+<meta property="og:url" content="https://kurashidatalab.com/pallet-load/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kurashidatalab.com/pallet-load/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "パレット積載計算", "url": "https://kurashidatalab.com/pallet-load/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "パレットへのケース積載数と容積重量を計算する | パレット積載計算", "description": "ケースとパレットの寸法から段あたり個数・段数・総重量・容積重量を計算します", "url": "https://kurashidatalab.com/pallet-load/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "パレット積載計算"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "ケースとパレットの寸法から段あたり個数・段数・総重量・容積重量を計算します"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "パレット積載計算", "item": "https://kurashidatalab.com/pallet-load/"}]}]}</script>
+<style>:root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}.pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}main{max-width:62rem;margin:0 auto;padding:1rem}article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;box-shadow:0 1px 2px rgba(15,17,17,.08)}h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#f0f2f2;font-weight:700}.twrap{overflow-x:auto;margin:.7rem 0}label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);box-shadow:0 2px 5px rgba(213,217,217,.5)}button:hover{background:var(--btn-h)}button:active{background:#f0b800}.result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}#r{margin:.8rem 0}#r:empty{margin:0}.cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}.cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}.cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}.cards a:hover strong{color:#c7511f;text-decoration:underline}.cards span{color:var(--sub);font-size:.92rem}footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}footer.site a{color:#fff}footer.site p{margin:.35rem 0}ul,ol{padding-left:1.4rem}li{margin:.25rem 0}@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site"><a class="brand" href="../">くらしデータラボ</a><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">パレット積載計算</a></nav><p class="pr">広告・PRを含みます</p></header>
+<main><article><p class="summary">ケースとパレットの寸法から段あたり個数・段数・総重量・容積重量を計算します</p><h1>パレット積載計算</h1><p>ケース寸法とパレット寸法（1,100×1,100mmなど）から、1段あたりの個数、積める段数、総個数と総重量を計算します。容積重量は6,000除数・5,000除数を切り替えられます。</p><p><label for="cw">ケースの幅</label> <input id="cw" type="number" value="480"> mm</p><p><label for="cd">ケースの奥行き</label> <input id="cd" type="number" value="380"> mm</p><p><label for="ch">ケースの高さ</label> <input id="ch" type="number" value="300"> mm</p><p><label for="cwt">ケース1個の重さ</label> <input id="cwt" type="number" value="10"> kg</p><p><label for="pallet">パレット寸法</label> <select id="pallet"><option value="1200x1000">1,200×1,000mm</option><option value="1100x1100">1,100×1,100mm</option><option value="1200x800">1,200×800mm</option><option value="custom">その他（下に入力）</option></select></p><p><label for="pw">パレットの幅（「その他」のとき）</label> <input id="pw" type="number" value="1100"> mm</p><p><label for="pd">パレットの奥行き（「その他」のとき）</label> <input id="pd" type="number" value="1100"> mm</p><p><label for="pwt">パレット自体の重さ</label> <input id="pwt" type="number" value="15"> kg</p><p><label for="maxh">積載高さの上限（パレットの高さを除く）</label> <input id="maxh" type="number" value="1500"> mm</p><p><label for="maxw">総重量の上限（0で制限なし）</label> <input id="maxw" type="number" value="1000"> kg</p><p><label for="div">容積重量の除数</label> <select id="div"><option value="6000">6,000除数</option><option value="5000">5,000除数</option></select></p><p><button type="button" onclick="run()">積載数を計算する</button></p><div id="r" aria-live="polite"></div><h2>使い方と検算例</h2><p>初期値の検算例: ケース480×380×300mm・10 kgを1,200×1,000mmパレットに積むと、ケースを90度回して横3×縦2＝1段6個（回さないと4個）です。高さ上限1,500mmでは5段、総30個、荷物300.0 kg・パレット込み315.0 kg、面の利用率は約91.2%。容積重量は6,000除数で1個9.12 kg、合計273.6 kgになります。</p><h2>前提・出典・注意</h2><ul><li>積み方は、同じ向きで格子状に並べる前提です。交互積み（レンガ積み）、はみ出し、ケースの強度、荷崩れ対策は含みません。</li><li>容積重量は「縦cm×横cm×高さcm÷除数」で計算しています。除数や課金重量の決め方は運送会社・契約条件で異なるため、利用先の条件を確認してください。</li><li>高さ・重量の上限は、倉庫や車両、パレット自体の条件に合わせて入力してください。</li><li>結果は目安です。前提条件が変わると結果も変わります。</li></ul><p>入力内容はこの端末の中で処理し、送信しません。更新日: 2026-12-23。</p><script>
+const $=id=>document.getElementById(id);
+const escH=s=>String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=id=>$(id)?$(id).value.trim():'';
+const N=id=>{const v=parseFloat(V(id));return isFinite(v)?v:0;};
+const fmt=n=>Number(n).toLocaleString('ja-JP',{maximumFractionDigits:2});
+function out(html){$('r').innerHTML=html;}
+function outText(t,label){window._t=t;out('<p><label for="out">'+escH(label||'結果')+'</label><br>'
+ +'<textarea id="out" rows="14" style="width:100%;box-sizing:border-box;font-size:1rem">'+escH(t)+'</textarea></p>'
+ +'<p><button type="button" onclick="copyT()">コピーする</button> <span id="msg"></span></p>');}
+function copyT(){const t=window._t||'';const done=()=>{$('msg').textContent='コピーしました。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fb(t,done));}else fb(t,done);}
+function fb(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+function estTokens(s){let ja=0,other=0;for(const ch of s){if(/[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(ch))ja++;else other++;}
+ return Math.ceil(ja/1.5+other/4);}
+function lines(id){return V(id).split(/\n/).map(s=>s.trim()).filter(Boolean);}
+
+const f=(n,d)=>Number(n).toLocaleString('ja-JP',{minimumFractionDigits:(d==null?2:d),maximumFractionDigits:(d==null?2:d)});
+const pos=(...ids)=>ids.every(id=>N(id)>0);
+function tbl(head,rows){let h='<div class="twrap"><table><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+ for(const r of rows)h+='<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>';return h+'</table></div>';}
+
+function run(){let PW,PD;
+ if(V('pallet')==='custom'){PW=N('pw');PD=N('pd');}
+ else{const p=V('pallet').split('x');PW=parseFloat(p[0]);PD=parseFloat(p[1]);}
+ if(!(PW>0&&PD>0&&pos('cw','cd','ch','cwt','maxh'))||N('pwt')<0||N('maxw')<0){
+  out('<p>寸法・重さ・高さ上限に正の数を入力してください。</p>');return;}
+ const aCols=Math.floor(PW/N('cw')),aRows=Math.floor(PD/N('cd')),a=aCols*aRows;
+ const bCols=Math.floor(PW/N('cd')),bRows=Math.floor(PD/N('cw')),b=bCols*bRows;
+ const per=Math.max(a,b);
+ if(per<1){out('<p>ケースがパレットに載りません。寸法を確認してください。</p>');return;}
+ const rot=b>a,cols=rot?bCols:aCols,rows=rot?bRows:aRows;
+ const layersH=Math.floor(N('maxh')/N('ch'));
+ const layersW=N('maxw')>0?Math.floor((N('maxw')-N('pwt'))/(per*N('cwt'))):Infinity;
+ const layers=Math.min(layersH,layersW);
+ if(layers<1){out('<p>高さまたは重量の上限では1段も積めません。上限を確認してください。</p>');return;}
+ const total=per*layers,goods=total*N('cwt'),gross=goods+N('pwt');
+ const util=per*N('cw')*N('cd')/(PW*PD)*100;
+ const vwPer=(N('cw')/10)*(N('cd')/10)*(N('ch')/10)/parseFloat(V('div')),vw=vwPer*total;
+ out('<p>1段あたり: <strong>'+per+' 個</strong>（'+(rot?'ケースを90度回して':'そのままの向きで')
+  +' 横'+cols+'×縦'+rows+'。回さない向きは'+a+'個、回す向きは'+b+'個）</p>'
+  +'<p>段数: <strong>'+layers+' 段</strong>（高さ上限では'+layersH+'段'
+  +(N('maxw')>0?'、重量上限では'+layersW+'段':'')+'）→ 総個数 <strong>'+fmt(total)+' 個</strong></p>'
+  +'<p>積載高さ: '+fmt(layers*N('ch'))+' mm（パレットの高さを除く）。'
+  +'パレット面の利用率: 約 '+f(util,1)+'%</p>'
+  +'<p>総重量: 荷物 '+f(goods,1)+' kg、パレット込み <strong>'+f(gross,1)+' kg</strong></p>'
+  +'<p>容積重量（'+fmt(parseFloat(V('div')))+'除数）: 1個 '+f(vwPer)+' kg、合計 <strong>'+f(vw,1)+' kg</strong>。'
+  +'実重量（パレット込み）と比べて大きい方は '+f(Math.max(gross,vw),1)+' kg です。</p>'
+  +'<p>結果は目安です。</p>');}
+</script></article></main>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
+<p>データ出典: 自前の計算式（ページ内に明示）。除数は利用者が選択（前提条件をページ内に表示）</p>
+<p>格子積みの目安です。課金条件は運送会社に確認してください。</p></footer>
+</body></html>

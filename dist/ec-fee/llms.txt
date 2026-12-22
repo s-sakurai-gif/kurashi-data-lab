@@ -1,0 +1,15 @@
+# EC手数料・利益計算
+
+> 結果は目安です。契約条件の料率を確認してください。
+
+## ページ
+
+- [EC手数料・利益計算](https://kurashidatalab.com/ec-fee/): トップページ
+- [運営者情報](https://kurashidatalab.com/ec-fee/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/ec-fee/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（料率は利用者入力）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

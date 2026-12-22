@@ -1,0 +1,15 @@
+# 電線許容電流早見
+
+> 目安表です。施工判断は有資格者が規程・内規で確認してください。
+
+## ページ
+
+- [電線許容電流早見](https://kurashidatalab.com/wire-ampacity/): トップページ
+- [運営者情報](https://kurashidatalab.com/wire-ampacity/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/wire-ampacity/privacy.html)
+
+## 出典・運営
+
+- データ出典: 内線規程の許容電流表として一般に知られる値の抜粋（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

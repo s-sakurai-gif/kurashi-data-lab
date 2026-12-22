@@ -1,0 +1,15 @@
+# 鉄筋重量計算
+
+> 重量は目安です。発注は図面・拾い表で確認してください。
+
+## ページ
+
+- [鉄筋重量計算](https://kurashidatalab.com/rebar-weight/): トップページ
+- [運営者情報](https://kurashidatalab.com/rebar-weight/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/rebar-weight/privacy.html)
+
+## 出典・運営
+
+- データ出典: JIS G 3112の公称単位質量として一般に知られる値（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

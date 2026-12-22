@@ -1,0 +1,15 @@
+# 配管流量・流速計算
+
+> 満管・平均流速前提の目安です。圧力損失は含みません。
+
+## ページ
+
+- [配管流量・流速計算](https://kurashidatalab.com/pipe-flow/): トップページ
+- [運営者情報](https://kurashidatalab.com/pipe-flow/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pipe-flow/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

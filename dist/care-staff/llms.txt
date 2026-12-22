@@ -1,0 +1,15 @@
+# 介護人員配置計算
+
+> 結果は目安です。指定基準と自治体の確認を優先してください。
+
+## ページ
+
+- [介護人員配置計算](https://kurashidatalab.com/care-staff/): トップページ
+- [運営者情報](https://kurashidatalab.com/care-staff/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/care-staff/privacy.html)
+
+## 出典・運営
+
+- データ出典: 配置比率の目安として知られる値（施設種別差をページ内に明記）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

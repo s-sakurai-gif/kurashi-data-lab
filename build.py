@@ -130,6 +130,13 @@ CATEGORIES = [
    ("生年月日で調べる", ["numerology","kyusei","shichusuimei","tenchusatsu","moon-sign","sukuyo","yakudoshi","birth-moon"]),
    ("カレンダー・カード", ["kichijitsu","tarot"]),
  ]),
+ ("業界・実務ツール", [
+   ("建設・設備", ["rebar-weight","wire-ampacity","pipe-flow"]),
+   ("農業・印刷・物流", ["fertilizer-calc","pesticide-dilution","print-paper","pallet-load"]),
+   ("店舗・サービス", ["restaurant-fl","salon-color","torque-convert","funeral-estimate"]),
+   ("経営・運用", ["rent-tsubo","takt-oee","inventory-turnover","ec-fee","ad-breakeven"]),
+   ("福祉・医療周辺", ["childcare-ratio","care-staff","vet-dose","pharmacy-days"]),
+ ]),
  ("暦・時間", [
    ("暦・日付", ["wareki","holiday-calc","world-holidays","rokuyo-calendar","world-clock"]),
  ]),
@@ -1415,10 +1422,11 @@ SITES = [
 import sites100_a, sites100_b, sites100_c, sites100_d
 import sites200_a, sites200_b, sites200_c, sites200_d
 import sites_ai
+import sites_niche_a, sites_niche_b
 import sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
-for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai,
+for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
              sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites

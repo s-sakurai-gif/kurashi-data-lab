@@ -1,0 +1,15 @@
+# トルク換算
+
+> 単位換算のみです。指定値は整備書で確認してください。
+
+## ページ
+
+- [トルク換算](https://kurashidatalab.com/torque-convert/): トップページ
+- [運営者情報](https://kurashidatalab.com/torque-convert/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/torque-convert/privacy.html)
+
+## 出典・運営
+
+- データ出典: 換算定数の定義（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

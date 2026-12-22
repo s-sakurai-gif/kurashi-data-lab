@@ -1,0 +1,15 @@
+# 薬局 調剤日数・残薬計算
+
+> 結果は目安です。薬剤師・医師に確認してください。
+
+## ページ
+
+- [薬局 調剤日数・残薬計算](https://kurashidatalab.com/pharmacy-days/): トップページ
+- [運営者情報](https://kurashidatalab.com/pharmacy-days/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pharmacy-days/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の日付計算（開始日を1日目）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

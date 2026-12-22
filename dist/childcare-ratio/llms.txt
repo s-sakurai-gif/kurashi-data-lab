@@ -1,0 +1,15 @@
+# 保育士配置基準計算
+
+> 結果は目安です。自治体の条例と適用基準を確認してください。
+
+## ページ
+
+- [保育士配置基準計算](https://kurashidatalab.com/childcare-ratio/): トップページ
+- [運営者情報](https://kurashidatalab.com/childcare-ratio/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/childcare-ratio/privacy.html)
+
+## 出典・運営
+
+- データ出典: 国の基準として知られる配置の目安（自治体差・経過措置をページ内に明記）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
