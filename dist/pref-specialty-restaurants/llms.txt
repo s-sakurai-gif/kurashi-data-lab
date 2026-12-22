@@ -1,0 +1,15 @@
+# 都道府県別・特化型飲食店
+
+> 取り扱い・価格は公式情報を確認してください。
+
+## ページ
+
+- [都道府県別・特化型飲食店](https://kurashidatalab.com/pref-specialty-restaurants/): トップページ
+- [運営者情報](https://kurashidatalab.com/pref-specialty-restaurants/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pref-specialty-restaurants/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前整理（確認日 2026-12-23）（出典をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

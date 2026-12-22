@@ -144,6 +144,9 @@ CATEGORIES = [
    ("統計・経済", ["exchange-rate","cpi-trend","population-trend","jobs-trend","subsidy-list","law-updates"]),
    ("地域・コード早見", ["municipality-code","postal-code","area-code","size-convert","unit-convert"]),
  ]),
+ ("都道府県別", [
+   ("都道府県別一覧", ["pref-power-spot","pref-accidents","pref-engi-shops","pref-specialty-restaurants"]),
+ ]),
  ("宇宙・科学", [
    ("宇宙・天文", ["iss","asteroid-approach","rocket-launches","solar-activity","meteor-calendar"]),
  ]),
@@ -1424,10 +1427,11 @@ import sites200_a, sites200_b, sites200_c, sites200_d
 import sites_ai
 import sites_niche_a, sites_niche_b
 import sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5
+import sites_pref
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_pref):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

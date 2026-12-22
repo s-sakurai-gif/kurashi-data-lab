@@ -1,0 +1,15 @@
+# 都道府県別事故数
+
+> 人身事故のみ、物損事故は含まれません。
+
+## ページ
+
+- [都道府県別事故数](https://kurashidatalab.com/pref-accidents/): トップページ
+- [運営者情報](https://kurashidatalab.com/pref-accidents/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pref-accidents/privacy.html)
+
+## 出典・運営
+
+- データ出典: 警察庁「道路の交通に関する統計」表5-1（令和6年）（出典をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

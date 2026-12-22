@@ -423,6 +423,15 @@
 - [靴・服・指輪サイズの国別換算](https://kurashidatalab.com/size-convert/): 靴・服・指輪サイズのJP/US/UK/EU対応表
 - [汎用単位換算](https://kurashidatalab.com/unit-convert/): 長さ・重さ・温度・速度の単位換算ツール
 
+## 都道府県別
+
+### 都道府県別一覧
+
+- [都道府県別パワースポット](https://kurashidatalab.com/pref-power-spot/): 47都道府県ごとに知られた神社・寺院を1件ずつ紹介
+- [都道府県別事故数](https://kurashidatalab.com/pref-accidents/): 警察庁統計による2024年の都道府県別交通事故件数
+- [都道府県別・縁起のいい店紹介](https://kurashidatalab.com/pref-engi-shops/): 門前名物・縁起物で知られる店（確認できた店のみ）
+- [都道府県別・特化型飲食店](https://kurashidatalab.com/pref-specialty-restaurants/): 希少・高級食材を扱う特化型の店（確認できた店のみ）
+
 ## 宇宙・科学
 
 ### 宇宙・天文

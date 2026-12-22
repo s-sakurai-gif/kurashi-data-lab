@@ -1,0 +1,15 @@
+# 都道府県別パワースポット
+
+> 効果を保証するものではありません。
+
+## ページ
+
+- [都道府県別パワースポット](https://kurashidatalab.com/pref-power-spot/): トップページ
+- [運営者情報](https://kurashidatalab.com/pref-power-spot/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pref-power-spot/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前整理（確認日 2026-12-23）（出典をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -322,5 +322,9 @@ Sitemap: https://kurashidatalab.com/sukuyo/sitemap.xml
 Sitemap: https://kurashidatalab.com/tarot/sitemap.xml
 Sitemap: https://kurashidatalab.com/yakudoshi/sitemap.xml
 Sitemap: https://kurashidatalab.com/birth-moon/sitemap.xml
+Sitemap: https://kurashidatalab.com/pref-power-spot/sitemap.xml
+Sitemap: https://kurashidatalab.com/pref-accidents/sitemap.xml
+Sitemap: https://kurashidatalab.com/pref-engi-shops/sitemap.xml
+Sitemap: https://kurashidatalab.com/pref-specialty-restaurants/sitemap.xml
 Sitemap: https://kurashidatalab.com/url-mock/sitemap.xml
 Sitemap: https://kurashidatalab.com/sitemap.xml
