@@ -5,8 +5,8 @@
 ## ページ
 
 - [都道府県別・特化型飲食店](https://kurashidatalab.com/pref-specialty-restaurants/): トップページ
-- [運営者情報](https://kurashidatalab.com/pref-specialty-restaurants/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pref-specialty-restaurants/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

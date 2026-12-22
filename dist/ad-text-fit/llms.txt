@@ -5,8 +5,8 @@
 ## ページ
 
 - [広告文の文字数合わせ](https://kurashidatalab.com/ad-text-fit/): トップページ
-- [運営者情報](https://kurashidatalab.com/ad-text-fit/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ad-text-fit/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

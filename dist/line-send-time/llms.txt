@@ -5,8 +5,8 @@
 ## ページ
 
 - [配信時間の最適化案](https://kurashidatalab.com/line-send-time/): トップページ
-- [運営者情報](https://kurashidatalab.com/line-send-time/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/line-send-time/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

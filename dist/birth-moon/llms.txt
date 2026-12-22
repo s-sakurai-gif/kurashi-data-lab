@@ -5,8 +5,8 @@
 ## ページ
 
 - [生まれた日の月（月齢・月の形）](https://kurashidatalab.com/birth-moon/): トップページ
-- [運営者情報](https://kurashidatalab.com/birth-moon/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/birth-moon/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

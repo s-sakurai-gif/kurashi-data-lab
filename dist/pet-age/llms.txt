@@ -5,8 +5,8 @@
 ## ページ
 
 - [犬・猫の年齢換算](https://kurashidatalab.com/pet-age/): トップページ
-- [運営者情報](https://kurashidatalab.com/pet-age/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pet-age/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

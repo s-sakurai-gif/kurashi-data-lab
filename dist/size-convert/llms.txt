@@ -5,8 +5,8 @@
 ## ページ
 
 - [靴・服・指輪サイズの国別換算](https://kurashidatalab.com/size-convert/): トップページ
-- [運営者情報](https://kurashidatalab.com/size-convert/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/size-convert/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

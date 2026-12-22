@@ -5,8 +5,8 @@
 ## ページ
 
 - [定期代と回数券の損益分岐](https://kurashidatalab.com/commuter-pass/): トップページ
-- [運営者情報](https://kurashidatalab.com/commuter-pass/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/commuter-pass/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

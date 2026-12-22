@@ -5,8 +5,8 @@
 ## ページ
 
 - [LP構成バラし](https://kurashidatalab.com/lp-section-breakdown/): トップページ
-- [運営者情報](https://kurashidatalab.com/lp-section-breakdown/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/lp-section-breakdown/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

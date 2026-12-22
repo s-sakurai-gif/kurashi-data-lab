@@ -5,8 +5,8 @@
 ## ページ
 
 - [家電の電気代](https://kurashidatalab.com/electricity-cost/): トップページ
-- [運営者情報](https://kurashidatalab.com/electricity-cost/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/electricity-cost/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

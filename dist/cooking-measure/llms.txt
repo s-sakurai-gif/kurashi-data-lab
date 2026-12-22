@@ -5,8 +5,8 @@
 ## ページ
 
 - [料理の計量換算](https://kurashidatalab.com/cooking-measure/): トップページ
-- [運営者情報](https://kurashidatalab.com/cooking-measure/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/cooking-measure/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

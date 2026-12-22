@@ -5,8 +5,8 @@
 ## ページ
 
 - [自転車のギア比・速度](https://kurashidatalab.com/bike-gear/): トップページ
-- [運営者情報](https://kurashidatalab.com/bike-gear/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/bike-gear/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

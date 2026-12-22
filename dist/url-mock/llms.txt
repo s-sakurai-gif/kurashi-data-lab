@@ -5,8 +5,8 @@
 ## ページ
 
 - [URLからモックアップ作成ツール](https://kurashidatalab.com/url-mock/): トップページ
-- [運営者情報](https://kurashidatalab.com/url-mock/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/url-mock/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

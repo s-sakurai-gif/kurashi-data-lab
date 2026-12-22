@@ -5,8 +5,8 @@
 ## ページ
 
 - [読み上げ時間計測](https://kurashidatalab.com/yomiage-jikan/): トップページ
-- [運営者情報](https://kurashidatalab.com/yomiage-jikan/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/yomiage-jikan/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

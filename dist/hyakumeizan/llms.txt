@@ -5,8 +5,8 @@
 ## ページ
 
 - [登山・百名山ガイド](https://kurashidatalab.com/hyakumeizan/): トップページ
-- [運営者情報](https://kurashidatalab.com/hyakumeizan/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/hyakumeizan/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

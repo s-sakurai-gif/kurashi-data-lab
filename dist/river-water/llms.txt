@@ -5,8 +5,8 @@
 ## ページ
 
 - [河川の水位・雨量](https://kurashidatalab.com/river-water/): トップページ
-- [運営者情報](https://kurashidatalab.com/river-water/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/river-water/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

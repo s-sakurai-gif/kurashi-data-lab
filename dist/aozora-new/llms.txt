@@ -5,8 +5,8 @@
 ## ページ
 
 - [青空文庫の新着作品](https://kurashidatalab.com/aozora-new/): トップページ
-- [運営者情報](https://kurashidatalab.com/aozora-new/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/aozora-new/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

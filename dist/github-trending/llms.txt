@@ -5,8 +5,8 @@
 ## ページ
 
 - [GitHubスター急上昇](https://kurashidatalab.com/github-trending/): トップページ
-- [運営者情報](https://kurashidatalab.com/github-trending/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/github-trending/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

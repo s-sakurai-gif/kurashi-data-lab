@@ -5,8 +5,8 @@
 ## ページ
 
 - [ファビコン作成](https://kurashidatalab.com/favicon-maker/): トップページ
-- [運営者情報](https://kurashidatalab.com/favicon-maker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/favicon-maker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

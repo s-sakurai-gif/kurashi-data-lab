@@ -5,8 +5,8 @@
 ## ページ
 
 - [洗剤・柔軟剤の量](https://kurashidatalab.com/detergent-amount/): トップページ
-- [運営者情報](https://kurashidatalab.com/detergent-amount/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/detergent-amount/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

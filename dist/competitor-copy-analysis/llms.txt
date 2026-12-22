@@ -5,8 +5,8 @@
 ## ページ
 
 - [競合コピー分析](https://kurashidatalab.com/competitor-copy-analysis/): トップページ
-- [運営者情報](https://kurashidatalab.com/competitor-copy-analysis/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/competitor-copy-analysis/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

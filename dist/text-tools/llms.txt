@@ -5,8 +5,8 @@
 ## ページ
 
 - [文字ツール集](https://kurashidatalab.com/text-tools/): トップページ
-- [運営者情報](https://kurashidatalab.com/text-tools/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/text-tools/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

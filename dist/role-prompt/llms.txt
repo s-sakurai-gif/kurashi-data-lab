@@ -5,8 +5,8 @@
 ## ページ
 
 - [専門家ロール設定生成](https://kurashidatalab.com/role-prompt/): トップページ
-- [運営者情報](https://kurashidatalab.com/role-prompt/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/role-prompt/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

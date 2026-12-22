@@ -5,8 +5,8 @@
 ## ページ
 
 - [熱中症・暑さ指数の一覧](https://kurashidatalab.com/heat-index/): トップページ
-- [運営者情報](https://kurashidatalab.com/heat-index/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/heat-index/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

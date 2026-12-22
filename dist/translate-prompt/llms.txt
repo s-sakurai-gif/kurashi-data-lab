@@ -5,8 +5,8 @@
 ## ページ
 
 - [翻訳指示文生成](https://kurashidatalab.com/translate-prompt/): トップページ
-- [運営者情報](https://kurashidatalab.com/translate-prompt/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/translate-prompt/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

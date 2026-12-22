@@ -5,8 +5,8 @@
 ## ページ
 
 - [画像から文字起こし](https://kurashidatalab.com/image-to-text/): トップページ
-- [運営者情報](https://kurashidatalab.com/image-to-text/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/image-to-text/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

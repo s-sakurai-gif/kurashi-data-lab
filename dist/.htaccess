@@ -1,0 +1,18 @@
+# kurashidatalab.com canonical redirects (SEO)
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+RewriteEngine On
+# www -> non-www (https, path preserved)
+RewriteCond %{HTTP_HOST} ^www\.kurashidatalab\.com$ [NC]
+RewriteRule ^(.*)$ https://kurashidatalab.com/$1 [R=301,L]
+# http -> https (path preserved)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://kurashidatalab.com/$1 [R=301,L]
+# /index.html and /<slug>/index.html -> directory
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+# duplicated per-tool about/privacy -> root pages (files are kept)
+RewriteRule ^[^/]+/(about|privacy)\.html$ /$1.html [R=301,L]
+# per-tool sitemap/robots are retired; point to the single root files
+RewriteRule ^[^/]+/sitemap\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^[^/]+/robots\.txt$ /robots.txt [R=301,L]

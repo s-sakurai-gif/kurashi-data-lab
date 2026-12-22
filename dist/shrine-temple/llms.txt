@@ -5,8 +5,8 @@
 ## ページ
 
 - [神社・寺院の検索](https://kurashidatalab.com/shrine-temple/): トップページ
-- [運営者情報](https://kurashidatalab.com/shrine-temple/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/shrine-temple/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

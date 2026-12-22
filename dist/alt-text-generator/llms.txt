@@ -5,8 +5,8 @@
 ## ページ
 
 - [画像の代替テキスト作成](https://kurashidatalab.com/alt-text-generator/): トップページ
-- [運営者情報](https://kurashidatalab.com/alt-text-generator/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/alt-text-generator/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

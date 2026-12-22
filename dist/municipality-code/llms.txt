@@ -5,8 +5,8 @@
 ## ページ
 
 - [都道府県・市区町村コードと人口](https://kurashidatalab.com/municipality-code/): トップページ
-- [運営者情報](https://kurashidatalab.com/municipality-code/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/municipality-code/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [時差・世界時計](https://kurashidatalab.com/world-clock/): トップページ
-- [運営者情報](https://kurashidatalab.com/world-clock/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/world-clock/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

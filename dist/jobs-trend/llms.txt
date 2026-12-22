@@ -5,8 +5,8 @@
 ## ページ
 
 - [有効求人倍率・失業率の推移](https://kurashidatalab.com/jobs-trend/): トップページ
-- [運営者情報](https://kurashidatalab.com/jobs-trend/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/jobs-trend/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

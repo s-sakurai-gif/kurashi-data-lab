@@ -5,8 +5,8 @@
 ## ページ
 
 - [コンテキスト長チェック](https://kurashidatalab.com/context-fit/): トップページ
-- [運営者情報](https://kurashidatalab.com/context-fit/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/context-fit/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

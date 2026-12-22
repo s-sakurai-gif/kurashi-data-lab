@@ -1,1 +1,3679 @@
-{"placements": []}
+{
+ "placements": [
+  {
+   "slug": "bikeshare",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bikeshare",
+   "label": "ゼビオオンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9B75G2+4ABU+5YJRM",
+   "desc": "スポーツ用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "game-sale",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "game-sale",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anime",
+   "label": "スカパー！",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9BSL1U+461Y+6CHB6",
+   "desc": "スポーツ中継の視聴",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anime",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "star-sky",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "aquarium",
+   "label": "ONEKOSAMA OINUSAMA",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P18T6+2KPU+HV7V6",
+   "desc": "ペット用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "aquarium",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "holiday-calc",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "holiday-calc",
+   "label": "日本旅行",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+8TXKWI+Z9G+NZ4J6",
+   "desc": "国内旅行・宿泊の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "iss",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "nature-obs",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "shikaku",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "shikaku",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "drill",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "drill",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wareki",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wareki",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anniversary-counter",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anniversary-counter",
+   "label": "結婚相談所比較ネット",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2PB9W6+1O8+2BFWFM",
+   "desc": "結婚相談所の比較・紹介",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anniversary-counter",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "warikan",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "warikan",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tax-discount",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tsubo-tatami",
+   "label": "BRIGHT DIY",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM",
+   "desc": "DIY用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tsubo-tatami",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "cooking-measure",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rice-water",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bakers-percent",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "coffee-ratio",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pure-alcohol",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pet-age",
+   "label": "ONEKOSAMA OINUSAMA",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P18T6+2KPU+HV7V6",
+   "desc": "ペット用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pet-age",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pet-age",
+   "label": "ペット葬儀110番",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2PAX1E+3YWG+3YWGMA",
+   "desc": "ペットの葬儀サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "baby-months",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "baby-months",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "due-date",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "due-date",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "electricity-cost",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "electricity-cost",
+   "label": "Jackery ポータブル電源",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI",
+   "desc": "停電・防災用のポータブル電源",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lumen-tatami",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "curtain-size",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "curtain-size",
+   "label": "BRIGHT DIY",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM",
+   "desc": "DIY用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "detergent-amount",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "fuel-cost",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "fuel-cost",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "commuter-pass",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "commuter-pass",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tire-size",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tire-size",
+   "label": "ゼビオオンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9B75G2+4ABU+5YJRM",
+   "desc": "スポーツ用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bike-gear",
+   "label": "ゼビオオンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9B75G2+4ABU+5YJRM",
+   "desc": "スポーツ用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bike-gear",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "marathon-pace",
+   "label": "ゼビオオンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9B75G2+4ABU+5YJRM",
+   "desc": "スポーツ用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "marathon-pace",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "hiking-time",
+   "label": "エルブレス",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI",
+   "desc": "登山・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "hiking-time",
+   "label": "ナチュラム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY",
+   "desc": "釣り・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "camp-supplies",
+   "label": "ナチュラム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY",
+   "desc": "釣り・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "camp-supplies",
+   "label": "エルブレス",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI",
+   "desc": "登山・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bbq-amount",
+   "label": "ナチュラム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY",
+   "desc": "釣り・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bbq-amount",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "party-drinks",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "party-drinks",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-clock",
+   "label": "ExpressVPN",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2FITSI+5JSS+5YRHE",
+   "desc": "VPNサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-clock",
+   "label": "レアジョブ英会話",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+27S6XE+1SVU+686ZM",
+   "desc": "オンライン英会話",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-clock",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-print-size",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-print-size",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-print-size",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "paper-envelope",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "paper-envelope",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "qr-code",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "qr-code",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "password-gen",
+   "label": "ノートンストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H9A5E+3YWG+61C2Q",
+   "desc": "セキュリティソフトの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "password-gen",
+   "label": "ExpressVPN",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2FITSI+5JSS+5YRHE",
+   "desc": "VPNサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "color-code",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "color-code",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "json-base64",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "json-base64",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "regex-tester",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "regex-tester",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "furusato-tax",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wage-convert",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wage-convert",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sleep-cycle",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sleep-cycle",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "reading-pace",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "reading-pace",
+   "label": "復刊ドットコム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM",
+   "desc": "絶版本・品切れ本の復刊リクエスト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "municipality-code",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "garbage-dictionary",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "garbage-dictionary",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kanji-quiz",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kanji-quiz",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-holidays",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-holidays",
+   "label": "レアジョブ英会話",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+27S6XE+1SVU+686ZM",
+   "desc": "オンライン英会話",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "country-quiz",
+   "label": "レアジョブ英会話",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+27S6XE+1SVU+686ZM",
+   "desc": "オンライン英会話",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "country-quiz",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "periodic-table",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "periodic-table",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "birthstone-flower",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "birthstone-flower",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "station-search",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "station-search",
+   "label": "日本旅行",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+8TXKWI+Z9G+NZ4J6",
+   "desc": "国内旅行・宿泊の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "shrine-temple",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "shrine-temple",
+   "label": "トラベリスト",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D740LU+4XZI+BWVTE",
+   "desc": "宿泊予約サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "michi-no-eki",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "michi-no-eki",
+   "label": "日本旅行",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+8TXKWI+Z9G+NZ4J6",
+   "desc": "国内旅行・宿泊の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "evacuation-map",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "evacuation-map",
+   "label": "あかまる防災 防災グッズセット",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+B9GATU+5HQC+5YJRM",
+   "desc": "家庭の備え用防災グッズ",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "evacuation-map",
+   "label": "非常食のアルファー食品",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CHIDLE+50BY+5YRHE",
+   "desc": "長期保存できる非常食",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "beach-water",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "beach-water",
+   "label": "ナチュラム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY",
+   "desc": "釣り・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "library-museum",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "library-museum",
+   "label": "復刊ドットコム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM",
+   "desc": "絶版本・品切れ本の復刊リクエスト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "festival-calendar",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "festival-calendar",
+   "label": "イオンコンパス 国内宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+8YP1QQ+5RZ8+5YJRM",
+   "desc": "国内宿泊の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "flower-calendar",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "flower-calendar",
+   "label": "日本旅行",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+8TXKWI+Z9G+NZ4J6",
+   "desc": "国内旅行・宿泊の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "seasonal-food",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "nutrition-search",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "food-additives",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "postal-code",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "postal-code",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sekki-calendar",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sekki-calendar",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rokuyo-calendar",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rokuyo-calendar",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "earthquake-japan",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "earthquake-japan",
+   "label": "Jackery ポータブル電源",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI",
+   "desc": "停電・防災用のポータブル電源",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "earthquake-japan",
+   "label": "非常食のアルファー食品",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CHIDLE+50BY+5YRHE",
+   "desc": "長期保存できる非常食",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "earthquake-world",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "earthquake-world",
+   "label": "Jackery ポータブル電源",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI",
+   "desc": "停電・防災用のポータブル電源",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "weekly-weather",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "weekly-weather",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "heat-index",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "heat-index",
+   "label": "ナチュラム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY",
+   "desc": "釣り・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pm25-air",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "power-supply",
+   "label": "Jackery ポータブル電源",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI",
+   "desc": "停電・防災用のポータブル電源",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "power-supply",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "river-water",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "river-water",
+   "label": "あかまる防災 防災グッズセット",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+B9GATU+5HQC+5YJRM",
+   "desc": "家庭の備え用防災グッズ",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "volcano-level",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "volcano-level",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "typhoon-track",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "typhoon-track",
+   "label": "Jackery ポータブル電源",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI",
+   "desc": "停電・防災用のポータブル電源",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "typhoon-track",
+   "label": "非常食のアルファー食品",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CHIDLE+50BY+5YRHE",
+   "desc": "長期保存できる非常食",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "exchange-rate",
+   "label": "レアジョブ英会話",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+27S6XE+1SVU+686ZM",
+   "desc": "オンライン英会話",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "exchange-rate",
+   "label": "ExpressVPN",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2FITSI+5JSS+5YRHE",
+   "desc": "VPNサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gasoline-price",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "cpi-trend",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "cpi-trend",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "population-trend",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "population-trend",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "jobs-trend",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "jobs-trend",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ndl-new-books",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ndl-new-books",
+   "label": "復刊ドットコム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM",
+   "desc": "絶版本・品切れ本の復刊リクエスト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "aozora-new",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "aozora-new",
+   "label": "復刊ドットコム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM",
+   "desc": "絶版本・品切れ本の復刊リクエスト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pypi-trend",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pypi-trend",
+   "label": "XServer VPS",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+95U902+CO4+4ASX02",
+   "desc": "VPSサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "github-trending",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "github-trending",
+   "label": "ゴンベエドメイン",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H7BNE+29B2+NYWTE",
+   "desc": "ドメイン取得サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wikipedia-ranking",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wikipedia-ranking",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "on-this-day",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "on-this-day",
+   "label": "Fujisan.co.jp 雑誌定期購読",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+AMTTUA+13X8+5ZMCI",
+   "desc": "雑誌の定期購読サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rocket-launches",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rocket-launches",
+   "label": "カメラレンタル APEXレンタル",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7R8EKY+2MAG+6I1XE",
+   "desc": "カメラ・レンズのレンタル",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "asteroid-approach",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "asteroid-approach",
+   "label": "カメラレンタル APEXレンタル",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7R8EKY+2MAG+6I1XE",
+   "desc": "カメラ・レンズのレンタル",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "solar-activity",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "solar-activity",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meteor-calendar",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meteor-calendar",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meteor-calendar",
+   "label": "カメラレンタル APEXレンタル",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7R8EKY+2MAG+6I1XE",
+   "desc": "カメラ・レンズのレンタル",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sea-temperature",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sea-temperature",
+   "label": "ナチュラム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CVSS42+374G+5Z6WY",
+   "desc": "釣り・アウトドア用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ev-charging",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ev-charging",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wifi-spots",
+   "label": "ExpressVPN",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2FITSI+5JSS+5YRHE",
+   "desc": "VPNサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wifi-spots",
+   "label": "ノートンストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H9A5E+3YWG+61C2Q",
+   "desc": "セキュリティソフトの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "public-toilets",
+   "label": "スツーレ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P3F1E+5SNU+5YJRM",
+   "desc": "防災グッズの通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "public-toilets",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "coin-laundry",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "coin-laundry",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sento-map",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sento-map",
+   "label": "一休.com",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+90HCK2+1OK+5YRHE",
+   "desc": "宿泊予約サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "size-convert",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "size-convert",
+   "label": "ゼビオオンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9B75G2+4ABU+5YJRM",
+   "desc": "スポーツ用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kanji-numbers",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kanji-numbers",
+   "label": "電報のVERY CARD",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CXL2XE+32Q4+5YJRM",
+   "desc": "祝電・弔電の申し込み",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "dew-point",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "dew-point",
+   "label": "BRIGHT DIY",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM",
+   "desc": "DIY用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "unit-convert",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "unit-convert",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bpm-calc",
+   "label": "イケベ楽器店オンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9LBIQA+5KFA+5YJRM",
+   "desc": "楽器の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "bpm-calc",
+   "label": "シアーミュージック",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+A0SSGI+2UVW+6XHHE",
+   "desc": "音楽教室の体験レッスン",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "depth-of-field",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "depth-of-field",
+   "label": "カメラレンタル APEXレンタル",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7R8EKY+2MAG+6I1XE",
+   "desc": "カメラ・レンズのレンタル",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "depth-of-field",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-heritage",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "world-heritage",
+   "label": "日本旅行",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+8TXKWI+Z9G+NZ4J6",
+   "desc": "国内旅行・宿泊の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "screenshot-to-html",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "screenshot-to-html",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lp-section-breakdown",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lp-section-breakdown",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sketch-to-wireframe",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sketch-to-wireframe",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "color-font-extractor",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "color-font-extractor",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "site-structure-compare",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "site-structure-compare",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "first-view-compare",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "first-view-compare",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "mobile-preview",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "mobile-preview",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "button-copy-ab-maker",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "button-copy-ab-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "form-order-planner",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "form-order-planner",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sitemap-diagram",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sitemap-diagram",
+   "label": "ゴンベエドメイン",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H7BNE+29B2+NYWTE",
+   "desc": "ドメイン取得サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "thanks-page-maker",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "thanks-page-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "faq-maker",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "faq-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pricing-table-builder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pricing-table-builder",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "page-speed-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "page-speed-check",
+   "label": "ゴンベエドメイン",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H7BNE+29B2+NYWTE",
+   "desc": "ドメイン取得サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kigen-kire-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kigen-kire-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "banner-resize",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "banner-resize",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "remove-background",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "remove-background",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-compress",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-compress",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-to-text",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-to-text",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-richmenu-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-richmenu-maker",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "favicon-maker",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "favicon-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ogp-image-maker",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ogp-image-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "color-match",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "color-match",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "logo-clearspace-check",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "logo-clearspace-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "qr-code-maker",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "qr-code-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "photo-product-description",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "photo-product-description",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-diff",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-diff",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "screenshot-annotate",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "screenshot-annotate",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gif-maker",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gif-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "alt-text-generator",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "alt-text-generator",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yasashii-nihongo",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yasashii-nihongo",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yakkiho-keihyoho-check",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "headline-ideas",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "headline-ideas",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yomiage-jikan",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yomiage-jikan",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "keigo-checker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "keigo-checker",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "summary-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "summary-maker",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "title-description-checker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "title-description-checker",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "desumasu-dearu",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "desumasu-dearu",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "hyoki-yure-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "hyoki-yure-check",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-emoji-adjust",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-emoji-adjust",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "competitor-copy-analysis",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "competitor-copy-analysis",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "survey-free-text-sorter",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "survey-free-text-sorter",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "email-subject-ab",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "email-subject-ab",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ja-translate-localize",
+   "label": "レアジョブ英会話",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+27S6XE+1SVU+686ZM",
+   "desc": "オンライン英会話",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ja-translate-localize",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ad-text-fit",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ad-text-fit",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "table-to-image",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "table-to-image",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "csv-mojibake-fix",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "csv-mojibake-fix",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "remove-duplicate-rows",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "remove-duplicate-rows",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "zenkaku-hankaku",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "zenkaku-hankaku",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "address-split",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "address-split",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "date-format-unify",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "date-format-unify",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "table-join",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "table-join",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pdf-table-to-sheet",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pdf-table-to-sheet",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sheet-diff",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sheet-diff",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "formula-to-japanese",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "formula-to-japanese",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "formula-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "formula-maker",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meibo-nayose",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meibo-nayose",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "outlier-missing-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "outlier-missing-check",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "graph-chooser",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "graph-chooser",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "unused-columns-sheets",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "unused-columns-sheets",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "weekly-numbers-reader",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "weekly-numbers-reader",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ab-test-checker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ab-test-checker",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sample-size-calculator",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sample-size-calculator",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sales-goal-funnel",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sales-goal-funnel",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "utm-link-builder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "utm-link-builder",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "utm-rule-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "utm-rule-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tracking-tag-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tracking-tag-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "funnel-chart",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "funnel-chart",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "seasonality-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "seasonality-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "payback-period",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "payback-period",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "report-writer",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "report-writer",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anomaly-alert",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "anomaly-alert",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-test-script",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-test-script",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-haishin-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-haishin-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-block-rate-finder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-block-rate-finder",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "step-delivery-timeline",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "step-delivery-timeline",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "inquiry-classifier",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "inquiry-classifier",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "reply-draft",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "reply-draft",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "chatbot-script-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "chatbot-script-maker",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-shindan-scenario",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-shindan-scenario",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-friend-link-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-friend-link-check",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-send-time",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "line-send-time",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "segment-ideas",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "segment-ideas",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "coupon-max-discount",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "coupon-max-discount",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "cancel-reason-ranking",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "cancel-reason-ranking",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "handover-sheet",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "handover-sheet",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gijiroku-seikei",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gijiroku-seikei",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "slide-summary",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "slide-summary",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "slide-layout-fixer",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "slide-layout-fixer",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pdf-merge-split",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pdf-merge-split",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "mitsumori-pdf",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "mitsumori-pdf",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "contract-key-points",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "task-priority",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "task-priority",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "schedule-poll",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "schedule-poll",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "survey-question-rewriter",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "survey-question-rewriter",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "internal-glossary-maker",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "internal-glossary-maker",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "folder-seiri",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "folder-seiri",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "batch-rename",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "batch-rename",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "screen-recording-manual",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "screen-recording-manual",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "mane-build-draft",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "mane-build-draft",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-builder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-builder",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-refine-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-refine-check",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-prompt-builder",
+   "label": "Aiarty Image Enhancer",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM",
+   "desc": "画像高画質化ソフト",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "image-prompt-builder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "video-prompt-builder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "video-prompt-builder",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "code-review-prompt",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "code-review-prompt",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "debug-prompt",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "debug-prompt",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "summary-prompt",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "summary-prompt",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "translate-prompt",
+   "label": "レアジョブ英会話",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+27S6XE+1SVU+686ZM",
+   "desc": "オンライン英会話",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "translate-prompt",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meeting-prompt",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "meeting-prompt",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "role-prompt",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "role-prompt",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "token-estimator",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "token-estimator",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-api-cost",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-api-cost",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "context-fit",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "context-fit",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "embedding-cost",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "embedding-cost",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rag-chunk-splitter",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rag-chunk-splitter",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rag-cost",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rag-cost",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "finetune-cost",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "finetune-cost",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "batch-api-savings",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "batch-api-savings",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-chat-cost",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-chat-cost",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gpu-memory-calc",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "gpu-memory-calc",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-injection-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-injection-check",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-output-json",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-output-json",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "markdown-table-convert",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "markdown-table-convert",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-variable",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "prompt-variable",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "few-shot-builder",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "few-shot-builder",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "system-prompt-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "system-prompt-check",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-text-cleaner",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-text-cleaner",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "citation-check",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "citation-check",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-usage-checklist",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ai-usage-checklist",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "llm-eval-sheet",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "llm-eval-sheet",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rebar-weight",
+   "label": "BRIGHT DIY",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM",
+   "desc": "DIY用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rebar-weight",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "fertilizer-calc",
+   "label": "生きてる肥料",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AHGXEA+5TR4+5YJRM",
+   "desc": "家庭菜園用の肥料",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "fertilizer-calc",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pesticide-dilution",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pesticide-dilution",
+   "label": "生きてる肥料",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+AHGXEA+5TR4+5YJRM",
+   "desc": "家庭菜園用の肥料",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "print-paper",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "print-paper",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pallet-load",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pallet-load",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "restaurant-fl",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "restaurant-fl",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "salon-color",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "salon-color",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "torque-convert",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "torque-convert",
+   "label": "ゼビオオンラインストア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9B75G2+4ABU+5YJRM",
+   "desc": "スポーツ用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wire-ampacity",
+   "label": "BRIGHT DIY",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM",
+   "desc": "DIY用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "wire-ampacity",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pipe-flow",
+   "label": "BRIGHT DIY",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CPUG2A+5A3M+5YJRM",
+   "desc": "DIY用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pipe-flow",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rent-tsubo",
+   "label": "Regus シェアオフィス",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9VFW0I+4WJ0+5YJRM",
+   "desc": "シェアオフィス・コワーキング",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "rent-tsubo",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "takt-oee",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "takt-oee",
+   "label": "MINISFORUM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2OGBV6+5O6K+5YJRM",
+   "desc": "小型PC・ミニPCの公式ストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "inventory-turnover",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "inventory-turnover",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ec-fee",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ec-fee",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ec-fee",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ad-breakeven",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "ad-breakeven",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "childcare-ratio",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "childcare-ratio",
+   "label": "Audible",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+1X2E1E+5TB0+5YJRM",
+   "desc": "オーディオブック配信サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "care-staff",
+   "label": "Nice Way",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P9O9E+5W7S+5YJRM",
+   "desc": "介護用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "care-staff",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "vet-dose",
+   "label": "ONEKOSAMA OINUSAMA",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P18T6+2KPU+HV7V6",
+   "desc": "ペット用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pharmacy-days",
+   "label": "Nice Way",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2P9O9E+5W7S+5YJRM",
+   "desc": "介護用品の通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pharmacy-days",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "funeral-estimate",
+   "label": "電報のVERY CARD",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+CXL2XE+32Q4+5YJRM",
+   "desc": "祝電・弔電の申し込み",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "funeral-estimate",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "numerology",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "shichusuimei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tenchusatsu",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "moon-sign",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "sukuyo",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yakudoshi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yakudoshi",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "birth-moon",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "birth-moon",
+   "label": "OM SYSTEM",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW0A+7PG3RM+5OTM+5YJRM",
+   "desc": "カメラ・レンズの公式オンラインストア",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-power-spot",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-power-spot",
+   "label": "トラベリスト",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D740LU+4XZI+BWVTE",
+   "desc": "宿泊予約サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-accidents",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-engi-shops",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-engi-shops",
+   "label": "シャディギフトモール",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIW04+D4QA6Q+4DMG+5YJRM",
+   "desc": "お祝い・お返しのギフト通販",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-engi-shops",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-specialty-restaurants",
+   "label": "じゃらんnet宿泊",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ",
+   "desc": "宿泊・旅行の予約",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "pref-specialty-restaurants",
+   "label": "楽天アフィリエイト",
+   "url": "https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I",
+   "desc": "楽天の商品・サービスを探す",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "url-mock",
+   "label": "シンレンタルサーバー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
+   "desc": "レンタルサーバー",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "url-mock",
+   "label": "ゴンベエドメイン",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H7BNE+29B2+NYWTE",
+   "desc": "ドメイン取得サービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "url-mock",
+   "label": "ココナラ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
+   "desc": "スキル・サービスの売買マーケット",
+   "approved_date": "2026-12-23"
+  }
+ ]
+}

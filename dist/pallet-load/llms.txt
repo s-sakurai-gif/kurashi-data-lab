@@ -5,8 +5,8 @@
 ## ページ
 
 - [パレット積載計算](https://kurashidatalab.com/pallet-load/): トップページ
-- [運営者情報](https://kurashidatalab.com/pallet-load/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pallet-load/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

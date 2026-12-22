@@ -5,8 +5,8 @@
 ## ページ
 
 - [フォルダ整理案](https://kurashidatalab.com/folder-seiri/): トップページ
-- [運営者情報](https://kurashidatalab.com/folder-seiri/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/folder-seiri/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [二十四節気・七十二候カレンダー](https://kurashidatalab.com/sekki-calendar/): トップページ
-- [運営者情報](https://kurashidatalab.com/sekki-calendar/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sekki-calendar/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

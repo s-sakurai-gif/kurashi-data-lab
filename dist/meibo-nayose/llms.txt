@@ -5,8 +5,8 @@
 ## ページ
 
 - [名簿の名寄せ](https://kurashidatalab.com/meibo-nayose/): トップページ
-- [運営者情報](https://kurashidatalab.com/meibo-nayose/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/meibo-nayose/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

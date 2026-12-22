@@ -5,8 +5,8 @@
 ## ページ
 
 - [桜開花・紅葉前線](https://kurashidatalab.com/sakura/): トップページ
-- [運営者情報](https://kurashidatalab.com/sakura/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sakura/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

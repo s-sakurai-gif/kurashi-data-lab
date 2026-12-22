@@ -5,8 +5,8 @@
 ## ページ
 
 - [埋め込みコスト計算](https://kurashidatalab.com/embedding-cost/): トップページ
-- [運営者情報](https://kurashidatalab.com/embedding-cost/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/embedding-cost/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

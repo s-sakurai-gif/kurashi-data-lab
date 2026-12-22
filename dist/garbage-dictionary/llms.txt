@@ -5,8 +5,8 @@
 ## ページ
 
 - [ゴミ分別の品目辞典](https://kurashidatalab.com/garbage-dictionary/): トップページ
-- [運営者情報](https://kurashidatalab.com/garbage-dictionary/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/garbage-dictionary/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

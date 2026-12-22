@@ -5,8 +5,8 @@
 ## ページ
 
 - [動画生成プロンプト組み立て](https://kurashidatalab.com/video-prompt-builder/): トップページ
-- [運営者情報](https://kurashidatalab.com/video-prompt-builder/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/video-prompt-builder/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [要約指示文生成](https://kurashidatalab.com/summary-prompt/): トップページ
-- [運営者情報](https://kurashidatalab.com/summary-prompt/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/summary-prompt/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

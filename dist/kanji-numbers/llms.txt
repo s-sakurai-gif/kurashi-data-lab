@@ -5,8 +5,8 @@
 ## ページ
 
 - [漢数字・大字変換](https://kurashidatalab.com/kanji-numbers/): トップページ
-- [運営者情報](https://kurashidatalab.com/kanji-numbers/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/kanji-numbers/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

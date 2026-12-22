@@ -5,8 +5,8 @@
 ## ページ
 
 - [補助金・助成金の公募一覧](https://kurashidatalab.com/subsidy-list/): トップページ
-- [運営者情報](https://kurashidatalab.com/subsidy-list/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/subsidy-list/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

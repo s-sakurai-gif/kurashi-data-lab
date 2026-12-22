@@ -5,8 +5,8 @@
 ## ページ
 
 - [シートの差分表示](https://kurashidatalab.com/sheet-diff/): トップページ
-- [運営者情報](https://kurashidatalab.com/sheet-diff/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sheet-diff/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

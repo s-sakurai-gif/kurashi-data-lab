@@ -5,8 +5,8 @@
 ## ページ
 
 - [メール件名ABテスト案](https://kurashidatalab.com/email-subject-ab/): トップページ
-- [運営者情報](https://kurashidatalab.com/email-subject-ab/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/email-subject-ab/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

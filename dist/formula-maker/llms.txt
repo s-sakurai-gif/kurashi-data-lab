@@ -5,8 +5,8 @@
 ## ページ
 
 - [関数メーカー](https://kurashidatalab.com/formula-maker/): トップページ
-- [運営者情報](https://kurashidatalab.com/formula-maker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/formula-maker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

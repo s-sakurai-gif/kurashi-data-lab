@@ -5,8 +5,8 @@
 ## ページ
 
 - [UTM規則チェック](https://kurashidatalab.com/utm-rule-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/utm-rule-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/utm-rule-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

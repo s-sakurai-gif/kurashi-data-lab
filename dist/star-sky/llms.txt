@@ -5,8 +5,8 @@
 ## ページ
 
 - [星空・日の出指数](https://kurashidatalab.com/star-sky/): トップページ
-- [運営者情報](https://kurashidatalab.com/star-sky/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/star-sky/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

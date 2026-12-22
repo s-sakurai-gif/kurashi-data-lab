@@ -5,8 +5,8 @@
 ## ページ
 
 - [スライド1枚要約](https://kurashidatalab.com/slide-summary/): トップページ
-- [運営者情報](https://kurashidatalab.com/slide-summary/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/slide-summary/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

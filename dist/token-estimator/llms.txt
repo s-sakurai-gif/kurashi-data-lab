@@ -5,8 +5,8 @@
 ## ページ
 
 - [トークン数推定](https://kurashidatalab.com/token-estimator/): トップページ
-- [運営者情報](https://kurashidatalab.com/token-estimator/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/token-estimator/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

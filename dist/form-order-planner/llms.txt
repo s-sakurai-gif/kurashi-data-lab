@@ -5,8 +5,8 @@
 ## ページ
 
 - [フォーム設計ツール](https://kurashidatalab.com/form-order-planner/): トップページ
-- [運営者情報](https://kurashidatalab.com/form-order-planner/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/form-order-planner/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

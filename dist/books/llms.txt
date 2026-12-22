@@ -5,8 +5,8 @@
 ## ページ
 
 - [書籍・漫画 発売日カレンダー](https://kurashidatalab.com/books/): トップページ
-- [運営者情報](https://kurashidatalab.com/books/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/books/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

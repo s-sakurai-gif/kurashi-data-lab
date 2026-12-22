@@ -5,8 +5,8 @@
 ## ページ
 
 - [PDF結合・分割](https://kurashidatalab.com/pdf-merge-split/): トップページ
-- [運営者情報](https://kurashidatalab.com/pdf-merge-split/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pdf-merge-split/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

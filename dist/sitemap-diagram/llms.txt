@@ -5,8 +5,8 @@
 ## ページ
 
 - [サイトマップ作成](https://kurashidatalab.com/sitemap-diagram/): トップページ
-- [運営者情報](https://kurashidatalab.com/sitemap-diagram/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sitemap-diagram/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

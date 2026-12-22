@@ -5,8 +5,8 @@
 ## ページ
 
 - [レポート文面作成](https://kurashidatalab.com/report-writer/): トップページ
-- [運営者情報](https://kurashidatalab.com/report-writer/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/report-writer/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

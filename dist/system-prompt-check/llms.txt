@@ -5,8 +5,8 @@
 ## ページ
 
 - [システムプロンプト点検](https://kurashidatalab.com/system-prompt-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/system-prompt-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/system-prompt-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

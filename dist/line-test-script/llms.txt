@@ -5,8 +5,8 @@
 ## ページ
 
 - [LINE実機テスト台本](https://kurashidatalab.com/line-test-script/): トップページ
-- [運営者情報](https://kurashidatalab.com/line-test-script/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/line-test-script/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

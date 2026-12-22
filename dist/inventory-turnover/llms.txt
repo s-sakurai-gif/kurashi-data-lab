@@ -5,8 +5,8 @@
 ## ページ
 
 - [在庫回転率計算](https://kurashidatalab.com/inventory-turnover/): トップページ
-- [運営者情報](https://kurashidatalab.com/inventory-turnover/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/inventory-turnover/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

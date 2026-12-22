@@ -5,8 +5,8 @@
 ## ページ
 
 - [AI利用チェックリスト生成](https://kurashidatalab.com/ai-usage-checklist/): トップページ
-- [運営者情報](https://kurashidatalab.com/ai-usage-checklist/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ai-usage-checklist/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

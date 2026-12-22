@@ -5,8 +5,8 @@
 ## ページ
 
 - [祝日・営業日計算](https://kurashidatalab.com/holiday-calc/): トップページ
-- [運営者情報](https://kurashidatalab.com/holiday-calc/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/holiday-calc/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

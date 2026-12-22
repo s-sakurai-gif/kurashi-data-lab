@@ -5,8 +5,8 @@
 ## ページ
 
 - [保育士配置基準計算](https://kurashidatalab.com/childcare-ratio/): トップページ
-- [運営者情報](https://kurashidatalab.com/childcare-ratio/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/childcare-ratio/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [ファネル図作成](https://kurashidatalab.com/funnel-chart/): トップページ
-- [運営者情報](https://kurashidatalab.com/funnel-chart/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/funnel-chart/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

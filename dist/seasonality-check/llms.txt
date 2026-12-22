@@ -5,8 +5,8 @@
 ## ページ
 
 - [季節性チェック](https://kurashidatalab.com/seasonality-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/seasonality-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/seasonality-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [引き継ぎ資料作成](https://kurashidatalab.com/handover-sheet/): トップページ
-- [運営者情報](https://kurashidatalab.com/handover-sheet/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/handover-sheet/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

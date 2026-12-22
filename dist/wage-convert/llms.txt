@@ -5,8 +5,8 @@
 ## ページ
 
 - [時給・月給・年収の換算](https://kurashidatalab.com/wage-convert/): トップページ
-- [運営者情報](https://kurashidatalab.com/wage-convert/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/wage-convert/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

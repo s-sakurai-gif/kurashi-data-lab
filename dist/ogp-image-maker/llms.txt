@@ -5,8 +5,8 @@
 ## ページ
 
 - [OGP画像作成](https://kurashidatalab.com/ogp-image-maker/): トップページ
-- [運営者情報](https://kurashidatalab.com/ogp-image-maker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ogp-image-maker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

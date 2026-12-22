@@ -5,8 +5,8 @@
 ## ページ
 
 - [紙・封筒サイズ早見](https://kurashidatalab.com/paper-envelope/): トップページ
-- [運営者情報](https://kurashidatalab.com/paper-envelope/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/paper-envelope/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

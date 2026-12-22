@@ -5,8 +5,8 @@
 ## ページ
 
 - [道の駅の一覧・検索](https://kurashidatalab.com/michi-no-eki/): トップページ
-- [運営者情報](https://kurashidatalab.com/michi-no-eki/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/michi-no-eki/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

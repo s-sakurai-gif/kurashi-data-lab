@@ -5,8 +5,8 @@
 ## ページ
 
 - [タロット78枚の意味と1枚引き](https://kurashidatalab.com/tarot/): トップページ
-- [運営者情報](https://kurashidatalab.com/tarot/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/tarot/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

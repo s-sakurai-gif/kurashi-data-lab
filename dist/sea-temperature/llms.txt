@@ -5,8 +5,8 @@
 ## ページ
 
 - [全国の海面水温](https://kurashidatalab.com/sea-temperature/): トップページ
-- [運営者情報](https://kurashidatalab.com/sea-temperature/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sea-temperature/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

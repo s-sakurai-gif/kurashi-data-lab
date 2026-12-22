@@ -5,8 +5,8 @@
 ## ページ
 
 - [税込・税抜・割引の計算](https://kurashidatalab.com/tax-discount/): トップページ
-- [運営者情報](https://kurashidatalab.com/tax-discount/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/tax-discount/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [アニメ放送スケジュール](https://kurashidatalab.com/anime/): トップページ
-- [運営者情報](https://kurashidatalab.com/anime/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/anime/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [薬機法・景表法チェック](https://kurashidatalab.com/yakkiho-keihyoho-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/yakkiho-keihyoho-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/yakkiho-keihyoho-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

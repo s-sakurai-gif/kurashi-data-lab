@@ -5,8 +5,8 @@
 ## ページ
 
 - [カラーコード変換・コントラスト比](https://kurashidatalab.com/color-code/): トップページ
-- [運営者情報](https://kurashidatalab.com/color-code/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/color-code/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

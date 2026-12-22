@@ -5,8 +5,8 @@
 ## ページ
 
 - [為替レート推移](https://kurashidatalab.com/exchange-rate/): トップページ
-- [運営者情報](https://kurashidatalab.com/exchange-rate/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/exchange-rate/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

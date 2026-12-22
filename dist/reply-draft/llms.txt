@@ -5,8 +5,8 @@
 ## ページ
 
 - [返信文の下書き](https://kurashidatalab.com/reply-draft/): トップページ
-- [運営者情報](https://kurashidatalab.com/reply-draft/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/reply-draft/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

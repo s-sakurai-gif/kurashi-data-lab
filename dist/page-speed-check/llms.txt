@@ -5,8 +5,8 @@
 ## ページ
 
 - [ページ表示速度の診断](https://kurashidatalab.com/page-speed-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/page-speed-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/page-speed-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [駅名検索・駅名クイズ](https://kurashidatalab.com/station-search/): トップページ
-- [運営者情報](https://kurashidatalab.com/station-search/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/station-search/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

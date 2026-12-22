@@ -5,8 +5,8 @@
 ## ページ
 
 - [社内用語集の自動作成](https://kurashidatalab.com/internal-glossary-maker/): トップページ
-- [運営者情報](https://kurashidatalab.com/internal-glossary-maker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/internal-glossary-maker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

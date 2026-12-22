@@ -5,8 +5,8 @@
 ## ページ
 
 - [図書館・博物館の検索](https://kurashidatalab.com/library-museum/): トップページ
-- [運営者情報](https://kurashidatalab.com/library-museum/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/library-museum/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

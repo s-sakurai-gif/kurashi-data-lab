@@ -5,8 +5,8 @@
 ## ページ
 
 - [計測タグ確認](https://kurashidatalab.com/tracking-tag-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/tracking-tag-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/tracking-tag-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

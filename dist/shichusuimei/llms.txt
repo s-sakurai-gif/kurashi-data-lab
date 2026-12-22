@@ -5,8 +5,8 @@
 ## ページ
 
 - [四柱推命 命式（年柱・月柱・日柱）](https://kurashidatalab.com/shichusuimei/): トップページ
-- [運営者情報](https://kurashidatalab.com/shichusuimei/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/shichusuimei/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

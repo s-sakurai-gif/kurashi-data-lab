@@ -5,8 +5,8 @@
 ## ページ
 
 - [潮汐・潮干狩り目安](https://kurashidatalab.com/tide/): トップページ
-- [運営者情報](https://kurashidatalab.com/tide/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/tide/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

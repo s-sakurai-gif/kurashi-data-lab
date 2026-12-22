@@ -5,8 +5,8 @@
 ## ページ
 
 - [賃料坪単価計算](https://kurashidatalab.com/rent-tsubo/): トップページ
-- [運営者情報](https://kurashidatalab.com/rent-tsubo/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/rent-tsubo/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

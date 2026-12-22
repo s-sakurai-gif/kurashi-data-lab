@@ -5,8 +5,8 @@
 ## ページ
 
 - [コーヒーの粉と湯の比率](https://kurashidatalab.com/coffee-ratio/): トップページ
-- [運営者情報](https://kurashidatalab.com/coffee-ratio/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/coffee-ratio/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [CSV文字化け直し](https://kurashidatalab.com/csv-mojibake-fix/): トップページ
-- [運営者情報](https://kurashidatalab.com/csv-mojibake-fix/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/csv-mojibake-fix/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

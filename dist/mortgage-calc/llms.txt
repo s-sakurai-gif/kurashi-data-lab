@@ -5,8 +5,8 @@
 ## ページ
 
 - [住宅ローン返済額シミュレーター](https://kurashidatalab.com/mortgage-calc/): トップページ
-- [運営者情報](https://kurashidatalab.com/mortgage-calc/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/mortgage-calc/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

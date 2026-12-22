@@ -5,8 +5,8 @@
 ## ページ
 
 - [キャンプの燃料・薪・食材量](https://kurashidatalab.com/camp-supplies/): トップページ
-- [運営者情報](https://kurashidatalab.com/camp-supplies/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/camp-supplies/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

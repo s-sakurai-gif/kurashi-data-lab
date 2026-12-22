@@ -5,8 +5,8 @@
 ## ページ
 
 - [公衆トイレマップ](https://kurashidatalab.com/public-toilets/): トップページ
-- [運営者情報](https://kurashidatalab.com/public-toilets/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/public-toilets/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

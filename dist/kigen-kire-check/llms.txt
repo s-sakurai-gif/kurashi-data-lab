@@ -5,8 +5,8 @@
 ## ページ
 
 - [古い表現チェッカー](https://kurashidatalab.com/kigen-kire-check/): トップページ
-- [運営者情報](https://kurashidatalab.com/kigen-kire-check/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/kigen-kire-check/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

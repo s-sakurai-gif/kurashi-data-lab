@@ -5,8 +5,8 @@
 ## ページ
 
 - [銭湯マップ](https://kurashidatalab.com/sento-map/): トップページ
-- [運営者情報](https://kurashidatalab.com/sento-map/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sento-map/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

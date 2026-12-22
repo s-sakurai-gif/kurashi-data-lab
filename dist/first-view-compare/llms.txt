@@ -5,8 +5,8 @@
 ## ページ
 
 - [ファーストビュー比較](https://kurashidatalab.com/first-view-compare/): トップページ
-- [運営者情報](https://kurashidatalab.com/first-view-compare/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/first-view-compare/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [家庭菜園 播種カレンダー](https://kurashidatalab.com/garden/): トップページ
-- [運営者情報](https://kurashidatalab.com/garden/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/garden/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [ふるさと納税 控除上限の目安](https://kurashidatalab.com/furusato-tax/): トップページ
-- [運営者情報](https://kurashidatalab.com/furusato-tax/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/furusato-tax/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

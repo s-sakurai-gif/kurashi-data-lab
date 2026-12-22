@@ -5,8 +5,8 @@
 ## ページ
 
 - [鉄筋重量計算](https://kurashidatalab.com/rebar-weight/): トップページ
-- [運営者情報](https://kurashidatalab.com/rebar-weight/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/rebar-weight/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

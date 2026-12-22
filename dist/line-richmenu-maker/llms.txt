@@ -5,8 +5,8 @@
 ## ページ
 
 - [LINEリッチメニュー作成](https://kurashidatalab.com/line-richmenu-maker/): トップページ
-- [運営者情報](https://kurashidatalab.com/line-richmenu-maker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/line-richmenu-maker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

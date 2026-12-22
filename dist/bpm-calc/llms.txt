@@ -5,8 +5,8 @@
 ## ページ
 
 - [BPM・メトロノーム計算](https://kurashidatalab.com/bpm-calc/): トップページ
-- [運営者情報](https://kurashidatalab.com/bpm-calc/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/bpm-calc/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

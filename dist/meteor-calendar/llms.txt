@@ -5,8 +5,8 @@
 ## ページ
 
 - [流星群・彗星のカレンダー](https://kurashidatalab.com/meteor-calendar/): トップページ
-- [運営者情報](https://kurashidatalab.com/meteor-calendar/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/meteor-calendar/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

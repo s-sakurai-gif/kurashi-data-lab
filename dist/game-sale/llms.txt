@@ -5,8 +5,8 @@
 ## ページ
 
 - [ゲームセール・無料配布まとめ](https://kurashidatalab.com/game-sale/): トップページ
-- [運営者情報](https://kurashidatalab.com/game-sale/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/game-sale/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

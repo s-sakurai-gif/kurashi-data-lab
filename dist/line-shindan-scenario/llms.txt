@@ -5,8 +5,8 @@
 ## ページ
 
 - [診断コンテンツ作成](https://kurashidatalab.com/line-shindan-scenario/): トップページ
-- [運営者情報](https://kurashidatalab.com/line-shindan-scenario/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/line-shindan-scenario/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

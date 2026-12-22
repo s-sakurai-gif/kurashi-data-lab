@@ -5,8 +5,8 @@
 ## ページ
 
 - [ステップ配信の見える化](https://kurashidatalab.com/step-delivery-timeline/): トップページ
-- [運営者情報](https://kurashidatalab.com/step-delivery-timeline/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/step-delivery-timeline/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [ABテスト判定](https://kurashidatalab.com/ab-test-checker/): トップページ
-- [運営者情報](https://kurashidatalab.com/ab-test-checker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ab-test-checker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

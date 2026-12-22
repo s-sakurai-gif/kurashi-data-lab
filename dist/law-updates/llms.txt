@@ -5,8 +5,8 @@
 ## ページ
 
 - [法令の新着・改正一覧](https://kurashidatalab.com/law-updates/): トップページ
-- [運営者情報](https://kurashidatalab.com/law-updates/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/law-updates/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

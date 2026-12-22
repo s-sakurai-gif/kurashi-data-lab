@@ -5,8 +5,8 @@
 ## ページ
 
 - [画像の差分検出](https://kurashidatalab.com/image-diff/): トップページ
-- [運営者情報](https://kurashidatalab.com/image-diff/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/image-diff/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

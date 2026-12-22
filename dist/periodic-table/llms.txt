@@ -5,8 +5,8 @@
 ## ページ
 
 - [元素周期表](https://kurashidatalab.com/periodic-table/): トップページ
-- [運営者情報](https://kurashidatalab.com/periodic-table/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/periodic-table/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

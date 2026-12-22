@@ -5,8 +5,8 @@
 ## ページ
 
 - [敬語チェッカー](https://kurashidatalab.com/keigo-checker/): トップページ
-- [運営者情報](https://kurashidatalab.com/keigo-checker/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/keigo-checker/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [国会図書館の新着書誌](https://kurashidatalab.com/ndl-new-books/): トップページ
-- [運営者情報](https://kurashidatalab.com/ndl-new-books/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ndl-new-books/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

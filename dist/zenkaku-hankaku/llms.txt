@@ -5,8 +5,8 @@
 ## ページ
 
 - [全角半角そろえ](https://kurashidatalab.com/zenkaku-hankaku/): トップページ
-- [運営者情報](https://kurashidatalab.com/zenkaku-hankaku/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/zenkaku-hankaku/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [離乳食・月齢カレンダー](https://kurashidatalab.com/baby-months/): トップページ
-- [運営者情報](https://kurashidatalab.com/baby-months/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/baby-months/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

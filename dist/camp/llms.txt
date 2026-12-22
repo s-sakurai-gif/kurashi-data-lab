@@ -5,8 +5,8 @@
 ## ページ
 
 - [キャンプ場ガイド](https://kurashidatalab.com/camp/): トップページ
-- [運営者情報](https://kurashidatalab.com/camp/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/camp/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

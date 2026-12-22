@@ -5,8 +5,8 @@
 ## ページ
 
 - [消費者物価指数の推移](https://kurashidatalab.com/cpi-trend/): トップページ
-- [運営者情報](https://kurashidatalab.com/cpi-trend/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/cpi-trend/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

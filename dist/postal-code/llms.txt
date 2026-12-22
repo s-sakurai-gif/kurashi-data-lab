@@ -5,8 +5,8 @@
 ## ページ
 
 - [郵便番号検索](https://kurashidatalab.com/postal-code/): トップページ
-- [運営者情報](https://kurashidatalab.com/postal-code/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/postal-code/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

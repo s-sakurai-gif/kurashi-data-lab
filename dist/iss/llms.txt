@@ -5,8 +5,8 @@
 ## ページ
 
 - [ISS・人工衛星 通過予測](https://kurashidatalab.com/iss/): トップページ
-- [運営者情報](https://kurashidatalab.com/iss/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/iss/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [マラソンのペース・完走タイム](https://kurashidatalab.com/marathon-pace/): トップページ
-- [運営者情報](https://kurashidatalab.com/marathon-pace/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/marathon-pace/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

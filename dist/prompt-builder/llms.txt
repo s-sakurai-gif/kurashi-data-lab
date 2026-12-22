@@ -5,8 +5,8 @@
 ## ページ
 
 - [プロンプト組み立て](https://kurashidatalab.com/prompt-builder/): トップページ
-- [運営者情報](https://kurashidatalab.com/prompt-builder/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/prompt-builder/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [AIチャット月額概算](https://kurashidatalab.com/ai-chat-cost/): トップページ
-- [運営者情報](https://kurashidatalab.com/ai-chat-cost/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ai-chat-cost/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

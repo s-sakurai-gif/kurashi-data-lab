@@ -5,8 +5,8 @@
 ## ページ
 
 - [画像生成プロンプト組み立て](https://kurashidatalab.com/image-prompt-builder/): トップページ
-- [運営者情報](https://kurashidatalab.com/image-prompt-builder/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/image-prompt-builder/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

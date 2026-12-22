@@ -5,8 +5,8 @@
 ## ページ
 
 - [QRコード生成](https://kurashidatalab.com/qr-code/): トップページ
-- [運営者情報](https://kurashidatalab.com/qr-code/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/qr-code/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

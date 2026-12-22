@@ -5,8 +5,8 @@
 ## ページ
 
 - [市外局番の地域早見](https://kurashidatalab.com/area-code/): トップページ
-- [運営者情報](https://kurashidatalab.com/area-code/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/area-code/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

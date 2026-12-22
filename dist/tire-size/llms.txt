@@ -5,8 +5,8 @@
 ## ページ
 
 - [タイヤサイズの外径・速度計誤差](https://kurashidatalab.com/tire-size/): トップページ
-- [運営者情報](https://kurashidatalab.com/tire-size/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/tire-size/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

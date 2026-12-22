@@ -5,8 +5,8 @@
 ## ページ
 
 - [やることの優先順位付け](https://kurashidatalab.com/task-priority/): トップページ
-- [運営者情報](https://kurashidatalab.com/task-priority/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/task-priority/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

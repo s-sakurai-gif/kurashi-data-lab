@@ -5,8 +5,8 @@
 ## ページ
 
 - [六曜・暦注カレンダー](https://kurashidatalab.com/rokuyo-calendar/): トップページ
-- [運営者情報](https://kurashidatalab.com/rokuyo-calendar/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/rokuyo-calendar/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

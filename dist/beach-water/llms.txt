@@ -5,8 +5,8 @@
 ## ページ
 
 - [海水浴場の水質一覧](https://kurashidatalab.com/beach-water/): トップページ
-- [運営者情報](https://kurashidatalab.com/beach-water/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/beach-water/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [炊飯の水加減](https://kurashidatalab.com/rice-water/): トップページ
-- [運営者情報](https://kurashidatalab.com/rice-water/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/rice-water/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

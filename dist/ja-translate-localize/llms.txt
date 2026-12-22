@@ -5,8 +5,8 @@
 ## ページ
 
 - [翻訳＋ローカライズ](https://kurashidatalab.com/ja-translate-localize/): トップページ
-- [運営者情報](https://kurashidatalab.com/ja-translate-localize/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/ja-translate-localize/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

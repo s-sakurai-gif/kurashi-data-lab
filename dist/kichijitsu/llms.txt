@@ -5,8 +5,8 @@
 ## ページ
 
 - [吉日カレンダー（一粒万倍日・天赦日など）](https://kurashidatalab.com/kichijitsu/): トップページ
-- [運営者情報](https://kurashidatalab.com/kichijitsu/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/kichijitsu/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

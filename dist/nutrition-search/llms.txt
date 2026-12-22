@@ -5,8 +5,8 @@
 ## ページ
 
 - [食品の栄養成分検索](https://kurashidatalab.com/nutrition-search/): トップページ
-- [運営者情報](https://kurashidatalab.com/nutrition-search/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/nutrition-search/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

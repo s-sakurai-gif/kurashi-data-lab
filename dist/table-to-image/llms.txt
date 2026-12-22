@@ -5,8 +5,8 @@
 ## ページ
 
 - [表の画像化](https://kurashidatalab.com/table-to-image/): トップページ
-- [運営者情報](https://kurashidatalab.com/table-to-image/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/table-to-image/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

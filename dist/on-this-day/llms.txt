@@ -5,8 +5,8 @@
 ## ページ
 
 - [今日は何の日](https://kurashidatalab.com/on-this-day/): トップページ
-- [運営者情報](https://kurashidatalab.com/on-this-day/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/on-this-day/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

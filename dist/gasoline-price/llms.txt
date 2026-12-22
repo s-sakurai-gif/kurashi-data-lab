@@ -5,8 +5,8 @@
 ## ページ
 
 - [ガソリン価格の全国平均推移](https://kurashidatalab.com/gasoline-price/): トップページ
-- [運営者情報](https://kurashidatalab.com/gasoline-price/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/gasoline-price/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

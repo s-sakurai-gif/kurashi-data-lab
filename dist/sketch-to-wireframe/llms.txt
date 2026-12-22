@@ -5,8 +5,8 @@
 ## ページ
 
 - [ワイヤーフレーム変換](https://kurashidatalab.com/sketch-to-wireframe/): トップページ
-- [運営者情報](https://kurashidatalab.com/sketch-to-wireframe/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sketch-to-wireframe/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

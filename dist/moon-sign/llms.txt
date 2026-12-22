@@ -5,8 +5,8 @@
 ## ページ
 
 - [太陽星座・月星座](https://kurashidatalab.com/moon-sign/): トップページ
-- [運営者情報](https://kurashidatalab.com/moon-sign/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/moon-sign/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

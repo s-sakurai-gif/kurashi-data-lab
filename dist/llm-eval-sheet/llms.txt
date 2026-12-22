@@ -5,8 +5,8 @@
 ## ページ
 
 - [LLM評価シート生成](https://kurashidatalab.com/llm-eval-sheet/): トップページ
-- [運営者情報](https://kurashidatalab.com/llm-eval-sheet/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/llm-eval-sheet/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

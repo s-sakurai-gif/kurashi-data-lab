@@ -5,8 +5,8 @@
 ## ページ
 
 - [配管流量・流速計算](https://kurashidatalab.com/pipe-flow/): トップページ
-- [運営者情報](https://kurashidatalab.com/pipe-flow/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pipe-flow/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

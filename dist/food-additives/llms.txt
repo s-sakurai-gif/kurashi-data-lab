@@ -5,8 +5,8 @@
 ## ページ
 
 - [食品添加物の一覧](https://kurashidatalab.com/food-additives/): トップページ
-- [運営者情報](https://kurashidatalab.com/food-additives/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/food-additives/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

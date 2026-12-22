@@ -5,8 +5,8 @@
 ## ページ
 
 - [ファイル名一括変更](https://kurashidatalab.com/batch-rename/): トップページ
-- [運営者情報](https://kurashidatalab.com/batch-rename/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/batch-rename/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

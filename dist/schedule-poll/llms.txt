@@ -5,8 +5,8 @@
 ## ページ
 
 - [日程調整ページ](https://kurashidatalab.com/schedule-poll/): トップページ
-- [運営者情報](https://kurashidatalab.com/schedule-poll/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/schedule-poll/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

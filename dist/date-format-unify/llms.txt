@@ -5,8 +5,8 @@
 ## ページ
 
 - [日付形式そろえ](https://kurashidatalab.com/date-format-unify/): トップページ
-- [運営者情報](https://kurashidatalab.com/date-format-unify/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/date-format-unify/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [防災備蓄計算](https://kurashidatalab.com/bousai-calc/): トップページ
-- [運営者情報](https://kurashidatalab.com/bousai-calc/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/bousai-calc/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

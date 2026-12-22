@@ -5,8 +5,8 @@
 ## ページ
 
 - [見出し案100本](https://kurashidatalab.com/headline-ideas/): トップページ
-- [運営者情報](https://kurashidatalab.com/headline-ideas/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/headline-ideas/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

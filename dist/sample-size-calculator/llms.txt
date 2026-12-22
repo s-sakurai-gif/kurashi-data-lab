@@ -5,8 +5,8 @@
 ## ページ
 
 - [必要人数の計算](https://kurashidatalab.com/sample-size-calculator/): トップページ
-- [運営者情報](https://kurashidatalab.com/sample-size-calculator/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/sample-size-calculator/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

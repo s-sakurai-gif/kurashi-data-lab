@@ -5,8 +5,8 @@
 ## ページ
 
 - [アンケート作成](https://kurashidatalab.com/survey-question-rewriter/): トップページ
-- [運営者情報](https://kurashidatalab.com/survey-question-rewriter/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/survey-question-rewriter/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

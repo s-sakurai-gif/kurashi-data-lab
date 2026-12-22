@@ -5,8 +5,8 @@
 ## ページ
 
 - [汎用単位換算](https://kurashidatalab.com/unit-convert/): トップページ
-- [運営者情報](https://kurashidatalab.com/unit-convert/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/unit-convert/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

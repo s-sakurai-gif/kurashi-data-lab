@@ -5,8 +5,8 @@
 ## ページ
 
 - [城ガイド](https://kurashidatalab.com/castle/): トップページ
-- [運営者情報](https://kurashidatalab.com/castle/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/castle/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

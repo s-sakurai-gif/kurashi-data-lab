@@ -5,8 +5,8 @@
 ## ページ
 
 - [読書・勉強ペース計算](https://kurashidatalab.com/reading-pace/): トップページ
-- [運営者情報](https://kurashidatalab.com/reading-pace/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/reading-pace/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

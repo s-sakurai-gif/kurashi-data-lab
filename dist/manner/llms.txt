@@ -5,8 +5,8 @@
 ## ページ
 
 - [冠婚葬祭 表書き生成](https://kurashidatalab.com/manner/): トップページ
-- [運営者情報](https://kurashidatalab.com/manner/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/manner/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [スライドのデザイン直し](https://kurashidatalab.com/slide-layout-fixer/): トップページ
-- [運営者情報](https://kurashidatalab.com/slide-layout-fixer/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/slide-layout-fixer/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

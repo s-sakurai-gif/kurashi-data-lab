@@ -5,8 +5,8 @@
 ## ページ
 
 - [農薬希釈計算](https://kurashidatalab.com/pesticide-dilution/): トップページ
-- [運営者情報](https://kurashidatalab.com/pesticide-dilution/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pesticide-dilution/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [人口推計の推移](https://kurashidatalab.com/population-trend/): トップページ
-- [運営者情報](https://kurashidatalab.com/population-trend/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/population-trend/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

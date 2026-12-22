@@ -5,8 +5,8 @@
 ## ページ
 
 - [重複行の削除](https://kurashidatalab.com/remove-duplicate-rows/): トップページ
-- [運営者情報](https://kurashidatalab.com/remove-duplicate-rows/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/remove-duplicate-rows/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

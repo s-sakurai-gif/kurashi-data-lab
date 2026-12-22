@@ -5,8 +5,8 @@
 ## ページ
 
 - [お客様の声の整理](https://kurashidatalab.com/survey-free-text-sorter/): トップページ
-- [運営者情報](https://kurashidatalab.com/survey-free-text-sorter/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/survey-free-text-sorter/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

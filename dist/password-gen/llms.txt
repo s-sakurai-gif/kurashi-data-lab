@@ -5,8 +5,8 @@
 ## ページ
 
 - [パスワード・ユーザー名生成](https://kurashidatalab.com/password-gen/): トップページ
-- [運営者情報](https://kurashidatalab.com/password-gen/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/password-gen/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [都道府県別・縁起のいい店紹介](https://kurashidatalab.com/pref-engi-shops/): トップページ
-- [運営者情報](https://kurashidatalab.com/pref-engi-shops/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pref-engi-shops/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

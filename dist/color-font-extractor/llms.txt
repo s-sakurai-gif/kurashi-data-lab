@@ -5,8 +5,8 @@
 ## ページ
 
 - [色・フォント抜き出し](https://kurashidatalab.com/color-font-extractor/): トップページ
-- [運営者情報](https://kurashidatalab.com/color-font-extractor/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/color-font-extractor/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

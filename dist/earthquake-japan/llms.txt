@@ -5,8 +5,8 @@
 ## ページ
 
 - [直近の地震情報](https://kurashidatalab.com/earthquake-japan/): トップページ
-- [運営者情報](https://kurashidatalab.com/earthquake-japan/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/earthquake-japan/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

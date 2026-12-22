@@ -198,6 +198,110 @@ try:
 except Exception:
     pass
 
+# ---- SEO指定表（seo_pages.csv / seo_hubs.json）----
+# title・description・H1・関連ツール・ハブは指定表どおり。追加24ページは同じ方針で下記に定義。
+import csv as _csv
+SEO_PAGES = {}
+try:
+    with open(ROOT / "seo_pages.csv", encoding="utf-8-sig", newline="") as _f:
+        for _r in _csv.DictReader(_f):
+            SEO_PAGES[_r["slug"]] = {
+                "title": _r["新title"], "desc": _r["新description"], "h1": _r["新H1"],
+                "hub": _r["ハブ"], "related": _r["関連ツール"].split(),
+            }
+except Exception:
+    pass
+try:
+    SEO_HUBS = json.loads((ROOT / "seo_hubs.json").read_text(encoding="utf-8"))
+except Exception:
+    SEO_HUBS = []
+# 指定表作成後（271→295）に追加された24ページ。説明はページ内容に基づき70〜110字。
+SEO_EXTRA = {
+ "rebar-weight": ("industry", "呼び径・長さ・本数を入れると、D10からD51までの単位質量をもとに鉄筋の総重量を計算できます。ロス率を加えた必要量と、呼び径別の単位質量早見表も同じページに載せています。", ["wire-ampacity", "pipe-flow", "torque-convert", "print-paper"]),
+ "wire-ampacity": ("industry", "IV・VVFなどの電線の太さ別に許容電流の目安を早見表で確認でき、負荷電流を入れると候補となる太さを探せます。配線条件で値が変わるため、施工時は適用基準と製品表示の確認が必要です。", ["rebar-weight", "pipe-flow", "torque-convert", "electricity-cost"]),
+ "pipe-flow": ("industry", "配管の内径と流速を入れると流量を、内径と流量を入れると流速を計算できます。管の断面積と、内径・流速別の流量早見表も載せているので、配管サイズ検討の目安に使えます。", ["rebar-weight", "wire-ampacity", "torque-convert", "unit-convert"]),
+ "fertilizer-calc": ("industry", "10aあたりの目標成分量と肥料の成分割合を入れると、必要な肥料の量を計算できます。栽培面積に合わせた換算と、袋単位での必要数もあわせて表示する施肥量の計算ツールです。", ["pesticide-dilution", "garden", "seasonal-food", "unit-convert"]),
+ "pesticide-dilution": ("industry", "希釈倍率と散布液量を入れると、必要な薬剤量と水量を計算できます。タンク1回分に分けた量も表示します。使用量や希釈倍率は、製品ラベルの表示を優先して確認してください。", ["fertilizer-calc", "garden", "unit-convert", "detergent-amount"]),
+ "print-paper": ("industry", "全紙の寸法と仕上がり寸法を入れると、1枚から取れる部数と必要枚数を計算できます。予備を含めた枚数も表示するので、印刷用紙の発注量を見積もる目安として使えます。", ["paper-envelope", "image-print-size", "pallet-load", "unit-convert"]),
+ "pallet-load": ("industry", "ケースとパレットの寸法を入れると、1段あたりの個数、積める段数、総重量と容積重量を計算できます。積み方や荷姿で変わるため、実際の出荷条件でも確認してください。", ["print-paper", "inventory-turnover", "moving-calc", "unit-convert"]),
+ "restaurant-fl": ("industry", "売上・食材費・人件費を入れると、原価率・人件費率・FLコスト比率を計算できます。目標比率から必要な売上や費用の条件を逆算する欄もあり、飲食店の月次確認に使えます。", ["ec-fee", "rent-tsubo", "inventory-turnover", "ad-breakeven"]),
+ "salon-color": ("industry", "作りたい総量と1剤・2剤の混合比を入れると、それぞれの配合量をグラム単位で計算できます。総量別の早見表も載せています。混合比は使用する製品の指示を優先してください。", ["unit-convert", "restaurant-fl", "rent-tsubo", "ec-fee"]),
+ "torque-convert": ("industry", "トルクの値を入れると、N·m・kgf·m・lbf·ftの単位で相互に換算できます。よく使う値の早見表も載せているので、整備書で指定された単位に合わせて締付トルクを確認できます。", ["unit-convert", "rebar-weight", "pipe-flow", "wire-ampacity"]),
+ "funeral-estimate": ("industry", "葬儀費用を項目別に入れると合計額を計算でき、香典返しの目安もあわせて確認できます。費用は地域や式の内容で大きく変わるため、見積もりの内訳確認に使ってください。", ["manner", "kanji-numbers", "rent-tsubo", "warikan"]),
+ "rent-tsubo": ("industry", "月額賃料と面積を入れると、坪単価と㎡単価を計算できます。共益費込みと別々の場合の両方を表示するので、物件同士の賃料水準を比べる目安として使えます。", ["tsubo-tatami", "restaurant-fl", "ec-fee", "mortgage-calc"]),
+ "takt-oee": ("industry", "稼働時間と必要生産数を入れるとタクトタイムを、時間稼働率・性能稼働率・良品率を入れるとOEE（設備総合効率）を計算できます。工場の生産計画と改善の目安に使えます。", ["inventory-turnover", "pallet-load", "ad-breakeven", "ec-fee"]),
+ "inventory-turnover": ("industry", "売上原価と平均在庫額を入れると、在庫回転率・回転日数・GMROIを計算できます。計算式もページ内に載せているので、在庫の持ち方の見直しに使う指標として確認できます。", ["ec-fee", "pallet-load", "restaurant-fl", "ad-breakeven"]),
+ "ec-fee": ("industry", "販売価格・原価・手数料率・送料を入れると、EC販売の利益と損益分岐価格を計算できます。手数料率は利用するモールや決済の公式表示の値を入れて使ってください。", ["ad-breakeven", "inventory-turnover", "restaurant-fl", "tax-discount"]),
+ "ad-breakeven": ("industry", "客単価と粗利率を入れると、広告の許容CPAと損益分岐ROASを計算できます。実績のCPAやROASと比べる欄もあり、広告費を増やす前の目安として確認できます。", ["ec-fee", "ab-test-checker", "sample-size-calculator", "payback-period"]),
+ "childcare-ratio": ("industry", "年齢別の園児数を入れると、配置基準に基づく必要保育士数の目安を計算できます。基準は自治体や施設の区分で異なる場合があるため、実際の配置は所管の基準で確認してください。", ["care-staff", "baby-months", "shikaku", "rent-tsubo"]),
+ "care-staff": ("industry", "入所者数と職員の常勤換算数を入れると、介護職員の配置比率の目安を計算できます。施設種別や加算の条件で必要な配置は変わるため、公式の基準でも確認してください。", ["childcare-ratio", "rent-tsubo", "restaurant-fl", "takt-oee"]),
+ "vet-dose": ("industry", "動物の体重と、指示された1kgあたりの量（mg/kg）を入れると、投与量と液量を計算できます。薬の選択や量の判断は行わないため、獣医師の指示に基づいて使ってください。", ["pharmacy-days", "pet-age", "unit-convert", "pure-alcohol"]),
+ "pharmacy-days": ("industry", "処方の開始日と日数を入れると服用終了日を、残りの量を入れると残薬の日数を計算できます。日付の数え方の前提もページ内に載せているので、服薬管理の目安に使えます。", ["vet-dose", "holiday-calc", "baby-months", "unit-convert"]),
+ "pref-power-spot": ("prefecture", "47都道府県ごとに、よく知られた神社・寺院などのパワースポットを1件ずつ、所在地の市区町村とあわせて紹介します。都道府県名で絞り込めます。ご利益を保証するものではありません。", ["pref-engi-shops", "pref-specialty-restaurants", "shrine-temple", "pref-accidents"]),
+ "pref-accidents": ("prefecture", "警察庁の統計をもとに、2024年の都道府県別交通事故件数・死亡事故件数・重傷事故件数を一覧にしています。人身事故のみの集計で、物損事故は含まれていません。", ["pref-power-spot", "pref-engi-shops", "municipality-code", "evacuation-map"]),
+ "pref-engi-shops": ("prefecture", "門前名物や縁起物で知られる店を、確認できたものだけ都道府県別に紹介します。未掲載の都道府県も明記しています。営業状況は各店の公式情報で確認してください。", ["pref-power-spot", "pref-specialty-restaurants", "michi-no-eki", "pref-accidents"]),
+ "pref-specialty-restaurants": ("prefecture", "ジャコウネココーヒーのような希少・高級な食材を扱う特化型の飲食店を、確認できたものだけ都道府県別に紹介します。価格や取り扱いは変わるため、公式情報で確認してください。", ["pref-engi-shops", "pref-power-spot", "coffee-ratio", "onsen"]),
+}
+for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
+    SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
+# 追加ハブ2本（業界・実務／都道府県別）
+SEO_HUBS = SEO_HUBS + [
+ {"hub": "industry", "url": f"{BASE}/category/industry/", "H1": "業界・実務ツールの計算一覧",
+  "title": "業界・実務ツールの計算一覧（建設・農業・店舗・経営） | くらしデータラボ",
+  "description": "鉄筋重量、電線の許容電流、施肥量、農薬希釈、飲食店FLコスト、EC手数料、保育士・介護の配置など、業界ごとの実務計算ツール20本をまとめました。前提と注意点は各ページに載せています。", "本数": 20},
+ {"hub": "prefecture", "url": f"{BASE}/category/prefecture/", "H1": "都道府県別の一覧ページ",
+  "title": "都道府県別の一覧（パワースポット・事故数・縁起のいい店） | くらしデータラボ",
+  "description": "都道府県別のパワースポット、2024年の交通事故件数、縁起のいい店、特化型飲食店をまとめた一覧ページ4本です。確認できた情報だけを載せ、未掲載の都道府県はその旨を表示しています。", "本数": 4},
+]
+HUB_LABELS = {"living": "暮らし・住まい", "cooking": "料理・食", "weather-nature": "天気・防災・自然",
+ "travel": "旅行・おでかけ", "hobby": "エンタメ・趣味", "study": "学び・仕事", "ai": "AI活用",
+ "fortune": "占い", "calendar": "暦・時間", "society-data": "社会・経済データ", "space-science": "宇宙・科学",
+ "work": "仕事効率化", "work-site": "サイト・LP制作", "work-image": "画像・バナー", "work-text": "文章・コピー",
+ "work-data": "データ・シート", "work-analytics": "計測・分析", "work-line": "LINE・CS運用",
+ "work-office": "資料・会議・業務", "industry": "業界・実務", "prefecture": "都道府県別"}
+HUB_INTROS = {
+ "living": "家電の電気代や住宅ローンの返済額、DIYの材料量、ふるさと納税の目安など、暮らしと住まいで数字を確かめたい場面の計算ツールと早見表をまとめています。金額や量の結果は前提条件で変わるため、各ページに計算の前提を載せています。契約や手続きの判断では、公式の情報でも確認してください。",
+ "cooking": "炊飯の水加減や料理の計量換算、パンのベーカーズパーセントなど、台所で使う計算と、食品の栄養成分・旬・リコール情報をまとめています。分量は材料や器具で仕上がりが変わるため、計算結果は目安として使い、製品表示や公式発表もあわせて確認してください。",
+ "weather-nature": "地震情報、暑さ指数、潮汐、桜の開花平年値など、天気・防災・自然に関するデータと計算ツールをまとめています。防災備蓄量や避難場所の確認手順も含みます。災害時はこのページの情報だけでなく、気象庁や自治体など公式発表を優先して確認してください。",
+ "travel": "キャンプ場や温泉、登山のコースタイム、道の駅、シェアサイクルの空き台数など、おでかけ前に調べたい情報と計算ツールをまとめています。営業状況や空き状況は変わるため、出発前に各施設・事業者の公式情報でも確認してください。",
+ "hobby": "今期アニメ、書籍の発売日、ゲームセール、MLB、ギターコードやBPM、クイズなど、趣味の時間に使えるデータと計算ツールをまとめています。発売日やセール期間は変更される場合があるため、各ストアや出版社の表示も確認してください。",
+ "study": "カラーコード変換や正規表現テスター、QRコード作成、画像の印刷サイズ換算、資格試験の日程など、学びと仕事の作業を短くするツールをまとめています。入力した内容は原則としてブラウザ内で処理され、外部へ送信されません。",
+ "ai": "AI APIの料金やトークン数、プロンプトの組み立て、RAGの費用、出力のJSON整形など、AIを使う前後の計算と下準備のツールをまとめています。料金は契約先で変わるため、公式の料金表の値を入れて計算する方式にしています。",
+ "fortune": "数秘術、九星気学、四柱推命、宿曜、天中殺、吉日、厄年、タロット、月の満ち欠けを、計算の仕組みと早見表つきでまとめています。生年月日から一意に決まる計算が中心で、結果は参考として楽しむものです。人生の判断材料としては使わないでください。",
+ "calendar": "祝日・営業日の計算、六曜、和暦・西暦・干支の換算、世界時計、世界の祝日など、日付と時間に関する計算ツールと早見表をまとめています。祝日は法改正などで変わる場合があるため、公式発表も確認してください。",
+ "society-data": "消費者物価指数、為替レート、失業率、人口、補助金の公募、法令の新着など、社会と経済の公的データを出典つきで見られるページをまとめています。各ページにデータの出典と取得時点を表示しています。",
+ "space-science": "ISSの現在位置、流星群、地球に接近する小惑星、ロケット打ち上げ、太陽活動など、宇宙と科学のデータを出典つきでまとめています。位置や日時は取得時点の値のため、観測前には公式案内も確認してください。",
+ "work": "サイト・LP制作、画像、文章、データ・シート、計測・分析、LINE運用、資料・業務の7分野に分けて、仕事向けツールを目的別に探せるようにまとめています。まず目的に近い分野を選ぶと、必要なツールに早く着けます。入力内容は原則としてブラウザ内で処理されます。",
+ "work-site": "LPの構成の分解、ボタン文言のAB案、フォームの設計、サイトマップ作成、表示速度の診断など、サイト・LP作りの作業を短くするツールをまとめています。URLの取得が必要なものは、貼り付け解析の方式である旨を各ページに表示しています。",
+ "work-image": "バナーのサイズ変換、背景削除、画像圧縮、OGP画像やファビコンの作成、QRコード、GIFなど、画像・バナーまわりの作業を短くするツールをまとめています。画像は原則としてブラウザ内で処理され、外部へ送信されません。",
+ "work-text": "敬語のチェック、表記ゆれの検出、文体の統一、見出し案、要約、広告文の文字数合わせなど、文章とコピーの作業を助けるツールをまとめています。判定はルールに基づく目安のため、最終確認は人の目で行ってください。",
+ "work-data": "CSVの文字化け直し、重複行の削除、住所の分割、表の突き合わせ、関数の説明など、表計算とデータ整形の作業を短くするツールをまとめています。貼り付けたデータは原則としてブラウザ内で処理されます。",
+ "work-analytics": "ABテストの判定、必要サンプル数の計算、UTMリンクの作成、ファネル図、季節性の確認、投資対効果の試算など、数字を読んで判断するためのツールをまとめています。前提条件で結果が変わるため、各ページの前提も確認してください。",
+ "work-line": "配信前のチェック、リッチメニュー作成、ステップ配信の見える化、診断コンテンツ、返信文の下書きなど、LINE運用とお問い合わせ対応のツールをまとめています。送信や公開の前には、実際の画面で内容を確認してください。",
+ "work-office": "議事録の整形、見積書の作成、PDFの結合・分割計画、スライドの要約、契約書の要点整理、ファイル名の一括変更など、事務作業を短くするツールをまとめています。契約や金額に関わる内容は、原本でも確認してください。",
+ "industry": "鉄筋重量や電線の許容電流、施肥量、農薬希釈、飲食店のFLコスト、EC手数料、保育士・介護職員の配置など、業界ごとの実務計算をまとめています。基準や条件は業種・自治体・製品で異なるため、各ページの前提と公式基準をあわせて確認してください。",
+ "prefecture": "都道府県別のパワースポット、2024年の交通事故件数、縁起のいい店、特化型飲食店をまとめた一覧ページです。確認できた情報だけを載せ、確認できていない都道府県は未掲載と表示しています。営業状況などは各店・公式情報で確認してください。",
+}
+SEO_REVIEW_DATE = "2026-12-23"  # カテゴリページを作成・確認した日（自動更新しない）
+PAGE_LASTMOD = {}  # slug -> lastmod（write_siteが設定）
+
+def _site_name(slug):
+    spec = SEO_PAGES.get(slug)
+    if spec and spec.get("h1"):
+        return spec["h1"]
+    for s in globals().get("SITES", []):
+        if s["slug"] == slug:
+            return s["name"]
+    return slug
+
+def related_block(slug):
+    spec = SEO_PAGES.get(slug)
+    if not spec or not spec.get("related"):
+        return ""
+    lis = "".join(f'<li><a href="/{esc(r)}/">{esc(_site_name(r))}</a></li>' for r in spec["related"])
+    return f'<h2>あわせて使うツール</h2><ul>{lis}</ul>'
+
+
 def affiliate_block(slug):
     items = AFFILIATE.get(slug)
     if not items:
@@ -211,20 +315,50 @@ def affiliate_block(slug):
     return f'<h2>関連サービス</h2><ul>{lis}</ul>'
 
 
-def page(site, title, desc, body, path, jsonld=None):
-    url = f"{BASE}/{site['slug']}/{path}" if site["slug"] else f"{BASE}/{path}"
+def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, og_hub=None):
+    slug = site["slug"]
+    spec = SEO_PAGES.get(slug) if slug and not path else None
+    if spec:
+        if spec.get("title"):
+            full_title = spec["title"]
+        if spec.get("desc"):
+            desc = spec["desc"]
+        hub = hub or spec.get("hub")
+        if spec.get("h1"):
+            body = re.sub(r"(<h1[^>]*>).*?(</h1>)", lambda m: m.group(1) + esc(spec["h1"]) + m.group(2),
+                          body, count=1, flags=re.S)
+    # h1は1つだけ（2つ目以降はh2へ）
+    _seen = [0]
+    def _demote(m):
+        _seen[0] += 1
+        if _seen[0] == 1:
+            return m.group(0)
+        return m.group(0).replace("<h1", "<h2", 1).replace("</h1>", "</h2>")
+    body = re.sub(r"<h1[^>]*>.*?</h1>", _demote, body, flags=re.S)
+    # altのない画像に空altを付ける
+    body = re.sub(r"<img(?![^>]*alt=)", '<img alt=""', body)
+    if not full_title:
+        full_title = title if title.endswith("| くらしデータラボ") else f"{title} | {site['name']}"
+    url = f"{BASE}/{slug}/{path}" if slug else f"{BASE}/{path}"
     org = {"@type": "Organization", "name": "くらしデータラボ", "url": BASE + "/"}
     graph = [
-        {"@type": "WebSite", "name": site["name"], "url": f"{BASE}/{site['slug']}/" if site["slug"] else BASE + "/",
+        {"@type": "WebSite", "name": "くらしデータラボ", "url": BASE + "/",
          "inLanguage": "ja", "publisher": org},
-        {"@type": "WebPage", "name": f"{title} | {site['name']}", "description": desc, "url": url,
-         "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": site["name"]},
+        {"@type": "WebPage", "name": full_title, "description": desc, "url": url,
+         "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "くらしデータラボ", "url": BASE + "/"},
          "publisher": org, "about": desc},
     ]
-    if site["slug"]:
+    crumbs = [("くらしデータラボ", BASE + "/")]
+    if hub:
+        crumbs.append((HUB_LABELS.get(hub, hub), f"{BASE}/category/{hub}/"))
+    if slug:
+        crumbs.append((_site_name(slug) if not path else title, f"{BASE}/{slug}/" if not path else url))
+    elif path in ("about.html", "privacy.html"):
+        crumbs.append((title, url))
+    if len(crumbs) > 1:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": BASE + "/"},
-            {"@type": "ListItem", "position": 2, "name": site["name"], "item": f"{BASE}/{site['slug']}/"}]})
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+            for i, (n, u) in enumerate(crumbs)]})
     if jsonld:
         graph.append(jsonld)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
@@ -236,24 +370,37 @@ def page(site, title, desc, body, path, jsonld=None):
     gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
                 f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>') if GTM_ID else ""
     summary = f'<p class="summary">{esc(desc)}</p>' if not path else ""
+    og_img = f"{BASE}/og/{og_hub or hub or 'default'}.png"
+    extra = ""
+    if slug and not path:
+        extra = affiliate_block(slug) + related_block(slug)
+        if len(re.findall(r"<h2[ >]", body + extra)) < 2:
+            extra = (f"<h2>出典と前提</h2><p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）。"
+                     f"{esc(site['note'])}</p>") + extra
+    crumb_html = " / ".join(
+        f'<a href="{esc(u)}">{esc(n)}</a>' if i < len(crumbs) - 1 else esc(n)
+        for i, (n, u) in enumerate(crumbs)) if len(crumbs) > 1 else ""
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">{gtm_head}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | {esc(site['name'])}</title>
+<title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{esc(title)} | {esc(site['name'])}">
+<meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:site_name" content="くらしデータラボ">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{esc(og_img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{esc(url)}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
-<header class="site"><a class="brand" href="../">くらしデータラボ</a><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">{esc(site['name'])}</a></nav><p class="pr">広告・PRを含みます</p></header>
-<main><article>{summary}{body}{affiliate_block(site['slug']) if not path else ''}</article></main>
+<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず">{crumb_html}</nav><p class="pr">広告・PRを含みます</p></header>
+<main><article>{summary}{body}{extra}</article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
@@ -263,6 +410,11 @@ def write_site(site, pages):
     """pages: {relative_path: html}. Returns list of urls."""
     out = DIST / site["slug"]
     _old_lastmod = {}
+    if (DIST / "sitemap.xml").exists():
+        import re as _re0
+        for _loc, _lm in _re0.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
+                                      (DIST / "sitemap.xml").read_text(encoding="utf-8")):
+            _old_lastmod[_loc] = _lm
     if (out / "sitemap.xml").exists():
         import re as _re
         for _loc, _lm in _re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
@@ -308,33 +460,24 @@ def write_site(site, pages):
         "<p>計算ツールへの入力値はブラウザ内で処理され、サーバーへ送信されません。</p>", "privacy.html")
     for rel, content in [("about.html", about), ("privacy.html", privacy)]:
         (out / rel).write_text(content, encoding="utf-8")
-        urls.append(f"{BASE}/{site['slug']}/{rel}")
-    from datetime import date
-    today = date.today().isoformat()
-    def _lm(u):
-        rel = u.replace(f"{BASE}/{site['slug']}/", "") or "index.html"
-        if rel in ("about.html", "privacy.html"):
-            rel = "index.html"
-        new_content = pages.get(rel)
-        if new_content is not None and _old_pages.get(rel) == new_content and u in _old_lastmod:
-            return _old_lastmod[u]
-        return today
-    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-               + "".join(f"<url><loc>{esc(u)}</loc><lastmod>{_lm(u)}</lastmod></url>" for u in urls) + "</urlset>")
-    (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (out / "robots.txt").write_text(AI_ROBOTS + f"Sitemap: {BASE}/{site['slug']}/sitemap.xml\n", encoding="utf-8")
+    from datetime import datetime, timezone, timedelta
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    index_url = f"{BASE}/{site['slug']}/"
+    new_content = pages.get("index.html")
+    if new_content is not None and _old_pages.get("index.html") == new_content and index_url in _old_lastmod:
+        PAGE_LASTMOD[site["slug"]] = _old_lastmod[index_url]
+    else:
+        PAGE_LASTMOD[site["slug"]] = today
     _lic = site['licence']
     _src = site['source'] if _lic in site['source'] else f"{site['source']}（{_lic}）"
     (out / "llms.txt").write_text(
         f"# {site['name']}\n\n> {site['note']}\n\n"
         f"## ページ\n\n- [{site['name']}]({BASE}/{site['slug']}/): トップページ\n"
-        f"- [運営者情報]({BASE}/{site['slug']}/about.html)\n"
-        f"- [プライバシーポリシー]({BASE}/{site['slug']}/privacy.html)\n\n"
+        f"- [運営者情報]({BASE}/about.html)\n"
+        f"- [プライバシーポリシー]({BASE}/privacy.html)\n\n"
         f"## 出典・運営\n\n- データ出典: {_src}\n- 運営: くらしデータラボ（{BASE}/）\n"
         f"- 広告・PRを含みます\n", encoding="utf-8")
-    return urls
-
+    return [index_url]
 
 # ---------------- DIY calculators (formulas mirrored in tests) ----------------
 def wallpaper_rolls(wall_w_m, wall_h_m, roll_w_m=0.92, roll_l_m=50, pattern_repeat_m=0):
@@ -1449,6 +1592,64 @@ SITES = SITES + SITES100 + [{"slug": "url-mock", "name": "URLからモックア�
      "note": "他社サイトのモックは公開サーバーに置かないでください。"}]
 
 
+TOP_HUBS = ["living","cooking","weather-nature","travel","hobby","study","ai","fortune",
+            "calendar","society-data","space-science","work","industry","prefecture"]
+WORK_SUBHUBS = ["work-site","work-image","work-text","work-data","work-analytics","work-line","work-office"]
+
+def hub_tools(hub, built):
+    return [s for s in built if SEO_PAGES.get(s, {}).get("hub") == hub]
+
+def category_body(hub, built, desc):
+    meta = next(h for h in SEO_HUBS if h["hub"] == hub)
+    intro = (HUB_INTROS.get(hub, "") + "一覧では各ツールの名前と一言の説明を並べています。"
+             "使いたい作業や調べたいことに近いものから開いてください。"
+             "出典・計算の前提・注意点は、各ページの中に表示しています。")
+    body = f"<h1>{esc(meta['H1'])}</h1><p>{esc(intro)}</p>"
+    if hub == "work":
+        body += "<h2>分野から探す</h2><ul class=\"cards\">"
+        for sub in WORK_SUBHUBS:
+            sm = next(h for h in SEO_HUBS if h["hub"] == sub)
+            body += (f'<li><a href="/category/{sub}/"><strong>{esc(sm["H1"])}</strong>'
+                     f'<span>{esc(sm["description"])}</span></a></li>')
+        body += "</ul>"
+        for sub in WORK_SUBHUBS:
+            sm = next(h for h in SEO_HUBS if h["hub"] == sub)
+            reps = hub_tools(sub, built)[:3]
+            body += f'<h2>{esc(HUB_LABELS[sub])}の代表ツール</h2><ul class="cards">'
+            for slug in reps:
+                body += (f'<li><a href="/{slug}/"><strong>{esc(_site_name(slug))}</strong>'
+                         f'<span>{esc(desc.get(slug, ("", ""))[1])}</span></a></li>')
+            body += "</ul>"
+    else:
+        body += "<h2>収録ツール一覧</h2><ul class=\"cards\">"
+        for slug in hub_tools(hub, built):
+            body += (f'<li><a href="/{slug}/"><strong>{esc(_site_name(slug))}</strong>'
+                     f'<span>{esc(desc.get(slug, ("", ""))[1])}</span></a></li>')
+        body += "</ul>"
+    body += f"<p>最終確認日: {SEO_REVIEW_DATE}</p>"
+    return body
+
+HTACCESS = """# kurashidatalab.com canonical redirects (SEO)
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+RewriteEngine On
+# www -> non-www (https, path preserved)
+RewriteCond %{HTTP_HOST} ^www\\.kurashidatalab\\.com$ [NC]
+RewriteRule ^(.*)$ https://kurashidatalab.com/$1 [R=301,L]
+# http -> https (path preserved)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://kurashidatalab.com/$1 [R=301,L]
+# /index.html and /<slug>/index.html -> directory
+RewriteRule ^(.*/)?index\\.html$ /$1 [R=301,L]
+# duplicated per-tool about/privacy -> root pages (files are kept)
+RewriteRule ^[^/]+/(about|privacy)\\.html$ /$1.html [R=301,L]
+# per-tool sitemap/robots are retired; point to the single root files
+RewriteRule ^[^/]+/sitemap\\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^[^/]+/robots\\.txt$ /robots.txt [R=301,L]
+"""
+
+
 def main():
     built = []
     for site in SITES:
@@ -1531,13 +1732,23 @@ def main():
               "document.querySelectorAll('.cat').forEach(sec=>{"
               "const any=[...sec.querySelectorAll('.cards li')].some(li=>li.style.display!=='none');"
               "sec.style.display=any?'':'none';});});</script>")
-    body = ("<h1>くらしデータラボ</h1><p>暮らしの調べ物に使う、データと計算ツールのサイト集です。"
-            f"全{len(built)}サイトをカテゴリ別にまとめています。必要な答えに最短で着けるよう、入力と結果を同じページに置いています。</p>"
-            + hub_css
+    cat_cards = '<h2>カテゴリから探す</h2><ul class="cards">' + "".join(
+        f'<li><a href="category/{h}/"><strong>{esc(HUB_LABELS[h])}</strong>'
+        f'<span>{esc(next(x["H1"] for x in SEO_HUBS if x["hub"] == h))}</span></a></li>'
+        for h in TOP_HUBS) + "</ul>"
+    recent = sorted(built, key=lambda s: PAGE_LASTMOD.get(s, ""), reverse=True)[:10]
+    recent_html = "<h2>最近更新したページ</h2><ul>" + "".join(
+        f'<li><a href="{s}/">{esc(_site_name(s))}</a>（{esc(PAGE_LASTMOD.get(s, ""))}）</li>'
+        for s in recent) + "</ul>"
+    body = ("<h1>くらしデータラボ</h1>"
+            + hub_css + cat_cards + recent_html
+            + '<h2>全ツール一覧</h2>'
             + '<input id="hubq" type="search" placeholder="サイト名で検索（例: 割り勘、地震、QR）" aria-label="サイト検索">'
             + f'<nav class="catnav" aria-label="カテゴリ">{nav}</nav>'
             + sections + hub_js)
-    hub = page(hub_site, "暮らしのデータと計算ツール集", "DIY計算・シェアサイクル空き検索・書籍発売日カレンダー", body, "")
+    hub = page(hub_site, "暮らしのデータと計算ツール集",
+               "家電の電気代、住宅ローン、防災備蓄、占いの早見表、AIの料金計算まで。暮らしと仕事で使う計算ツールと公的データを、出典と計算の前提を載せて公開しています。",
+               body, "", full_title="暮らしのデータと計算ツール集 | くらしデータラボ")
     hub = hub.replace(f"{BASE}//", f"{BASE}/")
     (DIST / "index.html").write_text(hub, encoding="utf-8")
     from datetime import date as _date
@@ -1554,8 +1765,14 @@ def main():
         "各ページのフッターに出典と利用条件を表示し、データの取得日・更新日もページ内に表示します。</p>"
         "<p>計算ツールの結果は、ページ内に示した前提に基づく目安です。"
         "正確性・完全性を保証するものではなく、利用にあたっては各事業者・出版社の公式表示を確認してください。</p>"
+        "<h2>サイトの方針</h2>"
+        "<p>掲載データには出典を表示し、計算ツールには計算の前提を載せます。"
+        "データ系ページは取得日時を表示し、定期的に取り直します。"
+        "結果は目安であり、最新の情報は公式発表でも確認してください。</p>"
         "<h2>広告・アフィリエイトについて</h2>"
-        "<p>本サイトは広告・アフィリエイトを含みます。各ページに「広告・PRを含みます」と表示しています。</p>",
+        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しています。"
+        "各ページに「広告・PRを含みます」と表示しています。"
+        "広告配信サービスによる広告は掲載していません。</p>",
         "about.html")
     root_privacy = page(hub_site, "プライバシーポリシー", "くらしデータラボのプライバシーポリシー",
         "<h1>プライバシーポリシー</h1>"
@@ -1574,19 +1791,48 @@ def main():
         "<p>計算ツールへの入力値は、原則としてブラウザ内で処理され、サーバーへ送信されません。</p>"
         "<p>例外として「URLからモックアップ作成ツール」（/url-mock/）は、入力されたURLをサーバーへ送信し、"
         "サーバー側でモックアップを生成します。生成したモックと入力URLは24時間後にサーバーから削除されます。</p>"
-        f"<p>制定日: {_today}</p>",
+        "<p>制定日: 2026-12-22 / 最終改定日: " + SEO_REVIEW_DATE + "</p>",
         "privacy.html")
     (DIST / "about.html").write_text(root_about, encoding="utf-8")
     (DIST / "privacy.html").write_text(root_privacy, encoding="utf-8")
-    from datetime import date
-    today = date.today().isoformat()
-    all_urls = [f"{BASE}/", f"{BASE}/about.html", f"{BASE}/privacy.html"] + [f"{BASE}/{slug}/" for slug in built]
+    from datetime import datetime, timezone, timedelta
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    # カテゴリページ
+    for meta in SEO_HUBS:
+        hub_name = meta["hub"]
+        html_out = page(hub_site, meta["H1"], meta["description"],
+                        category_body(hub_name, built, desc), f"category/{hub_name}/",
+                        hub=hub_name, full_title=meta["title"], og_hub=hub_name)
+        out_dir = DIST / "category" / hub_name
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(html_out, encoding="utf-8")
+    # 404ページ
+    not_found_body = ("<h1>ページが見つかりません</h1>"
+        "<p>お探しのページは移動したか、存在しない可能性があります。"
+        "くらしデータラボのホーム、または下のカテゴリから探してください。</p>"
+        '<p><a href="/">くらしデータラボのホームへ</a></p><h2>カテゴリから探す</h2><ul>'
+        + "".join(f'<li><a href="/category/{h}/">{esc(HUB_LABELS[h])}</a></li>' for h in TOP_HUBS)
+        + "</ul>")
+    (DIST / "404.html").write_text(
+        page(hub_site, "ページが見つかりません", "お探しのページが見つかりませんでした。カテゴリ一覧から目的のツールを探してください。",
+             not_found_body, "404.html", full_title="ページが見つかりません | くらしデータラボ"),
+        encoding="utf-8")
+    (DIST / ".htaccess").write_text(HTACCESS, encoding="utf-8")
+    # og画像（事前生成済みPNGをコピー）
+    og_src = ROOT / "og"
+    if og_src.exists():
+        (DIST / "og").mkdir(exist_ok=True)
+        for _f in og_src.glob("*.png"):
+            shutil.copy(_f, DIST / "og" / _f.name)
+    sitemap_entries = [(f"{BASE}/", today), (f"{BASE}/about.html", today), (f"{BASE}/privacy.html", today)]
+    sitemap_entries += [(f"{BASE}/category/{m['hub']}/", SEO_REVIEW_DATE) for m in SEO_HUBS]
+    sitemap_entries += [(f"{BASE}/{slug}/", PAGE_LASTMOD.get(slug, today)) for slug in built]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in all_urls)
+        + "".join(f"<url><loc>{u}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_entries)
         + "</urlset>", encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        AI_ROBOTS.replace("User-agent: *\nAllow: /\n", "User-agent: *\nAllow: /\nDisallow: /admin/\n", 1) + "".join(f"Sitemap: {BASE}/{slug}/sitemap.xml\n" for slug in built)
+        AI_ROBOTS.replace("User-agent: *\nAllow: /\n", "User-agent: *\nAllow: /\nDisallow: /admin/\n", 1)
         + f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     llms_lines = ["# くらしデータラボ", "",
                   "> 暮らしの調べ物に使う、データと計算ツールのサイト集です。各サイトは公開データの一覧・検索・計算機能で構成され、定期的に自動更新されます。広告・PRを含みます。", ""]
@@ -1667,7 +1913,7 @@ def main():
                 f'<div class="site-links"><a href="{ga_page(slug)}" target="_blank" rel="noopener">GA4（このページ）</a>'
                 f'<a href="{sc_page(slug)}" target="_blank" rel="noopener">Search Console（このページ）</a>'
                 f'<a href="../{slug}/" target="_blank" rel="noopener">サイトを開く</a>'
-                f'<a href="../{slug}/sitemap.xml" target="_blank" rel="noopener">sitemap</a>'
+                f'<a href="../sitemap.xml" target="_blank" rel="noopener">sitemap</a>'
                 f'<a href="../{slug}/llms.txt" target="_blank" rel="noopener">llms.txt</a></div></article>')
     site_cards = "".join(card(slug) for slug in built)
     admin_css = """

@@ -5,8 +5,8 @@
 ## ページ
 
 - [九星気学 本命星・月命星](https://kurashidatalab.com/kyusei/): トップページ
-- [運営者情報](https://kurashidatalab.com/kyusei/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/kyusei/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

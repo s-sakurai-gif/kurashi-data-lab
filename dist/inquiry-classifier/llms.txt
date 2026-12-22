@@ -5,8 +5,8 @@
 ## ページ
 
 - [お問い合わせの分類](https://kurashidatalab.com/inquiry-classifier/): トップページ
-- [運営者情報](https://kurashidatalab.com/inquiry-classifier/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/inquiry-classifier/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

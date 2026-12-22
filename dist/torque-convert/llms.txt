@@ -5,8 +5,8 @@
 ## ページ
 
 - [トルク換算](https://kurashidatalab.com/torque-convert/): トップページ
-- [運営者情報](https://kurashidatalab.com/torque-convert/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/torque-convert/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

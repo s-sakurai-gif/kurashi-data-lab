@@ -5,8 +5,8 @@
 ## ページ
 
 - [温泉地・日帰り入浴ガイド](https://kurashidatalab.com/onsen/): トップページ
-- [運営者情報](https://kurashidatalab.com/onsen/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/onsen/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

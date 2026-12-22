@@ -5,8 +5,8 @@
 ## ページ
 
 - [新人向けマニュアル作成](https://kurashidatalab.com/screen-recording-manual/): トップページ
-- [運営者情報](https://kurashidatalab.com/screen-recording-manual/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/screen-recording-manual/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

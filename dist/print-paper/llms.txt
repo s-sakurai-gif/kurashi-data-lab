@@ -5,8 +5,8 @@
 ## ページ
 
 - [印刷用紙・断裁計算](https://kurashidatalab.com/print-paper/): トップページ
-- [運営者情報](https://kurashidatalab.com/print-paper/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/print-paper/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [MLB順位・日程まとめ](https://kurashidatalab.com/mlb/): トップページ
-- [運営者情報](https://kurashidatalab.com/mlb/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/mlb/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

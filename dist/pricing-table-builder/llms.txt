@@ -5,8 +5,8 @@
 ## ページ
 
 - [料金表ビルダー](https://kurashidatalab.com/pricing-table-builder/): トップページ
-- [運営者情報](https://kurashidatalab.com/pricing-table-builder/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/pricing-table-builder/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

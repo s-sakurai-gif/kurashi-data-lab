@@ -5,8 +5,8 @@
 ## ページ
 
 - [サイト比較ビュー](https://kurashidatalab.com/site-structure-compare/): トップページ
-- [運営者情報](https://kurashidatalab.com/site-structure-compare/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/site-structure-compare/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

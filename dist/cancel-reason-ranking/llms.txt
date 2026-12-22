@@ -5,8 +5,8 @@
 ## ページ
 
 - [解約理由の整理](https://kurashidatalab.com/cancel-reason-ranking/): トップページ
-- [運営者情報](https://kurashidatalab.com/cancel-reason-ranking/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/cancel-reason-ranking/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

@@ -5,8 +5,8 @@
 ## ページ
 
 - [契約書の要点抜き出し](https://kurashidatalab.com/contract-key-points/): トップページ
-- [運営者情報](https://kurashidatalab.com/contract-key-points/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/contract-key-points/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

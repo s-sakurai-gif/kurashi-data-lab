@@ -5,8 +5,8 @@
 ## ページ
 
 - [飲み会・パーティーの飲食量計算](https://kurashidatalab.com/party-drinks/): トップページ
-- [運営者情報](https://kurashidatalab.com/party-drinks/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/party-drinks/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

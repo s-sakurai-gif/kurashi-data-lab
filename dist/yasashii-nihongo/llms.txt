@@ -5,8 +5,8 @@
 ## ページ
 
 - [やさしい日本語に直す](https://kurashidatalab.com/yasashii-nihongo/): トップページ
-- [運営者情報](https://kurashidatalab.com/yasashii-nihongo/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/yasashii-nihongo/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 

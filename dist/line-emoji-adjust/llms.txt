@@ -5,8 +5,8 @@
 ## ページ
 
 - [LINE配信文の絵文字調整](https://kurashidatalab.com/line-emoji-adjust/): トップページ
-- [運営者情報](https://kurashidatalab.com/line-emoji-adjust/about.html)
-- [プライバシーポリシー](https://kurashidatalab.com/line-emoji-adjust/privacy.html)
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
 
 ## 出典・運営
 
