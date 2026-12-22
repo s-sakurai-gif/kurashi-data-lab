@@ -239,7 +239,16 @@ def page(site, title, desc, body, path, jsonld=None):
 def write_site(site, pages):
     """pages: {relative_path: html}. Returns list of urls."""
     out = DIST / site["slug"]
+    _old_lastmod = {}
+    if (out / "sitemap.xml").exists():
+        import re as _re
+        for _loc, _lm in _re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
+                                     (out / "sitemap.xml").read_text(encoding="utf-8")):
+            _old_lastmod[_loc] = _lm
+    _old_pages = {}
     if out.exists():
+        for _f in out.glob("*.html"):
+            _old_pages[_f.name] = _f.read_text(encoding="utf-8")
         shutil.rmtree(out)
     urls = []
     for rel, content in pages.items():
@@ -279,9 +288,17 @@ def write_site(site, pages):
         urls.append(f"{BASE}/{site['slug']}/{rel}")
     from datetime import date
     today = date.today().isoformat()
+    def _lm(u):
+        rel = u.replace(f"{BASE}/{site['slug']}/", "") or "index.html"
+        if rel in ("about.html", "privacy.html"):
+            rel = "index.html"
+        new_content = pages.get(rel)
+        if new_content is not None and _old_pages.get(rel) == new_content and u in _old_lastmod:
+            return _old_lastmod[u]
+        return today
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-               + "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
+               + "".join(f"<url><loc>{esc(u)}</loc><lastmod>{_lm(u)}</lastmod></url>" for u in urls) + "</urlset>")
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (out / "robots.txt").write_text(AI_ROBOTS + f"Sitemap: {BASE}/{site['slug']}/sitemap.xml\n", encoding="utf-8")
     _lic = site['licence']

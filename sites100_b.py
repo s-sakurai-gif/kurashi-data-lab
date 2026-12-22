@@ -5,6 +5,7 @@ All calculators run in the browser; fixed tables are hand-made in this file.
 """
 import json, math
 from sites100_common import calc_site, list_site, table, search_box, table_with_id, esc
+import evergreen
 
 J = ("const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,"
      "fmt=n=>Math.round(n).toLocaleString('ja-JP');")
@@ -559,7 +560,7 @@ function calcMortgage(){const p=num('mg-p'),r=num('mg-r')/100/12,n=Math.max(1,nu
         ["概算です。元利均等・毎月返済・ボーナス返済なし・金利は期間中一定として計算しています。",
          "保証料・手数料・団体信用生命保険料・繰上返済は含みません。変動金利では返済額が変わります。",
          "実際の返済額は金融機関の審査・契約条件で決まります。契約前に金融機関の返済予定表を確認してください。"],
-        js)
+        js, extra=evergreen.mortgage())
 
 
 # ---------------- 37 wage-convert ----------------

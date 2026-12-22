@@ -8,6 +8,7 @@ import math
 from datetime import date, timedelta
 
 from sites100_common import calc_site, esc, table
+import evergreen
 
 JS_HEAD = ("const $=id=>document.getElementById(id);"
            "const num=id=>parseFloat($(id).value)||0;"
@@ -153,7 +154,7 @@ function calcTax(){const p=num('price'),d=num('disc'),r=num('rate');
                          f"消費税は{tax:,}円、税込の支払額は{after+tax:,}円です。",
                          ["税率は標準10％と軽減税率8％から選べます。対象品目の税率は店舗の表示を確認してください。",
                           "円未満は切り捨てて計算します。店舗により端数処理が異なる場合があります。",
-                          "割引は税抜価格に対して適用する前提です。"], js)
+                          "割引は税抜価格に対して適用する前提です。"], js, extra=evergreen.tax())
     add("tax-discount", "税込・税抜・割引の計算", "本体価格と割引率・税率から税込額を計算",
         "自前の計算ロジック（税率10％・8％）", "端数処理は店舗により異なる場合があります。", build_tax)
 
@@ -240,7 +241,7 @@ function calcRice(){const go=num('go'),per=parseFloat($('kind').value);
                          f"白米{go}合（約{go*150}g）に対して水は約{go*200}ml、カップ約{go*200/200:.2f}杯です。",
                          ["1合は米約150g・容積約180mlとして換算します。",
                           "水の量は種類ごとの一般的な目安です。炊飯器の目盛りや米袋の表示がある場合はそちらを優先してください。",
-                          "新米・古米や好みの硬さで水量は変わります。"], js)
+                          "新米・古米や好みの硬さで水量は変わります。"], js, extra=evergreen.rice())
     add("rice-water", "炊飯の水加減", "合数と米の種類から水の量を計算",
         "自前の換算目安（1合=約150g等）", "炊飯器の目盛り・米袋の表示を優先してください。", build_rice)
 
@@ -343,7 +344,7 @@ function calcPet(){const inc=parseFloat($('kind').value),a=num('age');let h;
                          "中型犬5歳の場合、24＋(5−2)×5＝39.0歳相当です。猫5歳の場合は24＋(5−2)×4＝36.0歳相当です。",
                          ["換算式は、米国獣医師会（AVMA）などが紹介する一般的な目安式（1歳で約15歳相当、2歳で約24歳相当、"
                           "その後は1年ごとに数歳分を加算）を基にしています。犬は大きさで加算分を変える自前の目安です。",
-                          "個体差が大きく、健康状態を示す数値ではありません。"], js)
+                          "個体差が大きく、健康状態を示す数値ではありません。"], js, extra=evergreen.pet())
     add("pet-age", "犬・猫の年齢換算", "目安式で犬・猫の年齢を人間に換算",
         "一般的な目安式（AVMAなどが紹介する換算）を基に自前で整理",
         "個体差のある目安換算です。", build_pet)
@@ -375,7 +376,7 @@ function calcBaby(){const b=dval('birth'),r=dval('ref');if(!b||!r){$('r').textCo
                          f"生年月日{birth}、基準日{ref}の場合、生後{days}日で11か月7日、"
                          f"12か月の節目は2027-01-15、生後100日は{birth+timedelta(days=100)}です。",
                          ["月齢は生年月日の同日を1か月の節目として数えます。月末生まれは月末日に繰り上げて数えます。",
-                          "本ページは日付計算のみで、育児や離乳食の進め方に関する助言は行いません。"], js)
+                          "本ページは日付計算のみで、育児や離乳食の進め方に関する助言は行いません。"], js, extra=evergreen.baby())
     add("baby-months", "離乳食・月齢カレンダー", "生年月日から月齢と節目の日付を計算",
         "自前の日付計算ロジック", "日付計算のみで、育児の助言は行いません。", build_baby)
 
@@ -402,7 +403,7 @@ function calcDue(){const l=dval('lmp'),r=dval('ref'),c=num('cycle')||28;
                          f"最終月経開始日{lmp}・周期28日の場合、出産予定日は{due}、"
                          f"基準日{ref}は{elapsed//7}週{elapsed%7}日で、予定日まで{(due-ref).days}日です。",
                          ["予定日は最終月経開始日に280日を加える数え方（ネーゲレ法則）で、周期が28日と異なる場合はその差分だけずらします。",
-                          "本ページは日付計算のみです。実際の予定日は医療機関の診断で決まります。"], js)
+                          "本ページは日付計算のみです。実際の予定日は医療機関の診断で決まります。"], js, extra=evergreen.due())
     add("due-date", "出産予定日・妊娠週数の日付計算", "最終月経開始日から予定日と週数を計算",
         "自前の日付計算ロジック（280日加算）", "日付計算のみです。予定日は医療機関の診断を確認してください。",
         build_due)
@@ -428,7 +429,7 @@ function calcElec(){const w=num('watt'),h=num('hours'),d=num('days'),p=num('pric
                          f"{w}Wを1日{hours}時間・{days}日使い単価{price}円/kWhの場合、使用量は約{kwh:.2f}kWh、"
                          f"電気代は約{round(kwh*price):,}円です。",
                          ["単価は契約プラン・燃料費調整・再エネ賦課金などで変わるため、入力式にしています。検針票や契約内容で確認してください。",
-                          "消費電力は定格値と実際の使用時の値が異なる場合があります（エアコン・冷蔵庫など）。"], js)
+                          "消費電力は定格値と実際の使用時の値が異なる場合があります（エアコン・冷蔵庫など）。"], js, extra=evergreen.electricity())
     add("electricity-cost", "家電の電気代", "消費電力と使用時間・単価から電気代を計算",
         "自前の計算ロジック（単価は入力式）", "単価は契約内容で確認してください。", build_electricity)
 
@@ -526,7 +527,7 @@ function calcFuel(){const d=num('dist'),e=num('eco')||1,p=num('price');const l=d
                          f"{dist}kmを燃費{eco}km/L・{price}円/Lで走る場合、燃料は約{litres:.1f}L、"
                          f"費用は約{round(litres*price):,}円（1kmあたり約{litres*price/dist:.1f}円）です。",
                          ["燃費は走行条件で変わります。実際の給油量と走行距離から求めた実燃費を使うと見積もりに近づきます。",
-                          "高速料金・駐車場代などは含みません。"], js)
+                          "高速料金・駐車場代などは含みません。"], js, extra=evergreen.fuel())
     add("fuel-cost", "燃費・ガソリン代", "距離と燃費・価格から燃料代を計算",
         "自前の計算ロジック", "燃費は走行条件で変わります。", build_fuel)
 

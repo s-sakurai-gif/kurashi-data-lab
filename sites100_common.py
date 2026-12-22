@@ -32,11 +32,11 @@ def table_with_id(table_id, headers, rows):
     return f'<div class="twrap"><table id="{table_id}"><tr>{head}</tr>{body}</table></div>'
 
 
-def calc_site(ctx, site, title, desc, intro, form_html, result_id, example, premises, js):
+def calc_site(ctx, site, title, desc, intro, form_html, result_id, example, premises, js, extra=""):
     """Standard calculator page: intro, form, result, worked example, premises."""
     prem = "".join(f"<li>{p}</li>" for p in premises)
     body = (f"<h1>{esc(site['name'])}</h1><p>{intro}</p>{form_html}"
-            f'<span class="result" id="{result_id}"></span>'
+            f'<span class="result" id="{result_id}"></span>{extra}'
             f"<h2>計算例</h2><p>{example}</p>"
             f"<h2>前提と出典</h2><ul>{prem}</ul>"
             "<p>計算はブラウザ内で完結し、入力値は送信されません。</p>"

@@ -1,5 +1,6 @@
 """Sites No.76-100. register(ctx) -> (sites, desc). See sites100_common."""
 from sites100_common import calc_site, esc, list_site, search_box, snap_site, table, table_with_id
+import evergreen
 
 
 def _link(url, label="公式ページ"):
@@ -350,7 +351,7 @@ function calcKanji(){const n=Math.floor(parseFloat(document.getElementById('kn')
  const r=document.getElementById('kn-r');
  if(!(n>=0)||n>9999999999999999){r.textContent='0〜9999兆の整数を入力してください';return;}
  r.textContent='漢数字: '+conv(n,K,'十','百','千')+' / 大字: '+conv(n,D,'拾','佰','阡');}
-""")
+""", extra=evergreen.kanji())
 
     # 96 dew-point
     s = add("dew-point", "露点・結露の計算", "気温と湿度から露点温度をMagnus式で計算",
@@ -419,7 +420,7 @@ function calcUnit(){const cat=document.getElementById('uc-cat').value,from=docum
  else{const base=v*U[cat][from];for(const u in U[cat])out.push(u+': '+(base/U[cat][u]).toPrecision(6).replace(/\\.?0+$/,''));}
  r.textContent=out.join(' / ');}
 fillUnits();
-""")
+""", extra=evergreen.unit())
 
     # 98 bpm-calc
     s = add("bpm-calc", "BPM・メトロノーム計算", "BPMから1拍・小節の秒数とディレイタイムを計算、タップ計測付き",
