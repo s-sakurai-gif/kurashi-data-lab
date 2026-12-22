@@ -90,7 +90,7 @@ function downloadSjis(){const{bytes,lost}=encodeSjis(mojiText);
  dl(mojiName+'_sjis.csv',new Blob([bytes],{type:'text/csv'}));
  if(lost)$('r').innerHTML+='<p>Shift_JISにない文字が'+lost+'字あり、「?」に置き換えました。UTF-8版の利用をおすすめします。</p>';}
 </script></article></main>
-<footer class="site"><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: ブラウザ標準のTextDecoderと自前変換（前提条件をページ内に表示）</p>
 <p>失われたバイトは戻せません。</p></footer>
 </body></html>

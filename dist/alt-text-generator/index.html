@@ -76,7 +76,7 @@ function downloadAltCsv(){const rows=[['番号','画像の場所','分類','現�
  altRows.forEach((r,i)=>rows.push([i+1,r.src,r.cat,r.alt,$('alt-'+i).value,r.basis,r.state]));
  dlText('alt-list.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');}
 </script></article></main>
-<footer class="site"><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: W3C WAIの判断手順を参考にした自前ロジック（前提条件をページ内に表示）</p>
 <p>画像の中身は読みません。</p></footer>
 </body></html>

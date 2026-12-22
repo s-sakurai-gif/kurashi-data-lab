@@ -32,7 +32,7 @@ async function search(){if(!DATA)DATA=(await(await fetch('data.json')).json()).s
  document.getElementById('res').innerHTML=hits.map(s=>`<tr><td>${s[0]}</td><td>${s[5]}</td><td>${s[3]}</td><td>${s[4]}</td><td>${s[6]}</td></tr>`).join('')
   ||'<tr><td colspan="5">該当するポートがありません</td></tr>';}
 </script></article></main>
-<footer class="site"><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: 公共交通オープンデータセンター GBFS（ドコモ・バイクシェア / HELLO CYCLING）（CC BY 4.0）</p>
 <p>空き台数は取得時点の値です。利用前に各事業者アプリで確認してください。</p></footer>
 </body></html>

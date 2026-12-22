@@ -22,7 +22,7 @@ function calcPaper(){const [pw,ph]=$('pe-p').value.split('x').map(Number);
  const fits=(fw<=ew-4&&fh<=eh-4)||(fh<=ew-4&&fw<=eh-4);
  $('paper-r').textContent=`折った後の大きさ約${fw}×${fh}mm。封筒${ew}×${eh}mmに${fits?'入る見込みです（余白4mmで判定）':'入らない見込みです'}。`;}
 </script></article></main>
-<footer class="site"><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: JIS規格の紙寸法と一般的な封筒規格寸法（自前整理）（前提条件をページ内に表示）</p>
 <p>寸法はメーカーにより数mm差があります。郵便条件は日本郵便の公式案内を確認してください。</p></footer>
 </body></html>

@@ -231,7 +231,7 @@ def page(site, title, desc, body, path, jsonld=None):
 <style>{CSS}</style></head><body>{gtm_body}
 <header class="site"><a class="brand" href="../">くらしデータラボ</a><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">{esc(site['name'])}</a></nav><p class="pr">広告・PRを含みます</p></header>
 <main><article>{summary}{body}{affiliate_block(site['slug']) if not path else ''}</article></main>
-<footer class="site"><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
 </body></html>"""
@@ -1513,9 +1513,47 @@ def main():
     hub = page(hub_site, "暮らしのデータと計算ツール集", "DIY計算・シェアサイクル空き検索・書籍発売日カレンダー", body, "")
     hub = hub.replace(f"{BASE}//", f"{BASE}/")
     (DIST / "index.html").write_text(hub, encoding="utf-8")
+    from datetime import date as _date
+    _today = _date.today().isoformat()
+    root_about = page(hub_site, "運営者情報", "くらしデータラボの運営者情報",
+        "<h1>運営者情報</h1>"
+        "<p>サイト名: くらしデータラボ（kurashidatalab.com）</p>"
+        "<p>運営者: くらしデータラボ運営者（個人運営）</p>"
+        "<h2>サイトの目的</h2>"
+        "<p>暮らしの調べ物に使う、データと計算ツールのサイト集です。"
+        "DIY・防災・旅行・お金・天気など、日常の疑問に数字で答えるページをまとめています。</p>"
+        "<h2>データの扱い</h2>"
+        "<p>掲載データは、公的機関などが公開しているデータを出典つきで載せています。"
+        "各ページのフッターに出典と利用条件を表示し、データの取得日・更新日もページ内に表示します。</p>"
+        "<p>計算ツールの結果は、ページ内に示した前提に基づく目安です。"
+        "正確性・完全性を保証するものではなく、利用にあたっては各事業者・出版社の公式表示を確認してください。</p>"
+        "<h2>広告・アフィリエイトについて</h2>"
+        "<p>本サイトは広告・アフィリエイトを含みます。各ページに「広告・PRを含みます」と表示しています。</p>",
+        "about.html")
+    root_privacy = page(hub_site, "プライバシーポリシー", "くらしデータラボのプライバシーポリシー",
+        "<h1>プライバシーポリシー</h1>"
+        "<h2>広告・アフィリエイト</h2>"
+        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しています。"
+        "ページ内の「関連サービス」のリンクはアフィリエイトリンクで、"
+        "リンク先事業者およびA8.netがCookie等により成果計測を行うことがあります。"
+        "広告配信サービスによる広告は掲載していません。</p>"
+        "<h2>アクセス解析とCookie</h2>"
+        "<p>本サイトはGoogleタグマネージャー経由でGoogleアナリティクス4（GA4）を利用しています。"
+        "GA4はCookieを使用して、ページの閲覧状況などのアクセス情報を収集します。"
+        "収集される情報に、氏名や住所など個人を特定する情報は含まれません。</p>"
+        "<p>Cookieはブラウザの設定で無効化できます。無効化しても本サイトの閲覧・計算機能は利用できます。"
+        "Googleによるデータの取り扱いはGoogleのプライバシーポリシーに従います。</p>"
+        "<h2>計算ツールに入れた値の扱い</h2>"
+        "<p>計算ツールへの入力値は、原則としてブラウザ内で処理され、サーバーへ送信されません。</p>"
+        "<p>例外として「URLからモックアップ作成ツール」（/url-mock/）は、入力されたURLをサーバーへ送信し、"
+        "サーバー側でモックアップを生成します。生成したモックと入力URLは24時間後にサーバーから削除されます。</p>"
+        f"<p>制定日: {_today}</p>",
+        "privacy.html")
+    (DIST / "about.html").write_text(root_about, encoding="utf-8")
+    (DIST / "privacy.html").write_text(root_privacy, encoding="utf-8")
     from datetime import date
     today = date.today().isoformat()
-    all_urls = [f"{BASE}/"] + [f"{BASE}/{slug}/" for slug in built]
+    all_urls = [f"{BASE}/", f"{BASE}/about.html", f"{BASE}/privacy.html"] + [f"{BASE}/{slug}/" for slug in built]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in all_urls)
