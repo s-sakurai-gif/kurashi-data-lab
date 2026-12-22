@@ -189,6 +189,15 @@ AFFILIATE = {
  "hyakumeizan": [("エルブレス", "https://px.a8.net/svt/ejp?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI", "登山・アウトドア用品の通販")],
 }
 
+# affiliate_ops/placements.json（承認済み設置データ）をマージ
+try:
+    import json as _json, pathlib as _pl
+    _placements = _json.loads((_pl.Path(__file__).parent / "affiliate_ops" / "placements.json").read_text(encoding="utf-8"))
+    for _item in _placements.get("placements", []):
+        AFFILIATE.setdefault(_item["slug"], []).append((_item["label"], _item["url"], _item["desc"]))
+except Exception:
+    pass
+
 def affiliate_block(slug):
     items = AFFILIATE.get(slug)
     if not items:
