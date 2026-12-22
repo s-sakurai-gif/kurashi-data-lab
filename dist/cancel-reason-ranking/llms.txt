@@ -2,6 +2,14 @@
 
 > 原因の断定はしません。
 
-- URL: https://kurashidatalab.com/cancel-reason-ranking/
+## ページ
+
+- [解約理由の整理](https://kurashidatalab.com/cancel-reason-ranking/): トップページ
+- [運営者情報](https://kurashidatalab.com/cancel-reason-ranking/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/cancel-reason-ranking/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の分類辞書・優先スコア（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

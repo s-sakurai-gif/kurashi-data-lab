@@ -2,6 +2,14 @@
 
 > 登録漏れ・閉業が反映されていない場合があります。
 
-- URL: https://kurashidatalab.com/coworking/
-- データ出典: OpenStreetMap（ODbL）（ODbL）
+## ページ
+
+- [コワーキング・自習室マップ](https://kurashidatalab.com/coworking/): トップページ
+- [運営者情報](https://kurashidatalab.com/coworking/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/coworking/privacy.html)
+
+## 出典・運営
+
+- データ出典: OpenStreetMap（ODbL）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 生成はブラウザ内で完結します。
 
-- URL: https://kurashidatalab.com/drill/
+## ページ
+
+- [学習ドリル生成](https://kurashidatalab.com/drill/): トップページ
+- [運営者情報](https://kurashidatalab.com/drill/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/drill/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の問題生成ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

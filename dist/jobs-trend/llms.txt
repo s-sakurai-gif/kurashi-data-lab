@@ -2,6 +2,14 @@
 
 > ILOモデル推計です。国内公式値は総務省統計局・厚生労働省を確認してください。
 
-- URL: https://kurashidatalab.com/jobs-trend/
+## ページ
+
+- [有効求人倍率・失業率の推移](https://kurashidatalab.com/jobs-trend/): トップページ
+- [運営者情報](https://kurashidatalab.com/jobs-trend/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/jobs-trend/privacy.html)
+
+## 出典・運営
+
 - データ出典: World Bank Open Data（SL.UEM.TOTL.ZS）（CC BY 4.0（World Bank））
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

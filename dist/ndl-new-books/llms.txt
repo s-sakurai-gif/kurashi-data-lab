@@ -2,6 +2,14 @@
 
 > 書誌情報は取得時点の登録内容です。発売日順の新刊カレンダーとは切り口が異なります。
 
-- URL: https://kurashidatalab.com/ndl-new-books/
+## ページ
+
+- [国会図書館の新着書誌](https://kurashidatalab.com/ndl-new-books/): トップページ
+- [運営者情報](https://kurashidatalab.com/ndl-new-books/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/ndl-new-books/privacy.html)
+
+## 出典・運営
+
 - データ出典: 国立国会図書館サーチ（NDL Search）OpenSearch API（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

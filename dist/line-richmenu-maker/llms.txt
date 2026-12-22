@@ -2,6 +2,14 @@
 
 > LINEへの登録は行いません。
 
-- URL: https://kurashidatalab.com/line-richmenu-maker/
+## ページ
+
+- [LINEリッチメニュー作成](https://kurashidatalab.com/line-richmenu-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/line-richmenu-maker/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/line-richmenu-maker/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のCanvas処理、サイズ表はページ内に表示（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

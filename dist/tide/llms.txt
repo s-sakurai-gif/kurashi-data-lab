@@ -2,6 +2,14 @@
 
 > 潮位の公式推算ではありません。海上保安庁・気象庁の公式情報を確認してください。
 
-- URL: https://kurashidatalab.com/tide/
+## ページ
+
+- [潮汐・潮干狩り目安](https://kurashidatalab.com/tide/): トップページ
+- [運営者情報](https://kurashidatalab.com/tide/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/tide/privacy.html)
+
+## 出典・運営
+
 - データ出典: Open-Meteo Marine（波高モデル値）＋月齢は自前計算（CC BY 4.0（Open-Meteo））
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 顧客データ本体は入力しないでください。
 
-- URL: https://kurashidatalab.com/segment-ideas/
+## ページ
+
+- [セグメント案出し](https://kurashidatalab.com/segment-ideas/): トップページ
+- [運営者情報](https://kurashidatalab.com/segment-ideas/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/segment-ideas/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の項目名→切り口ルール表（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

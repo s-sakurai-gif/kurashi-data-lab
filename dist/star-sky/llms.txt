@@ -2,6 +2,14 @@
 
 > 星空指数は独自算出です。算式をページ内に公開しています。
 
-- URL: https://kurashidatalab.com/star-sky/
+## ページ
+
+- [星空・日の出指数](https://kurashidatalab.com/star-sky/): トップページ
+- [運営者情報](https://kurashidatalab.com/star-sky/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/star-sky/privacy.html)
+
+## 出典・運営
+
 - データ出典: Open-Meteo（雲量・日の出日の入り）＋月齢は自前計算（CC BY 4.0（Open-Meteo））
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

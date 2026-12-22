@@ -2,6 +2,14 @@
 
 > すべての祝日を網羅していません。その年の日付は各国の公式発表を確認してください。
 
-- URL: https://kurashidatalab.com/world-holidays/
+## ページ
+
+- [世界の祝日カレンダー](https://kurashidatalab.com/world-holidays/): トップページ
+- [運営者情報](https://kurashidatalab.com/world-holidays/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/world-holidays/privacy.html)
+
+## 出典・運営
+
 - データ出典: 主要国の祝日を自前の固定表で整理（変動祝日は目安である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

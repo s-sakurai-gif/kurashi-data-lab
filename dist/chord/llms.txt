@@ -2,6 +2,14 @@
 
 > 押さえ方は楽器・手の大きさで異なります。
 
-- URL: https://kurashidatalab.com/chord/
+## ページ
+
+- [ギター・ピアノ コード生成](https://kurashidatalab.com/chord/): トップページ
+- [運営者情報](https://kurashidatalab.com/chord/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/chord/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（平均律）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

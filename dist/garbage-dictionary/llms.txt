@@ -2,6 +2,14 @@
 
 > 自治体の公式分別表ではありません。捨てる前に自治体の案内を確認してください。
 
-- URL: https://kurashidatalab.com/garbage-dictionary/
+## ページ
+
+- [ゴミ分別の品目辞典](https://kurashidatalab.com/garbage-dictionary/): トップページ
+- [運営者情報](https://kurashidatalab.com/garbage-dictionary/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/garbage-dictionary/privacy.html)
+
+## 出典・運営
+
 - データ出典: 一般的な分類傾向を自前で整理（自治体で異なる旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

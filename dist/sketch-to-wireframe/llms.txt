@@ -2,6 +2,14 @@
 
 > 手書き文字は読み取りません。
 
-- URL: https://kurashidatalab.com/sketch-to-wireframe/
+## ページ
+
+- [ワイヤーフレーム変換](https://kurashidatalab.com/sketch-to-wireframe/): トップページ
+- [運営者情報](https://kurashidatalab.com/sketch-to-wireframe/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/sketch-to-wireframe/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の画像処理ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

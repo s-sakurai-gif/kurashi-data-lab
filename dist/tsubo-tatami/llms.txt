@@ -2,6 +2,14 @@
 
 > 畳の広さは規格により異なります。
 
-- URL: https://kurashidatalab.com/tsubo-tatami/
+## ページ
+
+- [坪・畳・㎡・尺貫法の換算](https://kurashidatalab.com/tsubo-tatami/): トップページ
+- [運営者情報](https://kurashidatalab.com/tsubo-tatami/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/tsubo-tatami/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の換算ロジック（1坪=400/121㎡等）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

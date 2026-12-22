@@ -2,6 +2,14 @@
 
 > サーバー保存は行いません。
 
-- URL: https://kurashidatalab.com/schedule-poll/
+## ページ
+
+- [日程調整ページ](https://kurashidatalab.com/schedule-poll/): トップページ
+- [運営者情報](https://kurashidatalab.com/schedule-poll/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/schedule-poll/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のURLパラメータ方式（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 開館情報は各施設の公式案内を確認してください。
 
-- URL: https://kurashidatalab.com/library-museum/
+## ページ
+
+- [図書館・博物館の検索](https://kurashidatalab.com/library-museum/): トップページ
+- [運営者情報](https://kurashidatalab.com/library-museum/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/library-museum/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の代表施設表（網羅でない旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

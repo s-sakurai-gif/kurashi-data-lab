@@ -2,6 +2,14 @@
 
 > 夏時間の判定はブラウザの時刻情報によります。重要な予定は相手先でも確認してください。
 
-- URL: https://kurashidatalab.com/world-clock/
+## ページ
+
+- [時差・世界時計](https://kurashidatalab.com/world-clock/): トップページ
+- [運営者情報](https://kurashidatalab.com/world-clock/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/world-clock/privacy.html)
+
+## 出典・運営
+
 - データ出典: ブラウザ標準の時刻情報（Intl）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

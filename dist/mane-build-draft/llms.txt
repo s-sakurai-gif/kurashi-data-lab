@@ -2,6 +2,14 @@
 
 > 文章の貼り付けのみ対応の縮小版です。
 
-- URL: https://kurashidatalab.com/mane-build-draft/
+## ページ
+
+- [「まねして作る」総合窓口](https://kurashidatalab.com/mane-build-draft/): トップページ
+- [運営者情報](https://kurashidatalab.com/mane-build-draft/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/mane-build-draft/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の種別判定・構成抽出ルール（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

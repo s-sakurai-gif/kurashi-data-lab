@@ -2,6 +2,14 @@
 
 > 入力文章は送信されません。
 
-- URL: https://kurashidatalab.com/text-tools/
+## ページ
+
+- [文字ツール集](https://kurashidatalab.com/text-tools/): トップページ
+- [運営者情報](https://kurashidatalab.com/text-tools/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/text-tools/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

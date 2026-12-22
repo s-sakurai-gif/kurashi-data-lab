@@ -2,6 +2,14 @@
 
 > 登録漏れ・閉業・移転が反映されていない場合があります。網羅的な一覧ではありません。
 
-- URL: https://kurashidatalab.com/coin-laundry/
-- データ出典: OpenStreetMap（ODbL）Overpass API（ODbL）
+## ページ
+
+- [コインランドリーマップ](https://kurashidatalab.com/coin-laundry/): トップページ
+- [運営者情報](https://kurashidatalab.com/coin-laundry/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/coin-laundry/privacy.html)
+
+## 出典・運営
+
+- データ出典: OpenStreetMap（ODbL）Overpass API
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

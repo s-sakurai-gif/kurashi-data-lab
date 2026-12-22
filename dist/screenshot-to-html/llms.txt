@@ -2,6 +2,14 @@
 
 > 文字認識は行わず、文言は利用者が入力する下書きです。
 
-- URL: https://kurashidatalab.com/screenshot-to-html/
+## ページ
+
+- [スクショ→サイト化](https://kurashidatalab.com/screenshot-to-html/): トップページ
+- [運営者情報](https://kurashidatalab.com/screenshot-to-html/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/screenshot-to-html/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の画像解析ロジック（ページ内に前提を表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

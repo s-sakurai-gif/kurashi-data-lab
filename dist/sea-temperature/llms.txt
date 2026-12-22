@@ -2,6 +2,14 @@
 
 > モデル値であり実測ではありません。海水浴・漁業等の判断には気象庁等の公式情報を確認してください。
 
-- URL: https://kurashidatalab.com/sea-temperature/
+## ページ
+
+- [全国の海面水温](https://kurashidatalab.com/sea-temperature/): トップページ
+- [運営者情報](https://kurashidatalab.com/sea-temperature/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/sea-temperature/privacy.html)
+
+## 出典・運営
+
 - データ出典: Open-Meteo Marine（海面水温モデル値）（CC BY 4.0（Open-Meteo））
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 重さはすくい方などで変わる目安です。
 
-- URL: https://kurashidatalab.com/cooking-measure/
+## ページ
+
+- [料理の計量換算](https://kurashidatalab.com/cooking-measure/): トップページ
+- [運営者情報](https://kurashidatalab.com/cooking-measure/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/cooking-measure/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自作の食材別比重目安表（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

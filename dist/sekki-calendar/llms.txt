@@ -2,6 +2,14 @@
 
 > 日付は近似計算です。正確な日付は国立天文台の暦要項を確認してください。
 
-- URL: https://kurashidatalab.com/sekki-calendar/
+## ページ
+
+- [二十四節気・七十二候カレンダー](https://kurashidatalab.com/sekki-calendar/): トップページ
+- [運営者情報](https://kurashidatalab.com/sekki-calendar/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/sekki-calendar/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の太陽黄経近似計算（近似計算である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

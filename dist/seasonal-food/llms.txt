@@ -2,6 +2,14 @@
 
 > 旬は産地・年により前後します。
 
-- URL: https://kurashidatalab.com/seasonal-food/
+## ページ
+
+- [野菜・魚の旬カレンダー](https://kurashidatalab.com/seasonal-food/): トップページ
+- [運営者情報](https://kurashidatalab.com/seasonal-food/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/seasonal-food/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の旬表（産地差がある旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

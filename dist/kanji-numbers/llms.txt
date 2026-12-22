@@ -2,6 +2,14 @@
 
 > 変換結果は表記の目安です。公的書類では提出先の指定表記を確認してください。
 
-- URL: https://kurashidatalab.com/kanji-numbers/
+## ページ
+
+- [漢数字・大字変換](https://kurashidatalab.com/kanji-numbers/): トップページ
+- [運営者情報](https://kurashidatalab.com/kanji-numbers/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/kanji-numbers/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

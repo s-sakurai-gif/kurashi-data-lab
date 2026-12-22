@@ -2,6 +2,14 @@
 
 > 現在の噴火警戒レベルは気象庁の公式発表を確認してください。
 
-- URL: https://kurashidatalab.com/volcano-level/
+## ページ
+
+- [火山の噴火警戒レベル一覧](https://kurashidatalab.com/volcano-level/): トップページ
+- [運営者情報](https://kurashidatalab.com/volcano-level/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/volcano-level/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の主要火山表＋気象庁への誘導（公式誘導である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

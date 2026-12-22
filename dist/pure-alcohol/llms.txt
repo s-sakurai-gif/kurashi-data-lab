@@ -2,6 +2,14 @@
 
 > 数値計算のみで、飲酒の助言は行いません。
 
-- URL: https://kurashidatalab.com/pure-alcohol/
+## ページ
+
+- [お酒の純アルコール量](https://kurashidatalab.com/pure-alcohol/): トップページ
+- [運営者情報](https://kurashidatalab.com/pure-alcohol/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pure-alcohol/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（量×度数×0.8）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

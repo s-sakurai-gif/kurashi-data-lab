@@ -2,6 +2,14 @@
 
 > 販売数の予測は含みません。
 
-- URL: https://kurashidatalab.com/coupon-max-discount/
+## ページ
+
+- [クーポン設計メモ](https://kurashidatalab.com/coupon-max-discount/): トップページ
+- [運営者情報](https://kurashidatalab.com/coupon-max-discount/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/coupon-max-discount/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算式（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

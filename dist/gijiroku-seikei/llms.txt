@@ -2,6 +2,14 @@
 
 > 法的な記録には使わないでください。
 
-- URL: https://kurashidatalab.com/gijiroku-seikei/
+## ページ
+
+- [議事録整形](https://kurashidatalab.com/gijiroku-seikei/): トップページ
+- [運営者情報](https://kurashidatalab.com/gijiroku-seikei/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/gijiroku-seikei/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の仕分けルール（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 判定はJavaScriptの正規表現仕様です。他言語とは記法が一部異なります。
 
-- URL: https://kurashidatalab.com/regex-tester/
+## ページ
+
+- [正規表現テスター](https://kurashidatalab.com/regex-tester/): トップページ
+- [運営者情報](https://kurashidatalab.com/regex-tester/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/regex-tester/privacy.html)
+
+## 出典・運営
+
 - データ出典: ブラウザ標準のRegExp（入力は送信されない旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

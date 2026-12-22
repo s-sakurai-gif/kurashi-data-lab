@@ -2,6 +2,14 @@
 
 > 最大800pxに縮小して比較します。
 
-- URL: https://kurashidatalab.com/image-diff/
+## ページ
+
+- [画像の差分検出](https://kurashidatalab.com/image-diff/): トップページ
+- [運営者情報](https://kurashidatalab.com/image-diff/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/image-diff/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の画素比較ロジック（Canvas）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

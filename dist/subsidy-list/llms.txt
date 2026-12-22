@@ -2,6 +2,14 @@
 
 > 一覧表示のみで、申請可否の判断は行いません。対象・要件は各公募の公式要領を確認してください。
 
-- URL: https://kurashidatalab.com/subsidy-list/
+## ページ
+
+- [補助金・助成金の公募一覧](https://kurashidatalab.com/subsidy-list/): トップページ
+- [運営者情報](https://kurashidatalab.com/subsidy-list/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/subsidy-list/privacy.html)
+
+## 出典・運営
+
 - データ出典: Jグランツ（デジタル庁）補助金検索API（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

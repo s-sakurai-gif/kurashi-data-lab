@@ -2,6 +2,14 @@
 
 > 炊飯器の目盛り・米袋の表示を優先してください。
 
-- URL: https://kurashidatalab.com/rice-water/
+## ページ
+
+- [炊飯の水加減](https://kurashidatalab.com/rice-water/): トップページ
+- [運営者情報](https://kurashidatalab.com/rice-water/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/rice-water/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の換算目安（1合=約150g等）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

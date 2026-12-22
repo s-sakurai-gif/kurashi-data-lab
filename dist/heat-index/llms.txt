@@ -2,6 +2,14 @@
 
 > WBGTは近似値で環境省の公式値ではありません。
 
-- URL: https://kurashidatalab.com/heat-index/
+## ページ
+
+- [熱中症・暑さ指数の一覧](https://kurashidatalab.com/heat-index/): トップページ
+- [運営者情報](https://kurashidatalab.com/heat-index/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/heat-index/privacy.html)
+
+## 出典・運営
+
 - データ出典: Open-Meteo（気温・湿度）＋WBGT近似は自前計算（CC BY 4.0（Open-Meteo））
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

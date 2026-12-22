@@ -2,6 +2,14 @@
 
 > 内容の正しさや法令適合は判定しません。
 
-- URL: https://kurashidatalab.com/line-haishin-check/
+## ページ
+
+- [配信前チェックリスト](https://kurashidatalab.com/line-haishin-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/line-haishin-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/line-haishin-check/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の点検ルール（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

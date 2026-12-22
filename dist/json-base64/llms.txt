@@ -2,6 +2,14 @@
 
 > Base64は暗号化ではありません。機密情報の扱いに注意してください。
 
-- URL: https://kurashidatalab.com/json-base64/
+## ページ
+
+- [JSON整形・Base64変換](https://kurashidatalab.com/json-base64/): トップページ
+- [運営者情報](https://kurashidatalab.com/json-base64/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/json-base64/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の変換ロジック（ブラウザ標準機能）（入力は送信されない旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

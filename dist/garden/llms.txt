@@ -2,6 +2,14 @@
 
 > 種袋・苗の表示を優先してください。
 
-- URL: https://kurashidatalab.com/garden/
+## ページ
+
+- [家庭菜園 播種カレンダー](https://kurashidatalab.com/garden/): トップページ
+- [運営者情報](https://kurashidatalab.com/garden/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/garden/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の播種時期表（関東平野部想定）（地域差をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

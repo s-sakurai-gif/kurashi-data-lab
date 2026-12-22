@@ -2,6 +2,14 @@
 
 > 表示色は端末で変わります。印刷物の色は別途色校正を確認してください。
 
-- URL: https://kurashidatalab.com/color-code/
+## ページ
+
+- [カラーコード変換・コントラスト比](https://kurashidatalab.com/color-code/): トップページ
+- [運営者情報](https://kurashidatalab.com/color-code/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/color-code/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（WCAGの相対輝度式）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

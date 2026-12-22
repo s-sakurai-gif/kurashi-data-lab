@@ -2,6 +2,14 @@
 
 > 自前の避難所一覧は作っていません。災害時は自治体・気象庁の公式情報に従ってください。
 
-- URL: https://kurashidatalab.com/evacuation-map/
+## ページ
+
+- [避難場所の確認手順](https://kurashidatalab.com/evacuation-map/): トップページ
+- [運営者情報](https://kurashidatalab.com/evacuation-map/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/evacuation-map/privacy.html)
+
+## 出典・運営
+
 - データ出典: 国土地理院ハザードマップポータル・気象庁・内閣府防災への誘導（自前整理）（最新情報は公式へ誘導する旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

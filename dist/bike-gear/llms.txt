@@ -2,6 +2,14 @@
 
 > タイヤ外周は実測で変わります。
 
-- URL: https://kurashidatalab.com/bike-gear/
+## ページ
+
+- [自転車のギア比・速度](https://kurashidatalab.com/bike-gear/): トップページ
+- [運営者情報](https://kurashidatalab.com/bike-gear/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/bike-gear/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

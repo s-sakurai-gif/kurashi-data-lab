@@ -2,6 +2,14 @@
 
 > 長い文字は省略表示します。
 
-- URL: https://kurashidatalab.com/table-to-image/
+## ページ
+
+- [表の画像化](https://kurashidatalab.com/table-to-image/): トップページ
+- [運営者情報](https://kurashidatalab.com/table-to-image/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/table-to-image/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の描画ロジック（Canvas）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

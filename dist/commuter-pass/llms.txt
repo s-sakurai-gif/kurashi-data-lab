@@ -2,6 +2,14 @@
 
 > 有効期限などの条件は事業者の表示を確認してください。
 
-- URL: https://kurashidatalab.com/commuter-pass/
+## ページ
+
+- [定期代と回数券の損益分岐](https://kurashidatalab.com/commuter-pass/): トップページ
+- [運営者情報](https://kurashidatalab.com/commuter-pass/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/commuter-pass/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（運賃は入力式）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

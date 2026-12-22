@@ -242,7 +242,15 @@ def write_site(site, pages):
                + "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (out / "robots.txt").write_text(AI_ROBOTS + f"Sitemap: {BASE}/{site['slug']}/sitemap.xml\n", encoding="utf-8")
-    (out / "llms.txt").write_text(f"# {site['name']}\n\n> {site['note']}\n\n- URL: {BASE}/{site['slug']}/\n- データ出典: {site['source']}（{site['licence']}）\n- 運営: くらしデータラボ（{BASE}/）\n", encoding="utf-8")
+    _lic = site['licence']
+    _src = site['source'] if _lic in site['source'] else f"{site['source']}（{_lic}）"
+    (out / "llms.txt").write_text(
+        f"# {site['name']}\n\n> {site['note']}\n\n"
+        f"## ページ\n\n- [{site['name']}]({BASE}/{site['slug']}/): トップページ\n"
+        f"- [運営者情報]({BASE}/{site['slug']}/about.html)\n"
+        f"- [プライバシーポリシー]({BASE}/{site['slug']}/privacy.html)\n\n"
+        f"## 出典・運営\n\n- データ出典: {_src}\n- 運営: くらしデータラボ（{BASE}/）\n"
+        f"- 広告・PRを含みます\n", encoding="utf-8")
     return urls
 
 
@@ -1455,9 +1463,20 @@ def main():
         AI_ROBOTS.replace("User-agent: *\nAllow: /\n", "User-agent: *\nAllow: /\nDisallow: /admin/\n", 1) + "".join(f"Sitemap: {BASE}/{slug}/sitemap.xml\n" for slug in built)
         + f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     llms_lines = ["# くらしデータラボ", "",
-                  "> 暮らしの調べ物に使う、データと計算ツールのサイト集です。各サイトは公開データの一覧・検索・計算機能で構成され、定期的に自動更新されます。", ""]
-    for slug in built:
-        llms_lines.append(f"- [{desc[slug][0]}]({BASE}/{slug}/): {desc[slug][1]}")
+                  "> 暮らしの調べ物に使う、データと計算ツールのサイト集です。各サイトは公開データの一覧・検索・計算機能で構成され、定期的に自動更新されます。広告・PRを含みます。", ""]
+    _seen = set()
+    for _cat, _subs in CATEGORIES:
+        _cat_lines = []
+        for _sub, _slugs in _subs:
+            _items = [f"- [{desc[sl][0]}]({BASE}/{sl}/): {desc[sl][1]}" for sl in _slugs if sl in built]
+            if _items:
+                _cat_lines += [f"### {_sub}", ""] + _items + [""]
+                _seen.update(sl for sl in _slugs if sl in built)
+        if _cat_lines:
+            llms_lines += [f"## {_cat}", ""] + _cat_lines
+    _rest = [sl for sl in built if sl not in _seen]
+    if _rest:
+        llms_lines += ["## その他", ""] + [f"- [{desc[sl][0]}]({BASE}/{sl}/): {desc[sl][1]}" for sl in _rest] + [""]
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
     import shutil as _sh
     _zip = Path(__file__).parent / "url-mock-tool.zip"

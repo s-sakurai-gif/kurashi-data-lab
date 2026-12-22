@@ -2,6 +2,14 @@
 
 > モデル値です。公式予報は気象庁を確認してください。
 
-- URL: https://kurashidatalab.com/weekly-weather/
+## ページ
+
+- [都道府県別の週間天気](https://kurashidatalab.com/weekly-weather/): トップページ
+- [運営者情報](https://kurashidatalab.com/weekly-weather/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/weekly-weather/privacy.html)
+
+## 出典・運営
+
 - データ出典: Open-Meteo Forecast API（気象モデル値）（CC BY 4.0（Open-Meteo））
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

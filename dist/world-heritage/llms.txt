@@ -2,6 +2,14 @@
 
 > 登録状況は2026-12-22確認時点です。最新の登録・範囲はUNESCO公式リストを確認してください。
 
-- URL: https://kurashidatalab.com/world-heritage/
+## ページ
+
+- [世界遺産の一覧](https://kurashidatalab.com/world-heritage/): トップページ
+- [運営者情報](https://kurashidatalab.com/world-heritage/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/world-heritage/privacy.html)
+
+## 出典・運営
+
 - データ出典: 文化庁「日本の世界遺産一覧」・UNESCO世界遺産リストに基づく自前表（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

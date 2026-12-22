@@ -2,6 +2,14 @@
 
 > 積雪深はモデル値でゲレンデ実測ではありません。公式情報を確認してください。
 
-- URL: https://kurashidatalab.com/ski-snow/
+## ページ
+
+- [スキー場 積雪・天気](https://kurashidatalab.com/ski-snow/): トップページ
+- [運営者情報](https://kurashidatalab.com/ski-snow/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/ski-snow/privacy.html)
+
+## 出典・運営
+
 - データ出典: Open-Meteo（気象モデル値）（CC BY 4.0）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

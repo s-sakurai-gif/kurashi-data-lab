@@ -2,6 +2,14 @@
 
 > URL自動取得は行わず、貼り付けで作図します。
 
-- URL: https://kurashidatalab.com/sitemap-diagram/
+## ページ
+
+- [サイトマップ作成](https://kurashidatalab.com/sitemap-diagram/): トップページ
+- [運営者情報](https://kurashidatalab.com/sitemap-diagram/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/sitemap-diagram/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のURL階層解析ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

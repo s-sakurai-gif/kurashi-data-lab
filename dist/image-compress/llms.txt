@@ -2,6 +2,14 @@
 
 > HEIC・GIFは対象外です。
 
-- URL: https://kurashidatalab.com/image-compress/
+## ページ
+
+- [画像圧縮](https://kurashidatalab.com/image-compress/): トップページ
+- [運営者情報](https://kurashidatalab.com/image-compress/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/image-compress/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のCanvas処理（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 埋め込み禁止サイトは表示できません。
 
-- URL: https://kurashidatalab.com/mobile-preview/
+## ページ
+
+- [スマホ表示プレビュー](https://kurashidatalab.com/mobile-preview/): トップページ
+- [運営者情報](https://kurashidatalab.com/mobile-preview/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/mobile-preview/privacy.html)
+
+## 出典・運営
+
 - データ出典: 端末幅のプリセット（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

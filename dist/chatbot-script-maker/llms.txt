@@ -2,6 +2,14 @@
 
 > 製品への直接取り込みは行いません。
 
-- URL: https://kurashidatalab.com/chatbot-script-maker/
+## ページ
+
+- [チャットボット台本作成](https://kurashidatalab.com/chatbot-script-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/chatbot-script-maker/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/chatbot-script-maker/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のカテゴリ分け表・短縮ルール（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

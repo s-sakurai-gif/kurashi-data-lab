@@ -2,6 +2,14 @@
 
 > URL取得はせずHTML貼り付け方式です。
 
-- URL: https://kurashidatalab.com/line-friend-link-check/
+## ページ
+
+- [友だち追加導線の点検](https://kurashidatalab.com/line-friend-link-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/line-friend-link-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/line-friend-link-check/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のHTML解析ルール（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

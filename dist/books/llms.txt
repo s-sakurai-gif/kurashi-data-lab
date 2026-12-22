@@ -2,6 +2,14 @@
 
 > 発売日・書誌情報は変更される場合があります。
 
-- URL: https://kurashidatalab.com/books/
+## ページ
+
+- [書籍・漫画 発売日カレンダー](https://kurashidatalab.com/books/): トップページ
+- [運営者情報](https://kurashidatalab.com/books/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/books/privacy.html)
+
+## 出典・運営
+
 - データ出典: 国立国会図書館サーチ（NDL Search）（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 適法・違法の判定ではありません。
 
-- URL: https://kurashidatalab.com/yakkiho-keihyoho-check/
+## ページ
+
+- [薬機法・景表法チェック](https://kurashidatalab.com/yakkiho-keihyoho-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/yakkiho-keihyoho-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/yakkiho-keihyoho-check/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の辞書ルール（23件）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 表示の保証はありません。
 
-- URL: https://kurashidatalab.com/title-description-checker/
+## ページ
+
+- [タイトル・説明文の長さ確認](https://kurashidatalab.com/title-description-checker/): トップページ
+- [運営者情報](https://kurashidatalab.com/title-description-checker/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/title-description-checker/privacy.html)
+
+## 出典・運営
+
 - データ出典: Google公式ドキュメントを参考にした自前ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

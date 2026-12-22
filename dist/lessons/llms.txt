@@ -2,6 +2,14 @@
 
 > 登録漏れ・閉業が反映されていない場合があります。
 
-- URL: https://kurashidatalab.com/lessons/
-- データ出典: OpenStreetMap（ODbL）（ODbL）
+## ページ
+
+- [習い事・教室マップ](https://kurashidatalab.com/lessons/): トップページ
+- [運営者情報](https://kurashidatalab.com/lessons/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/lessons/privacy.html)
+
+## 出典・運営
+
+- データ出典: OpenStreetMap（ODbL）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

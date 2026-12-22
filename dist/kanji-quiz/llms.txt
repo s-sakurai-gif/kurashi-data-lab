@@ -2,6 +2,14 @@
 
 > 食品名など当て字の表記にはゆれがあります。
 
-- URL: https://kurashidatalab.com/kanji-quiz/
+## ページ
+
+- [難読漢字クイズ](https://kurashidatalab.com/kanji-quiz/): トップページ
+- [運営者情報](https://kurashidatalab.com/kanji-quiz/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/kanji-quiz/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自作（読みは一般的な辞書表記に基づく）（出典をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > GA4での実際の分類は再現しません。
 
-- URL: https://kurashidatalab.com/utm-rule-check/
+## ページ
+
+- [UTM規則チェック](https://kurashidatalab.com/utm-rule-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/utm-rule-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/utm-rule-check/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のルール表（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > AI認識ではなく色指定方式です。
 
-- URL: https://kurashidatalab.com/remove-background/
+## ページ
+
+- [背景削除](https://kurashidatalab.com/remove-background/): トップページ
+- [運営者情報](https://kurashidatalab.com/remove-background/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/remove-background/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のCanvas処理（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

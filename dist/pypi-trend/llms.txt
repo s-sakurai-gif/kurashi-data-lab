@@ -2,6 +2,14 @@
 
 > ダウンロード数にはCI等の自動取得も含まれ、利用者数そのものではありません。
 
-- URL: https://kurashidatalab.com/pypi-trend/
+## ページ
+
+- [PyPI人気パッケージ推移](https://kurashidatalab.com/pypi-trend/): トップページ
+- [運営者情報](https://kurashidatalab.com/pypi-trend/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pypi-trend/privacy.html)
+
+## 出典・運営
+
 - データ出典: pypistats API（PyPIダウンロード統計）（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

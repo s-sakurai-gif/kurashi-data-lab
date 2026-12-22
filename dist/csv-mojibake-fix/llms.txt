@@ -2,6 +2,14 @@
 
 > 失われたバイトは戻せません。
 
-- URL: https://kurashidatalab.com/csv-mojibake-fix/
+## ページ
+
+- [CSV文字化け直し](https://kurashidatalab.com/csv-mojibake-fix/): トップページ
+- [運営者情報](https://kurashidatalab.com/csv-mojibake-fix/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/csv-mojibake-fix/privacy.html)
+
+## 出典・運営
+
 - データ出典: ブラウザ標準のTextDecoderと自前変換（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

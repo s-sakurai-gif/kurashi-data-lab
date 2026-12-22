@@ -2,6 +2,14 @@
 
 > 換算係数は定義値・一般的な近似値です。取引・計量では法定計量単位を確認してください。
 
-- URL: https://kurashidatalab.com/unit-convert/
+## ページ
+
+- [汎用単位換算](https://kurashidatalab.com/unit-convert/): トップページ
+- [運営者情報](https://kurashidatalab.com/unit-convert/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/unit-convert/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（国際単位系の定義値）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

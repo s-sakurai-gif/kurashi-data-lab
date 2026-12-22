@@ -2,6 +2,14 @@
 
 > 速さは目安です。
 
-- URL: https://kurashidatalab.com/yomiage-jikan/
+## ページ
+
+- [読み上げ時間計測](https://kurashidatalab.com/yomiage-jikan/): トップページ
+- [運営者情報](https://kurashidatalab.com/yomiage-jikan/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/yomiage-jikan/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（速さの目安をページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

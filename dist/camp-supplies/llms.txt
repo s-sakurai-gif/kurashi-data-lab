@@ -2,6 +2,14 @@
 
 > 目安です。現地のルールを確認してください。
 
-- URL: https://kurashidatalab.com/camp-supplies/
+## ページ
+
+- [キャンプの燃料・薪・食材量](https://kurashidatalab.com/camp-supplies/): トップページ
+- [運営者情報](https://kurashidatalab.com/camp-supplies/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/camp-supplies/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の目安表（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

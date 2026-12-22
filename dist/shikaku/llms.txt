@@ -2,6 +2,14 @@
 
 > 申込前に各試験団体の公式発表を確認してください。
 
-- URL: https://kurashidatalab.com/shikaku/
+## ページ
+
+- [資格試験 日程・申込締切カレンダー](https://kurashidatalab.com/shikaku/): トップページ
+- [運営者情報](https://kurashidatalab.com/shikaku/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/shikaku/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の例年時期表（年度で変わる旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

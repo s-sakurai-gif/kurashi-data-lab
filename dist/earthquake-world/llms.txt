@@ -2,6 +2,14 @@
 
 > 震源・マグニチュードは改定される場合があります。
 
-- URL: https://kurashidatalab.com/earthquake-world/
+## ページ
+
+- [世界の地震](https://kurashidatalab.com/earthquake-world/): トップページ
+- [運営者情報](https://kurashidatalab.com/earthquake-world/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/earthquake-world/privacy.html)
+
+## 出典・運営
+
 - データ出典: USGS GeoJSON（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

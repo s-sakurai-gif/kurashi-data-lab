@@ -2,6 +2,14 @@
 
 > 抜粋型で言い換えはしません。
 
-- URL: https://kurashidatalab.com/slide-summary/
+## ページ
+
+- [スライド1枚要約](https://kurashidatalab.com/slide-summary/): トップページ
+- [運営者情報](https://kurashidatalab.com/slide-summary/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/slide-summary/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の文スコアリング（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

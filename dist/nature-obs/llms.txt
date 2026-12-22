@@ -2,6 +2,14 @@
 
 > 同定未確定の記録も含まれます。希少種の位置は掲載していません。
 
-- URL: https://kurashidatalab.com/nature-obs/
+## ページ
+
+- [自然観察マップ](https://kurashidatalab.com/nature-obs/): トップページ
+- [運営者情報](https://kurashidatalab.com/nature-obs/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/nature-obs/privacy.html)
+
+## 出典・運営
+
 - データ出典: iNaturalist（日本国内の観察記録）（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

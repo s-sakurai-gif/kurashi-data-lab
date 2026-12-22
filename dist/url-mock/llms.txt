@@ -2,6 +2,14 @@
 
 > 他社サイトのモックは公開サーバーに置かないでください。
 
-- URL: https://kurashidatalab.com/url-mock/
+## ページ
+
+- [URLからモックアップ作成ツール](https://kurashidatalab.com/url-mock/): トップページ
+- [運営者情報](https://kurashidatalab.com/url-mock/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/url-mock/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成のツール（Node.js + Playwright）（参考用・非公開利用の約束をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

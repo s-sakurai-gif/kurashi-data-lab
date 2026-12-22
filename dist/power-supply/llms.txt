@@ -2,6 +2,14 @@
 
 > 需給状況は各電力会社の公式発表を確認してください。
 
-- URL: https://kurashidatalab.com/power-supply/
+## ページ
+
+- [電力の需給状況](https://kurashidatalab.com/power-supply/): トップページ
+- [運営者情報](https://kurashidatalab.com/power-supply/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/power-supply/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の電力会社リンク表＋計算ロジック（公式誘導である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

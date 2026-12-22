@@ -2,6 +2,14 @@
 
 > 辞書にない関数は未対応と表示します。
 
-- URL: https://kurashidatalab.com/formula-to-japanese/
+## ページ
+
+- [関数の翻訳](https://kurashidatalab.com/formula-to-japanese/): トップページ
+- [運営者情報](https://kurashidatalab.com/formula-to-japanese/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/formula-to-japanese/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の関数辞書と構文解析（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

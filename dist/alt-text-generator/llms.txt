@@ -2,6 +2,14 @@
 
 > 画像の中身は読みません。
 
-- URL: https://kurashidatalab.com/alt-text-generator/
+## ページ
+
+- [画像の代替テキスト作成](https://kurashidatalab.com/alt-text-generator/): トップページ
+- [運営者情報](https://kurashidatalab.com/alt-text-generator/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/alt-text-generator/privacy.html)
+
+## 出典・運営
+
 - データ出典: W3C WAIの判断手順を参考にした自前ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 相関の提示までで、原因は断定しません。
 
-- URL: https://kurashidatalab.com/line-block-rate-finder/
+## ページ
+
+- [ブロック率の原因探し](https://kurashidatalab.com/line-block-rate-finder/): トップページ
+- [運営者情報](https://kurashidatalab.com/line-block-rate-finder/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/line-block-rate-finder/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の集計ロジック（式をページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

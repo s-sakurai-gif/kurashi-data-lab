@@ -2,6 +2,14 @@
 
 > 料金の正しさや法令適合は保証しません。
 
-- URL: https://kurashidatalab.com/pricing-table-builder/
+## ページ
+
+- [料金表ビルダー](https://kurashidatalab.com/pricing-table-builder/): トップページ
+- [運営者情報](https://kurashidatalab.com/pricing-table-builder/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/pricing-table-builder/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の税計算ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

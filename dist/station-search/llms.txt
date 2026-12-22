@@ -2,6 +2,14 @@
 
 > 主要駅のみの掲載です。時刻・乗り換えは鉄道事業者の公式案内を確認してください。
 
-- URL: https://kurashidatalab.com/station-search/
+## ページ
+
+- [駅名検索・駅名クイズ](https://kurashidatalab.com/station-search/): トップページ
+- [運営者情報](https://kurashidatalab.com/station-search/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/station-search/privacy.html)
+
+## 出典・運営
+
 - データ出典: 主要駅を自前の表で整理（網羅でない旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

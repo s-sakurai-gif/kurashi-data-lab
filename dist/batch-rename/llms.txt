@@ -2,6 +2,14 @@
 
 > 元ファイルは直接書き換えません。
 
-- URL: https://kurashidatalab.com/batch-rename/
+## ページ
+
+- [ファイル名一括変更](https://kurashidatalab.com/batch-rename/): トップページ
+- [運営者情報](https://kurashidatalab.com/batch-rename/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/batch-rename/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の命名ルール（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

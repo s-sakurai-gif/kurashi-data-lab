@@ -2,6 +2,14 @@
 
 > 簡易分類のため目安としてご利用ください。
 
-- URL: https://kurashidatalab.com/inquiry-classifier/
+## ページ
+
+- [お問い合わせの分類](https://kurashidatalab.com/inquiry-classifier/): トップページ
+- [運営者情報](https://kurashidatalab.com/inquiry-classifier/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/inquiry-classifier/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のキーワード辞書（区分をページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

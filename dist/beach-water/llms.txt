@@ -2,6 +2,14 @@
 
 > 水質区分は調査年ごとに変わります。環境省・自治体の公式発表を確認してください。
 
-- URL: https://kurashidatalab.com/beach-water/
+## ページ
+
+- [海水浴場の水質一覧](https://kurashidatalab.com/beach-water/): トップページ
+- [運営者情報](https://kurashidatalab.com/beach-water/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/beach-water/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の海水浴場表＋環境省 水浴場水質調査の区分の考え方（年で変わる旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 実機確認そのものの代わりではありません。
 
-- URL: https://kurashidatalab.com/line-test-script/
+## ページ
+
+- [LINE実機テスト台本](https://kurashidatalab.com/line-test-script/): トップページ
+- [運営者情報](https://kurashidatalab.com/line-test-script/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/line-test-script/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の経路探索ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

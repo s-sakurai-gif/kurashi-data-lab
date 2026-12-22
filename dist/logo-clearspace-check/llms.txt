@@ -2,6 +2,14 @@
 
 > 公式ルールの内容は判定しません。
 
-- URL: https://kurashidatalab.com/logo-clearspace-check/
+## ページ
+
+- [ロゴ余白チェック](https://kurashidatalab.com/logo-clearspace-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/logo-clearspace-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/logo-clearspace-check/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のCanvas処理（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

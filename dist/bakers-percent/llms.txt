@@ -2,6 +2,14 @@
 
 > 水分を含む材料の扱いはレシピに合わせてください。
 
-- URL: https://kurashidatalab.com/bakers-percent/
+## ページ
+
+- [パンのベーカーズパーセント](https://kurashidatalab.com/bakers-percent/): トップページ
+- [運営者情報](https://kurashidatalab.com/bakers-percent/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/bakers-percent/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（粉=100％）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

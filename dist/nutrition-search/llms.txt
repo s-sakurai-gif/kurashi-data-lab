@@ -2,6 +2,14 @@
 
 > 数値は概数です。正確な値は日本食品標準成分表を確認してください。
 
-- URL: https://kurashidatalab.com/nutrition-search/
+## ページ
+
+- [食品の栄養成分検索](https://kurashidatalab.com/nutrition-search/): トップページ
+- [運営者情報](https://kurashidatalab.com/nutrition-search/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/nutrition-search/privacy.html)
+
+## 出典・運営
+
 - データ出典: 日本食品標準成分表の代表値をもとに自前整理（概数）（概数である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

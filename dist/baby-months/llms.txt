@@ -2,6 +2,14 @@
 
 > 日付計算のみで、育児の助言は行いません。
 
-- URL: https://kurashidatalab.com/baby-months/
+## ページ
+
+- [離乳食・月齢カレンダー](https://kurashidatalab.com/baby-months/): トップページ
+- [運営者情報](https://kurashidatalab.com/baby-months/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/baby-months/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の日付計算ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

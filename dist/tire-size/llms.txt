@@ -2,6 +2,14 @@
 
 > 装着可否は判断しません。メーカー・販売店の表示を確認してください。
 
-- URL: https://kurashidatalab.com/tire-size/
+## ページ
+
+- [タイヤサイズの外径・速度計誤差](https://kurashidatalab.com/tire-size/): トップページ
+- [運営者情報](https://kurashidatalab.com/tire-size/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/tire-size/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

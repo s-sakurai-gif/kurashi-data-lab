@@ -2,6 +2,14 @@
 
 > 一覧表示のみで、法令の解釈や助言は行いません。条文はe-Gov法令検索の公式表示を確認してください。
 
-- URL: https://kurashidatalab.com/law-updates/
+## ページ
+
+- [法令の新着・改正一覧](https://kurashidatalab.com/law-updates/): トップページ
+- [運営者情報](https://kurashidatalab.com/law-updates/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/law-updates/privacy.html)
+
+## 出典・運営
+
 - データ出典: e-Gov法令検索 API（デジタル庁）（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

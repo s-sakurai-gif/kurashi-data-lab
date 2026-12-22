@@ -2,6 +2,14 @@
 
 > フォーム連携設定は利用者側で行います。
 
-- URL: https://kurashidatalab.com/thanks-page-maker/
+## ページ
+
+- [サンクスページ作成](https://kurashidatalab.com/thanks-page-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/thanks-page-maker/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/thanks-page-maker/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の雛形（ページ内に前提を表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

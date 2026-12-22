@@ -2,6 +2,14 @@
 
 > 効能をうたうものではありません。営業情報は公式確認してください。
 
-- URL: https://kurashidatalab.com/onsen/
+## ページ
+
+- [温泉地・日帰り入浴ガイド](https://kurashidatalab.com/onsen/): トップページ
+- [運営者情報](https://kurashidatalab.com/onsen/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/onsen/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の温泉地表（泉質は源泉で異なる旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

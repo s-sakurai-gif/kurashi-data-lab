@@ -2,6 +2,14 @@
 
 > 水位・雨量の最新情報は国土交通省・気象庁の公式発表を確認してください。
 
-- URL: https://kurashidatalab.com/river-water/
+## ページ
+
+- [河川の水位・雨量](https://kurashidatalab.com/river-water/): トップページ
+- [運営者情報](https://kurashidatalab.com/river-water/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/river-water/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の主要河川表＋国土交通省への誘導（公式誘導である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

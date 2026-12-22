@@ -2,6 +2,14 @@
 
 > 営業時間等は各道の駅の公式案内を確認してください。
 
-- URL: https://kurashidatalab.com/michi-no-eki/
+## ページ
+
+- [道の駅の一覧・検索](https://kurashidatalab.com/michi-no-eki/): トップページ
+- [運営者情報](https://kurashidatalab.com/michi-no-eki/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/michi-no-eki/privacy.html)
+
+## 出典・運営
+
 - データ出典: 代表的な道の駅を自前の表で整理（網羅でない旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

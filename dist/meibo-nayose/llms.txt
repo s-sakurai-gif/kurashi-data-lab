@@ -2,6 +2,14 @@
 
 > 候補の提示までで、自動統合はしません。
 
-- URL: https://kurashidatalab.com/meibo-nayose/
+## ページ
+
+- [名簿の名寄せ](https://kurashidatalab.com/meibo-nayose/): トップページ
+- [運営者情報](https://kurashidatalab.com/meibo-nayose/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/meibo-nayose/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の正規化ルールと類似度計算（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

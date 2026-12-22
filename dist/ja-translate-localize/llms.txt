@@ -2,6 +2,14 @@
 
 > 全文翻訳はできません。
 
-- URL: https://kurashidatalab.com/ja-translate-localize/
+## ページ
+
+- [翻訳＋ローカライズ](https://kurashidatalab.com/ja-translate-localize/): トップページ
+- [運営者情報](https://kurashidatalab.com/ja-translate-localize/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/ja-translate-localize/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の定型句・用語辞書（T4の縮小版）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

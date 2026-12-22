@@ -2,6 +2,14 @@
 
 > ルールベース生成に縮小しています。
 
-- URL: https://kurashidatalab.com/email-subject-ab/
+## ページ
+
+- [メール件名ABテスト案](https://kurashidatalab.com/email-subject-ab/): トップページ
+- [運営者情報](https://kurashidatalab.com/email-subject-ab/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/email-subject-ab/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のテンプレート生成（T4の縮小版）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

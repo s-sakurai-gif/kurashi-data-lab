@@ -2,6 +2,14 @@
 
 > 手取りは仮定値です。実際の税金・社会保険料は給与明細等で確認してください。
 
-- URL: https://kurashidatalab.com/wage-convert/
+## ページ
+
+- [時給・月給・年収の換算](https://kurashidatalab.com/wage-convert/): トップページ
+- [運営者情報](https://kurashidatalab.com/wage-convert/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/wage-convert/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の計算ロジック（控除率は入力した仮定値）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

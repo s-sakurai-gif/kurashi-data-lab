@@ -2,6 +2,14 @@
 
 > 計算結果は目安です。結露の発生は表面温度・換気・断熱条件でも変わります。
 
-- URL: https://kurashidatalab.com/dew-point/
+## ページ
+
+- [露点・結露の計算](https://kurashidatalab.com/dew-point/): トップページ
+- [運営者情報](https://kurashidatalab.com/dew-point/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/dew-point/privacy.html)
+
+## 出典・運営
+
 - データ出典: Magnus式（露点近似式）による自前の計算（式の出典をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

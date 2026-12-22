@@ -2,6 +2,14 @@
 
 > LINEへの登録・送信は行いません。
 
-- URL: https://kurashidatalab.com/line-shindan-scenario/
+## ページ
+
+- [診断コンテンツ作成](https://kurashidatalab.com/line-shindan-scenario/): トップページ
+- [運営者情報](https://kurashidatalab.com/line-shindan-scenario/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/line-shindan-scenario/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前のシナリオ生成・点検ルール（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

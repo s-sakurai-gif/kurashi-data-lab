@@ -2,6 +2,14 @@
 
 > 対応表は国・資料で異なります。贈り物は相手の好みを優先してください。
 
-- URL: https://kurashidatalab.com/birthstone-flower/
+## ページ
+
+- [星座・誕生石・誕生花早見](https://kurashidatalab.com/birthstone-flower/): トップページ
+- [運営者情報](https://kurashidatalab.com/birthstone-flower/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/birthstone-flower/privacy.html)
+
+## 出典・運営
+
 - データ出典: 一般的な対応表を自前で整理（割れるものは併記）（出典が割れる旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

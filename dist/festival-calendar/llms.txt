@@ -2,6 +2,14 @@
 
 > 日程・開催可否は主催者の公式案内を確認してください。
 
-- URL: https://kurashidatalab.com/festival-calendar/
+## ページ
+
+- [全国の祭りカレンダー](https://kurashidatalab.com/festival-calendar/): トップページ
+- [運営者情報](https://kurashidatalab.com/festival-calendar/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/festival-calendar/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前作成の祭り表（日程は目安である旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

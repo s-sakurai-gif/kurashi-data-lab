@@ -2,6 +2,14 @@
 
 > 干支は1月1日区切りの簡易換算です。
 
-- URL: https://kurashidatalab.com/wareki/
+## ページ
+
+- [和暦・西暦・年齢・干支の換算](https://kurashidatalab.com/wareki/): トップページ
+- [運営者情報](https://kurashidatalab.com/wareki/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/wareki/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の換算ロジック（元号の期間表をページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -79,7 +79,8 @@ $extMap = ['image/png'=>'png','image/jpeg'=>'jpg','image/gif'=>'gif','image/webp
     'image/svg+xml'=>'svg','image/avif'=>'avif','image/x-icon'=>'ico','text/css'=>'css',
     'font/woff2'=>'woff2','font/woff'=>'woff','font/ttf'=>'ttf','application/font-woff2'=>'woff2'];
 
-$saveAsset = function (string $assetUrl) use (&$assets, &$total, $extMap): ?string {
+$saveAsset = null;
+$saveAsset = function (string $assetUrl) use (&$assets, &$total, $extMap, &$saveAsset): ?string {
     $assetUrl = strtok($assetUrl, '#');
     if (isset($assets[$assetUrl])) return $assets[$assetUrl]['path'];
     if (count($assets) >= MAX_ASSETS || $total >= MAX_TOTAL) return null;

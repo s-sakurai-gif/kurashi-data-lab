@@ -2,6 +2,14 @@
 
 > 作品情報はKitsu登録情報です。国内の放送局・配信先とは異なる場合があります。
 
-- URL: https://kurashidatalab.com/anime/
+## ページ
+
+- [アニメ放送スケジュール](https://kurashidatalab.com/anime/): トップページ
+- [運営者情報](https://kurashidatalab.com/anime/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/anime/privacy.html)
+
+## 出典・運営
+
 - データ出典: Kitsu API（出典を表示して利用）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

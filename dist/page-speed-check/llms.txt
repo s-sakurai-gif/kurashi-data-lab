@@ -2,6 +2,14 @@
 
 > このページ自体は計測を行いません。
 
-- URL: https://kurashidatalab.com/page-speed-check/
+## ページ
+
+- [ページ表示速度の診断](https://kurashidatalab.com/page-speed-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/page-speed-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/page-speed-check/privacy.html)
+
+## 出典・運営
+
 - データ出典: Google PageSpeed Insightsへのリンク、自前の対応表（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

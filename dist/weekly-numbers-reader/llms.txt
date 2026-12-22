@@ -2,6 +2,14 @@
 
 > 原因の断定はしません。AIによる文章生成はありません。
 
-- URL: https://kurashidatalab.com/weekly-numbers-reader/
+## ページ
+
+- [数字の読み解き](https://kurashidatalab.com/weekly-numbers-reader/): トップページ
+- [運営者情報](https://kurashidatalab.com/weekly-numbers-reader/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/weekly-numbers-reader/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の判定ルールと式（ページ内に表示）（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -2,6 +2,14 @@
 
 > 生成後は読み取りテストをしてから使ってください。QRコードはデンソーウェーブ株式会社の登録商標です。
 
-- URL: https://kurashidatalab.com/qr-code/
+## ページ
+
+- [QRコード生成](https://kurashidatalab.com/qr-code/): トップページ
+- [運営者情報](https://kurashidatalab.com/qr-code/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/qr-code/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前実装のQRエンコーダ（バイトモード・誤り訂正M）（入力は送信されない旨をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

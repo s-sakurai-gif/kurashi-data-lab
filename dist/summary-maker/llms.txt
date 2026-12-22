@@ -2,6 +2,14 @@
 
 > 抜粋型で文は書き換えません。
 
-- URL: https://kurashidatalab.com/summary-maker/
+## ページ
+
+- [要約メーカー](https://kurashidatalab.com/summary-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/summary-maker/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/summary-maker/privacy.html)
+
+## 出典・運営
+
 - データ出典: 自前の文選択ロジック（前提条件をページ内に表示）
 - 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
