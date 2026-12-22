@@ -1,0 +1,15 @@
+# プロンプトインジェクション検査
+
+> 簡易検査です。
+
+## ページ
+
+- [プロンプトインジェクション検査](https://kurashidatalab.com/prompt-injection-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/prompt-injection-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/prompt-injection-check/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の検査規則（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

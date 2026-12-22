@@ -1,0 +1,15 @@
+# システムプロンプト点検
+
+> 簡易判定です。
+
+## ページ
+
+- [システムプロンプト点検](https://kurashidatalab.com/system-prompt-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/system-prompt-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/system-prompt-check/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の点検規則（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -1,0 +1,15 @@
+# プロンプト組み立て
+
+> 生成文は下書きです。
+
+## ページ
+
+- [プロンプト組み立て](https://kurashidatalab.com/prompt-builder/): トップページ
+- [運営者情報](https://kurashidatalab.com/prompt-builder/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/prompt-builder/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の組み立て規則（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

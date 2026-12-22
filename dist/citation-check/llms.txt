@@ -1,0 +1,15 @@
+# AI回答の出典点検
+
+> 実在確認は利用者が行ってください。
+
+## ページ
+
+- [AI回答の出典点検](https://kurashidatalab.com/citation-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/citation-check/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/citation-check/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の抽出処理（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

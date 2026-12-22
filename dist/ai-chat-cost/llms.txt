@@ -1,0 +1,15 @@
+# AIチャット月額概算
+
+> 概算です。
+
+## ページ
+
+- [AIチャット月額概算](https://kurashidatalab.com/ai-chat-cost/): トップページ
+- [運営者情報](https://kurashidatalab.com/ai-chat-cost/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/ai-chat-cost/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（ページ内に明示）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

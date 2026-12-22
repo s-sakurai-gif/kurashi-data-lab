@@ -16,16 +16,53 @@ DATA, DIST = ROOT / "data", ROOT / "dist"
 BASE = "https://kurashidatalab.com"
 GTM_ID = "GTM-TQ5J6KHQ"  # set to GTM-XXXXXXX to enable Google Tag Manager (GA4 via GTM)
 
-CSS = ("body{font-family:system-ui,sans-serif;margin:0 auto;max-width:56rem;padding:1rem;line-height:1.7;color:#1a1a1a}"
-       "header,footer{font-size:.9rem;color:#444}table{border-collapse:collapse;width:100%}"
-       "td,th{border:1px solid #bbb;padding:.4rem .5rem;text-align:left}"
-       ".twrap{overflow-x:auto}input,select{padding:.6rem;margin:.2rem;min-height:44px;box-sizing:border-box;font-size:1rem}"
-       "label{display:inline-block;margin:.2rem 0}.pr{background:#fff7d6;border:1px solid #c9a227;padding:.3rem .6rem;border-radius:.3rem}"
-       "button{padding:.6rem 1.2rem;min-height:44px;min-width:44px;cursor:pointer;font-size:1rem}"
-       ".result{font-weight:700;font-size:1.15rem;display:block;margin:.5rem 0}"
-       ".cards{list-style:none;padding:0;display:grid;gap:1rem}.cards a{display:block;border:1px solid #999;"
-       "border-radius:.5rem;padding:1rem;color:#1a1a1a;text-decoration:none}.cards a:hover{border-color:#1a1a1a}"
-       ".cards strong{display:block;font-size:1.15rem;margin-bottom:.3rem}")
+CSS = (
+ ":root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;"
+ "--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}"
+ "*{box-sizing:border-box}"
+ "body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;"
+ "margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}"
+ "a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}"
+ "header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}"
+ "header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}"
+ "header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}"
+ "header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}"
+ ".pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}"
+ "main{max-width:62rem;margin:0 auto;padding:1rem}"
+ "article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;"
+ "box-shadow:0 1px 2px rgba(15,17,17,.08)}"
+ "h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}"
+ "h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}"
+ "h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}"
+ "p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}"
+ "table{border-collapse:collapse;width:100%;font-size:.95rem}"
+ "td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}"
+ "th{background:#f0f2f2;font-weight:700}"
+ ".twrap{overflow-x:auto;margin:.7rem 0}"
+ "label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}"
+ "input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;"
+ "border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}"
+ "input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}"
+ "input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}"
+ "button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;"
+ "background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);"
+ "box-shadow:0 2px 5px rgba(213,217,217,.5)}"
+ "button:hover{background:var(--btn-h)}button:active{background:#f0b800}"
+ ".result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}"
+ "#r{margin:.8rem 0}#r:empty{margin:0}"
+ ".cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}"
+ ".cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);"
+ "padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}"
+ ".cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}"
+ ".cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}"
+ ".cards a:hover strong{color:#c7511f;text-decoration:underline}"
+ ".cards span{color:var(--sub);font-size:.92rem}"
+ "footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}"
+ "footer.site a{color:#fff}footer.site p{margin:.35rem 0}"
+ "ul,ol{padding-left:1.4rem}li{margin:.25rem 0}"
+ "@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}"
+ "input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}"
+)
 
 
 def esc(x):
@@ -83,6 +120,11 @@ CATEGORIES = [
    ("計測・分析", ["weekly-numbers-reader", "ab-test-checker", "sample-size-calculator", "sales-goal-funnel", "utm-link-builder", "utm-rule-check", "tracking-tag-check", "funnel-chart", "seasonality-check", "payback-period", "report-writer", "anomaly-alert"]),
    ("LINE・CS運用", ["line-test-script", "line-haishin-check", "line-block-rate-finder", "step-delivery-timeline", "inquiry-classifier", "reply-draft", "chatbot-script-maker", "line-shindan-scenario", "line-friend-link-check", "line-send-time", "segment-ideas", "coupon-max-discount", "cancel-reason-ranking", "handover-sheet"]),
    ("資料・会議・業務", ["gijiroku-seikei", "slide-summary", "slide-layout-fixer", "pdf-merge-split", "mitsumori-pdf", "contract-key-points", "task-priority", "schedule-poll", "survey-question-rewriter", "internal-glossary-maker", "folder-seiri", "batch-rename", "screen-recording-manual", "mane-build-draft"]),
+ ]),
+ ("AI", [
+   ("プロンプト作成", ["prompt-builder","prompt-refine-check","image-prompt-builder","video-prompt-builder","code-review-prompt","debug-prompt","summary-prompt","translate-prompt","meeting-prompt","role-prompt"]),
+   ("料金・容量の計算", ["token-estimator","ai-api-cost","context-fit","embedding-cost","rag-chunk-splitter","rag-cost","finetune-cost","batch-api-savings","ai-chat-cost","gpu-memory-calc"]),
+   ("チェック・変換", ["prompt-injection-check","ai-output-json","markdown-table-convert","prompt-variable","few-shot-builder","system-prompt-check","ai-text-cleaner","citation-check","ai-usage-checklist","llm-eval-sheet"]),
  ]),
  ("暦・時間", [
    ("暦・日付", ["wareki","holiday-calc","world-holidays","rokuyo-calendar","world-clock"]),
@@ -187,9 +229,9 @@ def page(site, title, desc, body, path, jsonld=None):
 <link rel="canonical" href="{esc(url)}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
-<header><p class="pr">広告・PRを含みます</p><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">{esc(site['name'])}</a></nav></header>
+<header class="site"><a class="brand" href="../">くらしデータラボ</a><nav aria-label="パンくず"><a href="../">くらしデータラボ</a> / <a href="./">{esc(site['name'])}</a></nav><p class="pr">広告・PRを含みます</p></header>
 <main><article>{summary}{body}{affiliate_block(site['slug']) if not path else ''}</article></main>
-<footer><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="about.html">運営者情報</a> / <a href="privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
 </body></html>"""
@@ -1351,9 +1393,10 @@ SITES = [
 # ---- 100-site expansion modules ----
 import sites100_a, sites100_b, sites100_c, sites100_d
 import sites200_a, sites200_b, sites200_c, sites200_d
+import sites_ai
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
-for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d):
+for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)
@@ -1428,14 +1471,15 @@ def main():
             f'<strong>{esc(desc[slug][0])}</strong><span>{esc(desc[slug][1])}</span></a></li>'
             for slug in rest)
         sections += f'<section class="cat"><h2>その他</h2><ul class="cards">{items}</ul></section>'
-    hub_css = ("<style>.catnav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}"
-               ".catnav a{border:1px solid #999;border-radius:999px;padding:.45rem .9rem;color:#1a1a1a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}"
-               ".catnav a:hover{border-color:#1a1a1a;background:#f3f6fb}"
-               ".cat{margin-top:2.2rem}.cat h2{border-bottom:3px solid #2563eb;padding-bottom:.3rem}"
-               ".cat h3{color:#374151;margin:1.2rem 0 .5rem}"
-               ".cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}"
-               ".cards a span{color:#444;font-size:.92rem}"
-               "#hubq{width:100%;padding:.7rem;border:1px solid #999;border-radius:.6rem;font-size:1rem;min-height:44px;box-sizing:border-box}</style>")
+    hub_css = ("<style>.catnav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}"
+               ".catnav a{border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;"
+               "color:var(--ink);background:#f0f2f2;min-height:44px;display:inline-flex;align-items:center;font-size:.94rem}"
+               ".catnav a:hover{background:#e3e6e6;text-decoration:none;color:var(--ink)}"
+               ".cat{margin-top:2.4rem}.cat>h2{font-size:1.35rem;border-bottom:2px solid #f3a847;padding-bottom:.4rem}"
+               ".cat h3{color:var(--sub);font-size:.98rem;letter-spacing:.04em;margin:1.3rem 0 .4rem}"
+               ".cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}"
+               "#hubq{width:100%;padding:.75rem 1rem;border:1px solid #888c8c;border-radius:999px;"
+               "font-size:1rem;min-height:48px;box-shadow:inset 0 1px 3px rgba(15,17,17,.08)}</style>")
     hub_js = ("<script>const q=document.getElementById('hubq');"
               "q.addEventListener('input',()=>{const kw=q.value.trim().toLowerCase();"
               "document.querySelectorAll('.cards li').forEach(li=>{"

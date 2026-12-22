@@ -298,6 +298,47 @@
 - [新人向けマニュアル作成](https://kurashidatalab.com/screen-recording-manual/): 録画から場面を切り出し手順書の下書きを作成
 - [「まねして作る」総合窓口](https://kurashidatalab.com/mane-build-draft/): 参考物の構成から自作の下書きと要確認事項を作成
 
+## AI
+
+### プロンプト作成
+
+- [プロンプト組み立て](https://kurashidatalab.com/prompt-builder/): 役割・条件・出力形式から依頼文を生成
+- [プロンプト改善チェック](https://kurashidatalab.com/prompt-refine-check/): 依頼文の不足要素を点検
+- [画像生成プロンプト組み立て](https://kurashidatalab.com/image-prompt-builder/): 画風・光・構図の英語キーワードを生成
+- [動画生成プロンプト組み立て](https://kurashidatalab.com/video-prompt-builder/): カメラの動きと雰囲気を指定して生成
+- [コードレビュー依頼文生成](https://kurashidatalab.com/code-review-prompt/): 観点と出力形式を指定した依頼文
+- [エラー相談プロンプト生成](https://kurashidatalab.com/debug-prompt/): 症状と試したことを整理した相談文
+- [要約指示文生成](https://kurashidatalab.com/summary-prompt/): 長さと形式を指定した要約依頼文
+- [翻訳指示文生成](https://kurashidatalab.com/translate-prompt/): 文体と訳語を指定した翻訳依頼文
+- [議事録指示文生成](https://kurashidatalab.com/meeting-prompt/): 決定事項と宿題を指定した依頼文
+- [専門家ロール設定生成](https://kurashidatalab.com/role-prompt/): 経験と約束を指定した設定文
+
+### 料金・容量の計算
+
+- [トークン数推定](https://kurashidatalab.com/token-estimator/): 文章からトークン数を概算
+- [AI API料金計算](https://kurashidatalab.com/ai-api-cost/): トークン単価から月額を概算
+- [コンテキスト長チェック](https://kurashidatalab.com/context-fit/): 上限トークン数に収まるか概算
+- [埋め込みコスト計算](https://kurashidatalab.com/embedding-cost/): 文書のベクトル化費用を概算
+- [RAGチャンク分割](https://kurashidatalab.com/rag-chunk-splitter/): 文章を検索用単位に分割
+- [RAG費用概算](https://kurashidatalab.com/rag-cost/): 保管量と月額費用を計算
+- [ファインチューニング費用概算](https://kurashidatalab.com/finetune-cost/): 学習トークン数から費用を計算
+- [バッチ割引計算](https://kurashidatalab.com/batch-api-savings/): 割引率から削減額を概算
+- [AIチャット月額概算](https://kurashidatalab.com/ai-chat-cost/): 利用者数から月額を計算
+- [GPUメモリ計算](https://kurashidatalab.com/gpu-memory-calc/): パラメータ数から必要容量を概算
+
+### チェック・変換
+
+- [プロンプトインジェクション検査](https://kurashidatalab.com/prompt-injection-check/): 上書き指示の表現を簡易検出
+- [AI出力JSON整形](https://kurashidatalab.com/ai-output-json/): JSONを取り出して整形・検証
+- [Markdown表変換](https://kurashidatalab.com/markdown-table-convert/): CSVとMarkdown表の相互変換
+- [プロンプト変数置換](https://kurashidatalab.com/prompt-variable/): テンプレートに値を差し込む
+- [Few-shot組み立て](https://kurashidatalab.com/few-shot-builder/): 入出力例からプロンプトを生成
+- [システムプロンプト点検](https://kurashidatalab.com/system-prompt-check/): 設定文の不足項目を確認
+- [AI出力テキスト整形](https://kurashidatalab.com/ai-text-cleaner/): 前置きと記号を除去
+- [AI回答の出典点検](https://kurashidatalab.com/citation-check/): URLと数字の主張を抜き出し
+- [AI利用チェックリスト生成](https://kurashidatalab.com/ai-usage-checklist/): 用途別の確認項目を生成
+- [LLM評価シート生成](https://kurashidatalab.com/llm-eval-sheet/): ケース×観点の採点表
+
 ## 暦・時間
 
 ### 暦・日付

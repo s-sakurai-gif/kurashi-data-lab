@@ -1,0 +1,15 @@
+# Markdown表変換
+
+> 生成文は下書きです。
+
+## ページ
+
+- [Markdown表変換](https://kurashidatalab.com/markdown-table-convert/): トップページ
+- [運営者情報](https://kurashidatalab.com/markdown-table-convert/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/markdown-table-convert/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の変換処理（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
