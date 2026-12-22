@@ -126,6 +126,10 @@ CATEGORIES = [
    ("料金・容量の計算", ["token-estimator","ai-api-cost","context-fit","embedding-cost","rag-chunk-splitter","rag-cost","finetune-cost","batch-api-savings","ai-chat-cost","gpu-memory-calc"]),
    ("チェック・変換", ["prompt-injection-check","ai-output-json","markdown-table-convert","prompt-variable","few-shot-builder","system-prompt-check","ai-text-cleaner","citation-check","ai-usage-checklist","llm-eval-sheet"]),
  ]),
+ ("占い", [
+   ("生年月日で調べる", ["numerology","kyusei","shichusuimei","tenchusatsu","moon-sign","sukuyo","yakudoshi","birth-moon"]),
+   ("カレンダー・カード", ["kichijitsu","tarot"]),
+ ]),
  ("暦・時間", [
    ("暦・日付", ["wareki","holiday-calc","world-holidays","rokuyo-calendar","world-clock"]),
  ]),
@@ -1411,9 +1415,11 @@ SITES = [
 import sites100_a, sites100_b, sites100_c, sites100_d
 import sites200_a, sites200_b, sites200_c, sites200_d
 import sites_ai
+import sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
-for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai):
+for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai,
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)
@@ -1581,6 +1587,12 @@ def main():
     _zip = Path(__file__).parent / "url-mock-tool.zip"
     if _zip.exists() and (DIST / "url-mock").exists():
         _sh.copy(_zip, DIST / "url-mock" / "url-mock-tool.zip")
+    _fd = Path(__file__).parent / "fortune-data"
+    if _fd.exists():
+        _out = DIST / "fortune-data"
+        _out.mkdir(parents=True, exist_ok=True)
+        for _f in _fd.glob("*.json"):
+            _sh.copy(_f, _out / _f.name)
     print("built hub index.html")
 
     # ---- admin dashboard (noindex, excluded from sitemap) ----

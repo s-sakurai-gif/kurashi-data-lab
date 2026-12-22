@@ -1,0 +1,15 @@
+# 太陽星座・月星座
+
+> F06。月データはボタン押下時に遅延読み込み。生年月日・時刻は送信・保存しない。
+
+## ページ
+
+- [太陽星座・月星座](https://kurashidatalab.com/moon-sign/): トップページ
+- [運営者情報](https://kurashidatalab.com/moon-sign/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/moon-sign/privacy.html)
+
+## 出典・運営
+
+- データ出典: NASA JPL DE421由来の天体データ（/fortune-data/sekki.json・moon_ingress.json）（自サイト生成データ）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

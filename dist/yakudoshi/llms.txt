@@ -1,0 +1,15 @@
+# 厄年・八方塞がり早見表
+
+> 厄年は元日区切りの数え年（女性19・33・37・61歳、男性25・42・61歳が本厄）。八方塞がりは立春区切りの本命星で判定
+
+## ページ
+
+- [厄年・八方塞がり早見表](https://kurashidatalab.com/yakudoshi/): トップページ
+- [運営者情報](https://kurashidatalab.com/yakudoshi/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/yakudoshi/privacy.html)
+
+## 出典・運営
+
+- データ出典: 天体暦（JPL DE421）から当サイトが計算した立春の時刻（sekki.json）と、数え年の厄年判定（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

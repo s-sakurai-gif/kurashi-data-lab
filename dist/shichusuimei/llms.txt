@@ -1,0 +1,15 @@
+# 四柱推命 命式（年柱・月柱・日柱）
+
+> 生年月日はブラウザ内で計算し送信・保存しない。時柱は扱わない
+
+## ページ
+
+- [四柱推命 命式（年柱・月柱・日柱）](https://kurashidatalab.com/shichusuimei/): トップページ
+- [運営者情報](https://kurashidatalab.com/shichusuimei/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/shichusuimei/privacy.html)
+
+## 出典・運営
+
+- データ出典: 節入り時刻はNASA JPL DE421から算出した静的データ（/fortune-data/sekki.json）（解説文は自社作成）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

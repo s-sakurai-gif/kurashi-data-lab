@@ -339,6 +339,24 @@
 - [AI利用チェックリスト生成](https://kurashidatalab.com/ai-usage-checklist/): 用途別の確認項目を生成
 - [LLM評価シート生成](https://kurashidatalab.com/llm-eval-sheet/): ケース×観点の採点表
 
+## 占い
+
+### 生年月日で調べる
+
+- [数秘術 ライフパスナンバー](https://kurashidatalab.com/numerology/): 生年月日の全桁を足してライフパスナンバーと途中式を計算。早見表・割合表つき
+- [九星気学 本命星・月命星](https://kurashidatalab.com/kyusei/): 生年月日から本命星と月命星を立春・節入りで区切って計算。1930〜2026年の早見表つき
+- [四柱推命 命式（年柱・月柱・日柱）](https://kurashidatalab.com/shichusuimei/): 生年月日から年柱・月柱・日柱を計算し、日干の解説と立春・節入りの早見表を表示します。
+- [天中殺（算命学）](https://kurashidatalab.com/tenchusatsu/): 生年月日から天中殺のグループと、該当する年・月の一覧を表示します。
+- [太陽星座・月星座](https://kurashidatalab.com/moon-sign/): 生年月日と生まれた時刻から太陽星座と月星座を、境目の時刻つきで調べられます。
+- [宿曜 本命宿](https://kurashidatalab.com/sukuyo/): 生年月日を旧暦に直して27宿の本命宿を計算・早見表つき
+- [厄年・八方塞がり早見表](https://kurashidatalab.com/yakudoshi/): 生年月日から厄年（前厄・本厄・後厄）と八方塞がりを判定。2026・2027年の早見表つき
+- [生まれた日の月（月齢・月の形）](https://kurashidatalab.com/birth-moon/): 生年月日からその日の月齢と月の形を表示。2026・2027年の新月・満月一覧つき
+
+### カレンダー・カード
+
+- [吉日カレンダー（一粒万倍日・天赦日など）](https://kurashidatalab.com/kichijitsu/): 一粒万倍日・天赦日・寅の日・己巳の日などを月のカレンダーと日付指定で調べられます。
+- [タロット78枚の意味と1枚引き](https://kurashidatalab.com/tarot/): 78枚の正位置・逆位置の意味一覧と、端末の中で引く1枚引き
+
 ## 暦・時間
 
 ### 暦・日付

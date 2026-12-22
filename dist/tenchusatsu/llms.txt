@@ -1,0 +1,15 @@
+# 天中殺（算命学）
+
+> 生年月日はブラウザ内で計算し送信・保存しない
+
+## ページ
+
+- [天中殺（算命学）](https://kurashidatalab.com/tenchusatsu/): トップページ
+- [運営者情報](https://kurashidatalab.com/tenchusatsu/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/tenchusatsu/privacy.html)
+
+## 出典・運営
+
+- データ出典: 日柱の干支計算（データファイルなし）（解説文は自社作成）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

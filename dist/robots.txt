@@ -292,5 +292,15 @@ Sitemap: https://kurashidatalab.com/ai-text-cleaner/sitemap.xml
 Sitemap: https://kurashidatalab.com/citation-check/sitemap.xml
 Sitemap: https://kurashidatalab.com/ai-usage-checklist/sitemap.xml
 Sitemap: https://kurashidatalab.com/llm-eval-sheet/sitemap.xml
+Sitemap: https://kurashidatalab.com/numerology/sitemap.xml
+Sitemap: https://kurashidatalab.com/kyusei/sitemap.xml
+Sitemap: https://kurashidatalab.com/shichusuimei/sitemap.xml
+Sitemap: https://kurashidatalab.com/tenchusatsu/sitemap.xml
+Sitemap: https://kurashidatalab.com/kichijitsu/sitemap.xml
+Sitemap: https://kurashidatalab.com/moon-sign/sitemap.xml
+Sitemap: https://kurashidatalab.com/sukuyo/sitemap.xml
+Sitemap: https://kurashidatalab.com/tarot/sitemap.xml
+Sitemap: https://kurashidatalab.com/yakudoshi/sitemap.xml
+Sitemap: https://kurashidatalab.com/birth-moon/sitemap.xml
 Sitemap: https://kurashidatalab.com/url-mock/sitemap.xml
 Sitemap: https://kurashidatalab.com/sitemap.xml

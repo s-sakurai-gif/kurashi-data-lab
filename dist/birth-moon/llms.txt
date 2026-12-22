@@ -1,0 +1,15 @@
+# 生まれた日の月（月齢・月の形）
+
+> 月齢は生まれた日の正午（日本時間）の値。月の形の区分は当サイトが月齢の範囲で決めたもの
+
+## ページ
+
+- [生まれた日の月（月齢・月の形）](https://kurashidatalab.com/birth-moon/): トップページ
+- [運営者情報](https://kurashidatalab.com/birth-moon/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/birth-moon/privacy.html)
+
+## 出典・運営
+
+- データ出典: 天体暦（JPL DE421）から当サイトが計算した新月の時刻（newmoon.json）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

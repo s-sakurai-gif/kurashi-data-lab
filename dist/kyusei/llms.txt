@@ -1,0 +1,15 @@
+# 九星気学 本命星・月命星
+
+> 生年月日・時刻は送信・保存されません。占いは娯楽・目安です。
+
+## ページ
+
+- [九星気学 本命星・月命星](https://kurashidatalab.com/kyusei/): トップページ
+- [運営者情報](https://kurashidatalab.com/kyusei/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/kyusei/privacy.html)
+
+## 出典・運営
+
+- データ出典: 天文計算による節気時刻データ（/fortune-data/sekki.json）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
