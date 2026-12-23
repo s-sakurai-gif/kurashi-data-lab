@@ -342,9 +342,10 @@ def affiliate_block(slug):
 
 
 EXIT_POPUP_JS = """<script>(function(){
-var KEY='kdl-exit-popup-shown',pop=document.getElementById('kdl-pop');
+var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
 if(!pop)return;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+var force=/[?&]pop=1(&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
 var shown=false,start=Date.now(),lastFocus=null;
 function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
 function show(){
@@ -374,19 +375,24 @@ document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
 document.addEventListener('mouseout',function(e){
  if(!e.relatedTarget&&e.clientY<=8)show();
 });
-// トリガー2: 滞在30秒以上 かつ スクロール50%以上（スマホ含む）
-function scrolledHalf(){
+// トリガー2: 滞在15秒以上 かつ スクロール30%以上（スマホ含む）
+// トリガー3: ページ下部到達（スクロール90%以上）
+function scrollRatio(){
  var d=document.documentElement;
  var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
- if(h<=window.innerHeight)return false;
- return (window.scrollY+window.innerHeight)/h>=0.5;
+ if(h<=window.innerHeight)return 1;
+ return (window.scrollY+window.innerHeight)/h;
 }
 function checkStay(){
- if(Date.now()-start>=30000&&scrolledHalf()){show();return true;}
+ var r=scrollRatio();
+ if(r>=0.9){show();return true;}
+ if(Date.now()-start>=15000&&r>=0.3){show();return true;}
  return false;
 }
 window.addEventListener('scroll',checkStay,{passive:true});
 var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+// 表示確認用: ?pop=1 で即時表示
+if(force)show();
 })();</script>"""
 
 def exit_popup(slug, path, hub):

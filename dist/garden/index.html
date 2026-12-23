@@ -26,9 +26,10 @@
 <p>データ出典: 自前作成の播種時期表（関東平野部想定）（地域差をページ内に表示）</p>
 <p>種袋・苗の表示を優先してください。</p></footer>
 <div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/seasonal-food/">野菜・魚の旬カレンダー（月別）</a></li><li><a href="/flower-calendar/">季節の花の見頃カレンダー（桜以外）</a></li><li><a href="/weekly-weather/">都道府県別の週間天気（47地点・7日間）</a></li></ul><a class="kdl-pop-cat" href="/category/weather-nature/">天気・防災・自然の一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
-var KEY='kdl-exit-popup-shown',pop=document.getElementById('kdl-pop');
+var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
 if(!pop)return;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+var force=/[?&]pop=1(&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
 var shown=false,start=Date.now(),lastFocus=null;
 function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
 function show(){
@@ -58,18 +59,23 @@ document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
 document.addEventListener('mouseout',function(e){
  if(!e.relatedTarget&&e.clientY<=8)show();
 });
-// トリガー2: 滞在30秒以上 かつ スクロール50%以上（スマホ含む）
-function scrolledHalf(){
+// トリガー2: 滞在15秒以上 かつ スクロール30%以上（スマホ含む）
+// トリガー3: ページ下部到達（スクロール90%以上）
+function scrollRatio(){
  var d=document.documentElement;
  var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
- if(h<=window.innerHeight)return false;
- return (window.scrollY+window.innerHeight)/h>=0.5;
+ if(h<=window.innerHeight)return 1;
+ return (window.scrollY+window.innerHeight)/h;
 }
 function checkStay(){
- if(Date.now()-start>=30000&&scrolledHalf()){show();return true;}
+ var r=scrollRatio();
+ if(r>=0.9){show();return true;}
+ if(Date.now()-start>=15000&&r>=0.3){show();return true;}
  return false;
 }
 window.addEventListener('scroll',checkStay,{passive:true});
 var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+// 表示確認用: ?pop=1 で即時表示
+if(force)show();
 })();</script>
 </body></html>

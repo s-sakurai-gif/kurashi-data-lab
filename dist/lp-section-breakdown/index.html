@@ -109,9 +109,10 @@ function run002(){const src=$('html').value;if(!src.trim()){$('r').innerHTML='<p
 <p>データ出典: 自前の判定規則（ページ内に表示）（前提条件をページ内に表示）</p>
 <p>URL自動取得は行わず、HTML貼り付けで解析します。</p></footer>
 <div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/site-structure-compare/">サイト構成の比較（要素の有無と登場順）</a></li><li><a href="/first-view-compare/">ファーストビュー比較</a></li><li><a href="/competitor-copy-analysis/">競合コピー分析</a></li></ul><a class="kdl-pop-cat" href="/category/work-site/">サイト・LP制作の一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
-var KEY='kdl-exit-popup-shown',pop=document.getElementById('kdl-pop');
+var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
 if(!pop)return;
-try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+var force=/[?&]pop=1(&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
 var shown=false,start=Date.now(),lastFocus=null;
 function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
 function show(){
@@ -141,18 +142,23 @@ document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
 document.addEventListener('mouseout',function(e){
  if(!e.relatedTarget&&e.clientY<=8)show();
 });
-// トリガー2: 滞在30秒以上 かつ スクロール50%以上（スマホ含む）
-function scrolledHalf(){
+// トリガー2: 滞在15秒以上 かつ スクロール30%以上（スマホ含む）
+// トリガー3: ページ下部到達（スクロール90%以上）
+function scrollRatio(){
  var d=document.documentElement;
  var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
- if(h<=window.innerHeight)return false;
- return (window.scrollY+window.innerHeight)/h>=0.5;
+ if(h<=window.innerHeight)return 1;
+ return (window.scrollY+window.innerHeight)/h;
 }
 function checkStay(){
- if(Date.now()-start>=30000&&scrolledHalf()){show();return true;}
+ var r=scrollRatio();
+ if(r>=0.9){show();return true;}
+ if(Date.now()-start>=15000&&r>=0.3){show();return true;}
  return false;
 }
 window.addEventListener('scroll',checkStay,{passive:true});
 var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+// 表示確認用: ?pop=1 で即時表示
+if(force)show();
 })();</script>
 </body></html>
