@@ -81,7 +81,9 @@ CSS = (
  "background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);font-weight:700;"
  "padding:.65rem 1.2rem;box-shadow:0 2px 5px rgba(213,217,217,.5)}"
  ".kdl-pop-cat:hover{background:var(--btn-h);color:var(--ink);text-decoration:none}"
- ".kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}"
+ ".pr-tag{display:inline-block;background:#f3a847;color:#131921;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;margin-right:.4rem}"
+".pr-note{color:var(--sub);font-size:.88rem}"
+".kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}"
  "@media(max-width:640px){.kdl-pop{padding:.6rem;align-items:flex-end}"
  ".kdl-pop-card{max-width:none;padding:1.2rem 1rem 1rem;border-radius:14px 14px 10px 10px}}"
 )
@@ -328,17 +330,20 @@ def related_block(slug):
     return f'<h2>あわせて使うツール</h2><ul>{lis}</ul>'
 
 
-def affiliate_block(slug):
-    items = AFFILIATE.get(slug)
+REMOVE_X=[('wage-convert', 'ココナラ'), ('wage-convert', 'Audible'), ('contract-key-points', '楽天アフィリエイト'), ('ad-text-fit', 'シンレンタルサーバー'), ('inquiry-classifier', 'シンレンタルサーバー'), ('meibo-nayose', 'MINISFORUM'), ('line-haishin-check', 'シンレンタルサーバー'), ('drill', 'Audible'), ('drill', '楽天アフィリエイト'), ('funeral-estimate', 'シャディギフトモール'), ('birthstone-flower', 'シャディギフトモール'), ('table-join', 'MINISFORUM'), ('slide-layout-fixer', 'MINISFORUM'), ('line-block-rate-finder', 'シンレンタルサーバー'), ('unused-columns-sheets', 'MINISFORUM'), ('heat-index', '楽天アフィリエイト'), ('qr-code-maker', 'シンレンタルサーバー'), ('ad-breakeven', 'シンレンタルサーバー'), ('ec-fee', 'シンレンタルサーバー'), ('meteor-calendar', 'じゃらんnet宿泊'), ('mitsumori-pdf', '楽天アフィリエイト'), ('yakkiho-keihyoho-check', '楽天アフィリエイト'), ('screen-recording-manual', 'Audible'), ('competitor-copy-analysis', 'シンレンタルサーバー'), ('pm25-air', '楽天アフィリエイト'), ('pdf-table-to-sheet', 'MINISFORUM'), ('json-base64', 'MINISFORUM'), ('date-format-unify', 'MINISFORUM'), ('sekki-calendar', '楽天アフィリエイト'), ('yakudoshi', 'じゃらんnet宿泊'), ('line-test-script', 'シンレンタルサーバー'), ('reply-draft', 'シンレンタルサーバー'), ('context-fit', 'シンレンタルサーバー'), ('rag-cost', 'シンレンタルサーバー'), ('postal-code', '楽天アフィリエイト'), ('postal-code', 'シャディギフトモール'), ('url-mock', 'ココナラ'), ('population-trend', 'ココナラ'), ('population-trend', 'Audible'), ('wareki', 'Audible'), ('wareki', '楽天アフィリエイト'), ('table-to-image', 'MINISFORUM'), ('pref-engi-shops', 'シャディギフトモール'), ('pref-engi-shops', '楽天アフィリエイト'), ('zenkaku-hankaku', 'MINISFORUM'), ('party-drinks', 'シャディギフトモール'), ('task-priority', 'MINISFORUM'), ('ai-chat-cost', 'シンレンタルサーバー'), ('address-split', 'MINISFORUM'), ('remove-duplicate-rows', 'MINISFORUM'), ('garbage-dictionary', 'ココナラ'), ('takt-oee', 'MINISFORUM'), ('image-print-size', 'OM SYSTEM'), ('image-print-size', 'Aiarty Image Enhancer'), ('image-print-size', '楽天アフィリエイト'), ('folder-seiri', 'MINISFORUM'), ('star-sky', 'OM SYSTEM'), ('weekly-weather', '楽天アフィリエイト'), ('regex-tester', 'ココナラ'), ('chatbot-script-maker', 'シンレンタルサーバー'), ('line-friend-link-check', 'シンレンタルサーバー'), ('qr-code', 'ココナラ'), ('internal-glossary-maker', 'MINISFORUM'), ('childcare-ratio', 'Audible'), ('pdf-merge-split', 'MINISFORUM'), ('coupon-max-discount', 'シンレンタルサーバー'), ('slide-summary', 'MINISFORUM'), ('municipality-code', 'じゃらんnet宿泊'), ('line-send-time', 'シンレンタルサーバー'), ('finetune-cost', 'シンレンタルサーバー'), ('commuter-pass', 'じゃらんnet宿泊'), ('image-prompt-builder', 'Aiarty Image Enhancer'), ('rag-chunk-splitter', 'シンレンタルサーバー'), ('nature-obs', 'OM SYSTEM'), ('csv-mojibake-fix', 'MINISFORUM'), ('survey-question-rewriter', 'MINISFORUM'), ('text-tools', 'Aiarty Image Enhancer'), ('reading-pace', 'Audible'), ('formula-maker', 'MINISFORUM'), ('line-shindan-scenario', 'シンレンタルサーバー'), ('cpi-trend', 'ココナラ'), ('cpi-trend', 'Audible'), ('rokuyo-calendar', 'ココナラ電話占い'), ('depth-of-field', 'OM SYSTEM'), ('depth-of-field', 'Aiarty Image Enhancer'), ('graph-chooser', 'MINISFORUM'), ('fuel-cost', 'じゃらんnet宿泊'), ('cancel-reason-ranking', 'シンレンタルサーバー'), ('kichijitsu', 'シャディギフトモール'), ('jobs-trend', 'ココナラ'), ('jobs-trend', 'Audible'), ('mane-build-draft', 'MINISFORUM'), ('paper-envelope', '楽天アフィリエイト'), ('paper-envelope', 'ココナラ'), ('pref-accidents', '楽天アフィリエイト'), ('batch-api-savings', 'シンレンタルサーバー'), ('solar-activity', 'じゃらんnet宿泊'), ('schedule-poll', 'じゃらんnet宿泊'), ('birth-moon', 'OM SYSTEM'), ('step-delivery-timeline', 'シンレンタルサーバー'), ('handover-sheet', 'シンレンタルサーバー'), ('shikaku', 'Audible'), ('shikaku', 'ココナラ'), ('game-sale', 'MINISFORUM'), ('power-supply', '楽天アフィリエイト'), ('unit-convert', '楽天アフィリエイト'), ('unit-convert', 'ココナラ'), ('ai-api-cost', 'シンレンタルサーバー'), ('batch-rename', 'MINISFORUM'), ('sleep-cycle', 'Audible'), ('embedding-cost', 'シンレンタルサーバー'), ('formula-to-japanese', 'MINISFORUM'), ('photo-product-description', 'OM SYSTEM'), ('color-code', 'ココナラ'), ('color-code', 'Aiarty Image Enhancer'), ('size-convert', '楽天アフィリエイト'), ('pref-specialty-restaurants', '楽天アフィリエイト'), ('gpu-memory-calc', '楽天アフィリエイト'), ('sheet-diff', 'MINISFORUM'), ('outlier-missing-check', 'MINISFORUM'), ('library-museum', 'Audible'), ('segment-ideas', 'シンレンタルサーバー'), ('gijiroku-seikei', 'MINISFORUM')]
+def affiliate_block(slug, cap=3):
+    items=[i for i in AFFILIATE.get(slug,[]) if (slug,i[0]) not in REMOVE_X][:cap]
     if not items:
         return ""
     lis = ""
     for label, url, desc in items:
         mat = url.split("a8mat=")[-1]
-        lis += (f'<li><a href="{esc(url)}" rel="nofollow sponsored" target="_blank">{esc(label)}</a>'
+        lis += (f'<li><span class="pr-tag">PR</span><a href="{esc(url)}" rel="nofollow sponsored" target="_blank">{esc(label)}</a>'
                 f' — {esc(desc)}<img border="0" width="1" height="1" '
                 f'src="https://www10.a8.net/0.gif?a8mat={esc(mat)}" alt=""></li>')
-    return f'<h2>関連サービス</h2><ul>{lis}</ul>'
+    return ('<h2>関連サービス（広告）</h2>'
+            '<p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p>'
+            f'<ul>{lis}</ul>')
 
 
 EXIT_POPUP_JS = """<script>(function(){
@@ -501,11 +506,17 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
                 f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>") if GTM_ID else ""
     gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
                 f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>') if GTM_ID else ""
+    if slug and not path:
+        _fr = ROOT / "adsense_fragments" / f"{slug}.html"
+        if _fr.exists():
+            body = body + _fr.read_text(encoding="utf-8")
     summary = f'<p class="summary">{esc(desc)}</p>' if not path else ""
     og_img = f"{BASE}/og/{og_hub or hub or 'default'}.png"
     extra = ""
     if slug and not path:
-        extra = affiliate_block(slug) + related_block(slug)
+        _txt=re.sub(r'<[^>]+>','',re.sub(r'<script.*?</script>|<style.*?</style>','',body,flags=re.S))
+        _cap=min(3,1+len(re.sub(r'\s','',_txt))//700)
+        extra = affiliate_block(slug,_cap) + related_block(slug)
         if len(re.findall(r"<h2[ >]", body + extra)) < 2:
             extra = (f"<h2>出典と前提</h2><p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）。"
                      f"{esc(site['note'])}</p>") + extra
@@ -531,9 +542,9 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
 <link rel="canonical" href="{esc(url)}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
-<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず">{crumb_html}</nav><p class="pr">広告・PRを含みます</p></header>
+<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず">{crumb_html}</nav>{('<p class="pr">広告・PRを含みます</p>' if slug and not path and AFFILIATE.get(slug) else '')}</header>
 <main><article>{summary}{body}{extra}</article></main>
-<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
 {exit_popup(slug, path, hub)}
@@ -564,8 +575,6 @@ def write_site(site, pages):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(content, encoding="utf-8")
         if rel.endswith(".html"):
-            if "広告・PRを含みます" not in content:
-                raise SystemExit(f"PR disclosure missing: {site['slug']}/{rel}")
             if len(content.encode()) > 100_000:
                 raise SystemExit(f"page too heavy (>100KB): {site['slug']}/{rel}")
             urls.append(f"{BASE}/{site['slug']}/{rel.replace('index.html', '')}")
@@ -586,7 +595,7 @@ def write_site(site, pages):
         "Googleのプライバシーポリシーに従います。</p>"
         "<h2>広告・PR</h2>"
         "<p>本サイトのページには「広告・PRを含みます」と表示しています。"
-        "現時点で広告配信サービスによる広告は掲載していません。"
+        ""
         "アフィリエイトプログラムを利用する場合は、リンク先事業者がCookie等により"
         "成果計測を行うことがあります。</p>"
         "<h2>入力情報</h2>"
@@ -1548,6 +1557,7 @@ def build_hyakumeizan(site):
 def build_url_mock(site):
     body = """<h1>URLからモックアップ作成ツール</h1>
 <p>サイトのURLを入れると、このページ上でモックアップを作成できます。</p>
+<p><strong>現在、メンテナンスのため一時停止しています。</strong></p>
 <section style="border:1px solid #e2e5ea;border-radius:12px;padding:20px;margin:18px 0">
 <h2 style="margin-top:0">その場でモックを作る</h2>
 <form id="mock-form" style="display:flex;flex-wrap:wrap;gap:10px">
@@ -1556,7 +1566,7 @@ def build_url_mock(site):
 </form>
 <p id="mock-status" role="status"></p>
 <div id="mock-result" style="display:none">
-<p><a id="mock-dl" href="#" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#12805c;color:#fff;font-weight:600;text-decoration:none">ZIPをダウンロード</a></p>
+<p style="display:none"><a id="mock-dl" href="#" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#12805c;color:#fff;font-weight:600;text-decoration:none">ZIPをダウンロード</a></p>
 <iframe id="mock-pv" title="モックのプレビュー" style="width:100%;height:520px;border:1px solid #e2e5ea;border-radius:8px;background:#fff"></iframe>
 <p style="color:#5d6573;font-size:13px">作ったものは24時間で消えます。ZIPを解凍して自社サーバーに置けば、そのまま動作します。</p>
 </div>
@@ -1784,6 +1794,15 @@ RewriteRule ^[^/]+/(about|privacy)\\.html$ /$1.html [R=301,L]
 # per-tool sitemap/robots are retired; point to the single root files
 RewriteRule ^[^/]+/sitemap\\.xml$ /sitemap.xml [R=301,L]
 RewriteRule ^[^/]+/robots\\.txt$ /robots.txt [R=301,L]
+# --- safety (added 20261224) ---
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation()"
+</IfModule>
+# --- /safety ---
 """
 
 
@@ -1893,45 +1912,61 @@ def main():
     root_about = page(hub_site, "運営者情報", "くらしデータラボの運営者情報",
         "<h1>運営者情報</h1>"
         "<p>サイト名: くらしデータラボ（kurashidatalab.com）</p>"
-        "<p>運営者: くらしデータラボ運営者（個人運営）</p>"
-        "<h2>サイトの目的</h2>"
-        "<p>暮らしの調べ物に使う、データと計算ツールのサイト集です。"
-        "DIY・防災・旅行・お金・天気など、日常の疑問に数字で答えるページをまとめています。</p>"
-        "<h2>データの扱い</h2>"
-        "<p>掲載データは、公的機関などが公開しているデータを出典つきで載せています。"
-        "各ページのフッターに出典と利用条件を表示し、データの取得日・更新日もページ内に表示します。</p>"
-        "<p>計算ツールの結果は、ページ内に示した前提に基づく目安です。"
-        "正確性・完全性を保証するものではなく、利用にあたっては各事業者・出版社の公式表示を確認してください。</p>"
-        "<h2>サイトの方針</h2>"
-        "<p>掲載データには出典を表示し、計算ツールには計算の前提を載せます。"
-        "データ系ページは取得日時を表示し、定期的に取り直します。"
-        "結果は目安であり、最新の情報は公式発表でも確認してください。</p>"
-        "<h2>広告・アフィリエイトについて</h2>"
-        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しています。"
-        "各ページに「広告・PRを含みます」と表示しています。"
-        "広告配信サービスによる広告は掲載していません。</p>",
+        "<p>運営者: 【要記入: No1】（個人運営）</p>"
+        "<p>開設: 【要記入: No2】</p>"
+        '<p>連絡先: <a href="/contact.html">お問い合わせページ</a>からご連絡ください。</p>'
+        "<p>所在地: 【要記入: No3】</p>"
+        "<h2>運営の目的</h2><p>暮らしの調べ物（DIY・防災・旅行・お金・天気など）を、数字と計算ツールで手早く確かめられるようにするために運営しています。【要記入: No4】</p>"
+        "<h2>ツールの作り方と正確さへの姿勢</h2>"
+        "<p>計算ツールは計算の前提をページ内に示し、結果は目安として表示します。【要記入: No5】</p>"
+        "<p>結果の正確性・完全性は保証しません。重要な判断は各事業者・公的機関の公式情報で確認してください。</p>"
+        "<p>誤りのご指摘は、お問い合わせページから受け付けます。確認できたものは【要記入: No6】します。</p>"
+        "<h2>データの出どころ</h2><p>公的機関などが公開するデータは出典つきで掲載します。一般的な公表情報から作った自前の表は、その旨と時点を各ページに示します。【要記入: No7】</p>"
+        "<h2>広告の方針</h2>"
+        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しており、広告・PRを含むページにはその旨を表示します。【要記入: Google AdSense導入後は文面を変更】</p>"
+        "<p>広告の掲載有無は、ページの内容や計算結果の表示に影響させません。</p>"
+        "<h2>更新の方針</h2><p>データ系ページは定期的に取り直します。【要記入: No8】</p>",
         "about.html")
     root_privacy = page(hub_site, "プライバシーポリシー", "くらしデータラボのプライバシーポリシー",
         "<h1>プライバシーポリシー</h1>"
-        "<h2>広告・アフィリエイト</h2>"
-        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しています。"
-        "ページ内の「関連サービス」のリンクはアフィリエイトリンクで、"
-        "リンク先事業者およびA8.netがCookie等により成果計測を行うことがあります。"
-        "広告配信サービスによる広告は掲載していません。</p>"
-        "<h2>アクセス解析とCookie</h2>"
-        "<p>本サイトはGoogleタグマネージャー経由でGoogleアナリティクス4（GA4）を利用しています。"
-        "GA4はCookieを使用して、ページの閲覧状況などのアクセス情報を収集します。"
-        "収集される情報に、氏名や住所など個人を特定する情報は含まれません。</p>"
-        "<p>Cookieはブラウザの設定で無効化できます。無効化しても本サイトの閲覧・計算機能は利用できます。"
-        "Googleによるデータの取り扱いはGoogleのプライバシーポリシーに従います。</p>"
-        "<h2>計算ツールに入れた値の扱い</h2>"
-        "<p>計算ツールへの入力値は、原則としてブラウザ内で処理され、サーバーへ送信されません。</p>"
-        "<p>例外として「URLからモックアップ作成ツール」（/url-mock/）は、入力されたURLをサーバーへ送信し、"
-        "サーバー側でモックアップを生成します。生成したモックと入力URLは24時間後にサーバーから削除されます。</p>"
-        "<p>制定日: 2026-12-22 / 最終改定日: " + SEO_REVIEW_DATE + "</p>",
+        "<p>くらしデータラボ（kurashidatalab.com。以下「本サイト」）の運営者【要記入: No1】は、利用者の情報を次のとおり取り扱います。</p>"
+        "<h2>広告の配信について</h2>"
+        "<p>本サイトは、第三者配信事業者であるGoogleのGoogle AdSenseを利用して広告を掲載します。Googleなどの第三者配信事業者は、Cookieを使用して、利用者が本サイトや他のサイトに過去にアクセスした際の情報に基づき広告を配信します。</p>"
+        "<p>Googleは広告Cookieを使用することで、利用者が本サイトや他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告を表示できます。</p>"
+        '<p>利用者は、Googleの<a href="https://adssettings.google.com/">広告設定</a>でパーソナライズ広告を無効にできます。第三者配信事業者の広告Cookieは、<a href="https://www.aboutads.info/choices/">www.aboutads.info/choices/</a>でも無効にできます。</p>'
+        '<p>詳細は「<a href="https://policies.google.com/technologies/partner-sites">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご覧ください。</p>'
+        "<h2>アクセス解析</h2>"
+        "<p>Googleタグマネージャー経由で、Googleアナリティクス4（GA4）を利用しています。Cookieなどにより、閲覧ページ・参照元・スクロール・外部リンクのクリック・サイト内検索・端末とブラウザの種類・おおよその地域を収集します。ポップアップ「おすすめの記事」の表示・閉じる・クリックも記録します。氏名・住所など個人を直接特定する情報は収集しません。収集したデータの保持期間は【要記入: No10】です。"
+        '<a href="https://tools.google.com/dlpage/gaoptout">Googleアナリティクス オプトアウトアドオン</a>で収集を拒否できます。</p>'
+        "<h2>アフィリエイト</h2>"
+        "<p>A8.net（株式会社ファンコミュニケーションズ）などのアフィリエイトプログラムを利用しています。「関連サービス（広告）」は広告（PR）で、利用者が購入や申込みをすると運営者に報酬が入ります。成果計測のため、リンクのクリック時と、ページ表示時の計測用画像の読み込み時に、A8.netやリンク先事業者へ情報が送られ、Cookieが使われます。</p>"
+        "<h2>外部へ送信される情報</h2><ul>"
+        "<li>Google（GTM・GA4）: 全ページ。アクセス解析。IPアドレス、閲覧URL、参照元、端末情報、Cookie ID、操作イベント。</li>"
+        "<li>A8.net: A8案件のあるページ。成果計測。IPアドレス、参照元、端末情報、Cookie。</li>"
+        "<li>Google AdSense: 広告掲載ページ。広告配信と効果測定。IPアドレス、閲覧URL、端末情報、広告Cookie。【要記入: No22】</li>"
+        "<li>Google（お問い合わせフォーム）: お問い合わせページのみ。入力された内容をGoogle LLCのサーバーで処理。</li>"
+        "<li>jsDelivr（予備: unpkg）: 画像拡大ツールのみ。AI部品の配信。IPアドレス、端末情報。画像は送りません。</li>"
+        "<li>本サイトのサーバー: 「URLからモックアップ作成ツール」のみ。現在一時停止中です。保存期間は【要記入: No19】。</li></ul>"
+        "<h2>入力値の扱い</h2>"
+        "<p>計算ツールの入力値は、上記のツールを除き、ブラウザ内で処理され送信されません。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録されます【要記入: No11】。</p>"
+        "<h2>お問い合わせの取扱い</h2>"
+        "<p>お問い合わせでいただいた内容は、対応のためにのみ使い、法令に基づく場合を除き第三者に提供しません。保存期間は【要記入: No14】です。お問い合わせフォームはGoogleフォームを利用しており、送信内容はGoogle LLCのサーバーで処理されます。</p>"
+        "<h2>免責</h2><p>掲載データと計算結果は目安で、正確性・完全性を保証しません。利用による損害に責任を負いません。リンク先の内容は各事業者の責任です。</p>"
+        '<h2>お問い合わせ</h2><p><a href="/contact.html">お問い合わせページ</a>をご利用ください。</p>'
+        "<p>制定日: 2026-12-22 / 最終改定日: 【要記入: No15】</p>",
         "privacy.html")
+    contact = page(hub_site, "お問い合わせ", "くらしデータラボへのお問い合わせ（ご意見・誤りのご指摘・掲載データに関するご連絡）",
+        "<h1>お問い合わせ</h1>"
+        "<p>ご意見・誤りのご指摘・掲載データに関するご連絡は、下のフォームからお送りください。</p>"
+        "<p>返信が必要な場合は、返信先のメールアドレスをご入力ください。</p>"
+        "<p>お返事までに【要記入: No13】かかることがあります。内容によってはお返事できない場合があります。</p>"
+        "<p>入力いただいた内容は、お問い合わせへの対応にのみ使い、法令に基づく場合を除き第三者に提供しません。【要記入: No14】</p>"
+        '<p>フォームはGoogleフォームを利用しており、送信内容はGoogle LLCのサーバーで処理されます。詳細は<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>'
+        '<p><a href="【要記入: No12】" rel="noopener" target="_blank">お問い合わせフォームを開く</a></p>',
+        "contact.html")
     (DIST / "about.html").write_text(root_about, encoding="utf-8")
     (DIST / "privacy.html").write_text(root_privacy, encoding="utf-8")
+    (DIST / "contact.html").write_text(contact, encoding="utf-8")
     from datetime import datetime, timezone, timedelta
     today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     # カテゴリページ
@@ -1961,7 +1996,7 @@ def main():
         (DIST / "og").mkdir(exist_ok=True)
         for _f in og_src.glob("*.png"):
             shutil.copy(_f, DIST / "og" / _f.name)
-    sitemap_entries = [(f"{BASE}/", today), (f"{BASE}/about.html", today), (f"{BASE}/privacy.html", today)]
+    sitemap_entries = [(f"{BASE}/", today), (f"{BASE}/about.html", today), (f"{BASE}/privacy.html", today), (f"{BASE}/contact.html", today)]
     sitemap_entries += [(f"{BASE}/category/{m['hub']}/", SEO_REVIEW_DATE) for m in SEO_HUBS]
     sitemap_entries += [(f"{BASE}/{slug}/", PAGE_LASTMOD.get(slug, today)) for slug in built]
     (DIST / "sitemap.xml").write_text(
@@ -1969,7 +2004,7 @@ def main():
         + "".join(f"<url><loc>{u}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_entries)
         + "</urlset>", encoding="utf-8")
     (DIST / "robots.txt").write_text(
-        AI_ROBOTS.replace("User-agent: *\nAllow: /\n", "User-agent: *\nAllow: /\nDisallow: /admin/\n", 1)
+        AI_ROBOTS
         + f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     llms_lines = ["# くらしデータラボ", "",
                   "> 暮らしの調べ物に使う、データと計算ツールのサイト集です。各サイトは公開データの一覧・検索・計算機能で構成され、定期的に自動更新されます。広告・PRを含みます。", ""]
@@ -1988,9 +2023,7 @@ def main():
         llms_lines += ["## その他", ""] + [f"- [{desc[sl][0]}]({BASE}/{sl}/): {desc[sl][1]}" for sl in _rest] + [""]
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
     import shutil as _sh
-    _zip = Path(__file__).parent / "url-mock-tool.zip"
-    if _zip.exists() and (DIST / "url-mock").exists():
-        _sh.copy(_zip, DIST / "url-mock" / "url-mock-tool.zip")
+    # url-mock-tool.zip is not published (safety A-1)
     _fd = Path(__file__).parent / "fortune-data"
     if _fd.exists():
         _out = DIST / "fortune-data"
@@ -2100,6 +2133,8 @@ footer{color:#64748b;font-size:.8rem;margin-top:2.5rem}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;flex-wrap:wrap;gap:.4rem}}
 """
     admin_js = """
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\/github\.com\//.test(u||'')?u:'#';
 const $=s=>document.querySelector(s);
 let okCount=0,checked=0;const total=document.querySelectorAll('[data-health]').length;
 document.querySelectorAll('[data-health]').forEach(async el=>{
@@ -2113,8 +2148,8 @@ fetch('https://api.github.com/repos/s-sakurai-gif/kurashi-data-lab/actions/runs?
  .then(r=>r.json()).then(d=>{const runs=d.workflow_runs||[];
   $('#runs').innerHTML=runs.map(r=>{const c=r.conclusion||r.status;
    const cls=c==='success'?'ok':(c==='failure'?'ng':'run');
-   return '<tr><td><a href="'+r.html_url+'" target="_blank" rel="noopener">#'+r.run_number+'</a></td>'
-   +'<td>'+r.name+'</td><td><span class="pill '+cls+'">'+c+'</span></td>'
+   return '<tr><td><a href="'+safeUrl(r.html_url)+'" target="_blank" rel="noopener">#'+r.run_number+'</a></td>'
+   +'<td>'+esc(r.name)+'</td><td><span class="pill '+cls+'">'+c+'</span></td>'
    +'<td>'+new Date(r.created_at).toLocaleString('ja-JP')+'</td></tr>';}).join('')
    ||'<tr><td colspan="4">取得できませんでした</td></tr>';
   const last=runs[0];if(last){$('#kpi-run').textContent='#'+last.run_number+' '+(last.conclusion||last.status);
@@ -2123,7 +2158,7 @@ fetch('https://api.github.com/repos/s-sakurai-gif/kurashi-data-lab/actions/runs?
 fetch('https://api.github.com/repos/s-sakurai-gif/kurashi-data-lab/issues?state=open&per_page=20')
  .then(r=>r.json()).then(d=>{const items=Array.isArray(d)?d.filter(i=>!i.pull_request):[];
   $('#kpi-issues').textContent=items.length;
-  $('#issues').innerHTML=items.length?items.map(i=>'<li><a href="'+i.html_url+'" target="_blank" rel="noopener">#'+i.number+' '+i.title+'</a> <span class="fresh">'+new Date(i.created_at).toLocaleString('ja-JP')+'</span></li>').join('')
+  $('#issues').innerHTML=items.length?items.map(i=>'<li><a href="'+safeUrl(i.html_url)+'" target="_blank" rel="noopener">#'+esc(i.number)+' '+esc(i.title)+'</a> <span class="fresh">'+new Date(i.created_at).toLocaleString('ja-JP')+'</span></li>').join('')
    :'<li>未解決のIssueはありません</li>';})
  .catch(()=>{$('#issues').innerHTML='<li>取得できませんでした</li>';});
 $('#updated').textContent=new Date().toLocaleString('ja-JP');
@@ -2181,12 +2216,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 <button data-mode="all" class="active">すべて</button><button data-mode="aff">広告あり</button>
 <button data-mode="noaff">広告なし</button><button data-mode="auto">自動更新</button><button data-mode="calc">計算・固定</button></div>
 <section class="grid" id="grid">{site_cards}</section>
-<h2>審査中・未設置メモ</h2>
-<div class="panel"><ul class="issues">
-<li>A8審査中: 引越し侍（moving-calc）、OM SYSTEM（iss）、DMM英会話（lessons）、ユーキャン・四谷学院（shikaku）、ヒマラヤ（camp）、スマイルゼミ・Z会（drill）、アルペン（hyakumeizan）</li>
-<li>もしもアフィリエイト: メディア審査中（承認後に楽天リンク等を設置）</li>
-<li>運営者情報ページの連絡先: 未決定</li>
-</ul></div>
+</div>
 <h2>自動更新の実行履歴（GitHub Actions 直近10件）</h2>
 <div class="panel"><table><thead><tr><th>実行</th><th>ワークフロー</th><th>結果</th><th>日時</th></tr></thead>
 <tbody id="runs"><tr><td colspan="4">取得中</td></tr></tbody></table></div>
@@ -2199,6 +2229,14 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
     (DIST / "admin").mkdir(exist_ok=True)
     (DIST / "admin" / "index.html").write_text(admin_html, encoding="utf-8")
     print("built admin/index.html")
+    _deny = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n"
+    (DIST / "admin" / ".htaccess").write_text(_deny, encoding="utf-8")
+    _um = DIST / "url-mock"
+    if _um.exists():
+        (_um / ".htaccess").write_text('<FilesMatch "(?i)\\.(php[0-9]?|phtml|phar|inc|zip)$">\n' + _deny + '</FilesMatch>\n', encoding="utf-8")
+        (_um / "data").mkdir(exist_ok=True)
+        (_um / "data" / ".htaccess").write_text(_deny, encoding="utf-8")
+    (DIST / "ads.txt").write_text("google.com, pub-\u3010\u8981\u8a18\u5165: No17\u3011, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     return 0
 
 

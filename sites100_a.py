@@ -175,7 +175,7 @@ function calcTax(){const p=num('price'),d=num('disc'),r=num('rate');
         js = JS_HEAD + """
 function calcTsubo(){const a=num('m2'),t=parseFloat($('tatami').value);
  $('r').textContent=`${a}㎡ は 約${(a/(400/121)).toFixed(2)}坪 / 約${(a/t).toFixed(1)}畳`
-  +`（選んだ畳1枚=${t}㎡換算、1坪の価格換算の分母は ${(a/(400/121)).toFixed(2)}）`;}
+  +`（選んだ畳1枚=${t}㎡換算）`;}
 """
         return calc_site(ctx, site, "坪・畳・㎡と尺貫法を換算",
                          "㎡から坪と畳数へ換算し、尺貫法の早見表も掲載",

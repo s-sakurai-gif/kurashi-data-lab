@@ -16,3 +16,12 @@ RewriteRule ^[^/]+/(about|privacy)\.html$ /$1.html [R=301,L]
 # per-tool sitemap/robots are retired; point to the single root files
 RewriteRule ^[^/]+/sitemap\.xml$ /sitemap.xml [R=301,L]
 RewriteRule ^[^/]+/robots\.txt$ /robots.txt [R=301,L]
+# --- safety (added 20261224) ---
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation()"
+</IfModule>
+# --- /safety ---
