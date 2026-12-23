@@ -62,6 +62,28 @@ CSS = (
  "ul,ol{padding-left:1.4rem}li{margin:.25rem 0}"
  "@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}"
  "input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}"
+ # 離脱防止ポップアップ（おすすめ記事への誘導。内部リンクのみ）
+ ".kdl-pop[hidden]{display:none}"
+ ".kdl-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}"
+ ".kdl-pop-bg{position:absolute;inset:0;background:rgba(15,17,17,.55)}"
+ ".kdl-pop-card{position:relative;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(15,17,17,.28);"
+ "width:100%;max-width:30rem;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem}"
+ ".kdl-pop-card h2{margin:0 2.6rem .35rem 0;border:0;padding:0;font-size:1.25rem;color:#131921}"
+ ".kdl-pop-lead{color:var(--sub);font-size:.94rem;margin:.2rem 0 .9rem}"
+ ".kdl-pop-x{position:absolute;top:.55rem;right:.55rem;width:48px;height:48px;min-width:48px;min-height:48px;"
+ "padding:0;border-radius:999px;background:#f0f2f2;border:1px solid var(--line);font-size:1.35rem;line-height:1;box-shadow:none}"
+ ".kdl-pop-x:hover{background:#e3e6e6}"
+ ".kdl-pop-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem}"
+ ".kdl-pop-list a{display:flex;align-items:center;min-height:52px;background:#fff;border:1px solid var(--line);"
+ "border-radius:var(--radius);padding:.75rem 1rem;color:var(--ink);font-weight:600}"
+ ".kdl-pop-list a:hover{border-color:#f3a847;text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14);color:var(--ink)}"
+ ".kdl-pop-cat{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;"
+ "background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);font-weight:700;"
+ "padding:.65rem 1.2rem;box-shadow:0 2px 5px rgba(213,217,217,.5)}"
+ ".kdl-pop-cat:hover{background:var(--btn-h);color:var(--ink);text-decoration:none}"
+ ".kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}"
+ "@media(max-width:640px){.kdl-pop{padding:.6rem;align-items:flex-end}"
+ ".kdl-pop-card{max-width:none;padding:1.2rem 1rem 1rem;border-radius:14px 14px 10px 10px}}"
 )
 
 
@@ -319,6 +341,90 @@ def affiliate_block(slug):
     return f'<h2>関連サービス</h2><ul>{lis}</ul>'
 
 
+EXIT_POPUP_JS = """<script>(function(){
+var KEY='kdl-exit-popup-shown',pop=document.getElementById('kdl-pop');
+if(!pop)return;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+var shown=false,start=Date.now(),lastFocus=null;
+function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+function show(){
+ if(shown)return;shown=true;mark();
+ lastFocus=document.activeElement;
+ pop.hidden=false;
+ var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+}
+function close(){
+ pop.hidden=true;
+ document.removeEventListener('keydown',onKey,true);
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function onKey(e){
+ if(e.key==='Escape'){e.preventDefault();close();return;}
+ if(e.key!=='Tab')return;
+ var f=pop.querySelectorAll('a[href],button');
+ if(!f.length)return;
+ var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
+pop.querySelector('.kdl-pop-x').addEventListener('click',close);
+pop.querySelector('.kdl-pop-bg').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
+// トリガー1: マウスが画面上部から離れたとき（PCの離脱意図）
+document.addEventListener('mouseout',function(e){
+ if(!e.relatedTarget&&e.clientY<=8)show();
+});
+// トリガー2: 滞在30秒以上 かつ スクロール50%以上（スマホ含む）
+function scrolledHalf(){
+ var d=document.documentElement;
+ var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+ if(h<=window.innerHeight)return false;
+ return (window.scrollY+window.innerHeight)/h>=0.5;
+}
+function checkStay(){
+ if(Date.now()-start>=30000&&scrolledHalf()){show();return true;}
+ return false;
+}
+window.addEventListener('scroll',checkStay,{passive:true});
+var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+})();</script>"""
+
+def exit_popup(slug, path, hub):
+    """離脱防止ポップアップ。おすすめ（関連ツール3件）＋カテゴリへの内部リンクのみ。
+    ツールページ／カテゴリページ／ホームに付け、about・privacy・404には付けない。"""
+    if slug and not path:
+        spec = SEO_PAGES.get(slug) or {}
+        recs = [r for r in spec.get("related", []) if r != slug][:3]
+        hub = hub or spec.get("hub")
+        if not recs:
+            return ""
+        cat_url = f"/category/{hub}/" if hub else "/"
+        cat_label = f"{HUB_LABELS.get(hub, 'カテゴリ')}の一覧を見る" if hub else "カテゴリ一覧を見る"
+    elif path.startswith("category/") and hub:
+        recs = [s for s, sp in SEO_PAGES.items()
+                if sp.get("hub") == hub or (hub == "work" and str(sp.get("hub", "")).startswith("work-"))][:3]
+        if not recs:
+            return ""
+        cat_url, cat_label = "/", "カテゴリ一覧を見る"
+    elif not slug and not path:
+        recs = [s for s in ("diy-calc", "bousai-calc", "numerology") if s in SEO_PAGES]
+        cat_url, cat_label = "/category/living/", "暮らし・住まいの一覧を見る"
+    else:
+        return ""
+    lis = "".join(f'<li><a href="/{esc(r)}/">{esc(_site_name(r))}</a></li>' for r in recs)
+    return (
+        '<div class="kdl-pop" id="kdl-pop" hidden>'
+        '<div class="kdl-pop-bg"></div>'
+        '<div class="kdl-pop-card" role="dialog" aria-modal="true" '
+        'aria-labelledby="kdl-pop-title" aria-label="おすすめの記事">'
+        '<button type="button" class="kdl-pop-x" aria-label="閉じる">×</button>'
+        '<h2 id="kdl-pop-title">おすすめの記事</h2>'
+        '<p class="kdl-pop-lead">こちらもあわせてどうぞ。</p>'
+        f'<ul class="kdl-pop-list">{lis}</ul>'
+        f'<a class="kdl-pop-cat" href="{esc(cat_url)}">{esc(cat_label)}</a>'
+        '<p class="kdl-pop-note">広告・PRを含みます</p>'
+        '</div></div>' + EXIT_POPUP_JS)
+
 def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, og_hub=None):
     slug = site["slug"]
     spec = SEO_PAGES.get(slug) if slug and not path else None
@@ -408,6 +514,7 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a></p>
 <p>データ出典: {esc(site['source'])}（{esc(site['licence'])}）</p>
 <p>{esc(site['note'])}</p></footer>
+{exit_popup(slug, path, hub)}
 </body></html>"""
 
 def write_site(site, pages):
