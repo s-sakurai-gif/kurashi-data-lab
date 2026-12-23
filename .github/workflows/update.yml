@@ -230,10 +230,6 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$XSERVER_SSH_KEY" > ~/.ssh/xserver_deploy
           chmod 600 ~/.ssh/xserver_deploy
-          cp url-mock-php/*.php dist/url-mock/ 2>/dev/null || true
-          mkdir -p dist/url-mock/data
-          echo "deny from all" > dist/url-mock/data/.htaccess
           rsync -az --delete \
-            --exclude 'url-mock/data/*' \
             -e "ssh -p 10022 -i ~/.ssh/xserver_deploy -o StrictHostKeyChecking=accept-new" \
             dist/ xs623186@xs623186.xsrv.jp:/home/xs623186/kurashidatalab.com/public_html/

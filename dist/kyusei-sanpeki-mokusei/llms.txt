@@ -1,0 +1,15 @@
+# 三碧木星の性格・本命星の調べ方
+
+> 占いは娯楽・目安です。入力内容は送信・保存されません。
+
+## ページ
+
+- [三碧木星の性格・本命星の調べ方](https://kurashidatalab.com/kyusei-sanpeki-mokusei/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 天文計算による節気時刻データ（/fortune-data/sekki.json）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

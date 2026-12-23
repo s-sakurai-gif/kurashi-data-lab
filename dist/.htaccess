@@ -20,6 +20,7 @@ RewriteRule ^line-shindan-scenario(/.*)?$ / [R=301,L]
 RewriteRule ^line-stamp-resizer(/.*)?$ / [R=301,L]
 RewriteRule ^line-test-script(/.*)?$ / [R=301,L]
 RewriteRule ^step-delivery-timeline(/.*)?$ / [R=301,L]
+RewriteRule ^url-mock(/.*)?$ / [R=301,L]
 # /index.html and /<slug>/index.html -> directory
 RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 # duplicated per-tool about/privacy -> root pages (files are kept)

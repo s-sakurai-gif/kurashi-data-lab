@@ -1,0 +1,15 @@
+# 2027年の天赦日はいつ？全6日の一覧
+
+> 占いは娯楽・目安です。入力内容は送信・保存されません。
+
+## ページ
+
+- [2027年の天赦日はいつ？全6日の一覧](https://kurashidatalab.com/kichijitsu-2027-tensha/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: NASA JPL DE421由来の暦データ（/fortune-data/sekki.json・lunar_months.json）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -29,6 +29,7 @@ HIDDEN_SLUGS = frozenset({
     "line-stamp-resizer",
     "line-test-script",
     "step-delivery-timeline",
+    "url-mock",
 })
 
 CSS = (
@@ -168,6 +169,11 @@ CATEGORIES = [
  ("占い", [
    ("生年月日で調べる", ["numerology","kyusei","shichusuimei","tenchusatsu","moon-sign","sukuyo","yakudoshi","birth-moon"]),
    ("カレンダー・カード", ["kichijitsu","tarot","yume-uranai"]),
+   ("吉日・厄年の年別", []),
+   ("九星気学の星別", []),
+   ("ライフパスナンバー別", []),
+   ("タロット大アルカナ別", []),
+   ("夢占いの対象別", []),
  ]),
  ("業界・実務ツール", [
    ("建設・設備", ["rebar-weight","wire-ampacity","pipe-flow"]),
@@ -194,6 +200,15 @@ CATEGORIES = [
 # 新規ページ40本をカテゴリ一覧へ登録
 from np_registry import NP_PAGES as _NP_CAT
 for _slug, (_hub, _desc, _rel, (_big, _small)) in _NP_CAT.items():
+    for _b, _subs in CATEGORIES:
+        if _b == _big:
+            for _sn, _slugs in _subs:
+                if _sn == _small and _slug not in _slugs:
+                    _slugs.append(_slug)
+
+# 占いの検索単位ページ98本をカテゴリ一覧へ登録
+from sites_fortune_6 import PAGES as _F6_PAGES, PARENT_LINKS as _F6_PARENT
+for _slug, (_t, _h1, _d, _rel, (_big, _small)) in _F6_PAGES.items():
     for _b, _subs in CATEGORIES:
         if _b == _big:
             for _sn, _slugs in _subs:
@@ -309,6 +324,10 @@ for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
 from np_registry import NP_PAGES as _NP_PAGES
 for _slug, (_hub, _desc, _rel, _cat) in _NP_PAGES.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
+
+for _slug, (_title, _h1, _desc, _rel, _cat) in _F6_PAGES.items():
+    SEO_PAGES.setdefault(_slug, {"title": _title, "desc": _desc, "h1": _h1,
+                                 "hub": "fortune", "related": _rel})
 
 # 非公開ページをSEO指定表から除外し、関連リンクからも外す
 for _hidden in HIDDEN_SLUGS:
@@ -506,6 +525,71 @@ def exit_popup(slug, path, hub):
         '<p class="kdl-pop-note">広告・PRを含みます</p>'
         '</div></div>' + EXIT_POPUP_JS)
 
+
+# ---- 占い11ページ＋検索単位ページ: 公開日・更新日とFAQ構造化データ ----
+FORTUNE_EXISTING = ["numerology", "kyusei", "shichusuimei", "tenchusatsu",
+                    "kichijitsu", "moon-sign", "sukuyo", "tarot",
+                    "yakudoshi", "birth-moon", "yume-uranai"]
+FORTUNE_DATES = {s: ("2026-12-23", "2026-12-24") for s in FORTUNE_EXISTING}
+FORTUNE_DATES.update({s: ("2026-12-24", "2026-12-24") for s in _F6_PAGES})
+
+def _fortune_faq_pairs(slug):
+    """既存本文のFAQを抽出。FAQ節が無いページは本文の事実から作る。"""
+    from fortune_content import CONTENT as _FC
+    if slug in _FC:
+        text = _FC[slug]
+        pairs = []
+        for line in text.splitlines():
+            if line.startswith("- Q. ") and " — A. " in line:
+                q, a = line[5:].split(" — A. ", 1)
+                pairs.append((q.strip(), a.strip()))
+        if pairs:
+            return pairs, False
+        if "よくある質問" in text:
+            sec = text.split("よくある質問", 1)[1]
+            sec = re.split(r"\n#{2,3}\s", sec)[0]
+            for m in re.finditer(r"^#### (.+)\n+(.+)$", sec, re.M):
+                pairs.append((m.group(1).strip(), m.group(2).strip()))
+            if pairs:
+                return pairs, False
+    handwritten = {
+        "kichijitsu": [
+            ("一粒万倍日と天赦日が重なる日はどう探せますか？",
+             "年と月を選んだカレンダーで、表示する暦注を「一粒万倍日」と「天赦日」だけに絞り込むと、二つが重なる日を探しやすくなります。2027年・2028年の分は一覧表でも確認できます。"),
+            ("ほかのサイトと吉日の判定が違うのはなぜですか？",
+             "暦注の選び方は暦の発行元や流派によって違います。このページでは、どの規則で判定したかを採用ルールの表で公開しています。"),
+            ("調べられる日付の範囲はどこまでですか？",
+             "1920年1月1日から2031年12月31日までです。入力した日付はお使いの端末の中だけで計算し、どこにも送信しません。"),
+        ],
+        "moon-sign": [
+            ("生まれた時刻が分からない場合はどうなりますか？",
+             "空欄のままで大丈夫です。そのときは正午に生まれたものとして判定します。月星座がその日のうちに切り替わる場合は、何時から何座になるかを両方表示します。"),
+            ("太陽星座と月星座の違いは何ですか？",
+             "太陽星座は生まれたときに太陽が十二星座のどの区画にいたか、月星座は同じ瞬間に月がどの区画にいたかを表します。月はおよそ2日半で次の星座へ移るため、同じ月の生まれでも月星座は人によって変わります。"),
+            ("海外で生まれた場合はどう入力しますか？",
+             "生まれた時刻は日本時間に直して入力してください。判定は日本時間で行います。"),
+        ],
+        "birth-moon": [
+            ("月齢はどの時刻で計算していますか？",
+             "生まれた日の正午（日本時間）で計算しています。夜に生まれた人の空の月は、表示より最大で半日分ほど満ちているか欠けています。"),
+            ("調べられる日付の範囲はどこまでですか？",
+             "1920年から2031年までの日付を調べられます。入力した生年月日は送信も保存もしません。"),
+            ("月齢15前後はどんな月ですか？",
+             "月齢0に近いほど細く、15前後で丸い満月になります。月齢と月の形・呼び名の対応表をページ内に載せています。"),
+        ],
+        "yume-uranai": [
+            ("夢の内容は送信・保存されますか？",
+             "されません。判定はお使いの端末の中だけで行われます。結果は娯楽としてお楽しみください。"),
+            ("辞書にない夢はどうなりますか？",
+             "夢に出てきたものが辞書（45語）に見つからない場合も、印象や場面を選ぶと結果が表示されます。"),
+            ("同じ夢でも結果は変わりますか？",
+             "同じ入力・同じ日付なら必ず同じ結果になります。日付が変わると、ラッキーカラーなどが変わることがあります。"),
+        ],
+    }
+    if slug in handwritten:
+        return handwritten[slug], True
+    return [], False
+
 def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, og_hub=None):
     slug = site["slug"]
     spec = SEO_PAGES.get(slug) if slug and not path else None
@@ -518,6 +602,26 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         if spec.get("h1"):
             body = re.sub(r"(<h1[^>]*>).*?(</h1>)", lambda m: m.group(1) + esc(spec["h1"]) + m.group(2),
                           body, count=1, flags=re.S)
+    if slug and not path and slug in _F6_PARENT:
+        _lis = "".join(f'<li><a href="/{esc(_s)}/">{esc(_n)}</a></li>'
+                       for _s, _n in _F6_PARENT[slug])
+        body = body + f"<h2>対象別・年別のページ</h2><ul>{_lis}</ul>"
+    if slug and not path and slug in FORTUNE_DATES and "FAQPage" not in str(jsonld):
+        _pairs, _visible = _fortune_faq_pairs(slug)
+        if _pairs:
+            if _visible:
+                body = body + "<h2>よくある質問</h2>" + "".join(
+                    f"<h3>{esc(_q)}</h3><p>{esc(_a)}</p>" for _q, _a in _pairs)
+            _faq_ld = {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": _q,
+                 "acceptedAnswer": {"@type": "Answer", "text": _a}}
+                for _q, _a in _pairs]}
+            if isinstance(jsonld, dict) and "@graph" in jsonld:
+                jsonld = {"@graph": jsonld["@graph"] + [_faq_ld]}
+            elif jsonld:
+                jsonld = {"@graph": [jsonld, _faq_ld]}
+            else:
+                jsonld = _faq_ld
     # h1は1つだけ（2つ目以降はh2へ）
     _seen = [0]
     def _demote(m):
@@ -537,7 +641,10 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
          "inLanguage": "ja", "publisher": org},
         {"@type": "WebPage", "name": full_title, "description": desc, "url": url,
          "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "くらしデータラボ", "url": BASE + "/"},
-         "publisher": org, "about": desc},
+         "publisher": org, "about": desc,
+         **({"datePublished": FORTUNE_DATES[slug][0],
+             "dateModified": FORTUNE_DATES[slug][1]}
+            if slug and not path and slug in FORTUNE_DATES else {})},
     ]
     crumbs = [("くらしデータラボ", BASE + "/")]
     if hub:
@@ -565,6 +672,9 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         if _fr.exists():
             body = body + _fr.read_text(encoding="utf-8")
     summary = f'<p class="summary">{esc(desc)}</p>' if not path else ""
+    if slug and not path and slug in FORTUNE_DATES:
+        summary += (f'<p class="dates">公開日: {FORTUNE_DATES[slug][0]} / '
+                    f'更新日: {FORTUNE_DATES[slug][1]}</p>')
     og_img = f"{BASE}/og/{og_hub or hub or 'default'}.png"
     extra = ""
     if slug and not path:
@@ -586,14 +696,14 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{esc(url)}">
+<meta property="og:url" content="{esc(f'{BASE}/{path}' if slug and path in ('about.html', 'privacy.html') else url)}">
 <meta property="og:site_name" content="くらしデータラボ">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="{esc(og_img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{esc(url)}">
+<link rel="canonical" href="{esc(f'{BASE}/{path}' if slug and path in ('about.html', 'privacy.html') else url)}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
 <header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず">{crumb_html}</nav>{('<p class="pr">広告・PRを含みます</p>' if slug and not path and AFFILIATE.get(slug) else '')}</header>
@@ -1775,7 +1885,7 @@ import sites100_a, sites100_b, sites100_c, sites100_d
 import sites200_a, sites200_b, sites200_c, sites200_d
 import sites_ai
 import sites_niche_a, sites_niche_b
-import sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5
+import sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6
 import sites_pref
 import sites_new4
 import sites_new1
@@ -1786,7 +1896,7 @@ _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_m
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, *_NP_MODS):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)
@@ -2019,9 +2129,9 @@ def main():
         "<li>Google AdSense: 広告掲載ページ。広告配信と効果測定。IPアドレス、閲覧URL、端末情報、広告Cookie。【要記入: No22】</li>"
         "<li>Google（お問い合わせフォーム）: お問い合わせページのみ。入力された内容をGoogle LLCのサーバーで処理。</li>"
         "<li>jsDelivr（予備: unpkg）: 画像拡大ツールのみ。AI部品の配信。IPアドレス、端末情報。画像は送りません。</li>"
-        "<li>本サイトのサーバー: 「URLからモックアップ作成ツール」のみ。現在一時停止中です。保存期間は【要記入: No19】。</li></ul>"
+        "</ul>"
         "<h2>入力値の扱い</h2>"
-        "<p>計算ツールの入力値は、上記のツールを除き、ブラウザ内で処理され送信されません。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録されます【要記入: No11】。</p>"
+        "<p>計算ツールの入力値は、ブラウザ内で処理され送信されません。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録されます【要記入: No11】。</p>"
         "<h2>お問い合わせの取扱い</h2>"
         "<p>お問い合わせでいただいた内容は、対応のためにのみ使い、法令に基づく場合を除き第三者に提供しません。保存期間は【要記入: No14】です。お問い合わせフォームはGoogleフォームを利用しており、送信内容はGoogle LLCのサーバーで処理されます。</p>"
         "<h2>免責</h2><p>掲載データと計算結果は目安で、正確性・完全性を保証しません。利用による損害に責任を負いません。リンク先の内容は各事業者の責任です。</p>"
@@ -2305,7 +2415,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
     _deny = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n"
     (DIST / "admin" / ".htaccess").write_text(_deny, encoding="utf-8")
     _um = DIST / "url-mock"
-    if _um.exists():
+    if "url-mock" not in HIDDEN_SLUGS and _um.exists():
         (_um / ".htaccess").write_text('<FilesMatch "(?i)\\.(php[0-9]?|phtml|phar|inc|zip)$">\n' + _deny + '</FilesMatch>\n', encoding="utf-8")
         (_um / "data").mkdir(exist_ok=True)
         (_um / "data" / ".htaccess").write_text(_deny, encoding="utf-8")

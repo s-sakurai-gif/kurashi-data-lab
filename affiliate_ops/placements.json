@@ -3529,24 +3529,689 @@
    "approved_date": "2026-12-23"
   },
   {
-   "slug": "url-mock",
-   "label": "シンレンタルサーバー",
-   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H3S9E+5GDW+5ZEMQ",
-   "desc": "レンタルサーバー",
+   "slug": "kichijitsu-2027-ichiryu-manbai",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
    "approved_date": "2026-12-23"
   },
   {
-   "slug": "url-mock",
-   "label": "ゴンベエドメイン",
-   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2H7BNE+29B2+NYWTE",
-   "desc": "ドメイン取得サービス",
+   "slug": "kichijitsu-2027-tensha",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
    "approved_date": "2026-12-23"
   },
   {
-   "slug": "url-mock",
-   "label": "ココナラ",
-   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U",
-   "desc": "スキル・サービスの売買マーケット",
+   "slug": "kichijitsu-2027-tora",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu-2027-tsuchinoto-mi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu-2028-ichiryu-manbai",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu-2028-tensha",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu-2028-tora",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kichijitsu-2028-tsuchinoto-mi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yakudoshi-2027",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yakudoshi-2028",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-ippaku-suisei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-jikoku-dosei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-sanpeki-mokusei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-shiroku-mokusei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-goou-dosei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-roppaku-kinsei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-shichiseki-kinsei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-happaku-dosei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "kyusei-kyushi-kasei",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-1",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-2",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-3",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-4",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-5",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-6",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-7",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-8",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-9",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-11",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-22",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "lifepath-33",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-fool",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-magician",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-high-priestess",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-empress",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-emperor",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-hierophant",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-lovers",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-chariot",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-strength",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-hermit",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-wheel-of-fortune",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-justice",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-hanged-man",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-death",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-temperance",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-devil",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-tower",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-star",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-moon",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-sun",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-judgement",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "tarot-world",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-sora-wo-tobu",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-ochiru",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-owareru",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-ha-ga-nukeru",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hashirenai",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-michi-ni-mayou",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-oyogu",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hadaka",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-koe-ga-denai",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kenka",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hebi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-neko",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-inu",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-tori",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-mushi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-ie",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-gakkou",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kaisha-shigoto",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-toire",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-densha",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kuruma",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kaidan-elevator",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-mizu",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-umi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-ame",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-yuki",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-tsuki",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hoshi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kekkon",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-akachan",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-mukashi-no-koibito",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-tomodachi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kazoku",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-shiken",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-chikoku",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-shi-osoushiki",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-byouki-kega",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-okane",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-wasuremono",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hitomae-de-happyou",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kagami",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-door",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-kagi",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
+   "approved_date": "2026-12-23"
+  },
+  {
+   "slug": "yume-hana",
+   "label": "ココナラ電話占い",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKI+2YKP5E+2PEO+BYDTU",
+   "desc": "電話占いサービス",
    "approved_date": "2026-12-23"
   }
  ]

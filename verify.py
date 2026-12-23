@@ -29,11 +29,14 @@ for k,v in base["wave0"].items():
  if v<1200: fails.append(f"wave0 {k} {v}")
 sm=(D/"sitemap.xml").read_text(); ET.fromstring(sm)
 if sm.count("contact.html")!=1: fails.append("sitemap contact")
-if (D/"url-mock/url-mock-tool.zip").exists(): fails.append("zip published")
-for f in ["url-mock/.htaccess","url-mock/data/.htaccess","admin/.htaccess","ads.txt","contact.html"]:
+if (D/"url-mock").exists(): fails.append("url-mock published")
+for f in ["admin/.htaccess","ads.txt","contact.html"]:
  if not (D/f).exists(): fails.append(f"missing {f}")
 ht=(D/".htaccess").read_text()
 if "Options -Indexes" not in ht: fails.append("htaccess safety")
+if "RewriteRule ^url-mock(/.*)?$ / [R=301,L]" not in ht: fails.append("url-mock 301 missing")
+for _f in ["index.html","sitemap.xml","llms.txt","robots.txt"]:
+ if "url-mock" in (D/_f).read_text(): fails.append(f"url-mock in {_f}")
 adm=(D/"admin/index.html").read_text()
 if "審査中・未設置メモ" in adm: fails.append("admin memo")
 todo=sum(f.read_text().count("【要記入")+f.read_text().count("【要確認") for f in delivered)
