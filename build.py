@@ -16,6 +16,21 @@ DATA, DIST = ROOT / "data", ROOT / "dist"
 BASE = "https://kurashidatalab.com"
 GTM_ID = "GTM-TQ5J6KHQ"  # set to GTM-XXXXXXX to enable Google Tag Manager (GA4 via GTM)
 
+# 非公開ページ（2026-12-24）: 生成・一覧・カテゴリ・sitemap・llms.txt・関連リンク・
+# ポップアップ誘導・アフィリエイトから外し、既存URLはトップへ301する。
+HIDDEN_SLUGS = frozenset({
+    "line-block-rate-finder",
+    "line-emoji-adjust",
+    "line-friend-link-check",
+    "line-haishin-check",
+    "line-richmenu-maker",
+    "line-send-time",
+    "line-shindan-scenario",
+    "line-stamp-resizer",
+    "line-test-script",
+    "step-delivery-timeline",
+})
+
 CSS = (
  ":root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;"
  "--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}"
@@ -142,7 +157,7 @@ CATEGORIES = [
    ("文章・コピー", ["yasashii-nihongo", "yakkiho-keihyoho-check", "headline-ideas", "yomiage-jikan", "keigo-checker", "summary-maker", "title-description-checker", "desumasu-dearu", "hyoki-yure-check", "line-emoji-adjust", "competitor-copy-analysis", "survey-free-text-sorter", "email-subject-ab", "ja-translate-localize", "ad-text-fit"]),
    ("データ・シート", ["table-to-image", "csv-mojibake-fix", "remove-duplicate-rows", "zenkaku-hankaku", "address-split", "date-format-unify", "table-join", "pdf-table-to-sheet", "sheet-diff", "formula-to-japanese", "formula-maker", "meibo-nayose", "outlier-missing-check", "graph-chooser", "unused-columns-sheets"]),
    ("計測・分析", ["weekly-numbers-reader", "ab-test-checker", "sample-size-calculator", "sales-goal-funnel", "utm-link-builder", "utm-rule-check", "tracking-tag-check", "funnel-chart", "seasonality-check", "payback-period", "report-writer", "anomaly-alert"]),
-   ("LINE・CS運用", ["line-test-script", "line-haishin-check", "line-block-rate-finder", "step-delivery-timeline", "inquiry-classifier", "reply-draft", "chatbot-script-maker", "line-shindan-scenario", "line-friend-link-check", "line-send-time", "segment-ideas", "coupon-max-discount", "cancel-reason-ranking", "handover-sheet"]),
+   ("CS運用", ["line-test-script", "line-haishin-check", "line-block-rate-finder", "step-delivery-timeline", "inquiry-classifier", "reply-draft", "chatbot-script-maker", "line-shindan-scenario", "line-friend-link-check", "line-send-time", "segment-ideas", "coupon-max-discount", "cancel-reason-ranking", "handover-sheet"]),
    ("資料・会議・業務", ["gijiroku-seikei", "slide-summary", "slide-layout-fixer", "pdf-merge-split", "mitsumori-pdf", "contract-key-points", "task-priority", "schedule-poll", "survey-question-rewriter", "internal-glossary-maker", "folder-seiri", "batch-rename", "screen-recording-manual", "mane-build-draft"]),
  ]),
  ("AI", [
@@ -184,6 +199,13 @@ for _slug, (_hub, _desc, _rel, (_big, _small)) in _NP_CAT.items():
             for _sn, _slugs in _subs:
                 if _sn == _small and _slug not in _slugs:
                     _slugs.append(_slug)
+
+# 非公開ページをカテゴリ一覧から除外
+CATEGORIES = [
+    (_big, [(_sub, [_s for _s in _slugs if _s not in HIDDEN_SLUGS])
+            for _sub, _slugs in _subs])
+    for _big, _subs in CATEGORIES
+]
 
 AFFILIATE = {
  "moving-calc": [("ハコブ引っ越しサービス", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C3TEOI+4HN6+TS3OI", "引っ越し業者の見積もり・予約サービス")],
@@ -227,9 +249,12 @@ try:
     import json as _json, pathlib as _pl
     _placements = _json.loads((_pl.Path(__file__).parent / "affiliate_ops" / "placements.json").read_text(encoding="utf-8"))
     for _item in _placements.get("placements", []):
-        AFFILIATE.setdefault(_item["slug"], []).append((_item["label"], _item["url"], _item["desc"]))
+        if _item["slug"] not in HIDDEN_SLUGS:
+            AFFILIATE.setdefault(_item["slug"], []).append((_item["label"], _item["url"], _item["desc"]))
 except Exception:
     pass
+for _hidden in HIDDEN_SLUGS:
+    AFFILIATE.pop(_hidden, None)
 
 # ---- SEO指定表（seo_pages.csv / seo_hubs.json）----
 # title・description・H1・関連ツール・ハブは指定表どおり。追加24ページは同じ方針で下記に定義。
@@ -284,6 +309,23 @@ for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
 from np_registry import NP_PAGES as _NP_PAGES
 for _slug, (_hub, _desc, _rel, _cat) in _NP_PAGES.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
+
+# 非公開ページをSEO指定表から除外し、関連リンクからも外す
+for _hidden in HIDDEN_SLUGS:
+    SEO_PAGES.pop(_hidden, None)
+for _spec in SEO_PAGES.values():
+    _spec["related"] = [_r for _r in _spec.get("related", []) if _r not in HIDDEN_SLUGS]
+# カテゴリ表示からLINEの文言を外す（URL /category/work-line/ は維持）
+for _hub_meta in SEO_HUBS:
+    if _hub_meta.get("hub") == "work-line":
+        _hub_meta.update({
+            "H1": "CS運用のツール一覧",
+            "title": "CS運用のツール一覧（お問い合わせ対応・引き継ぎ） | くらしデータラボ",
+            "description": "お問い合わせの分類、返信文の下書き、チャットボット台本、セグメント案、クーポン割引の上限、解約理由の整理、引き継ぎ資料など、CS運用のツール7本をまとめました。",
+            "本数": 7,
+        })
+    elif _hub_meta.get("hub") == "work":
+        _hub_meta["description"] = _hub_meta["description"].replace("LINE運用", "CS運用")
 # 追加ハブ2本（業界・実務／都道府県別）
 SEO_HUBS = SEO_HUBS + [
  {"hub": "industry", "url": f"{BASE}/category/industry/", "H1": "業界・実務ツールの計算一覧",
@@ -297,7 +339,7 @@ HUB_LABELS = {"living": "暮らし・住まい", "cooking": "料理・食", "wea
  "travel": "旅行・おでかけ", "hobby": "エンタメ・趣味", "study": "学び・仕事", "ai": "AI活用",
  "fortune": "占い", "calendar": "暦・時間", "society-data": "社会・経済データ", "space-science": "宇宙・科学",
  "work": "仕事効率化", "work-site": "サイト・LP制作", "work-image": "画像・バナー", "work-text": "文章・コピー",
- "work-data": "データ・シート", "work-analytics": "計測・分析", "work-line": "LINE・CS運用",
+ "work-data": "データ・シート", "work-analytics": "計測・分析", "work-line": "CS運用",
  "work-office": "資料・会議・業務", "industry": "業界・実務", "prefecture": "都道府県別"}
 HUB_INTROS = {
  "living": "家電の電気代や住宅ローンの返済額、DIYの材料量、ふるさと納税の目安など、暮らしと住まいで数字を確かめたい場面の計算ツールと早見表をまとめています。金額や量の結果は前提条件で変わるため、各ページに計算の前提を載せています。契約や手続きの判断では、公式の情報でも確認してください。",
@@ -311,13 +353,13 @@ HUB_INTROS = {
  "calendar": "祝日・営業日の計算、六曜、和暦・西暦・干支の換算、世界時計、世界の祝日など、日付と時間に関する計算ツールと早見表をまとめています。祝日は法改正などで変わる場合があるため、公式発表も確認してください。",
  "society-data": "消費者物価指数、為替レート、失業率、人口、補助金の公募、法令の新着など、社会と経済の公的データを出典つきで見られるページをまとめています。各ページにデータの出典と取得時点を表示しています。",
  "space-science": "ISSの現在位置、流星群、地球に接近する小惑星、ロケット打ち上げ、太陽活動など、宇宙と科学のデータを出典つきでまとめています。位置や日時は取得時点の値のため、観測前には公式案内も確認してください。",
- "work": "サイト・LP制作、画像、文章、データ・シート、計測・分析、LINE運用、資料・業務の7分野に分けて、仕事向けツールを目的別に探せるようにまとめています。まず目的に近い分野を選ぶと、必要なツールに早く着けます。入力内容は原則としてブラウザ内で処理されます。",
+ "work": "サイト・LP制作、画像、文章、データ・シート、計測・分析、CS運用、資料・業務の7分野に分けて、仕事向けツールを目的別に探せるようにまとめています。まず目的に近い分野を選ぶと、必要なツールに早く着けます。入力内容は原則としてブラウザ内で処理されます。",
  "work-site": "LPの構成の分解、ボタン文言のAB案、フォームの設計、サイトマップ作成、表示速度の診断など、サイト・LP作りの作業を短くするツールをまとめています。URLの取得が必要なものは、貼り付け解析の方式である旨を各ページに表示しています。",
  "work-image": "バナーのサイズ変換、背景削除、画像圧縮、OGP画像やファビコンの作成、QRコード、GIFなど、画像・バナーまわりの作業を短くするツールをまとめています。画像は原則としてブラウザ内で処理され、外部へ送信されません。",
  "work-text": "敬語のチェック、表記ゆれの検出、文体の統一、見出し案、要約、広告文の文字数合わせなど、文章とコピーの作業を助けるツールをまとめています。判定はルールに基づく目安のため、最終確認は人の目で行ってください。",
  "work-data": "CSVの文字化け直し、重複行の削除、住所の分割、表の突き合わせ、関数の説明など、表計算とデータ整形の作業を短くするツールをまとめています。貼り付けたデータは原則としてブラウザ内で処理されます。",
  "work-analytics": "ABテストの判定、必要サンプル数の計算、UTMリンクの作成、ファネル図、季節性の確認、投資対効果の試算など、数字を読んで判断するためのツールをまとめています。前提条件で結果が変わるため、各ページの前提も確認してください。",
- "work-line": "配信前のチェック、リッチメニュー作成、ステップ配信の見える化、診断コンテンツ、返信文の下書きなど、LINE運用とお問い合わせ対応のツールをまとめています。送信や公開の前には、実際の画面で内容を確認してください。",
+ "work-line": "お問い合わせの分類、返信文の下書き、チャットボット台本、セグメント案、クーポン割引の上限、解約理由の整理、引き継ぎ資料など、CS運用とお問い合わせ対応のツールをまとめています。送信や公開の前には、実際の画面で内容を確認してください。",
  "work-office": "議事録の整形、見積書の作成、PDFの結合・分割計画、スライドの要約、契約書の要点整理、ファイル名の一括変更など、事務作業を短くするツールをまとめています。契約や金額に関わる内容は、原本でも確認してください。",
  "industry": "鉄筋重量や電線の許容電流、施肥量、農薬希釈、飲食店のFLコスト、EC手数料、保育士・介護職員の配置など、業界ごとの実務計算をまとめています。基準や条件は業種・自治体・製品で異なるため、各ページの前提と公式基準をあわせて確認してください。",
  "prefecture": "都道府県別のパワースポット、2024年の交通事故件数、縁起のいい店、特化型飲食店をまとめた一覧ページです。確認できた情報だけを載せ、確認できていない都道府県は未掲載と表示しています。営業状況などは各店・公式情報で確認してください。",
@@ -338,7 +380,7 @@ def related_block(slug):
     spec = SEO_PAGES.get(slug)
     if not spec or not spec.get("related"):
         return ""
-    lis = "".join(f'<li><a href="/{esc(r)}/">{esc(_site_name(r))}</a></li>' for r in spec["related"])
+    lis = "".join(f'<li><a href="/{esc(r)}/">{esc(_site_name(r))}</a></li>' for r in spec["related"] if r not in HIDDEN_SLUGS)
     return f'<h2>あわせて使うツール</h2><ul>{lis}</ul>'
 
 
@@ -433,7 +475,7 @@ def exit_popup(slug, path, hub):
     ツールページ／カテゴリページ／ホームに付け、about・privacy・404には付けない。"""
     if slug and not path:
         spec = SEO_PAGES.get(slug) or {}
-        recs = [r for r in spec.get("related", []) if r != slug][:3]
+        recs = [r for r in spec.get("related", []) if r != slug and r not in HIDDEN_SLUGS][:3]
         hub = hub or spec.get("hub")
         if not recs:
             return ""
@@ -1752,6 +1794,9 @@ SITES = SITES + SITES100 + [{"slug": "url-mock", "name": "URLからモックア�
      "source": "自前作成のツール（Node.js + Playwright）", "licence": "参考用・非公開利用の約束をページ内に表示",
      "note": "他社サイトのモックは公開サーバーに置かないでください。"}]
 
+# 非公開ページは生成しない
+SITES = [_s for _s in SITES if _s["slug"] not in HIDDEN_SLUGS]
+
 
 TOP_HUBS = ["living","cooking","weather-nature","travel","hobby","study","ai","fortune",
             "calendar","society-data","space-science","work","industry","prefecture"]
@@ -1820,7 +1865,21 @@ Options -Indexes
 """
 
 
+# 非公開ページの既存URLはトップへ301
+HTACCESS = HTACCESS.replace(
+    "# /index.html and /<slug>/index.html -> directory\n",
+    "# unpublished pages -> top\n"
+    + "".join(f"RewriteRule ^{_slug}(/.*)?$ / [R=301,L]\n" for _slug in sorted(HIDDEN_SLUGS))
+    + "# /index.html and /<slug>/index.html -> directory\n",
+    1,
+)
+
 def main():
+    # 過去の生成物が残っていても公開されないよう削除する
+    for _hidden in HIDDEN_SLUGS:
+        _hidden_dir = DIST / _hidden
+        if _hidden_dir.exists():
+            shutil.rmtree(_hidden_dir)
     built = []
     for site in SITES:
         if site["needs"] and not (DATA / site["needs"]).exists():

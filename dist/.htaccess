@@ -9,6 +9,17 @@ RewriteRule ^(.*)$ https://kurashidatalab.com/$1 [R=301,L]
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://kurashidatalab.com/$1 [R=301,L]
+# unpublished pages -> top
+RewriteRule ^line-block-rate-finder(/.*)?$ / [R=301,L]
+RewriteRule ^line-emoji-adjust(/.*)?$ / [R=301,L]
+RewriteRule ^line-friend-link-check(/.*)?$ / [R=301,L]
+RewriteRule ^line-haishin-check(/.*)?$ / [R=301,L]
+RewriteRule ^line-richmenu-maker(/.*)?$ / [R=301,L]
+RewriteRule ^line-send-time(/.*)?$ / [R=301,L]
+RewriteRule ^line-shindan-scenario(/.*)?$ / [R=301,L]
+RewriteRule ^line-stamp-resizer(/.*)?$ / [R=301,L]
+RewriteRule ^line-test-script(/.*)?$ / [R=301,L]
+RewriteRule ^step-delivery-timeline(/.*)?$ / [R=301,L]
 # /index.html and /<slug>/index.html -> directory
 RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 # duplicated per-tool about/privacy -> root pages (files are kept)

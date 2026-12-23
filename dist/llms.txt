@@ -224,7 +224,6 @@
 - [背景削除](https://kurashidatalab.com/remove-background/): 背景色に近い部分を透過する簡易方式
 - [画像圧縮](https://kurashidatalab.com/image-compress/): プリセットで縮小・再圧縮し削減率を表示
 - [画像から文字起こし](https://kurashidatalab.com/image-to-text/): OCR向け前処理と結果テキスト整形
-- [LINEリッチメニュー作成](https://kurashidatalab.com/line-richmenu-maker/): リッチメニュー画像と座標JSONを生成
 - [ファビコン作成](https://kurashidatalab.com/favicon-maker/): アイコン一式とheadタグを生成
 - [OGP画像作成](https://kurashidatalab.com/ogp-image-maker/): タイトルから1200×630の共有画像を生成
 - [画像の色味そろえ](https://kurashidatalab.com/color-match/): 基準画像に合わせて明るさ・色味を補正
@@ -237,7 +236,6 @@
 - [画像の代替テキスト作成](https://kurashidatalab.com/alt-text-generator/): HTMLの画像分類とalt案の作成
 - [画像くっきりメーカー](https://kurashidatalab.com/image-upscale/): 小さい画像を2倍・4倍で細かく見えるように整える
 - [写真の位置情報（Exif）を消す・顔や表札を隠す](https://kurashidatalab.com/photo-privacy-cleaner/): 写真に入っている撮影場所・日時・機種のExifを一覧で確認し、消した画像を保存。顔や表札などの手動モザイク・黒塗りも同じ画面で。画像は端末の外に送りません。自分の写真の投稿前確認に。
-- [LINEスタンプ画像 規格チェック＆一括変換](https://kurashidatalab.com/line-stamp-resizer/): LINEスタンプの本体・メイン・タブ画像を規格サイズに整えて検査し、ZIPで保存
 - [証明写真を自宅で作る（背景を替えてサイズに切り出す）](https://kurashidatalab.com/id-photo-maker/): 写真の背景を替えて履歴書などのサイズに切り出し、L判面付けも
 - [画像を大きく拡大してA4で分割印刷（ポスター分割PDF）](https://kurashidatalab.com/poster-tile-print/): 画像をA4などに分割した原寸PDFを作成。のりしろ付きで貼り合わせ
 
@@ -252,7 +250,6 @@
 - [タイトル・説明文の長さ確認](https://kurashidatalab.com/title-description-checker/): 検索結果風プレビューと文字数・幅の確認
 - [文体そろえ](https://kurashidatalab.com/desumasu-dearu/): 敬体と常体の混在判定と統一
 - [表記ゆれ検出](https://kurashidatalab.com/hyoki-yure-check/): 表記の混在検出と統一
-- [LINE配信文の絵文字調整](https://kurashidatalab.com/line-emoji-adjust/): 配信文への絵文字の追加・削減
 - [競合コピー分析](https://kurashidatalab.com/competitor-copy-analysis/): 訴求の種類ごとの分類と比較
 - [お客様の声の整理](https://kurashidatalab.com/survey-free-text-sorter/): 自由記述のテーマ別振り分けと集計
 - [メール件名ABテスト案](https://kurashidatalab.com/email-subject-ab/): 切り口別の件名5案とAB候補
@@ -292,18 +289,11 @@
 - [レポート文面作成](https://kurashidatalab.com/report-writer/): 指標表から増減の事実だけの報告文を作成
 - [異常値の通知](https://kurashidatalab.com/anomaly-alert/): 日次データの最新値が異常かどうかを判定
 
-### LINE・CS運用
+### CS運用
 
-- [LINE実機テスト台本](https://kurashidatalab.com/line-test-script/): シナリオの全分岐を通る確認手順表を作成
-- [配信前チェックリスト](https://kurashidatalab.com/line-haishin-check/): 配信文と画像の形式的な見落としを点検
-- [ブロック率の原因探し](https://kurashidatalab.com/line-block-rate-finder/): ブロック率の高い配信と共通する特徴を表示
-- [ステップ配信の見える化](https://kurashidatalab.com/step-delivery-timeline/): 配信予定を時間軸の図にして間隔・深夜を確認
 - [お問い合わせの分類](https://kurashidatalab.com/inquiry-classifier/): 問い合わせを11区分に仕分けて件数・割合を集計
 - [返信文の下書き](https://kurashidatalab.com/reply-draft/): 問い合わせと要点からトーン別の返信下書き2案を作成
 - [チャットボット台本作成](https://kurashidatalab.com/chatbot-script-maker/): FAQをカテゴリ別の分岐台本・JSONに変換
-- [診断コンテンツ作成](https://kurashidatalab.com/line-shindan-scenario/): 診断のシナリオ表・流れ図・到達点検を作成
-- [友だち追加導線の点検](https://kurashidatalab.com/line-friend-link-check/): HTML内のLINE友だち追加リンクを数えて点検
-- [配信時間の最適化案](https://kurashidatalab.com/line-send-time/): 開封データからおすすめ配信時刻を計算
 - [セグメント案出し](https://kurashidatalab.com/segment-ideas/): 項目名からセグメントの切り口を優先度つきで提案
 - [クーポン設計メモ](https://kurashidatalab.com/coupon-max-discount/): 価格と原価から割引額・割引率の上限を計算
 - [解約理由の整理](https://kurashidatalab.com/cancel-reason-ranking/): 解約理由を10分類し改善の優先順位を付ける
