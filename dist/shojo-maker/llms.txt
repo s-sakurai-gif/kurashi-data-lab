@@ -1,0 +1,15 @@
+# 賞状を縦書きで作る（参加者の名前を一括でPDFに）
+
+> 公式な表彰の書式がある場合は主催者の規定に従ってください。
+
+## ページ
+
+- [賞状を縦書きで作る（参加者の名前を一括でPDFに）](https://kurashidatalab.com/shojo-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 配置・和暦・漢数字変換はページ内に全文。外部ライブラリ・Webフォント不使用（入力した名前・文章は利用者のもの）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

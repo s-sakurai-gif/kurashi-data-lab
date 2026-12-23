@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>録音の雑音除去・音量そろえ・無音カット｜ブラウザ内で処理 | くらしデータラボ</title>
+<meta name="description" content="録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="録音の雑音除去・音量そろえ・無音カット｜ブラウザ内で処理 | くらしデータラボ">
+<meta property="og:description" content="録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。">
+<meta property="og:url" content="https://kurashidatalab.com/voice-memo-cleanup/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://kurashidatalab.com/og/work-office.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kurashidatalab.com/voice-memo-cleanup/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "録音の雑音除去・音量そろえ・無音カット｜ブラウザ内で処理 | くらしデータラボ", "description": "録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。", "url": "https://kurashidatalab.com/voice-memo-cleanup/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "資料・会議・業務", "item": "https://kurashidatalab.com/category/work-office/"}, {"@type": "ListItem", "position": 3, "name": "録音を聞きやすく（雑音除去・音量そろえ・無音カット）", "item": "https://kurashidatalab.com/voice-memo-cleanup/"}]}, {"@type": "WebApplication", "name": "録音を聞きやすく（雑音除去・音量そろえ・無音カット）", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (Web browser)", "inLanguage": "ja", "url": "https://kurashidatalab.com/voice-memo-cleanup/", "description": "録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。", "isAccessibleForFree": true, "featureList": ["ノイズ除去", "音量そろえ", "無音カット", "WAV書き出し"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>:root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}.pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}main{max-width:62rem;margin:0 auto;padding:1rem}article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;box-shadow:0 1px 2px rgba(15,17,17,.08)}h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#f0f2f2;font-weight:700}.twrap{overflow-x:auto;margin:.7rem 0}label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);box-shadow:0 2px 5px rgba(213,217,217,.5)}button:hover{background:var(--btn-h)}button:active{background:#f0b800}.result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}#r{margin:.8rem 0}#r:empty{margin:0}.cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}.cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}.cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}.cards a:hover strong{color:#c7511f;text-decoration:underline}.cards span{color:var(--sub);font-size:.92rem}footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}footer.site a{color:#fff}footer.site p{margin:.35rem 0}ul,ol{padding-left:1.4rem}li{margin:.25rem 0}@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}.kdl-pop[hidden]{display:none}.kdl-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}.kdl-pop-bg{position:absolute;inset:0;background:rgba(15,17,17,.55)}.kdl-pop-card{position:relative;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(15,17,17,.28);width:100%;max-width:30rem;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem}.kdl-pop-card h2{margin:0 2.6rem .35rem 0;border:0;padding:0;font-size:1.25rem;color:#131921}.kdl-pop-lead{color:var(--sub);font-size:.94rem;margin:.2rem 0 .9rem}.kdl-pop-x{position:absolute;top:.55rem;right:.55rem;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:999px;background:#f0f2f2;border:1px solid var(--line);font-size:1.35rem;line-height:1;box-shadow:none}.kdl-pop-x:hover{background:#e3e6e6}.kdl-pop-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem}.kdl-pop-list a{display:flex;align-items:center;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.75rem 1rem;color:var(--ink);font-weight:600}.kdl-pop-list a:hover{border-color:#f3a847;text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14);color:var(--ink)}.kdl-pop-cat{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);font-weight:700;padding:.65rem 1.2rem;box-shadow:0 2px 5px rgba(213,217,217,.5)}.kdl-pop-cat:hover{background:var(--btn-h);color:var(--ink);text-decoration:none}.pr-tag{display:inline-block;background:#f3a847;color:#131921;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;margin-right:.4rem}.pr-note{color:var(--sub);font-size:.88rem}.kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}@media(max-width:640px){.kdl-pop{padding:.6rem;align-items:flex-end}.kdl-pop-card{max-width:none;padding:1.2rem 1rem 1rem;border-radius:14px 14px 10px 10px}}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず"><a href="https://kurashidatalab.com/">くらしデータラボ</a> / <a href="https://kurashidatalab.com/category/work-office/">資料・会議・業務</a> / 録音を聞きやすく（雑音除去・音量そろえ・無音カット）</nav></header>
+<main><article><p class="summary">録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。</p>
+<style>
+.tool{border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin:1rem 0;background:#f7f9f9}
+.err{color:#b12704;font-size:.9rem;margin:.2rem 0}
+.note{color:var(--sub);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.6rem 1rem}
+.grid label{display:block;font-size:.92rem}
+.grid input,.grid select{width:100%;min-height:44px;box-sizing:border-box}
+.check{display:flex;gap:.5rem;align-items:center;margin:.5rem 0}
+.check input{width:1.3rem;height:1.3rem;flex:none}
+canvas.wave{width:100%;height:80px;border:1px solid var(--line);background:#fff;display:block}
+progress{width:100%;height:1.2rem}
+@media (prefers-color-scheme:dark){.tool{background:#1d242c}canvas.wave{background:#14181d}}
+</style>
+<h1>録音を聞きやすく（雑音除去・音量そろえ・無音カット）</h1>
+<p>授業や会議の録音は、背景の雑音、場所によって変わる音量、長い無音のせいで聞き返しにくくなります。このページでは録音ファイルを読み込み、背景ノイズを減らし、音量を目標の大きさにそろえ、長い無音を詰めて、WAVで保存できます。処理の前後は波形と数字、試聴で比べられます。</p>
+<p class="note">録音の同意: 他人の声を含む録音は、本人の同意が得られた範囲で扱ってください。処理は端末の中だけで行われ、ファイルは送信されません。ノイズ除去は学習済みモデル（RNNoise）ではなく、自前のスペクトル減算に縮小した実装です。反響の除去や複数話者の分離はできません。</p>
+<div class="tool">
+<p><label for="audio">録音ファイルを選ぶ（WAV・MP3・M4Aなど）</label><br>
+<input id="audio" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.webm,.flac"></p>
+<p class="note" id="limits"></p>
+<p id="fileinfo" class="note"></p>
+<div class="check"><input type="checkbox" id="denoise" checked>
+<label for="denoise">ノイズを減らす</label></div>
+<div class="grid">
+<div><label for="strength">強さ（％、0〜100）</label>
+<input id="strength" type="number" min="0" max="100" value="80"></div>
+</div>
+<div class="check"><input type="checkbox" id="loud" checked>
+<label for="loud">音量をそろえる</label></div>
+<div class="grid">
+<div><label for="target">目標（LUFS、−30〜−10。−16はポッドキャスト等の目安、−23は放送の基準）</label>
+<input id="target" type="number" min="-30" max="-10" step="0.5" value="-16"></div>
+<div><label for="ceil">ピークの上限（dBFS、−6〜0）</label>
+<input id="ceil" type="number" min="-6" max="0" step="0.5" value="-1"></div>
+</div>
+<div class="check"><input type="checkbox" id="trim">
+<label for="trim">長い無音を詰める</label></div>
+<div class="grid">
+<div><label for="thr">無音の判定のしきい値（dBFS、−70〜−20）</label>
+<input id="thr" type="number" min="-70" max="-20" value="-45"></div>
+<div><label for="minlen">この長さ以上の無音だけ詰める（秒、0.3〜10）</label>
+<input id="minlen" type="number" min="0.3" max="10" step="0.1" value="1"></div>
+<div><label for="keep">詰めたあとに残す長さ（秒、0.1〜2）</label>
+<input id="keep" type="number" min="0.1" max="2" step="0.1" value="0.4"></div>
+<div><label for="outrate">書き出しのサンプルレート</label>
+<select id="outrate"><option value="16000" selected>16000 Hz（声の保存に軽い）</option>
+<option value="24000">24000 Hz</option><option value="48000">48000 Hz</option></select></div>
+</div>
+<p><button type="button" id="process" disabled>処理する</button>
+<button type="button" id="cancel" hidden>中止</button></p>
+<progress id="progress" max="100" value="0" hidden></progress>
+<div id="msg" aria-live="polite"></div>
+<h3>波形（上: 処理前 / 下: 処理後）</h3>
+<canvas class="wave" id="wave-before" role="img" aria-label="処理前の波形"></canvas>
+<canvas class="wave" id="wave-after" role="img" aria-label="処理後の波形"></canvas>
+<fieldset><legend>試聴</legend>
+<div class="check"><input type="radio" name="which" id="which-before" value="before">
+<label for="which-before">処理前</label></div>
+<div class="check"><input type="radio" name="which" id="which-after" value="after" checked>
+<label for="which-after">処理後</label></div>
+<div class="check"><input type="checkbox" id="matchvol" checked>
+<label for="matchvol">A/Bの音量を合わせる</label></div>
+</fieldset>
+<p><button type="button" id="play" disabled>再生</button>
+<button type="button" id="save" disabled>WAVで保存</button></p>
+<div id="stats" aria-live="polite"></div>
+</div>
+<h2>使い方</h2>
+<ol>
+<li>録音ファイルを選ぶと、長さと波形が出ます。ファイルは端末の外へ送られません。</li>
+<li>ノイズ除去の強さ、音量の目標、無音カットの有無を選び、「処理する」を押します。処理中は進行状況が出て、中止もできます。</li>
+<li>波形と数字の比較表（長さ・統合ラウドネス・ピーク・推定ノイズ）で変化を確かめ、「処理前」「処理後」を切り替えて試聴します。音量を合わせるチェックを入れると、大きさの違いに惑わされずに雑音の減り具合を比べられます。</li>
+<li>「WAVで保存」で書き出します。声の保存なら16000Hzが軽くて扱いやすい大きさです。</li>
+</ol>
+<h2>式と前提</h2>
+<p>処理の順序は、ノイズ除去、無音カット、音量そろえの順で固定です。読み込んだ音は48kHz・モノラルに変換してから処理します。</p>
+<ul>
+<li>ノイズ除去: 音を短い区間に分け、周波数ごとに「静かな区間から推定した雑音の大きさ」を差し引くスペクトル減算です。強さは、元の音と除去後の音の混ぜ具合と差し引く量を決めます。学習済みモデルではないため、雑音と声が同じ周波数に重なると声も欠けます。音楽・楽器・環境音には向きません。</li>
+<li>音量そろえ: 統合ラウドネス（LUFS）を、K特性のフィルタと400msブロックのゲート（絶対ゲート−70 LUFS、相対ゲート−10 LU）で測る方式（ITU-R BS.1770 / EBU R128）で計算し、目標との差だけ全体を増減します。ピークが上限を超える場合は、上げ幅を制限してその旨を表示します。短すぎる音（400ms未満）や無音だけのファイルは測れません。</li>
+<li>無音カット: 10msごとの音量がしきい値未満の区間を無音とし、指定の長さ以上続いた無音だけを、残す長さまで詰めます。削除量は「無音の長さ−残す長さ」で、つなぎ目には5msのフェードを掛けます。</li>
+<li>書き出し: 16bit PCM・モノラルのWAVです。ファイルの大きさは 44＋長さ（秒）×サンプルレート×2 バイトで、16000Hzで10分なら約19MBです。</li>
+</ul>
+<h2>具体例</h2>
+<h3>例1: −23.0 LUFSの録音を−16 LUFSにそろえる</h3>
+<p>測定値が−23.0 LUFS、目標が−16 LUFSなら、差は+7.0dB（約2.24倍）です。ただしピークが−3dBFSで上限を−1dBFSにしていると、上げられるのは+2.0dBまでで、結果は−21.0 LUFSにとどまります。その場合は画面に「ピークの上限のため、目標まで上げられませんでした」と表示されます。ピークの大きい一瞬の音がある録音では、目標に届かないことがあります。</p>
+<h3>例2: 3秒の無音を詰める</h3>
+<p>全長10.0秒の録音に3.0秒の無音が1か所あり、「1.0秒以上の無音を0.4秒残して詰める」設定なら、削除量は3.0−0.4＝2.6秒で、仕上がりは7.4秒です。0.8秒の無音は対象の長さ未満なので、そのまま残ります。話の間を残したい場合は、残す長さを大きくしてください。</p>
+<h2>よくある質問</h2>
+<h3>録音ファイルはどこかに送られますか？</h3><p>送られません。読み込みから書き出しまで、この端末のブラウザの中で処理します。機内モードでも動きます。ブラウザの開発者ツールのネットワーク欄を開いたまま実行して、通信が増えないことを確認できます。</p><h3>雑音除去で声が変になります。どうすればよいですか？</h3><p>強さを下げてください。強くかけるほど背景の音は減りますが、声の成分も欠けやすくなります。このページの除去は声の録音向けで、音楽や楽器の録音には向きません。</p><h3>LUFSとは何ですか？どの値にすればよいですか？</h3><p>人が感じる音量の目安を表す単位です。ポッドキャストなどでは−16前後がよく使われ、放送の基準は−23（EBU R128）です。配信サービスごとに推奨値が違うため、再生先の指定があればそれに従ってください。</p><h3>MP3で保存できますか？</h3><p>保存はWAV（16bit・モノラル）だけです。WAVはファイルが大きいため、保存後に変換ソフトで圧縮する方法があります。声の保存なら16000Hzでも聞き取りやすく、ファイルは3分の1になります。</p><h3>長い録音が処理できません。どうすればよいですか？</h3><p>長さの上限はパソコンで20分、スマホで5分（メモリの多い端末は10分）です。録音を分割してから処理してください。処理は端末の性能で時間が変わります。</p>
+<h2>出典</h2>
+<p>ラウドネスの測り方は ITU-R BS.1770 と EBU R128（EBU Tech 3341/3342）の方式に基づきます。放送の基準−23 LUFS、400msブロックとゲートの考え方は、2026-12-24に確認した解説資料で確かめました。K特性フィルタの係数は仕様書の値を使い、1kHz・−20dBFSの正弦波で−23.0 LUFSになることを検算しています。ノイズ除去と無音カットは自前実装です。</p>
+<h2>注意書き</h2>
+<ul>
+<li>他人の声を含む録音は、本人の同意が得られた範囲で扱ってください。</li>
+<li>加工した音声は、法的な証拠としての利用には適しません。元のファイルも残してください。</li>
+<li>ファイル名や長さなどの情報は送信されません。</li>
+</ul>
+<h2>あわせて使うツール</h2>
+<ul><li><a href="/gijiroku-seikei/">議事録整形</a></li><li><a href="/yomiage-jikan/">読み上げ時間計測</a></li><li><a href="/screen-recording-manual/">新人向けマニュアル作成</a></li><li><a href="/meeting-prompt/">議事録指示文生成</a></li><li><a href="/bpm-calc/">BPM計算</a></li><li><a href="/text-tools/">文字ツール集</a></li></ul>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "録音ファイルはどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。読み込みから書き出しまで、この端末のブラウザの中で処理します。機内モードでも動きます。ブラウザの開発者ツールのネットワーク欄を開いたまま実行して、通信が増えないことを確認できます。"}}, {"@type": "Question", "name": "雑音除去で声が変になります。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "強さを下げてください。強くかけるほど背景の音は減りますが、声の成分も欠けやすくなります。このページの除去は声の録音向けで、音楽や楽器の録音には向きません。"}}, {"@type": "Question", "name": "LUFSとは何ですか？どの値にすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "人が感じる音量の目安を表す単位です。ポッドキャストなどでは−16前後がよく使われ、放送の基準は−23（EBU R128）です。配信サービスごとに推奨値が違うため、再生先の指定があればそれに従ってください。"}}, {"@type": "Question", "name": "MP3で保存できますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存はWAV（16bit・モノラル）だけです。WAVはファイルが大きいため、保存後に変換ソフトで圧縮する方法があります。声の保存なら16000Hzでも聞き取りやすく、ファイルは3分の1になります。"}}, {"@type": "Question", "name": "長い録音が処理できません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さの上限はパソコンで20分、スマホで5分（メモリの多い端末は10分）です。録音を分割してから処理してください。処理は端末の性能で時間が変わります。"}}]}</script><h2>あわせて使うツール</h2><ul><li><a href="/gijiroku-seikei/">議事録整形</a></li><li><a href="/yomiage-jikan/">原稿の読み上げ時間（文字数から3段階で計算）</a></li><li><a href="/screen-recording-manual/">画面録画から手順書を作る（新人向けマニュアル下書き）</a></li><li><a href="/meeting-prompt/">議事録指示文生成</a></li></ul></article></main>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
+<p>データ出典: ラウドネスはITU-R BS.1770 / EBU R128の方式（2026-12-24確認）。ノイズ除去は自前実装（録音ファイルは利用者のもの）</p>
+<p>他人の声を含む録音は同意の範囲で扱ってください。ファイルは送信されません。</p></footer>
+<div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/gijiroku-seikei/">議事録整形</a></li><li><a href="/yomiage-jikan/">原稿の読み上げ時間（文字数から3段階で計算）</a></li><li><a href="/screen-recording-manual/">画面録画から手順書を作る（新人向けマニュアル下書き）</a></li></ul><a class="kdl-pop-cat" href="/category/work-office/">資料・会議・業務の一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
+var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
+if(!pop)return;
+var force=/[?&]pop=1(&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
+var shown=false,start=Date.now(),shownAt=0,lastFocus=null,trigger='';
+function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+// GA4計測: GTM用dataLayer.push＋gtag直接対応（GTM経由の場合はGTM側でカスタムイベントトリガー→GA4イベントタグが必要）
+function track(name,params){
+ params=params||{};params.page_path=location.pathname;
+ try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
+ try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
+}
+function show(t){
+ if(shown)return;shown=true;mark();trigger=t||'manual';shownAt=Date.now();
+ lastFocus=document.activeElement;
+ pop.hidden=false;
+ track('exit_popup_view',{trigger:trigger});
+ var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+}
+function close(method){
+ if(pop.hidden)return;
+ pop.hidden=true;
+ track('exit_popup_close',{close_method:method||'button',trigger:trigger,
+  dwell_seconds:shownAt?Math.round((Date.now()-shownAt)/100)/10:0});
+ document.removeEventListener('keydown',onKey,true);
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+pop.querySelectorAll('a[href]').forEach(function(a){
+ a.addEventListener('click',function(){
+  track('exit_popup_click',{trigger:trigger,link_url:a.href,
+   link_text:(a.textContent||'').trim().slice(0,100)});
+ });
+});
+function onKey(e){
+ if(e.key==='Escape'){e.preventDefault();close('esc');return;}
+ if(e.key!=='Tab')return;
+ var f=pop.querySelectorAll('a[href],button');
+ if(!f.length)return;
+ var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
+pop.querySelector('.kdl-pop-x').addEventListener('click',function(){close('button');});
+pop.querySelector('.kdl-pop-bg').addEventListener('click',function(){close('backdrop');});
+document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
+// トリガー1: マウスが画面上部から離れたとき（PCの離脱意図）
+document.addEventListener('mouseout',function(e){
+ if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
+});
+// トリガー2: 滞在15秒以上 かつ スクロール30%以上（スマホ含む）
+// トリガー3: ページ下部到達（スクロール90%以上）
+function scrollRatio(){
+ var d=document.documentElement;
+ var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+ if(h<=window.innerHeight)return 1;
+ return (window.scrollY+window.innerHeight)/h;
+}
+function checkStay(){
+ var r=scrollRatio();
+ if(r>=0.9){show('bottom');return true;}
+ if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
+ return false;
+}
+window.addEventListener('scroll',checkStay,{passive:true});
+var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+// 表示確認用: ?pop=1 で即時表示
+if(force)show('manual');
+})();</script>
+</body></html>

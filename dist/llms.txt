@@ -15,6 +15,13 @@
 - [露点・結露の計算](https://kurashidatalab.com/dew-point/): 気温と湿度から露点温度をMagnus式で計算
 - [ゴミ分別の品目辞典](https://kurashidatalab.com/garbage-dictionary/): 品目ごとの一般的なゴミ分類と出し方の注意
 - [引っ越し・収納計算](https://kurashidatalab.com/moving-calc/): 家財から荷物容量と段ボール換算を計算
+- [給湯器の買い替え 10年・15年の総額比較](https://kurashidatalab.com/water-heater-total-cost/): 本体・工事費と光熱費、買い替え費まで入れた10年・15年の総額を3方式で比較
+- [家具が搬入できる？ドア・階段・廊下の判定](https://kurashidatalab.com/furniture-delivery-fit/): 家具の寸法から、ドア・曲がり角・階段・エレベーターを通れるか判定
+- [寸法を入れて箱の展開図を作る](https://kurashidatalab.com/box-template-maker/): 縦・横・高さと紙の厚みを入れると、箱の展開図を原寸のPDFとSVGで保存できます。キャラメル箱とふた付き箱を選べ、A4に収まらない大きさは自動で分割します。
+- [木材・合板の規格サイズ早見表（2×4・サブロク・厚み・重さ）](https://kurashidatalab.com/lumber-plywood-size-chart/): 2×4材（204）の実寸38×89mm、サブロク910×1820mm・シハチ1220×2440mmなど木材と合板の規格サイズを一覧に。材積と重さの目安、積載量との比較も計算できます。
+- [引っ越しの二重家賃を最小にする日付](https://kurashidatalab.com/moving-overlap-rent/): 旧居の退去日・新居の入居日・解約予告期間から、二重家賃の日数と金額、解約通知の期限を計算し、入居日や通知日をずらした場合の差も一覧にします。
+- [家電の買い替え年数 平均と設計上の標準使用期間](https://kurashidatalab.com/appliance-replacement-years/): 品目別に、買い替えた世帯の平均使用年数（内閣府2026年3月調査）と設計上の標準使用期間の制度の対象を並べ、自宅の使用年数の位置を比べられます。
+- [座標入力で面積・距離を測る（㎡・坪・畝・反）](https://kurashidatalab.com/map-area-measure/): 緯度・経度を手入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示します。なぞった線の距離と徒歩の目安も出ます。座標は送信しません。
 
 ### お金・家計
 
@@ -26,6 +33,11 @@
 - [定期代と回数券の損益分岐](https://kurashidatalab.com/commuter-pass/): 運賃と往復日数から定期の損益分岐を計算
 - [ガソリン価格の全国平均推移](https://kurashidatalab.com/gasoline-price/): 資源エネルギー庁の公表ページへの誘導と価格構成・燃料代計算
 - [燃費・ガソリン代](https://kurashidatalab.com/fuel-cost/): 距離と燃費・価格から燃料代を計算
+- [光回線 乗り換え・解約月の実質負担シミュレーター](https://kurashidatalab.com/fiber-internet-cancel-cost/): 解約月ごとの総支出を折れ線で比べ、乗り換えの得な時期を探す
+- [車は持つ？カーシェア？月の分岐回数](https://kurashidatalab.com/car-ownership-vs-carshare/): 保有の月額とカーシェアを比べ、月に何回乗れば車を持つ方が安いかを計算
+- [スマホ 4年間の実質総額を比べる](https://kurashidatalab.com/smartphone-plan-total-cost/): 端末代・分割・返却プログラム・回線料金・割引・還元を入れて、4年間の総額と月あたりの実質負担を計算します。返却できなかったときの追加負担も別に表示します。
+- [賃貸と購入の総額比較（何年住むと購入が有利になるか）](https://kurashidatalab.com/rent-vs-buy-total-cost/): 家賃と物件価格・頭金・金利・税・修繕費・売却費用などを入れると、住む年数ごとの賃貸と購入の総額を比べ、購入の総額が賃貸を下回る分岐年を前提と式つきで表示します。
+- [サブスク棚卸し 年額・解約候補](https://kurashidatalab.com/subscription-audit-ics/): 契約中のサブスクの年間合計と1回あたりの費用を計算し、見直し候補の順に並べます。無料体験の終了日や更新日はカレンダー用ファイルで書き出せます。入力は送信しません。
 
 ### 家族・ペット
 
@@ -36,11 +48,14 @@
 - [水槽計算](https://kurashidatalab.com/aquarium/): 水量・換水量・ヒーター容量の目安を計算
 - [睡眠サイクル時刻計算](https://kurashidatalab.com/sleep-cycle/): 90分周期の目安で就寝・起床時刻の候補を計算
 - [お酒の純アルコール量](https://kurashidatalab.com/pure-alcohol/): 量と度数から純アルコール量を計算
+- [ブレた写真・似た写真をまとめて仕分け](https://kurashidatalab.com/photo-cull/): 連写や旅行の写真を入れると、ブレの疑いと似た写真のグループを数値つきで並べ、残す候補を選んでZIP保存できます。写真は端末の外へ送りません。
 
 ### 冠婚葬祭・マナー
 
 - [冠婚葬祭 表書き生成](https://kurashidatalab.com/manner/): 結婚祝い・香典など用途別の表書きと水引の目安
 - [漢数字・大字変換](https://kurashidatalab.com/kanji-numbers/): 算用数字を漢数字と大字（金額表記）に変換
+- [年忌法要の早見表（一周忌・三回忌・七回忌はいつ）](https://kurashidatalab.com/nenki-hoyo-table/): 亡くなった日を入れると、四十九日・百か日から五十回忌までの日付を一覧に。三回忌は満2年後など数え方の違いと、命日より前の直近の土日候補も表示します。宗派・地域で異なる目安です。
+- [賞状を縦書きで作る（参加者の名前を一括でPDFに）](https://kurashidatalab.com/shojo-maker/): 縦書きの賞状を名前の一括差し込みでPDFに。A4・B4・和暦対応
 
 ## 料理・食
 
@@ -101,6 +116,7 @@
 - [全国の祭りカレンダー](https://kurashidatalab.com/festival-calendar/): 代表的な祭りを月別に一覧表示
 - [海水浴場の水質一覧](https://kurashidatalab.com/beach-water/): 代表的な海水浴場と水質区分（AA〜不適）の考え方
 - [銭湯マップ](https://kurashidatalab.com/sento-map/): 主要6都市の銭湯・公衆浴場一覧（OpenStreetMap）
+- [海外の電圧・プラグ形状 国別早見表（変圧器はいる？）](https://kurashidatalab.com/world-plug-voltage/): 主要な渡航先の電圧・周波数・コンセントのタイプを国別に一覧。家電の「入力」表示（100V、100-240Vなど）を選ぶと、変圧器と変換プラグが要るかを判定します。
 
 ### アウトドア
 
@@ -110,6 +126,8 @@
 - [登山のコースタイム](https://kurashidatalab.com/hiking-time/): 距離と標高差から休憩込みの所要時間を計算
 - [スキー場 積雪・天気](https://kurashidatalab.com/ski-snow/): 主要ゲレンデ周辺の積雪深・気温・降雪予報
 - [星空・日の出指数](https://kurashidatalab.com/star-sky/): 都市別の星空指数と日の出・日の入り時刻
+- [季節ごとの日当たり・影の長さシミュレーター](https://kurashidatalab.com/sun-shadow-plan/): 建物の寸法と場所から、季節ごとの影の長さと地点の日向時間を図で表示
+- [登山・ランのログ（GPX）を分析](https://kurashidatalab.com/gpx-log-viewer/): GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。
 
 ### 移動・地図
 
@@ -149,6 +167,7 @@
 - [星座・誕生石・誕生花早見](https://kurashidatalab.com/birthstone-flower/): 月ごとの誕生石・誕生花と星座の日付の目安
 - [今日は何の日](https://kurashidatalab.com/on-this-day/): 日本語版Wikipediaの日付ページから今日のできごと・誕生日・忌日
 - [Wikipedia閲覧数ランキング](https://kurashidatalab.com/wikipedia-ranking/): 日本語版Wikipediaの日別閲覧数上位記事
+- [写真からアイロンビーズの図案を作る](https://kurashidatalab.com/bead-pattern-maker/): 写真を選んで盤の大きさと色数を決めると、アイロンビーズの図案と色ごとの必要個数表を作れます。手持ち色の登録、PNG・PDF・CSV保存に対応し、画像は送信しません。
 
 ## 学び・仕事
 
@@ -159,6 +178,8 @@
 - [習い事・教室マップ](https://kurashidatalab.com/lessons/): 音楽・語学教室と自動車学校の一覧
 - [読書・勉強ペース計算](https://kurashidatalab.com/reading-pace/): 残りページ数と日数から1日あたりのペースを計算
 - [研究分野から探す 有識者Xガイド](https://kurashidatalab.com/researcher-x/): 生成AI・経済・宇宙など6分野の有識者Xアカウントを最大10名ずつ紹介
+- [原稿用紙に文章を流し込んで印刷](https://kurashidatalab.com/genkou-yoshi-pdf/): 縦書き原稿用紙に禁則処理をして配置し、PDFとPNGで保存
+- [学年別漢字配当表（小1〜小6）一覧](https://kurashidatalab.com/kanji-by-school-grade/): 小学校で習う漢字1,026字を学年別に一覧にしました。字を入れて何年生で習うか調べられ、都道府県名に用いる20字の絞り込み、印刷用の一覧と書き取りシートの作成もできます。
 
 ### 仕事・開発ツール
 
@@ -195,6 +216,7 @@
 - [料金表ビルダー](https://kurashidatalab.com/pricing-table-builder/): 税込計算付き料金表をHTML等で生成
 - [ページ表示速度の診断](https://kurashidatalab.com/page-speed-check/): PSIへの案内と原因の言い換え・見立て
 - [古い表現チェッカー](https://kurashidatalab.com/kigen-kire-check/): 期限切れ・古い表現を行番号付きで一覧化
+- [llms.txt・robots.txt・sitemap.xml を作って書き出す](https://kurashidatalab.com/llms-txt-maker/): サイト名・URL・説明とページ一覧から llms.txt・robots.txt・sitemap.xml を生成。AI向けクローラーへの方針も選べます。
 
 ### 画像・バナー
 
@@ -214,6 +236,10 @@
 - [GIF作成](https://kurashidatalab.com/gif-maker/): 動画・画面録画からGIFアニメを作成
 - [画像の代替テキスト作成](https://kurashidatalab.com/alt-text-generator/): HTMLの画像分類とalt案の作成
 - [画像くっきりメーカー](https://kurashidatalab.com/image-upscale/): 小さい画像を2倍・4倍で細かく見えるように整える
+- [写真の位置情報（Exif）を消す・顔や表札を隠す](https://kurashidatalab.com/photo-privacy-cleaner/): 写真に入っている撮影場所・日時・機種のExifを一覧で確認し、消した画像を保存。顔や表札などの手動モザイク・黒塗りも同じ画面で。画像は端末の外に送りません。自分の写真の投稿前確認に。
+- [LINEスタンプ画像 規格チェック＆一括変換](https://kurashidatalab.com/line-stamp-resizer/): LINEスタンプの本体・メイン・タブ画像を規格サイズに整えて検査し、ZIPで保存
+- [証明写真を自宅で作る（背景を替えてサイズに切り出す）](https://kurashidatalab.com/id-photo-maker/): 写真の背景を替えて履歴書などのサイズに切り出し、L判面付けも
+- [画像を大きく拡大してA4で分割印刷（ポスター分割PDF）](https://kurashidatalab.com/poster-tile-print/): 画像をA4などに分割した原寸PDFを作成。のりしろ付きで貼り合わせ
 
 ### 文章・コピー
 
@@ -299,6 +325,11 @@
 - [ファイル名一括変更](https://kurashidatalab.com/batch-rename/): 接頭辞・置換・連番で新しい名前を生成しCSV・スクリプト出力
 - [新人向けマニュアル作成](https://kurashidatalab.com/screen-recording-manual/): 録画から場面を切り出し手順書の下書きを作成
 - [「まねして作る」総合窓口](https://kurashidatalab.com/mane-build-draft/): 参考物の構成から自作の下書きと要確認事項を作成
+- [PDFの黒塗り（墨消し）を端末内で・検査つき](https://kurashidatalab.com/pdf-redact-local/): PDFの個人情報を四角で選んで黒塗りし、文字が残っていないか検査して保存。ファイルは端末内で処理
+- [文書の新旧比較（金額・日付・数量の変更を抜き出す）](https://kurashidatalab.com/doc-compare-jp/): Word・PDF・貼り付けた文章の旧版と新版を比べ、変わった箇所を並べて表示します。金額・日付・数量の変更は別の一覧に抜き出します。ファイルは端末の外へ送りません。
+- [電子印鑑を作る（丸印・角印・日付印）](https://kurashidatalab.com/inkan-maker/): 名前や社名を入れると丸印・角印・日付印の印影を透明PNGで作れます。色・大きさ・線の太さ・かすれを調整でき、入力内容は端末の外へ送信しません。
+- [録音を聞きやすく（雑音除去・音量そろえ・無音カット）](https://kurashidatalab.com/voice-memo-cleanup/): 録音ファイルの背景ノイズを減らし、音量をそろえ、長い無音を詰めます。処理の前後を波形と試聴で比べられ、ファイルは端末の外へ送りません。WAVで保存できます。
+- [書類をスマホで撮って台形補正・PDF化](https://kurashidatalab.com/doc-scanner/): 書類の写真ファイルの四隅を自動で検出して台形補正し、くっきり・白黒・グレーの補正をかけて複数枚を1つのPDFにまとめます。写真は端末の外へ送信しません。
 
 ## AI
 
@@ -341,6 +372,7 @@
 - [AI利用チェックリスト生成](https://kurashidatalab.com/ai-usage-checklist/): 用途別の確認項目を生成
 - [LLM評価シート生成](https://kurashidatalab.com/llm-eval-sheet/): ケース×観点の採点表
 - [あなたにマッチ度100%のAIツール診断](https://kurashidatalab.com/ai-tool-diagnosis/): 6つの質問で、回答と相性のよいAIツールを3つ紹介
+- [ChatGPTの回答をWord・Excelにする](https://kurashidatalab.com/ai-answer-to-docx/): ChatGPTなどAIの回答（Markdown）を貼ると、見出し・箇条書き・表の書式を保ったままWord（.docx）・Excel（.xlsx）・PDFにできます。「**」「##」が残りません。変換は端末内で完結します。
 
 ## 占い
 
@@ -390,6 +422,7 @@
 - [在庫回転率計算](https://kurashidatalab.com/inventory-turnover/): 回転率・回転日数・GMROIを計算（倉庫・小売）
 - [EC手数料・利益計算](https://kurashidatalab.com/ec-fee/): 手数料と利益・損益分岐価格を計算（EC運営）
 - [広告CPA・ROAS損益分岐計算](https://kurashidatalab.com/ad-breakeven/): 許容CPAと損益分岐ROASを計算（広告運用）
+- [複合機のリースと購入 5年総額比較](https://kurashidatalab.com/copier-lease-vs-buy/): 複合機のリース月額・カウンター単価・印刷枚数と購入価格を入れると、期間中の総額・1枚あたり単価・枚数が増えたときの分岐点を同じ条件で比べられます。
 
 ### 福祉・医療周辺
 
@@ -407,6 +440,10 @@
 - [世界の祝日カレンダー](https://kurashidatalab.com/world-holidays/): 主要国の祝日の日付と変動祝日の決まり方の一覧
 - [六曜・暦注カレンダー](https://kurashidatalab.com/rokuyo-calendar/): 六曜の計算式と当月の六曜カレンダー（旧暦近似）
 - [時差・世界時計](https://kurashidatalab.com/world-clock/): 基準日時から主要15都市の現地時刻と東京との時差を一覧表示
+- [ごみ出し日を毎週のカレンダー予定にする](https://kurashidatalab.com/garbage-day-ics/): 曜日や第2・第4水曜などのルールから、通知つきのごみ出し予定をICSで作成
+- [年別の連休カレンダー（三連休以上・有給を足した連休）](https://kurashidatalab.com/renkyu-calendar-by-year/): 2027〜2036年の三連休以上と、有給を1〜2日足した連休を年別に一覧
+- [年別の行事日早見表（節分・彼岸・土用の丑・十五夜・冬至）](https://kurashidatalab.com/year-events-dates/): 節分と恵方、春と秋の彼岸、土用の丑の日、十五夜、冬至の日付を2020〜2040年の年別に一覧。年を選ぶと曜日つきで分かり、比較表とカレンダー用ファイルも使えます。
+- [祝日入りカレンダーをA4印刷用に作る](https://kurashidatalab.com/print-calendar/): 年と月を選ぶと祝日・振替休日・国民の休日入りのA4カレンダーを月間・年間で作れ、予定の色分け・写真・六曜にも対応してPDF・PNG・印刷で出せます。
 
 ## 社会・経済データ
 
@@ -418,6 +455,7 @@
 - [有効求人倍率・失業率の推移](https://kurashidatalab.com/jobs-trend/): 日本の失業率の年次推移と公式統計への誘導
 - [補助金・助成金の公募一覧](https://kurashidatalab.com/subsidy-list/): Jグランツで受付中の補助金・助成金を締切順に一覧化
 - [法令の新着・改正一覧](https://kurashidatalab.com/law-updates/): 直近120日に公布された法令をe-Gov法令APIから一覧化
+- [品目別 消費額ランキング（家計調査）](https://kurashidatalab.com/household-spending-ranking/): 家計調査の品目ごとに52市の順位と年間支出額を検索
 
 ### 地域・コード早見
 
@@ -435,6 +473,8 @@
 - [都道府県別事故数](https://kurashidatalab.com/pref-accidents/): 警察庁統計による2024年の都道府県別交通事故件数
 - [都道府県別・縁起のいい店紹介](https://kurashidatalab.com/pref-engi-shops/): 門前名物・縁起物で知られる店（確認できた店のみ）
 - [都道府県別・特化型飲食店](https://kurashidatalab.com/pref-specialty-restaurants/): 希少・高級食材を扱う特化型の店（確認できた店のみ）
+- [都道府県別 最低賃金の一覧と年別推移](https://kurashidatalab.com/pref-minimum-wage/): 全国47都道府県の最低賃金を前年差・発効日つきで並べ替え。年別推移と時給の確認欄つき
+- [都道府県別 家賃・持ち家率・空き家率の一覧](https://kurashidatalab.com/pref-housing-rent-vacancy/): 2023年住宅・土地統計調査の都道府県別空き家率・持ち家率を、並べ替え・検索・CSV保存できる一覧にしました。前回2018年との差と出典つきで、募集相場との違いも説明します。
 
 ## 宇宙・科学
 

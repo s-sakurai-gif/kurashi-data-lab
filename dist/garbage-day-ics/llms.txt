@@ -1,0 +1,15 @@
+# ごみ出し日を毎週のカレンダー予定にする
+
+> 収集日の最終確認は自治体の公式情報でお願いします。2028年以降の祝日は法律の規則による見込みです。
+
+## ページ
+
+- [ごみ出し日を毎週のカレンダー予定にする](https://kurashidatalab.com/garbage-day-ics/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 祝日は内閣府「国民の祝日について」と国民の祝日に関する法律の規則（2026-12-24確認）。ICS形式はRFC 5545（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

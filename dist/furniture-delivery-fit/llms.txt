@@ -1,0 +1,15 @@
+# 家具が搬入できる？ドア・階段・廊下の判定
+
+> 判定は保証ではありません。持ち上げて傾ける動き・分解・窓搬入・クレーンは対象外です。
+
+## ページ
+
+- [家具が搬入できる？ドア・階段・廊下の判定](https://kurashidatalab.com/furniture-delivery-fit/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 幾何計算（自前実装）。長方形が長方形を通る判定式は仕様書の式を使用し、角度総当たりとの一致を乱数3,000組で確認（2026-12-24）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

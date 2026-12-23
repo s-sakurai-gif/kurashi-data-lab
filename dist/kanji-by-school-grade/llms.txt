@@ -1,0 +1,15 @@
+# 学年別漢字配当表（小1〜小6）一覧
+
+> 配当学年は目安です。実際の授業の時期は教科書や学校の計画によります。
+
+## ページ
+
+- [学年別漢字配当表（小1〜小6）一覧](https://kurashidatalab.com/kanji-by-school-grade/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 文部科学省「小学校学習指導要領（平成29年告示）」別表 学年別漢字配当表（取得日 2026-12-24）（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

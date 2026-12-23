@@ -1,0 +1,15 @@
+# 画像を大きく拡大してA4で分割印刷（ポスター分割PDF）
+
+> 印刷は倍率100%（実際のサイズ）で行ってください。著作物の掲示・販売・配布は権利者の許諾が必要な場合があります。
+
+## ページ
+
+- [画像を大きく拡大してA4で分割印刷（ポスター分割PDF）](https://kurashidatalab.com/poster-tile-print/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: PDF作成はpdf-lib 1.17.1（MIT）を同梱。用紙寸法はJISの定義値（2026-12-24確認、JIS原文は未確認）（pdf-libはMITライセンス（LICENSE.txtを同梱））
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

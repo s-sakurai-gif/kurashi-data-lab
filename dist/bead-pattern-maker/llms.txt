@@ -1,0 +1,15 @@
+# 写真からアイロンビーズの図案を作る
+
+> 画面の色と実物のビーズの色は異なります。画像は端末の外へ送信しません。
+
+## ページ
+
+- [写真からアイロンビーズの図案を作る](https://kurashidatalab.com/bead-pattern-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算ロジック（sRGBからLabへの変換とk-means）。パレットは自作の汎用色（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

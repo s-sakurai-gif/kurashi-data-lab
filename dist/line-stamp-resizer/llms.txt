@@ -1,0 +1,15 @@
+# LINEスタンプ画像 規格チェック＆一括変換
+
+> 非公式のツールです。審査に通ることを約束するものではありません。最終確認は公式ガイドラインで行ってください。
+
+## ページ
+
+- [LINEスタンプ画像 規格チェック＆一括変換](https://kurashidatalab.com/line-stamp-resizer/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: LINE Creators Market 制作ガイドライン（スタンプ）の規格（確認日 2026-12-24）（規格の数値のみ参照・画像は端末内で処理）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

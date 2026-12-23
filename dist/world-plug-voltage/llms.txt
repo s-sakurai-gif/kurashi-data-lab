@@ -1,0 +1,15 @@
+# 海外の電圧・プラグ形状 国別早見表（変圧器はいる？）
+
+> 判定は目安です。メーカー表示と現地の案内で確認してください。
+
+## ページ
+
+- [海外の電圧・プラグ形状 国別早見表（変圧器はいる？）](https://kurashidatalab.com/world-plug-voltage/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: IEC World Plugs国別リスト（2026年終了）のアーカイブ転記から写した値（確認日 2026-12-24、資料により異なる国は備考に明記）（事実値のみ参照・図は自前作成）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

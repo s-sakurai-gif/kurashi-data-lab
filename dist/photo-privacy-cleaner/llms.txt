@@ -1,0 +1,15 @@
+# 写真の位置情報（Exif）を消す・顔や表札を隠す
+
+> 自動顔検出は未搭載です。隠す範囲は手動で指定し、保存前に目で確認してください。
+
+## ページ
+
+- [写真の位置情報（Exif）を消す・顔や表札を隠す](https://kurashidatalab.com/photo-privacy-cleaner/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: Exif形式（CIPA DC-008）の自前読み取り実装。外部ライブラリなし（確認日 2026-12-24）（自前実装・画像は端末内で処理）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

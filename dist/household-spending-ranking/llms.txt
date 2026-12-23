@@ -1,0 +1,15 @@
+# 品目別 消費額ランキング（家計調査）
+
+> 標本が小さく、順位の差が誤差の範囲のことがあります。
+
+## ページ
+
+- [品目別 消費額ランキング（家計調査）](https://kurashidatalab.com/household-spending-ranking/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 総務省統計局「家計調査」品目別ランキング（取得日2026-12-24）を加工して作成（公共データ利用規約（第1.0版）。出典と加工の明示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

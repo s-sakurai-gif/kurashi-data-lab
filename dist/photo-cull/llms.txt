@@ -1,0 +1,15 @@
+# ブレた写真・似た写真をまとめて仕分け
+
+> 写真は端末の外へ送信しません。判定は目安です。目つぶり判定は初版に含みません。
+
+## ページ
+
+- [ブレた写真・似た写真をまとめて仕分け](https://kurashidatalab.com/photo-cull/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算ロジック（ラプラシアン分散とdHash）。外部ライブラリなし（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

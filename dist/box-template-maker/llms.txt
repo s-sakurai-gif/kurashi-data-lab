@@ -1,0 +1,15 @@
+# 寸法を入れて箱の展開図を作る
+
+> 試作で寸法を確かめてください。印刷は実際のサイズ（100%）で、50mmの目盛りで確認してください。
+
+## ページ
+
+- [寸法を入れて箱の展開図を作る](https://kurashidatalab.com/box-template-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 紙の厚みの補正は中立軸の考え方による自前の整理（2026-12-24作成）。紙厚プリセットは未確認の目安値（展開図は利用者の箱作りに利用可）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

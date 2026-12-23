@@ -1,0 +1,15 @@
+# 給湯器の買い替え 10年・15年の総額比較
+
+> 結果は入力した条件での目安です。見積もりと補助金の公式案内を確認してください。
+
+## ページ
+
+- [給湯器の買い替え 10年・15年の総額比較](https://kurashidatalab.com/water-heater-total-cost/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 計算式はページ内に全文。初期値は説明用の例（実勢の統計ではない）（単価・効率・価格は利用者の入力）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

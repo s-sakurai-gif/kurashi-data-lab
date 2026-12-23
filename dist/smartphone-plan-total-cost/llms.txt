@@ -1,0 +1,15 @@
+# スマホ 4年間の実質総額を比べる
+
+> 結果は目安の計算です。各社の条件は公式の案内で確認してください。入力は送信されません。
+
+## ページ
+
+- [スマホ 4年間の実質総額を比べる](https://kurashidatalab.com/smartphone-plan-total-cost/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 計算式は自前の整理（ページ内に全文）。料金の実データは持たず初期値は計算の例（2026-12-24作成）（契約条件は利用者の入力）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

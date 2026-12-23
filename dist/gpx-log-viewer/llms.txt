@@ -1,0 +1,15 @@
+# 登山・ランのログ（GPX）を分析
+
+> 記録の振り返り用です。計画や安全の判断には公式の地図・コースタイムを使ってください。
+
+## ページ
+
+- [登山・ランのログ（GPX）を分析](https://kurashidatalab.com/gpx-log-viewer/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: GPX 1.1（TopoGrafix）の形式（確認日 2026-12-24）。勾配区分・目安式は自前の仮置き（ファイルは端末内だけで処理。地図は表示しない）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -1,0 +1,15 @@
+# llms.txt・robots.txt・sitemap.xml を作って書き出す
+
+> llms.txt の効果は確認されていません。robots.txt は強制力のない「お願い」です。
+
+## ページ
+
+- [llms.txt・robots.txt・sitemap.xml を作って書き出す](https://kurashidatalab.com/llms-txt-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 各事業者の公式ドキュメント、llmstxt.org、RFC 9309、sitemaps.org（確認日 2026-12-24）（入力は端末内だけで処理）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

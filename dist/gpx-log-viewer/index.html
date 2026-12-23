@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPXログ分析｜距離・累積標高・ペースと区間表 | くらしデータラボ</title>
+<meta name="description" content="GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPXログ分析｜距離・累積標高・ペースと区間表 | くらしデータラボ">
+<meta property="og:description" content="GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。">
+<meta property="og:url" content="https://kurashidatalab.com/gpx-log-viewer/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://kurashidatalab.com/og/travel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kurashidatalab.com/gpx-log-viewer/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "GPXログ分析｜距離・累積標高・ペースと区間表 | くらしデータラボ", "description": "GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。", "url": "https://kurashidatalab.com/gpx-log-viewer/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "旅行・おでかけ", "item": "https://kurashidatalab.com/category/travel/"}, {"@type": "ListItem", "position": 3, "name": "登山・ランのログ（GPX）を分析", "item": "https://kurashidatalab.com/gpx-log-viewer/"}]}, {"@type": "WebApplication", "name": "登山・ランのログ（GPX）を分析", "url": "https://kurashidatalab.com/gpx-log-viewer/", "applicationCategory": "HealthApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ja", "description": "GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。", "browserRequirements": "JavaScript が必要", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>:root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}.pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}main{max-width:62rem;margin:0 auto;padding:1rem}article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;box-shadow:0 1px 2px rgba(15,17,17,.08)}h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#f0f2f2;font-weight:700}.twrap{overflow-x:auto;margin:.7rem 0}label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);box-shadow:0 2px 5px rgba(213,217,217,.5)}button:hover{background:var(--btn-h)}button:active{background:#f0b800}.result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}#r{margin:.8rem 0}#r:empty{margin:0}.cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}.cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}.cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}.cards a:hover strong{color:#c7511f;text-decoration:underline}.cards span{color:var(--sub);font-size:.92rem}footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}footer.site a{color:#fff}footer.site p{margin:.35rem 0}ul,ol{padding-left:1.4rem}li{margin:.25rem 0}@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}.kdl-pop[hidden]{display:none}.kdl-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}.kdl-pop-bg{position:absolute;inset:0;background:rgba(15,17,17,.55)}.kdl-pop-card{position:relative;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(15,17,17,.28);width:100%;max-width:30rem;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem}.kdl-pop-card h2{margin:0 2.6rem .35rem 0;border:0;padding:0;font-size:1.25rem;color:#131921}.kdl-pop-lead{color:var(--sub);font-size:.94rem;margin:.2rem 0 .9rem}.kdl-pop-x{position:absolute;top:.55rem;right:.55rem;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:999px;background:#f0f2f2;border:1px solid var(--line);font-size:1.35rem;line-height:1;box-shadow:none}.kdl-pop-x:hover{background:#e3e6e6}.kdl-pop-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem}.kdl-pop-list a{display:flex;align-items:center;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.75rem 1rem;color:var(--ink);font-weight:600}.kdl-pop-list a:hover{border-color:#f3a847;text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14);color:var(--ink)}.kdl-pop-cat{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);font-weight:700;padding:.65rem 1.2rem;box-shadow:0 2px 5px rgba(213,217,217,.5)}.kdl-pop-cat:hover{background:var(--btn-h);color:var(--ink);text-decoration:none}.pr-tag{display:inline-block;background:#f3a847;color:#131921;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;margin-right:.4rem}.pr-note{color:var(--sub);font-size:.88rem}.kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}@media(max-width:640px){.kdl-pop{padding:.6rem;align-items:flex-end}.kdl-pop-card{max-width:none;padding:1.2rem 1rem 1rem;border-radius:14px 14px 10px 10px}}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず"><a href="https://kurashidatalab.com/">くらしデータラボ</a> / <a href="https://kurashidatalab.com/category/travel/">旅行・おでかけ</a> / 登山・ランのログ（GPX）を分析</nav></header>
+<main><article><p class="summary">GPXファイルを選ぶと、距離・累積の登りと下り・移動時間・平均ペース・区間表と標高グラフを端末内だけで計算します。地図は表示せず、ファイルは送信しません。</p><h1>登山・ランのログ（GPX）を分析</h1>
+<p>GPS時計やアプリで記録したGPXファイルを選ぶと、距離・累積の登りと下り・最高点と最低点・経過時間と移動時間・平均ペース・区間表・標高グラフを計算します。ファイルはこの端末のブラウザの中だけで読みます。<strong>地図は表示しません。</strong>記録した場所を外部の地図サービスに送らないための作りです。</p>
+<style>
+.gx-field{margin:.6rem 0}
+.gx-field label{display:block;font-weight:600;margin:.1rem 0}
+.gx-field input,.gx-field select{min-height:44px;max-width:100%}
+#gx-drop{border:2px dashed var(--line);border-radius:var(--radius);padding:1.2rem;text-align:center;margin:.8rem 0}
+#gx-drop.gx-over{background:#eef4fb}
+.gx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
+.gx-card{border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .8rem}
+.gx-card span{display:block;color:var(--sub);font-size:.9rem}
+.gx-card strong{font-size:1.15rem}
+.gx-note{color:var(--sub);font-size:.92rem}
+.gx-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.gx-btns button{min-height:44px}
+#gx-error{color:#b12704;font-weight:700}
+#gx-error:empty{display:none}
+#gx-chart{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius)}
+</style>
+<p id="gx-error" role="alert"></p>
+<div id="gx-drop">
+<p>GPXファイルをここにドラッグ＆ドロップ（20MBまで）</p>
+<label for="gx-file">またはファイルを選ぶ</label>
+<input id="gx-file" type="file" accept=".gpx,application/gpx+xml">
+<p class="gx-note">FIT・TCX形式は読めません。GPXとして書き出したファイルを選んでください。</p>
+</div>
+<div class="gx-field"><label for="gx-activity">活動の種類（外れ値の上限が変わります）</label>
+<select id="gx-activity"><option value="walk">歩く・登山</option>
+<option value="run">ラン</option><option value="bike">自転車</option></select></div>
+<div class="gx-field"><label for="gx-smooth">標高の平滑化</label>
+<select id="gx-smooth"><option value="0">なし</option><option value="2">弱（2m）</option>
+<option value="3" selected>標準（3m）</option><option value="5">強（5m）</option>
+<option value="10">とても強（10m）</option></select></div>
+<div class="gx-field"><label for="gx-seglen">区間の長さ</label>
+<select id="gx-seglen"><option value="100">100m</option><option value="250">250m</option>
+<option value="500" selected>500m</option><option value="1000">1km</option></select></div>
+<div class="gx-field"><label for="gx-rest">止まっているとみなす速さの上限（m/s）</label>
+<input id="gx-rest" type="number" min="0" max="5" step="0.1" value="0.5"></div>
+<div class="gx-field"><label for="gx-gap">記録の途切れとみなす間隔（秒）</label>
+<input id="gx-gap" type="number" min="10" max="86400" step="10" value="600"></div>
+<div class="gx-field"><label for="gx-restpct">計画の休憩割合（%）</label>
+<input id="gx-restpct" type="number" min="0" max="200" step="1" value="20"></div>
+<div class="gx-field"><label for="gx-plantotal">自分の計画の合計（分・任意）</label>
+<input id="gx-plantotal" type="number" min="0" step="1"></div>
+<div class="gx-field"><label for="gx-targetpace">目標ペース（秒/km・任意）</label>
+<input id="gx-targetpace" type="number" min="0" step="1"></div>
+<div id="r" aria-live="polite"><p>GPXファイルを選ぶと、ここに結果が出ます。</p></div>
+<div class="gx-btns">
+<button type="button" id="gx-csv">区間表をCSVで保存</button>
+<button type="button" id="gx-png">標高グラフを画像で保存</button>
+</div>
+<h2>使い方</h2>
+<p>GPXファイルをドラッグ＆ドロップするか、「ファイルを選ぶ」から選んでください。結果はその場で表示されます。活動の種類・平滑化・区間の長さなどを変えると、読み込んだ記録のまま計算し直します。標高グラフは、線の色が勾配の区分（急な登り・登り・平ら・下り・急な下り）を表します。グラフをタップするか、グラフにフォーカスして左右の矢印キーを押すと、その位置の距離と標高が表示されます。区間表はCSV、グラフは画像として保存できます。</p>
+<h2>式と前提</h2>
+<p>距離は、記録点の間を楕円体（WGS84）上の距離として足し上げます。セグメントのつなぎ目と、記録が途切れた区間（初期値600秒超）の距離は足しません。速さが活動ごとの上限（歩く6m/s、ラン10m/s、自転車25m/s）を超える区間は、位置の飛びとして除き、件数を表示します。累積の登りと下りは、標高を5点の移動中央値でならしてから、しきい値（標準3m）以上の上下だけを数える方法で合計します。しきい値を大きくすると合計は小さくなります。移動時間は、速さが設定値以上の区間の時間の合計です。区間表は、選んだ長さごとに境界を線形補間して切り分け、最後の余りが区間の2割未満なら直前の区間に合流させます。勾配の区分（平ら±3%未満など）は自前の目安です。計画との比較は、歩行時間（時）＝距離km÷4＋登りm÷600＋下りm÷1200という自前の目安の式で、公式のコースタイムとは別物です。</p>
+<h2>具体例</h2>
+<h3>例1: 直線1kmの記録</h3>
+<p>緯度35度で経度方向に0.0122度、11点を10秒間隔で記録した例では、距離は約1,109m、経過時間は100秒、平均ペースは約9分01秒/kmになります。標高が100mから200mまで一定に上がる記録なら、累積の登りは100m、下りは0mです。</p>
+<h3>例2: 標高の揺れがある記録</h3>
+<p>平らな道でも、標高の記録が上下に1〜2m揺れると、平滑化なしの合計では登りと下りがそれぞれ数十mになることがあります。標準（3m）の平滑化では、その揺れは数えられず、合計は小さくなります。結果画面には平滑化なしの合計も出すので、差を見て強さを選んでください。</p>
+<h2>よくある質問</h2>
+<div class="faq"><h3>GPXファイルはどこかに送られますか？</h3><p>送られません。ファイルはこの端末のブラウザの中だけで読み、計算も端末内で行います。地図も表示しないので、記録した場所が外に出ることはありません。</p><h3>累積標高がアプリの表示と違うのはなぜですか？</h3><p>標高の記録には細かい揺れ（ノイズ）があり、そのまま足すと登りも下りも大きく出ます。このツールは中央値でならしてから、小さな上下を数えない方法で合計します。平滑化の強さを変えると値も変わります。平滑化なしの合計もあわせて表示するので、差の大きさを確認できます。</p><h3>FITやTCXのファイルは読めますか？</h3><p>読めません。GPX形式のファイルだけに対応しています。時計やアプリの設定でGPXとして書き出してから選んでください。</p><h3>移動時間と経過時間の違いは何ですか？</h3><p>経過時間は記録の最初から最後まで、移動時間は速さが設定値（初期値0.5m/s）以上の区間だけを足した時間です。休憩時間は経過時間から移動時間を引いた値です。記録が途切れた区間は、どちらにも入れません。</p><h3>コースタイムの計画との比較は何の式ですか？</h3><p>歩行時間（時）＝距離km÷4＋登りm÷600＋下りm÷1200という自前の目安の式です。公式のコースタイムとは別物で、体力や安全の判断には使えません。</p></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPXファイルはどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。ファイルはこの端末のブラウザの中だけで読み、計算も端末内で行います。地図も表示しないので、記録した場所が外に出ることはありません。"}}, {"@type": "Question", "name": "累積標高がアプリの表示と違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "標高の記録には細かい揺れ（ノイズ）があり、そのまま足すと登りも下りも大きく出ます。このツールは中央値でならしてから、小さな上下を数えない方法で合計します。平滑化の強さを変えると値も変わります。平滑化なしの合計もあわせて表示するので、差の大きさを確認できます。"}}, {"@type": "Question", "name": "FITやTCXのファイルは読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "読めません。GPX形式のファイルだけに対応しています。時計やアプリの設定でGPXとして書き出してから選んでください。"}}, {"@type": "Question", "name": "移動時間と経過時間の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "経過時間は記録の最初から最後まで、移動時間は速さが設定値（初期値0.5m/s）以上の区間だけを足した時間です。休憩時間は経過時間から移動時間を引いた値です。記録が途切れた区間は、どちらにも入れません。"}}, {"@type": "Question", "name": "コースタイムの計画との比較は何の式ですか？", "acceptedAnswer": {"@type": "Answer", "text": "歩行時間（時）＝距離km÷4＋登りm÷600＋下りm÷1200という自前の目安の式です。公式のコースタイムとは別物で、体力や安全の判断には使えません。"}}]}</script>
+<h2>出典</h2>
+<p>GPXはTopoGrafixが定めたXML形式で、現行は1.1です。緯度・経度はWGS84の度、標高はメートル、時刻はUTCで記録されます（<a href="https://www.topografix.com/GPX/1/1/gpx.xsd" rel="noopener" target="_blank">GPX 1.1 スキーマ</a>、確認日 2026-12-24）。勾配の区分、平滑化のしきい値、コースタイムの目安式は自前の仮置きです。</p>
+<h2>注意書き</h2>
+<p>この分析は記録の振り返り用です。山行の計画や安全の判断には、公式の地図やコースタイム、最新の気象情報を使ってください。記録の精度は機器や受信状態で変わり、距離や標高は実際の値と異なることがあります。</p>
+<h2>あわせて使うツール</h2>
+<ul class="cards"><li><a href="/hiking-time/"><strong>登山の所要時間</strong><span>距離と高低差から時間を出す</span></a></li><li><a href="/marathon-pace/"><strong>マラソンのペース計算</strong><span>目標タイムからペースを出す</span></a></li><li><a href="/hyakumeizan/"><strong>日本百名山一覧</strong><span>百名山の標高と場所の一覧</span></a></li><li><a href="/weekly-weather/"><strong>週間天気</strong><span>1週間の天気予報</span></a></li></ul>
+<script src="geo.js" defer></script>
+<script src="core.js" defer></script>
+<script src="app.js" defer></script>
+<noscript><p>このツールの利用にはJavaScriptが必要です。</p></noscript><h2>あわせて使うツール</h2><ul><li><a href="/hiking-time/">登山のコースタイム計算（距離・標高差から）</a></li><li><a href="/marathon-pace/">マラソンのペース・完走タイム計算</a></li><li><a href="/hyakumeizan/">日本百名山の標高・所在地の一覧</a></li><li><a href="/weekly-weather/">都道府県別の週間天気（47地点・7日間）</a></li></ul></article></main>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
+<p>データ出典: GPX 1.1（TopoGrafix）の形式（確認日 2026-12-24）。勾配区分・目安式は自前の仮置き（ファイルは端末内だけで処理。地図は表示しない）</p>
+<p>記録の振り返り用です。計画や安全の判断には公式の地図・コースタイムを使ってください。</p></footer>
+<div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/hiking-time/">登山のコースタイム計算（距離・標高差から）</a></li><li><a href="/marathon-pace/">マラソンのペース・完走タイム計算</a></li><li><a href="/hyakumeizan/">日本百名山の標高・所在地の一覧</a></li></ul><a class="kdl-pop-cat" href="/category/travel/">旅行・おでかけの一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
+var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
+if(!pop)return;
+var force=/[?&]pop=1(&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
+var shown=false,start=Date.now(),shownAt=0,lastFocus=null,trigger='';
+function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+// GA4計測: GTM用dataLayer.push＋gtag直接対応（GTM経由の場合はGTM側でカスタムイベントトリガー→GA4イベントタグが必要）
+function track(name,params){
+ params=params||{};params.page_path=location.pathname;
+ try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
+ try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
+}
+function show(t){
+ if(shown)return;shown=true;mark();trigger=t||'manual';shownAt=Date.now();
+ lastFocus=document.activeElement;
+ pop.hidden=false;
+ track('exit_popup_view',{trigger:trigger});
+ var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+}
+function close(method){
+ if(pop.hidden)return;
+ pop.hidden=true;
+ track('exit_popup_close',{close_method:method||'button',trigger:trigger,
+  dwell_seconds:shownAt?Math.round((Date.now()-shownAt)/100)/10:0});
+ document.removeEventListener('keydown',onKey,true);
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+pop.querySelectorAll('a[href]').forEach(function(a){
+ a.addEventListener('click',function(){
+  track('exit_popup_click',{trigger:trigger,link_url:a.href,
+   link_text:(a.textContent||'').trim().slice(0,100)});
+ });
+});
+function onKey(e){
+ if(e.key==='Escape'){e.preventDefault();close('esc');return;}
+ if(e.key!=='Tab')return;
+ var f=pop.querySelectorAll('a[href],button');
+ if(!f.length)return;
+ var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
+pop.querySelector('.kdl-pop-x').addEventListener('click',function(){close('button');});
+pop.querySelector('.kdl-pop-bg').addEventListener('click',function(){close('backdrop');});
+document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
+// トリガー1: マウスが画面上部から離れたとき（PCの離脱意図）
+document.addEventListener('mouseout',function(e){
+ if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
+});
+// トリガー2: 滞在15秒以上 かつ スクロール30%以上（スマホ含む）
+// トリガー3: ページ下部到達（スクロール90%以上）
+function scrollRatio(){
+ var d=document.documentElement;
+ var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+ if(h<=window.innerHeight)return 1;
+ return (window.scrollY+window.innerHeight)/h;
+}
+function checkStay(){
+ var r=scrollRatio();
+ if(r>=0.9){show('bottom');return true;}
+ if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
+ return false;
+}
+window.addEventListener('scroll',checkStay,{passive:true});
+var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+// 表示確認用: ?pop=1 で即時表示
+if(force)show('manual');
+})();</script>
+</body></html>

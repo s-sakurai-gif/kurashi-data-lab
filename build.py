@@ -176,6 +176,15 @@ CATEGORIES = [
  ]),
 ]
 
+# 新規ページ40本をカテゴリ一覧へ登録
+from np_registry import NP_PAGES as _NP_CAT
+for _slug, (_hub, _desc, _rel, (_big, _small)) in _NP_CAT.items():
+    for _b, _subs in CATEGORIES:
+        if _b == _big:
+            for _sn, _slugs in _subs:
+                if _sn == _small and _slug not in _slugs:
+                    _slugs.append(_slug)
+
 AFFILIATE = {
  "moving-calc": [("ハコブ引っ越しサービス", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C3TEOI+4HN6+TS3OI", "引っ越し業者の見積もり・予約サービス")],
  "bousai-calc": [("Jackery ポータブル電源", "https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI", "停電・防災用のポータブル電源"),
@@ -271,6 +280,9 @@ SEO_EXTRA = {
  "researcher-x": ("study", "生成AI、機械学習、経済、マーケティング、宇宙・天文学、気候変動の6分野から、参考になる有識者のXアカウントを分野ごとに最大10名、肩書きと選定理由つきで紹介します。", ["lessons", "shikaku", "reading-pace", "star-sky"]),
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
+    SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
+from np_registry import NP_PAGES as _NP_PAGES
+for _slug, (_hub, _desc, _rel, _cat) in _NP_PAGES.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
 # 追加ハブ2本（業界・実務／都道府県別）
 SEO_HUBS = SEO_HUBS + [
@@ -1727,10 +1739,12 @@ import sites_new4
 import sites_new1
 import sites_new3
 import sites_new2
+import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
+_NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

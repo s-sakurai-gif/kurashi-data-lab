@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>座標入力で面積・距離を測る｜㎡・坪・畝・反への換算 | くらしデータラボ</title>
+<meta name="description" content="緯度・経度を手入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示します。なぞった線の距離と徒歩の目安も出ます。座標は送信しません。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="座標入力で面積・距離を測る｜㎡・坪・畝・反への換算 | くらしデータラボ">
+<meta property="og:description" content="緯度・経度を手入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示します。なぞった線の距離と徒歩の目安も出ます。座標は送信しません。">
+<meta property="og:url" content="https://kurashidatalab.com/map-area-measure/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://kurashidatalab.com/og/living.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kurashidatalab.com/map-area-measure/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}}, {"@type": "WebPage", "name": "座標入力で面積・距離を測る｜㎡・坪・畝・反への換算 | くらしデータラボ", "description": "緯度・経度を手入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示します。なぞった線の距離と徒歩の目安も出ます。座標は送信しません。", "url": "https://kurashidatalab.com/map-area-measure/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "publisher": {"@type": "Organization", "name": "くらしデータラボ", "url": "https://kurashidatalab.com/"}, "about": "緯度・経度を手入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示します。なぞった線の距離と徒歩の目安も出ます。座標は送信しません。"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしデータラボ", "item": "https://kurashidatalab.com/"}, {"@type": "ListItem", "position": 2, "name": "暮らし・住まい", "item": "https://kurashidatalab.com/category/living/"}, {"@type": "ListItem", "position": 3, "name": "座標入力で面積・距離を測る（㎡・坪・畝・反）", "item": "https://kurashidatalab.com/map-area-measure/"}]}, {"@type": "WebApplication", "name": "座標入力で面積・距離を測る（㎡・坪・畝・反）", "url": "https://kurashidatalab.com/map-area-measure/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ja", "description": "緯度・経度を手で入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示し、なぞった線の距離と徒歩の目安も出します。地図タイルや現在地は使わず、座標は送信しません。", "browserRequirements": "JavaScript が必要", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>:root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}.pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}main{max-width:62rem;margin:0 auto;padding:1rem}article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;box-shadow:0 1px 2px rgba(15,17,17,.08)}h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#f0f2f2;font-weight:700}.twrap{overflow-x:auto;margin:.7rem 0}label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);box-shadow:0 2px 5px rgba(213,217,217,.5)}button:hover{background:var(--btn-h)}button:active{background:#f0b800}.result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}#r{margin:.8rem 0}#r:empty{margin:0}.cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}.cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}.cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}.cards a:hover strong{color:#c7511f;text-decoration:underline}.cards span{color:var(--sub);font-size:.92rem}footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}footer.site a{color:#fff}footer.site p{margin:.35rem 0}ul,ol{padding-left:1.4rem}li{margin:.25rem 0}@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}.kdl-pop[hidden]{display:none}.kdl-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}.kdl-pop-bg{position:absolute;inset:0;background:rgba(15,17,17,.55)}.kdl-pop-card{position:relative;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(15,17,17,.28);width:100%;max-width:30rem;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem}.kdl-pop-card h2{margin:0 2.6rem .35rem 0;border:0;padding:0;font-size:1.25rem;color:#131921}.kdl-pop-lead{color:var(--sub);font-size:.94rem;margin:.2rem 0 .9rem}.kdl-pop-x{position:absolute;top:.55rem;right:.55rem;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:999px;background:#f0f2f2;border:1px solid var(--line);font-size:1.35rem;line-height:1;box-shadow:none}.kdl-pop-x:hover{background:#e3e6e6}.kdl-pop-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem}.kdl-pop-list a{display:flex;align-items:center;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.75rem 1rem;color:var(--ink);font-weight:600}.kdl-pop-list a:hover{border-color:#f3a847;text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14);color:var(--ink)}.kdl-pop-cat{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);font-weight:700;padding:.65rem 1.2rem;box-shadow:0 2px 5px rgba(213,217,217,.5)}.kdl-pop-cat:hover{background:var(--btn-h);color:var(--ink);text-decoration:none}.pr-tag{display:inline-block;background:#f3a847;color:#131921;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;margin-right:.4rem}.pr-note{color:var(--sub);font-size:.88rem}.kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}@media(max-width:640px){.kdl-pop{padding:.6rem;align-items:flex-end}.kdl-pop-card{max-width:none;padding:1.2rem 1rem 1rem;border-radius:14px 14px 10px 10px}}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず"><a href="https://kurashidatalab.com/">くらしデータラボ</a> / <a href="https://kurashidatalab.com/category/living/">暮らし・住まい</a> / 座標入力で面積・距離を測る（㎡・坪・畝・反）</nav></header>
+<main><article><p class="summary">緯度・経度を手入力するか模式図に点を打つと、囲んだ土地の面積を㎡・坪・畝・反で表示します。なぞった線の距離と徒歩の目安も出ます。座標は送信しません。</p><h1>座標入力で面積・距離を測る（㎡・坪・畝・反）</h1>
+<p>土地や畑の面積、道のりの距離を、緯度・経度の手入力から計算します。面積は㎡・a・haに加えて、坪・畝・反でも表示します。<strong>このツールは地図タイルを読み込まず、現在地の取得もしません。</strong>座標を入力欄に貼り付けるか、模式図の上で点を打って測る作りにしています。入力した座標はこの端末のブラウザの中だけで計算し、外部へは送りません。</p>
+<style>
+.ma-controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:.8rem 0}
+.ma-controls label{display:block;font-weight:600}
+.ma-controls button{min-height:44px}
+#ma-coords{width:100%;min-height:8rem;font-family:monospace}
+#ma-canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);touch-action:none}
+.ma-warn{color:#b12704;font-weight:700}
+.ma-note{color:var(--sub);font-size:.92rem}
+#ma-error{color:#b12704;font-weight:700}
+#ma-error:empty{display:none}
+#ma-geojson-text{width:100%;min-height:6rem}
+</style>
+<fieldset>
+<legend>測るもの</legend>
+<label><input type="radio" name="ma-mode" value="area" checked> 面積（点を囲む）</label>
+<label><input type="radio" name="ma-mode" value="distance"> 距離（点をなぞる）</label>
+</fieldset>
+<label for="ma-coords">座標（1行に1点、「緯度,経度」の順。最大500点）</label>
+<textarea id="ma-coords">35.000000,139.000000
+35.000000,139.001000
+35.001000,139.001000
+35.001000,139.000000</textarea>
+<p class="ma-note">上の4点は例です。緯度・経度の幅が0.001度ずつの長方形で、面積は約10,128㎡になります。</p>
+<p id="ma-error" role="alert"></p>
+<div class="ma-controls">
+<button type="button" id="ma-apply">座標を反映して測る</button>
+<button type="button" id="ma-undo">1点戻す</button>
+<button type="button" id="ma-clear">全部消す</button>
+<button type="button" id="ma-png">模式図を画像で保存</button>
+<button type="button" id="ma-geojson">GeoJSONをコピー</button>
+</div>
+<canvas id="ma-canvas" width="880" height="520" aria-label="模式図。クリックまたはタップで点を追加でき、点はドラッグで動かせます"></canvas>
+<div id="r" aria-live="polite"></div>
+<div id="ma-geojson-wrap" hidden>
+<label for="ma-geojson-text">GeoJSON（経度,緯度の順）</label>
+<textarea id="ma-geojson-text" readonly></textarea>
+</div>
+<h2>使い方</h2>
+<p>面積を測るときは、土地の外形に沿う順番で角の座標を1行ずつ入れ、「座標を反映して測る」を押します。3点以上で面積が出ます。座標が分からない場合は、まず例の座標で反映してから、模式図の上で点をドラッグしたり、クリックで点を追加したりして形を整える方法もあります。ただし模式図は実際の地図ではないので、形の確認用として使ってください。距離を測るときは「距離」を選び、通る順番に点を入れます。区間の数と徒歩の目安（1分80mとして計算）も出ます。座標は地図アプリやGPS機器で調べた値を貼り付けてください。全角の数字や全角のコンマも受け付けます。</p>
+<h2>式と前提</h2>
+<p>面積は、地球の形をWGS84（世界測地系）の楕円体として、頂点を基準点の周りの平面に写してから多角形の面積を計算しています。範囲が広いほど写し方の誤差が出るため、緯度・経度の幅が5度を超える場合は面積を表示しません。距離は楕円体上の最短距離（Vincentyの逆解法）で計算し、収束しない場合は球の式に切り替えます。単位の換算は、1坪＝400÷121㎡（約3.306㎡）、1畝＝30坪、1反＝300坪、1a＝100㎡、1ha＝10,000㎡です。坪・畝・反は参考表示で、取引や証明には法定計量単位が使われます。入力する座標は、世界測地系（WGS84）または日本測地系2011の緯度・経度を想定しています。古い日本測地系（Tokyo Datum）の座標を入れると、場所がずれて計算されます。</p>
+<h2>単位の早見表</h2>
+<div class="twrap"><table>
+<thead><tr><th>単位</th><th>㎡</th><th>坪</th></tr></thead>
+<tbody>
+<tr><td>1坪</td><td>約3.306</td><td>1</td></tr>
+<tr><td>1畝</td><td>約99.17</td><td>30</td></tr>
+<tr><td>1反</td><td>約991.7</td><td>300</td></tr>
+<tr><td>1a</td><td>100</td><td>約30.25</td></tr>
+<tr><td>1ha</td><td>10,000</td><td>約3,025</td></tr>
+</tbody></table></div>
+<h2>具体例</h2>
+<h3>例1: 0.001度四方の長方形</h3>
+<p>緯度35度付近で、緯度・経度とも0.001度ずつの長方形（初期表示の例）は、面積が約10,128㎡、坪では約3,064坪、畝では約102畝、反では約10.2反、周囲は約404mです。1反が約992㎡なので、10反で約1haになることが分かります。</p>
+<h3>例2: 100m四方に近い区画</h3>
+<p>同じ緯度で緯度の幅を約0.0009度、経度の幅を約0.0011度にすると、1辺が約100mの正方形に近くなり、面積は約10,000㎡（1ha）です。畑の区画を反で数えるときは、表示された反の値を目安にしてください。</p>
+<h2>よくある質問</h2>
+<div class="faq"><h3>登記簿の面積と違うのはなぜですか？</h3><p>登記簿の面積は、土地家屋調査士などが測量した結果です。ここでは入力した座標を結んだ図形の面積を計算するだけなので、入力の精度や結び方で結果が変わります。売買や申請に使う数値は、登記簿や測量の成果で確認してください。</p><h3>地図が表示されないのはなぜですか？</h3><p>このツールは地図タイルを読み込まず、手入力の座標と模式図だけで測る作りにしています。位置情報を取得することもありません。座標は、地図アプリなどで調べた緯度・経度を貼り付けてください。</p><h3>坪や畝は正式な単位ですか？</h3><p>坪・畝・反は昔からの土地の単位で、換算は1坪＝約3.306㎡として計算しています。計量法では、取引や証明には法定計量単位（㎡など）を使うこととされているため、ここでは参考表示にしています。</p><h3>囲んだ線が交差したらどうなりますか？</h3><p>辺同士が交差していると、面積は計算上の値になり、実際の広さとは一致しません。その場合は画面に警告が出ます。土地の外形に沿う順番で点を入れてください。</p><h3>座標の順番は緯度と経度のどちらが先ですか？</h3><p>1行に「緯度,経度」の順で入れてください。GeoJSONで書き出すときは、仕様どおり「経度,緯度」の順に並べ替えます。全角の数字や全角のコンマも受け付けます。</p></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "登記簿の面積と違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "登記簿の面積は、土地家屋調査士などが測量した結果です。ここでは入力した座標を結んだ図形の面積を計算するだけなので、入力の精度や結び方で結果が変わります。売買や申請に使う数値は、登記簿や測量の成果で確認してください。"}}, {"@type": "Question", "name": "地図が表示されないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "このツールは地図タイルを読み込まず、手入力の座標と模式図だけで測る作りにしています。位置情報を取得することもありません。座標は、地図アプリなどで調べた緯度・経度を貼り付けてください。"}}, {"@type": "Question", "name": "坪や畝は正式な単位ですか？", "acceptedAnswer": {"@type": "Answer", "text": "坪・畝・反は昔からの土地の単位で、換算は1坪＝約3.306㎡として計算しています。計量法では、取引や証明には法定計量単位（㎡など）を使うこととされているため、ここでは参考表示にしています。"}}, {"@type": "Question", "name": "囲んだ線が交差したらどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "辺同士が交差していると、面積は計算上の値になり、実際の広さとは一致しません。その場合は画面に警告が出ます。土地の外形に沿う順番で点を入れてください。"}}, {"@type": "Question", "name": "座標の順番は緯度と経度のどちらが先ですか？", "acceptedAnswer": {"@type": "Answer", "text": "1行に「緯度,経度」の順で入れてください。GeoJSONで書き出すときは、仕様どおり「経度,緯度」の順に並べ替えます。全角の数字や全角のコンマも受け付けます。"}}]}</script>
+<h2>出典</h2>
+<p>楕円体の定義値は、米国国家地理空間情報局（NGA）のWGS84（長半径6,378,137m、扁平率の逆数298.257223563）を使っています（<a href="https://earth-info.nga.mil/" rel="noopener" target="_blank">NGA</a>、確認日 2026-12-24）。坪の換算は、1尺＝10÷33m、1坪＝6尺四方という度量衡法以来の定義（400÷121㎡）によります。徒歩の目安（1分80m）の一次資料は確認できていないため、参考値として表示しています。</p>
+<h2>注意書き</h2>
+<p>参考値です。登記簿の面積や測量の成果とは一致しません。売買・申請・境界の判断には使えません。入力座標の精度（小数点以下の桁数）によって、結果は変わります。緯度・経度の小数第5位は約1m、第6位は約0.1mの違いにあたります。</p>
+<h2>あわせて使うツール</h2>
+<ul class="cards"><li><a href="/tsubo-tatami/"><strong>坪・畳・㎡換算</strong><span>坪と畳と㎡を相互に換算</span></a></li><li><a href="/garden/"><strong>家庭菜園の計画</strong><span>面積から畝と株数を出す</span></a></li><li><a href="/rent-tsubo/"><strong>賃料の坪単価</strong><span>家賃を坪あたりに換算</span></a></li><li><a href="/hiking-time/"><strong>登山の所要時間</strong><span>距離と高低差から時間を出す</span></a></li></ul>
+<script src="geo.js" defer></script>
+<script src="app.js" defer></script>
+<noscript><p>このツールの利用にはJavaScriptが必要です。</p></noscript><h2>あわせて使うツール</h2><ul><li><a href="/tsubo-tatami/">坪・畳・㎡・尺貫法の換算</a></li><li><a href="/garden/">家庭菜園の播種・植付け・収穫カレンダー</a></li><li><a href="/rent-tsubo/">賃料坪単価計算</a></li><li><a href="/hiking-time/">登山のコースタイム計算（距離・標高差から）</a></li></ul></article></main>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
+<p>データ出典: NGA WGS84の定義値、度量衡法以来の坪の換算（確認日 2026-12-24）（入力は端末内だけで処理。地図タイル・現在地は不使用）</p>
+<p>参考値です。登記簿の面積や測量の成果とは一致しません。</p></footer>
+<div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/tsubo-tatami/">坪・畳・㎡・尺貫法の換算</a></li><li><a href="/garden/">家庭菜園の播種・植付け・収穫カレンダー</a></li><li><a href="/rent-tsubo/">賃料坪単価計算</a></li></ul><a class="kdl-pop-cat" href="/category/living/">暮らし・住まいの一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
+var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
+if(!pop)return;
+var force=/[?&]pop=1(&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
+var shown=false,start=Date.now(),shownAt=0,lastFocus=null,trigger='';
+function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+// GA4計測: GTM用dataLayer.push＋gtag直接対応（GTM経由の場合はGTM側でカスタムイベントトリガー→GA4イベントタグが必要）
+function track(name,params){
+ params=params||{};params.page_path=location.pathname;
+ try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
+ try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
+}
+function show(t){
+ if(shown)return;shown=true;mark();trigger=t||'manual';shownAt=Date.now();
+ lastFocus=document.activeElement;
+ pop.hidden=false;
+ track('exit_popup_view',{trigger:trigger});
+ var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+}
+function close(method){
+ if(pop.hidden)return;
+ pop.hidden=true;
+ track('exit_popup_close',{close_method:method||'button',trigger:trigger,
+  dwell_seconds:shownAt?Math.round((Date.now()-shownAt)/100)/10:0});
+ document.removeEventListener('keydown',onKey,true);
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+pop.querySelectorAll('a[href]').forEach(function(a){
+ a.addEventListener('click',function(){
+  track('exit_popup_click',{trigger:trigger,link_url:a.href,
+   link_text:(a.textContent||'').trim().slice(0,100)});
+ });
+});
+function onKey(e){
+ if(e.key==='Escape'){e.preventDefault();close('esc');return;}
+ if(e.key!=='Tab')return;
+ var f=pop.querySelectorAll('a[href],button');
+ if(!f.length)return;
+ var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
+pop.querySelector('.kdl-pop-x').addEventListener('click',function(){close('button');});
+pop.querySelector('.kdl-pop-bg').addEventListener('click',function(){close('backdrop');});
+document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
+// トリガー1: マウスが画面上部から離れたとき（PCの離脱意図）
+document.addEventListener('mouseout',function(e){
+ if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
+});
+// トリガー2: 滞在15秒以上 かつ スクロール30%以上（スマホ含む）
+// トリガー3: ページ下部到達（スクロール90%以上）
+function scrollRatio(){
+ var d=document.documentElement;
+ var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+ if(h<=window.innerHeight)return 1;
+ return (window.scrollY+window.innerHeight)/h;
+}
+function checkStay(){
+ var r=scrollRatio();
+ if(r>=0.9){show('bottom');return true;}
+ if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
+ return false;
+}
+window.addEventListener('scroll',checkStay,{passive:true});
+var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+// 表示確認用: ?pop=1 で即時表示
+if(force)show('manual');
+})();</script>
+</body></html>

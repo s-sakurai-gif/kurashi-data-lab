@@ -1,0 +1,15 @@
+# 録音を聞きやすく（雑音除去・音量そろえ・無音カット）
+
+> 他人の声を含む録音は同意の範囲で扱ってください。ファイルは送信されません。
+
+## ページ
+
+- [録音を聞きやすく（雑音除去・音量そろえ・無音カット）](https://kurashidatalab.com/voice-memo-cleanup/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: ラウドネスはITU-R BS.1770 / EBU R128の方式（2026-12-24確認）。ノイズ除去は自前実装（録音ファイルは利用者のもの）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -1,0 +1,879 @@
+{
+ "meta": {
+  "survey": "住宅・土地統計調査",
+  "year": 2023,
+  "prev_year": 2018,
+  "survey_date": "2023-10-01",
+  "retrieved": "2026-12-24",
+  "source_url": "https://www.stat.go.jp/data/jyutaku/2023/pdf/kihon_gaiyou.pdf",
+  "prev_source_url": "https://www.stat.go.jp/data/jyutaku/2018/pdf/kihon_gaiyou.pdf",
+  "license": "出典を表示して利用（統計局の案内による）",
+  "unit_note": "総住宅数・空き家数は公表単位の千戸。空き家率・持ち家率は公表値。",
+  "rent_basis": "都道府県別の2023年家賃・延べ面積は一次表の現物を確認できなかったため未掲載。prevの家賃・延べ面積は2018年の値（借家・専用住宅の1か月当たり家賃、専用住宅の1住宅当たり延べ面積）。"
+ },
+ "national": {
+  "name": "全国",
+  "total_h_k": 65047,
+  "vacant_k": 9002,
+  "vacant_rate": 13.8,
+  "excl_vacant_rate": 5.9,
+  "owner_rate": 60.9,
+  "prev": {
+   "total_h_k": 62407,
+   "vacant_rate": 13.6,
+   "owner_rate": 61.2,
+   "floor_area": 92.06,
+   "rent": 55695
+  },
+  "rent_2023": 59656,
+  "floor_area_2023_senyo": 90.86
+ },
+ "items": [
+  {
+   "code": "01",
+   "name": "北海道",
+   "kana": "ほっかいどう",
+   "region": "北海道",
+   "total_h_k": 2889,
+   "vacant_k": 452,
+   "vacant_rate": 15.6,
+   "excl_vacant_rate": 5.6,
+   "owner_rate": 57.0,
+   "prev": {
+    "total_h_k": 2807,
+    "vacant_rate": 13.5,
+    "owner_rate": 56.3,
+    "floor_area": 90.16,
+    "rent": 41715
+   }
+  },
+  {
+   "code": "02",
+   "name": "青森県",
+   "kana": "あおもり",
+   "region": "東北",
+   "total_h_k": 590,
+   "vacant_k": 99,
+   "vacant_rate": 16.7,
+   "excl_vacant_rate": 9.3,
+   "owner_rate": 71.4,
+   "prev": {
+    "total_h_k": 592,
+    "vacant_rate": 15.0,
+    "owner_rate": 70.3,
+    "floor_area": 119.95,
+    "rent": 38264
+   }
+  },
+  {
+   "code": "03",
+   "name": "岩手県",
+   "kana": "いわて",
+   "region": "東北",
+   "total_h_k": 579,
+   "vacant_k": 100,
+   "vacant_rate": 17.3,
+   "excl_vacant_rate": 9.3,
+   "owner_rate": 70.3,
+   "prev": {
+    "total_h_k": 579,
+    "vacant_rate": 16.1,
+    "owner_rate": 69.9,
+    "floor_area": 118.87,
+    "rent": 39990
+   }
+  },
+  {
+   "code": "04",
+   "name": "宮城県",
+   "kana": "みやぎ",
+   "region": "東北",
+   "total_h_k": 1129,
+   "vacant_k": 140,
+   "vacant_rate": 12.4,
+   "excl_vacant_rate": 4.6,
+   "owner_rate": 60.0,
+   "prev": {
+    "total_h_k": 1089,
+    "vacant_rate": 12.0,
+    "owner_rate": 58.1,
+    "floor_area": 96.48,
+    "rent": 48894
+   }
+  },
+  {
+   "code": "05",
+   "name": "秋田県",
+   "kana": "あきた",
+   "region": "東北",
+   "total_h_k": 441,
+   "vacant_k": 70,
+   "vacant_rate": 15.8,
+   "excl_vacant_rate": 10.0,
+   "owner_rate": 77.1,
+   "prev": {
+    "total_h_k": 446,
+    "vacant_rate": 13.6,
+    "owner_rate": 77.3,
+    "floor_area": 130.41,
+    "rent": 39404
+   }
+  },
+  {
+   "code": "06",
+   "name": "山形県",
+   "kana": "やまがた",
+   "region": "東北",
+   "total_h_k": 455,
+   "vacant_k": 62,
+   "vacant_rate": 13.5,
+   "excl_vacant_rate": 7.9,
+   "owner_rate": 75.0,
+   "prev": {
+    "total_h_k": 449,
+    "vacant_rate": 12.1,
+    "owner_rate": 74.9,
+    "floor_area": 133.57,
+    "rent": 42234
+   }
+  },
+  {
+   "code": "07",
+   "name": "福島県",
+   "kana": "ふくしま",
+   "region": "東北",
+   "total_h_k": 863,
+   "vacant_k": 131,
+   "vacant_rate": 15.2,
+   "excl_vacant_rate": 7.3,
+   "owner_rate": 68.3,
+   "prev": {
+    "total_h_k": 861,
+    "vacant_rate": 14.3,
+    "owner_rate": 67.7,
+    "floor_area": 111.42,
+    "rent": 41386
+   }
+  },
+  {
+   "code": "08",
+   "name": "茨城県",
+   "kana": "いばらき",
+   "region": "関東",
+   "total_h_k": 1391,
+   "vacant_k": 196,
+   "vacant_rate": 14.1,
+   "excl_vacant_rate": 6.7,
+   "owner_rate": 69.4,
+   "prev": {
+    "total_h_k": 1329,
+    "vacant_rate": 14.8,
+    "owner_rate": 71.2,
+    "floor_area": 106.97,
+    "rent": 45231
+   }
+  },
+  {
+   "code": "09",
+   "name": "栃木県",
+   "kana": "とちぎ",
+   "region": "関東",
+   "total_h_k": 971,
+   "vacant_k": 164,
+   "vacant_rate": 16.9,
+   "excl_vacant_rate": 6.6,
+   "owner_rate": 69.1,
+   "prev": {
+    "total_h_k": 927,
+    "vacant_rate": 17.3,
+    "owner_rate": 69.1,
+    "floor_area": 105.59,
+    "rent": 44953
+   }
+  },
+  {
+   "code": "10",
+   "name": "群馬県",
+   "kana": "ぐんま",
+   "region": "関東",
+   "total_h_k": 967,
+   "vacant_k": 161,
+   "vacant_rate": 16.7,
+   "excl_vacant_rate": 7.6,
+   "owner_rate": 71.1,
+   "prev": {
+    "total_h_k": 949,
+    "vacant_rate": 16.7,
+    "owner_rate": 71.4,
+    "floor_area": 106.09,
+    "rent": 42601
+   }
+  },
+  {
+   "code": "11",
+   "name": "埼玉県",
+   "kana": "さいたま",
+   "region": "関東",
+   "total_h_k": 3555,
+   "vacant_k": 330,
+   "vacant_rate": 9.3,
+   "excl_vacant_rate": 3.8,
+   "owner_rate": 65.1,
+   "prev": {
+    "total_h_k": 3385,
+    "vacant_rate": 10.2,
+    "owner_rate": 65.7,
+    "floor_area": 86.52,
+    "rent": 59358
+   }
+  },
+  {
+   "code": "12",
+   "name": "千葉県",
+   "kana": "ちば",
+   "region": "関東",
+   "total_h_k": 3191,
+   "vacant_k": 394,
+   "vacant_rate": 12.3,
+   "excl_vacant_rate": 5.0,
+   "owner_rate": 64.7,
+   "prev": {
+    "total_h_k": 3030,
+    "vacant_rate": 12.6,
+    "owner_rate": 65.4,
+    "floor_area": 89.21,
+    "rent": 57421
+   }
+  },
+  {
+   "code": "13",
+   "name": "東京都",
+   "kana": "とうきょう",
+   "region": "関東",
+   "total_h_k": 8201,
+   "vacant_k": 897,
+   "vacant_rate": 10.9,
+   "excl_vacant_rate": 2.6,
+   "owner_rate": 44.7,
+   "prev": {
+    "total_h_k": 7672,
+    "vacant_rate": 10.6,
+    "owner_rate": 45.0,
+    "floor_area": 65.18,
+    "rent": 81001
+   }
+  },
+  {
+   "code": "14",
+   "name": "神奈川県",
+   "kana": "かながわ",
+   "region": "関東",
+   "total_h_k": 4765,
+   "vacant_k": 467,
+   "vacant_rate": 9.8,
+   "excl_vacant_rate": 3.2,
+   "owner_rate": 58.7,
+   "prev": {
+    "total_h_k": 4504,
+    "vacant_rate": 10.8,
+    "owner_rate": 59.1,
+    "floor_area": 77.8,
+    "rent": 68100
+   }
+  },
+  {
+   "code": "15",
+   "name": "新潟県",
+   "kana": "にいがた",
+   "region": "中部",
+   "total_h_k": 1015,
+   "vacant_k": 155,
+   "vacant_rate": 15.3,
+   "excl_vacant_rate": 7.6,
+   "owner_rate": 74.0,
+   "prev": {
+    "total_h_k": 995,
+    "vacant_rate": 14.7,
+    "owner_rate": 74.0,
+    "floor_area": 127.25,
+    "rent": 45038
+   }
+  },
+  {
+   "code": "16",
+   "name": "富山県",
+   "kana": "とやま",
+   "region": "中部",
+   "total_h_k": 474,
+   "vacant_k": 70,
+   "vacant_rate": 14.7,
+   "excl_vacant_rate": 8.4,
+   "owner_rate": 74.9,
+   "prev": {
+    "total_h_k": 453,
+    "vacant_rate": 13.3,
+    "owner_rate": 76.8,
+    "floor_area": 143.57,
+    "rent": 42992
+   }
+  },
+  {
+   "code": "17",
+   "name": "石川県",
+   "kana": "いしかわ",
+   "region": "中部",
+   "total_h_k": 554,
+   "vacant_k": 86,
+   "vacant_rate": 15.6,
+   "excl_vacant_rate": 7.3,
+   "owner_rate": 67.8,
+   "prev": {
+    "total_h_k": 536,
+    "vacant_rate": 14.5,
+    "owner_rate": 69.3,
+    "floor_area": 124.68,
+    "rent": 44888
+   }
+  },
+  {
+   "code": "18",
+   "name": "福井県",
+   "kana": "ふくい",
+   "region": "中部",
+   "total_h_k": 341,
+   "vacant_k": 53,
+   "vacant_rate": 15.6,
+   "excl_vacant_rate": 8.5,
+   "owner_rate": 73.5,
+   "prev": {
+    "total_h_k": 325,
+    "vacant_rate": 13.8,
+    "owner_rate": 74.9,
+    "floor_area": 136.89,
+    "rent": 42374
+   }
+  },
+  {
+   "code": "19",
+   "name": "山梨県",
+   "kana": "やまなし",
+   "region": "中部",
+   "total_h_k": 427,
+   "vacant_k": 87,
+   "vacant_rate": 20.4,
+   "excl_vacant_rate": 8.7,
+   "owner_rate": 68.6,
+   "prev": {
+    "total_h_k": 422,
+    "vacant_rate": 21.3,
+    "owner_rate": 70.2,
+    "floor_area": 110.34,
+    "rent": 42592
+   }
+  },
+  {
+   "code": "20",
+   "name": "長野県",
+   "kana": "ながの",
+   "region": "中部",
+   "total_h_k": 1040,
+   "vacant_k": 209,
+   "vacant_rate": 20.1,
+   "excl_vacant_rate": 8.9,
+   "owner_rate": 71.7,
+   "prev": {
+    "total_h_k": 1008,
+    "vacant_rate": 19.6,
+    "owner_rate": 71.2,
+    "floor_area": 119.99,
+    "rent": 43252
+   }
+  },
+  {
+   "code": "21",
+   "name": "岐阜県",
+   "kana": "ぎふ",
+   "region": "中部",
+   "total_h_k": 924,
+   "vacant_k": 148,
+   "vacant_rate": 16.1,
+   "excl_vacant_rate": 8.1,
+   "owner_rate": 73.7,
+   "prev": {
+    "total_h_k": 894,
+    "vacant_rate": 15.6,
+    "owner_rate": 74.3,
+    "floor_area": 120.39,
+    "rent": 44046
+   }
+  },
+  {
+   "code": "22",
+   "name": "静岡県",
+   "kana": "しずおか",
+   "region": "中部",
+   "total_h_k": 1774,
+   "vacant_k": 296,
+   "vacant_rate": 16.7,
+   "excl_vacant_rate": 5.9,
+   "owner_rate": 67.4,
+   "prev": {
+    "total_h_k": 1715,
+    "vacant_rate": 16.4,
+    "owner_rate": 67.0,
+    "floor_area": 102.02,
+    "rent": 50038
+   }
+  },
+  {
+   "code": "23",
+   "name": "愛知県",
+   "kana": "あいち",
+   "region": "中部",
+   "total_h_k": 3665,
+   "vacant_k": 433,
+   "vacant_rate": 11.8,
+   "excl_vacant_rate": 4.3,
+   "owner_rate": 59.6,
+   "prev": {
+    "total_h_k": 3482,
+    "vacant_rate": 11.3,
+    "owner_rate": 59.5,
+    "floor_area": 94.04,
+    "rent": 52492
+   }
+  },
+  {
+   "code": "24",
+   "name": "三重県",
+   "kana": "みえ",
+   "region": "近畿",
+   "total_h_k": 874,
+   "vacant_k": 143,
+   "vacant_rate": 16.3,
+   "excl_vacant_rate": 9.5,
+   "owner_rate": 72.3,
+   "prev": {
+    "total_h_k": 854,
+    "vacant_rate": 15.2,
+    "owner_rate": 72.0,
+    "floor_area": 109.65,
+    "rent": 43656
+   }
+  },
+  {
+   "code": "25",
+   "name": "滋賀県",
+   "kana": "しが",
+   "region": "近畿",
+   "total_h_k": 664,
+   "vacant_k": 82,
+   "vacant_rate": 12.3,
+   "excl_vacant_rate": 7.3,
+   "owner_rate": 70.9,
+   "prev": {
+    "total_h_k": 626,
+    "vacant_rate": 13.0,
+    "owner_rate": 71.6,
+    "floor_area": 114.63,
+    "rent": 47947
+   }
+  },
+  {
+   "code": "26",
+   "name": "京都府",
+   "kana": "きょうと",
+   "region": "近畿",
+   "total_h_k": 1372,
+   "vacant_k": 180,
+   "vacant_rate": 13.1,
+   "excl_vacant_rate": 6.2,
+   "owner_rate": 60.7,
+   "prev": {
+    "total_h_k": 1338,
+    "vacant_rate": 12.8,
+    "owner_rate": 61.3,
+    "floor_area": 85.74,
+    "rent": 54605
+   }
+  },
+  {
+   "code": "27",
+   "name": "大阪府",
+   "kana": "おおさか",
+   "region": "近畿",
+   "total_h_k": 4929,
+   "vacant_k": 702,
+   "vacant_rate": 14.2,
+   "excl_vacant_rate": 4.6,
+   "owner_rate": 54.5,
+   "prev": {
+    "total_h_k": 4680,
+    "vacant_rate": 15.2,
+    "owner_rate": 54.7,
+    "floor_area": 76.2,
+    "rent": 55636
+   }
+  },
+  {
+   "code": "28",
+   "name": "兵庫県",
+   "kana": "ひょうご",
+   "region": "近畿",
+   "total_h_k": 2798,
+   "vacant_k": 387,
+   "vacant_rate": 13.8,
+   "excl_vacant_rate": 6.2,
+   "owner_rate": 64.4,
+   "prev": {
+    "total_h_k": 2681,
+    "vacant_rate": 13.4,
+    "owner_rate": 64.8,
+    "floor_area": 92.68,
+    "rent": 55337
+   }
+  },
+  {
+   "code": "29",
+   "name": "奈良県",
+   "kana": "なら",
+   "region": "近畿",
+   "total_h_k": 640,
+   "vacant_k": 94,
+   "vacant_rate": 14.6,
+   "excl_vacant_rate": 7.7,
+   "owner_rate": 73.2,
+   "prev": {
+    "total_h_k": 618,
+    "vacant_rate": 14.1,
+    "owner_rate": 74.1,
+    "floor_area": 110.04,
+    "rent": 48492
+   }
+  },
+  {
+   "code": "30",
+   "name": "和歌山県",
+   "kana": "わかやま",
+   "region": "近畿",
+   "total_h_k": 496,
+   "vacant_k": 105,
+   "vacant_rate": 21.2,
+   "excl_vacant_rate": 12.1,
+   "owner_rate": 73.8,
+   "prev": {
+    "total_h_k": 485,
+    "vacant_rate": 20.3,
+    "owner_rate": 73.0,
+    "floor_area": 104.24,
+    "rent": 40984
+   }
+  },
+  {
+   "code": "31",
+   "name": "鳥取県",
+   "kana": "とっとり",
+   "region": "中国",
+   "total_h_k": 262,
+   "vacant_k": 41,
+   "vacant_rate": 15.7,
+   "excl_vacant_rate": 9.7,
+   "owner_rate": 69.6,
+   "prev": {
+    "total_h_k": 257,
+    "vacant_rate": 15.5,
+    "owner_rate": 68.8,
+    "floor_area": 120.12,
+    "rent": 40275
+   }
+  },
+  {
+   "code": "32",
+   "name": "島根県",
+   "kana": "しまね",
+   "region": "中国",
+   "total_h_k": 320,
+   "vacant_k": 55,
+   "vacant_rate": 17.0,
+   "excl_vacant_rate": 11.3,
+   "owner_rate": 69.6,
+   "prev": {
+    "total_h_k": 314,
+    "vacant_rate": 15.4,
+    "owner_rate": 70.2,
+    "floor_area": 121.96,
+    "rent": 39797
+   }
+  },
+  {
+   "code": "33",
+   "name": "岡山県",
+   "kana": "おかやま",
+   "region": "中国",
+   "total_h_k": 955,
+   "vacant_k": 157,
+   "vacant_rate": 16.5,
+   "excl_vacant_rate": 8.6,
+   "owner_rate": 65.6,
+   "prev": {
+    "total_h_k": 916,
+    "vacant_rate": 15.6,
+    "owner_rate": 64.9,
+    "floor_area": 104.92,
+    "rent": 45489
+   }
+  },
+  {
+   "code": "34",
+   "name": "広島県",
+   "kana": "ひろしま",
+   "region": "中国",
+   "total_h_k": 1466,
+   "vacant_k": 231,
+   "vacant_rate": 15.8,
+   "excl_vacant_rate": 7.8,
+   "owner_rate": 61.9,
+   "prev": {
+    "total_h_k": 1431,
+    "vacant_rate": 15.1,
+    "owner_rate": 61.4,
+    "floor_area": 92.64,
+    "rent": 48361
+   }
+  },
+  {
+   "code": "35",
+   "name": "山口県",
+   "kana": "やまぐち",
+   "region": "中国",
+   "total_h_k": 726,
+   "vacant_k": 141,
+   "vacant_rate": 19.4,
+   "excl_vacant_rate": 11.1,
+   "owner_rate": 67.0,
+   "prev": {
+    "total_h_k": 720,
+    "vacant_rate": 17.6,
+    "owner_rate": 67.1,
+    "floor_area": 101.47,
+    "rent": 39559
+   }
+  },
+  {
+   "code": "36",
+   "name": "徳島県",
+   "kana": "とくしま",
+   "region": "四国",
+   "total_h_k": 389,
+   "vacant_k": 83,
+   "vacant_rate": 21.3,
+   "excl_vacant_rate": 12.2,
+   "owner_rate": 68.1,
+   "prev": {
+    "total_h_k": 381,
+    "vacant_rate": 19.5,
+    "owner_rate": 69.2,
+    "floor_area": 109.31,
+    "rent": 41719
+   }
+  },
+  {
+   "code": "37",
+   "name": "香川県",
+   "kana": "かがわ",
+   "region": "四国",
+   "total_h_k": 493,
+   "vacant_k": 92,
+   "vacant_rate": 18.6,
+   "excl_vacant_rate": 9.7,
+   "owner_rate": 69.4,
+   "prev": {
+    "total_h_k": 488,
+    "vacant_rate": 18.1,
+    "owner_rate": 69.3,
+    "floor_area": 107.48,
+    "rent": 44020
+   }
+  },
+  {
+   "code": "38",
+   "name": "愛媛県",
+   "kana": "えひめ",
+   "region": "四国",
+   "total_h_k": 737,
+   "vacant_k": 146,
+   "vacant_rate": 19.8,
+   "excl_vacant_rate": 12.2,
+   "owner_rate": 65.0,
+   "prev": {
+    "total_h_k": 714,
+    "vacant_rate": 18.2,
+    "owner_rate": 66.5,
+    "floor_area": 98.67,
+    "rent": 40819
+   }
+  },
+  {
+   "code": "39",
+   "name": "高知県",
+   "kana": "こうち",
+   "region": "四国",
+   "total_h_k": 388,
+   "vacant_k": 79,
+   "vacant_rate": 20.3,
+   "excl_vacant_rate": 12.9,
+   "owner_rate": 66.0,
+   "prev": {
+    "total_h_k": 392,
+    "vacant_rate": 19.1,
+    "owner_rate": 64.9,
+    "floor_area": 93.98,
+    "rent": 40255
+   }
+  },
+  {
+   "code": "40",
+   "name": "福岡県",
+   "kana": "ふくおか",
+   "region": "九州沖縄",
+   "total_h_k": 2703,
+   "vacant_k": 335,
+   "vacant_rate": 12.4,
+   "excl_vacant_rate": 4.6,
+   "owner_rate": 52.7,
+   "prev": {
+    "total_h_k": 2581,
+    "vacant_rate": 12.7,
+    "owner_rate": 52.8,
+    "floor_area": 83.89,
+    "rent": 48429
+   }
+  },
+  {
+   "code": "41",
+   "name": "佐賀県",
+   "kana": "さが",
+   "region": "九州沖縄",
+   "total_h_k": 368,
+   "vacant_k": 53,
+   "vacant_rate": 14.5,
+   "excl_vacant_rate": 7.7,
+   "owner_rate": 67.9,
+   "prev": {
+    "total_h_k": 352,
+    "vacant_rate": 14.3,
+    "owner_rate": 66.9,
+    "floor_area": 111.22,
+    "rent": 42777
+   }
+  },
+  {
+   "code": "42",
+   "name": "長崎県",
+   "kana": "ながさき",
+   "region": "九州沖縄",
+   "total_h_k": 655,
+   "vacant_k": 113,
+   "vacant_rate": 17.3,
+   "excl_vacant_rate": 9.9,
+   "owner_rate": 64.7,
+   "prev": {
+    "total_h_k": 660,
+    "vacant_rate": 15.4,
+    "owner_rate": 63.7,
+    "floor_area": 96.07,
+    "rent": 40781
+   }
+  },
+  {
+   "code": "43",
+   "name": "熊本県",
+   "kana": "くまもと",
+   "region": "九州沖縄",
+   "total_h_k": 851,
+   "vacant_k": 127,
+   "vacant_rate": 14.9,
+   "excl_vacant_rate": 7.6,
+   "owner_rate": 62.9,
+   "prev": {
+    "total_h_k": 814,
+    "vacant_rate": 13.8,
+    "owner_rate": 61.9,
+    "floor_area": 98.69,
+    "rent": 40361
+   }
+  },
+  {
+   "code": "44",
+   "name": "大分県",
+   "kana": "おおいた",
+   "region": "九州沖縄",
+   "total_h_k": 603,
+   "vacant_k": 116,
+   "vacant_rate": 19.1,
+   "excl_vacant_rate": 9.6,
+   "owner_rate": 62.3,
+   "prev": {
+    "total_h_k": 582,
+    "vacant_rate": 16.8,
+    "owner_rate": 63.6,
+    "floor_area": 97.08,
+    "rent": 41447
+   }
+  },
+  {
+   "code": "45",
+   "name": "宮崎県",
+   "kana": "みやざき",
+   "region": "九州沖縄",
+   "total_h_k": 557,
+   "vacant_k": 91,
+   "vacant_rate": 16.3,
+   "excl_vacant_rate": 9.9,
+   "owner_rate": 65.7,
+   "prev": {
+    "total_h_k": 546,
+    "vacant_rate": 15.4,
+    "owner_rate": 65.7,
+    "floor_area": 93.84,
+    "rent": 38353
+   }
+  },
+  {
+   "code": "46",
+   "name": "鹿児島県",
+   "kana": "かごしま",
+   "region": "九州沖縄",
+   "total_h_k": 900,
+   "vacant_k": 184,
+   "vacant_rate": 20.5,
+   "excl_vacant_rate": 13.6,
+   "owner_rate": 63.3,
+   "prev": {
+    "total_h_k": 879,
+    "vacant_rate": 19.0,
+    "owner_rate": 64.6,
+    "floor_area": 87.93,
+    "rent": 37863
+   }
+  },
+  {
+   "code": "47",
+   "name": "沖縄県",
+   "kana": "おきなわ",
+   "region": "九州沖縄",
+   "total_h_k": 699,
+   "vacant_k": 65,
+   "vacant_rate": 9.4,
+   "excl_vacant_rate": 4.0,
+   "owner_rate": 42.6,
+   "prev": {
+    "total_h_k": 653,
+    "vacant_rate": 10.4,
+    "owner_rate": 44.4,
+    "floor_area": 75.31,
+    "rent": 45560
+   }
+  }
+ ]
+}

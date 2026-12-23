@@ -1,0 +1,15 @@
+# 光回線 乗り換え・解約月の実質負担シミュレーター
+
+> 結果は目安であり、契約・申込みの助言ではありません。最新の条件は各事業者の公式で確認してください。
+
+## ページ
+
+- [光回線 乗り換え・解約月の実質負担シミュレーター](https://kurashidatalab.com/fiber-internet-cancel-cost/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 計算式は自作（ページ内に全文）。制度の一般情報は総務省の公開資料（契約条件は利用者の入力）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

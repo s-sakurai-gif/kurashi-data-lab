@@ -1,0 +1,15 @@
+# 引っ越しの二重家賃を最小にする日付
+
+> 期限と金額は目安です。契約書の定めと管理会社の案内が優先されます。
+
+## ページ
+
+- [引っ越しの二重家賃を最小にする日付](https://kurashidatalab.com/moving-overlap-rent/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 期間の数え方は民法第138〜143条（e-Gov法令検索、2026-12-24に確認）。賃料の按分の式は自作（ページ内に全文）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -1,0 +1,15 @@
+# PDFの黒塗り（墨消し）を端末内で・検査つき
+
+> 完全な消去を保証するものではありません。提出先の書式・要件は提出先にご確認ください。選んだPDFを送信する処理はありません。
+
+## ページ
+
+- [PDFの黒塗り（墨消し）を端末内で・検査つき](https://kurashidatalab.com/pdf-redact-local/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: pdf.js 6.5.438（Mozilla・Apache-2.0）、pdf-lib 1.17.1（MIT）（ライブラリのライセンス文は同梱）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

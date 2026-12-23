@@ -1,0 +1,15 @@
+# 車は持つ？カーシェア？月の分岐回数
+
+> 結果は入力値による試算です。実際の税額・保険料は通知書や見積もりで確認してください。
+
+## ページ
+
+- [車は持つ？カーシェア？月の分岐回数](https://kurashidatalab.com/car-ownership-vs-carshare/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自動車税は総務省、自動車重量税は国土交通省、自賠責保険料は金融庁の公開資料（2026-12-24確認）。料金条件は利用者の入力（出典を表示して利用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

@@ -1,0 +1,15 @@
+# 証明写真を自宅で作る（背景を替えてサイズに切り出す）
+
+> 規格への適合は保証しません。提出先の規定を確認してください。
+
+## ページ
+
+- [証明写真を自宅で作る（背景を替えてサイズに切り出す）](https://kurashidatalab.com/id-photo-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 計算はページ内に全文。外部ライブラリ不使用（簡易な背景置換方式）（写真は利用者のもの）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

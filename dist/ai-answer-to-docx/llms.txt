@@ -1,0 +1,15 @@
+# ChatGPTの回答をWord・Excelにする
+
+> AIの回答の誤りは変換では直りません。数字・出典を確認してください。
+
+## ページ
+
+- [ChatGPTの回答をWord・Excelにする](https://kurashidatalab.com/ai-answer-to-docx/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: GitHub Flavored Markdown仕様の基本部分とOffice Open XMLの自前実装（確認日 2026-12-24）（外部ライブラリなし・入力は端末内で処理）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

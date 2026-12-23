@@ -1,0 +1,15 @@
+# 書類をスマホで撮って台形補正・PDF化
+
+> 書類の写真・PDFは端末の外へ送信しません。重要書類は原本を保管し、保存したPDFの内容を確認してください。
+
+## ページ
+
+- [書類をスマホで撮って台形補正・PDF化](https://kurashidatalab.com/doc-scanner/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の実装（四隅検出・射影変換・補正・PDF書き出し。外部ライブラリなし）（前提条件をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

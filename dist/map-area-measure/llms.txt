@@ -1,0 +1,15 @@
+# 座標入力で面積・距離を測る（㎡・坪・畝・反）
+
+> 参考値です。登記簿の面積や測量の成果とは一致しません。
+
+## ページ
+
+- [座標入力で面積・距離を測る（㎡・坪・畝・反）](https://kurashidatalab.com/map-area-measure/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: NGA WGS84の定義値、度量衡法以来の坪の換算（確認日 2026-12-24）（入力は端末内だけで処理。地図タイル・現在地は不使用）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

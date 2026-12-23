@@ -1,0 +1,15 @@
+# 文書の新旧比較（金額・日付・数量の変更を抜き出す）
+
+> 法的な判断はしません。重要な文書は原本で目視確認してください。
+
+## ページ
+
+- [文書の新旧比較（金額・日付・数量の変更を抜き出す）](https://kurashidatalab.com/doc-compare-jp/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: pdf.js 6.5.438（Mozilla・Apache-2.0）によるPDF読み取り、比較と数値抽出は自前実装（確認日 2026-12-24）（ライブラリのライセンス文は同梱・文書は端末内で処理）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

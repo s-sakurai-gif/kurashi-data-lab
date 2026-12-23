@@ -1,0 +1,15 @@
+# 原稿用紙に文章を流し込んで印刷
+
+> 書き方は学校・応募先の指定を優先してください。印刷は倍率100%で。
+
+## ページ
+
+- [原稿用紙に文章を流し込んで印刷](https://kurashidatalab.com/genkou-yoshi-pdf/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 配置・禁則のルールはページ内に全文。外部ライブラリ・Webフォント不使用（入力した文章は利用者のもの）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
