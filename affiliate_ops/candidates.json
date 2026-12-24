@@ -1,11 +1,120 @@
-{"candidates": [], "pending_review": [
- {"program": "引越し侍", "slug": "moving-calc", "status": "審査中"},
- {"program": "OM SYSTEM", "slug": "iss", "status": "審査中"},
- {"program": "DMM英会話", "slug": "lessons", "status": "審査中"},
- {"program": "ユーキャン", "slug": "shikaku", "status": "審査中"},
- {"program": "四谷学院", "slug": "shikaku", "status": "審査中"},
- {"program": "ヒマラヤ", "slug": "camp", "status": "審査中"},
- {"program": "スマイルゼミ", "slug": "drill", "status": "審査中"},
- {"program": "Z会", "slug": "drill", "status": "審査中"},
- {"program": "アルペン", "slug": "hyakumeizan", "status": "審査中"}
-]}
+{
+ "updated": "2026-12-24",
+ "login_status": "未完了: 保存済みログインがA8に拒否された（ログインIDまたはパスワードが正しくありません）。Secure Vaultの更新が必要",
+ "candidates": [
+  {
+   "slug": "image-upscale",
+   "program": "Aiarty Image Enhancer",
+   "type": "提携済み案件の設置候補",
+   "status": "承認待ち",
+   "note": "2026-12-23提携・他17ページ設置済み。今日の提携継続はログイン不可のため未確認"
+  },
+  {
+   "slug": "yume-uranai",
+   "program": "ココナラ電話占い",
+   "type": "提携済み案件の設置候補",
+   "status": "承認待ち",
+   "note": "2026-12-23提携・占い109ページ設置済み。今日の提携継続はログイン不可のため未確認"
+  },
+  {
+   "slug": "fiber-internet-cancel-cost",
+   "program": null,
+   "type": "新規候補検索（光回線乗り換え系）",
+   "status": "検索未実施（ログイン不可）"
+  },
+  {
+   "slug": "smartphone-plan-total-cost",
+   "program": null,
+   "type": "新規候補検索（格安SIM・スマホ乗り換え系）",
+   "status": "検索未実施（ログイン不可）"
+  },
+  {
+   "slug": "ai-tool-diagnosis",
+   "program": null,
+   "type": "新規候補検索（AIツール・生成AI学習系、DMM生成AI CAMP除く）",
+   "status": "検索未実施（ログイン不可）"
+  }
+ ],
+ "pending_review": [
+  {
+   "program": "引越し侍",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "DMM英会話",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "ユーキャン",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "四谷学院",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "ヒマラヤ",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "スマイルゼミ",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "Z会",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "アルペン",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "スタディサプリENGLISH",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "クラウドワークス",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "ビズリーチ・キャンパス",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "Winスクール",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "DMMプレミアム",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "パブフル",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "Adobe",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "DMM生成AI CAMP",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "スタディング",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "mmoba買取",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "リナビス",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  },
+  {
+   "program": "ピナイ家事代行サービス",
+   "status": "審査中（2026-12-23時点）／2026-12-24結果未確認"
+  }
+ ]
+}
