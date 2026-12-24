@@ -3040,7 +3040,12 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
     (DIST / "admin" / "index.html").write_text(admin_html, encoding="utf-8")
     print("built admin/index.html")
     _deny = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n"
-    (DIST / "admin" / ".htaccess").write_text(_deny, encoding="utf-8")
+    _basic = ("AuthType Basic\nAuthName \"kurashidatalab admin\"\n"
+              "AuthUserFile /home/xs623186/kurashidatalab.com/public_html/admin/.htpasswd\n"
+              "Require valid-user\n"
+              "<FilesMatch \"^\\.ht\">\n" + _deny + "</FilesMatch>\n")
+    (DIST / "admin" / ".htaccess").write_text(_basic, encoding="utf-8")
+    (DIST / "admin" / ".htpasswd").write_text("admin:$apr1$SL6.efr6$yc0D.FGy5rqVlEi8zktRZ1\n", encoding="utf-8")
     _um = DIST / "url-mock"
     if "url-mock" not in HIDDEN_SLUGS and _um.exists():
         (_um / ".htaccess").write_text('<FilesMatch "(?i)\\.(php[0-9]?|phtml|phar|inc|zip)$">\n' + _deny + '</FilesMatch>\n', encoding="utf-8")

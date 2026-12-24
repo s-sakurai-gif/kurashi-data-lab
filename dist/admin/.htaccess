@@ -1,3 +1,8 @@
+AuthType Basic
+AuthName "kurashidatalab admin"
+AuthUserFile /home/xs623186/kurashidatalab.com/public_html/admin/.htpasswd
+Require valid-user
+<FilesMatch "^\.ht">
 <IfModule mod_authz_core.c>
   Require all denied
 </IfModule>
@@ -5,3 +10,4 @@
   Order allow,deny
   Deny from all
 </IfModule>
+</FilesMatch>
