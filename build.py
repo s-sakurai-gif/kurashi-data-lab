@@ -1984,6 +1984,81 @@ HTACCESS = HTACCESS.replace(
     1,
 )
 
+CONTACT_PHP = r"""<?php
+// お問い合わせフォーム送信。送信先は公開領域外の設定ファイルで指定する:
+//   <ドメインフォルダ>/contact-config.php  (public_html の1つ上)
+//   <?php return ['to' => '受信アドレス', 'from' => 'noreply@kurashidatalab.com'];
+declare(strict_types=1);
+mb_internal_encoding('UTF-8');
+function done(int $code, string $title, string $msg): void {
+    http_response_code($code);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('X-Robots-Tag: noindex');
+    echo '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
+       . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+       . '<title>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . ' | くらしデータラボ</title></head><body>'
+       . '<main style="max-width:640px;margin:2rem auto;padding:0 1rem;font-family:sans-serif">'
+       . '<h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>'
+       . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</p>'
+       . '<p><a href="/contact.html">お問い合わせページへ戻る</a> / <a href="/">ホームへ</a></p>'
+       . '</main></body></html>';
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    done(405, '送信できませんでした', 'お問い合わせページのフォームから送信してください。');
+}
+// スパム対策: ハニーポット + 表示直後の送信を拒否
+if (!empty($_POST['website'])) {
+    done(200, '送信しました', 'お問い合わせありがとうございました。');
+}
+$ts = (int)($_POST['ts'] ?? 0);
+if ($ts > 0 && (microtime(true) * 1000 - $ts) < 3000) {
+    done(400, '送信できませんでした', '少し時間をおいてから、もう一度送信してください。');
+}
+// レート制限: 同一IPから1時間に3件まで
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$rateFile = sys_get_temp_dir() . '/kdl_contact_' . hash('sha256', $ip) . '.json';
+$now = time();
+$hits = [];
+if (is_file($rateFile)) {
+    $hits = json_decode((string)file_get_contents($rateFile), true) ?: [];
+}
+$hits = array_values(array_filter($hits, fn($t) => $t > $now - 3600));
+if (count($hits) >= 3) {
+    done(429, '送信できませんでした', '送信回数が上限に達しました。1時間ほどおいてからお試しください。');
+}
+$name = trim(str_replace(["\r", "\n"], ' ', (string)($_POST['name'] ?? '')));
+$email = trim(str_replace(["\r", "\n"], '', (string)($_POST['email'] ?? '')));
+$kind = trim(str_replace(["\r", "\n"], ' ', (string)($_POST['kind'] ?? 'その他')));
+$message = trim((string)($_POST['message'] ?? ''));
+if (mb_strlen($message) < 10 || mb_strlen($message) > 5000) {
+    done(400, '送信できませんでした', '内容は10文字以上5000文字以内でご入力ください。');
+}
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    done(400, '送信できませんでした', 'メールアドレスの形式をご確認ください。');
+}
+$configFile = dirname(__DIR__) . '/contact-config.php';
+$config = is_file($configFile) ? include $configFile : null;
+if (!is_array($config) || empty($config['to'])) {
+    done(503, '現在送信できません', 'フォームの設定が完了していません。時間をおいてお試しください。');
+}
+$from = $config['from'] ?? 'noreply@kurashidatalab.com';
+$subject = '[くらしデータラボ] お問い合わせ: ' . $kind;
+$body = "種別: {$kind}\nお名前: " . ($name !== '' ? $name : '（未入力）')
+      . "\n返信先: " . ($email !== '' ? $email : '（未入力）')
+      . "\n送信日時: " . date('Y-m-d H:i:s') . "\n\n{$message}\n";
+$headers = 'From: ' . $from . "\r\n";
+if ($email !== '') {
+    $headers .= 'Reply-To: ' . $email . "\r\n";
+}
+if (!mb_send_mail($config['to'], $subject, $body, $headers)) {
+    done(500, '送信できませんでした', '送信処理でエラーが発生しました。時間をおいてお試しください。');
+}
+$hits[] = $now;
+@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+done(200, '送信しました', 'お問い合わせありがとうございました。内容を確認のうえ、必要に応じて返信します。');
+"""
+
 def main():
     # 過去の生成物が残っていても公開されないよう削除する
     for _hidden in HIDDEN_SLUGS:
@@ -2095,57 +2170,66 @@ def main():
     root_about = page(hub_site, "運営者情報", "くらしデータラボの運営者情報",
         "<h1>運営者情報</h1>"
         "<p>サイト名: くらしデータラボ（kurashidatalab.com）</p>"
-        "<p>運営者: 【要記入: No1】（個人運営）</p>"
-        "<p>開設: 【要記入: No2】</p>"
+        "<p>運営者: くらしデータラボ運営者（個人運営）</p>"
+        "<p>開設: 2026年12月</p>"
         '<p>連絡先: <a href="/contact.html">お問い合わせページ</a>からご連絡ください。</p>'
-        "<p>所在地: 【要記入: No3】</p>"
-        "<h2>運営の目的</h2><p>暮らしの調べ物（DIY・防災・旅行・お金・天気など）を、数字と計算ツールで手早く確かめられるようにするために運営しています。【要記入: No4】</p>"
+        "<p>所在地: 非公開（個人運営のため公開していません。ご連絡はお問い合わせページからお願いします）</p>"
+        "<h2>運営の目的</h2><p>暮らしの調べ物（DIY・防災・旅行・お金・天気など）を、数字と計算ツールで手早く確かめられるようにするために運営しています。出典と計算の前提をページ内に示し、根拠を確認できない数字は載せない方針です。</p>"
         "<h2>ツールの作り方と正確さへの姿勢</h2>"
-        "<p>計算ツールは計算の前提をページ内に示し、結果は目安として表示します。【要記入: No5】</p>"
+        "<p>計算ツールは計算の前提をページ内に示し、結果は目安として表示します。公開前に計算例で検算し、表の数値とツールの計算結果が一致することを確認しています。</p>"
         "<p>結果の正確性・完全性は保証しません。重要な判断は各事業者・公的機関の公式情報で確認してください。</p>"
-        "<p>誤りのご指摘は、お問い合わせページから受け付けます。確認できたものは【要記入: No6】します。</p>"
-        "<h2>データの出どころ</h2><p>公的機関などが公開するデータは出典つきで掲載します。一般的な公表情報から作った自前の表は、その旨と時点を各ページに示します。【要記入: No7】</p>"
+        "<p>誤りのご指摘は、お問い合わせページから受け付けます。確認できたものは速やかに修正します。</p>"
+        "<h2>データの出どころ</h2><p>公的機関などが公開するデータは出典つきで掲載します。一般的な公表情報から作った自前の表は、その旨と時点を各ページに示します。自動取得するデータは取得日時をページ内に表示します。</p>"
         "<h2>広告の方針</h2>"
-        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しており、広告・PRを含むページにはその旨を表示します。【要記入: Google AdSense導入後は文面を変更】</p>"
+        "<p>本サイトはアフィリエイトプログラム「A8.net」を利用しており、広告・PRを含むページにはその旨を表示します。Google AdSenseによる広告掲載も行います（審査・導入の状況により表示されない場合があります）。</p>"
         "<p>広告の掲載有無は、ページの内容や計算結果の表示に影響させません。</p>"
-        "<h2>更新の方針</h2><p>データ系ページは定期的に取り直します。【要記入: No8】</p>",
+        "<h2>更新の方針</h2><p>データ系ページは定期的に取り直します。自動更新は原則2時間ごとに行い、取得に失敗した場合は前回のデータを表示し続けます。固定の表は、根拠となる情報の改定を確認したときに見直します。</p>",
         "about.html")
     root_privacy = page(hub_site, "プライバシーポリシー", "くらしデータラボのプライバシーポリシー",
         "<h1>プライバシーポリシー</h1>"
-        "<p>くらしデータラボ（kurashidatalab.com。以下「本サイト」）の運営者【要記入: No1】は、利用者の情報を次のとおり取り扱います。</p>"
+        "<p>くらしデータラボ（kurashidatalab.com。以下「本サイト」）の運営者（くらしデータラボ運営者）は、利用者の情報を次のとおり取り扱います。</p>"
         "<h2>広告の配信について</h2>"
         "<p>本サイトは、第三者配信事業者であるGoogleのGoogle AdSenseを利用して広告を掲載します。Googleなどの第三者配信事業者は、Cookieを使用して、利用者が本サイトや他のサイトに過去にアクセスした際の情報に基づき広告を配信します。</p>"
         "<p>Googleは広告Cookieを使用することで、利用者が本サイトや他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告を表示できます。</p>"
         '<p>利用者は、Googleの<a href="https://adssettings.google.com/">広告設定</a>でパーソナライズ広告を無効にできます。第三者配信事業者の広告Cookieは、<a href="https://www.aboutads.info/choices/">www.aboutads.info/choices/</a>でも無効にできます。</p>'
         '<p>詳細は「<a href="https://policies.google.com/technologies/partner-sites">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご覧ください。</p>'
         "<h2>アクセス解析</h2>"
-        "<p>Googleタグマネージャー経由で、Googleアナリティクス4（GA4）を利用しています。Cookieなどにより、閲覧ページ・参照元・スクロール・外部リンクのクリック・サイト内検索・端末とブラウザの種類・おおよその地域を収集します。ポップアップ「おすすめの記事」の表示・閉じる・クリックも記録します。氏名・住所など個人を直接特定する情報は収集しません。収集したデータの保持期間は【要記入: No10】です。"
+        "<p>Googleタグマネージャー経由で、Googleアナリティクス4（GA4）を利用しています。Cookieなどにより、閲覧ページ・参照元・スクロール・外部リンクのクリック・サイト内検索・端末とブラウザの種類・おおよその地域を収集します。ポップアップ「おすすめの記事」の表示・閉じる・クリックも記録します。氏名・住所など個人を直接特定する情報は収集しません。ユーザー単位・イベント単位のデータの保持期間は、Googleアナリティクスの既定設定に基づき2か月です（集計済みの標準レポートはこの限りではありません）。"
         '<a href="https://tools.google.com/dlpage/gaoptout">Googleアナリティクス オプトアウトアドオン</a>で収集を拒否できます。</p>'
         "<h2>アフィリエイト</h2>"
         "<p>A8.net（株式会社ファンコミュニケーションズ）などのアフィリエイトプログラムを利用しています。「関連サービス（広告）」は広告（PR）で、利用者が購入や申込みをすると運営者に報酬が入ります。成果計測のため、リンクのクリック時と、ページ表示時の計測用画像の読み込み時に、A8.netやリンク先事業者へ情報が送られ、Cookieが使われます。</p>"
         "<h2>外部へ送信される情報</h2><ul>"
         "<li>Google（GTM・GA4）: 全ページ。アクセス解析。IPアドレス、閲覧URL、参照元、端末情報、Cookie ID、操作イベント。</li>"
         "<li>A8.net: A8案件のあるページ。成果計測。IPアドレス、参照元、端末情報、Cookie。</li>"
-        "<li>Google AdSense: 広告掲載ページ。広告配信と効果測定。IPアドレス、閲覧URL、端末情報、広告Cookie。【要記入: No22】</li>"
-        "<li>Google（お問い合わせフォーム）: お問い合わせページのみ。入力された内容をGoogle LLCのサーバーで処理。</li>"
+        "<li>Google AdSense: 広告掲載ページ。広告配信と効果測定。IPアドレス、閲覧URL、端末情報、広告Cookie。</li>"
+        ""
         "<li>jsDelivr（予備: unpkg）: 画像拡大ツールのみ。AI部品の配信。IPアドレス、端末情報。画像は送りません。</li>"
         "</ul>"
         "<h2>入力値の扱い</h2>"
-        "<p>計算ツールの入力値は、ブラウザ内で処理され送信されません。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録されます【要記入: No11】。</p>"
+        "<p>計算ツールの入力値は、ブラウザ内で処理され送信されません。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録され、過去30日分が保持されます。</p>"
         "<h2>お問い合わせの取扱い</h2>"
-        "<p>お問い合わせでいただいた内容は、対応のためにのみ使い、法令に基づく場合を除き第三者に提供しません。保存期間は【要記入: No14】です。お問い合わせフォームはGoogleフォームを利用しており、送信内容はGoogle LLCのサーバーで処理されます。</p>"
+        "<p>お問い合わせでいただいた内容は、対応のためにのみ使い、法令に基づく場合を除き第三者に提供しません。保存期間は対応完了後1年以内です。お問い合わせフォームは本サイト内に設置しており、送信内容は本サイトのサーバーを経由して運営者にメールで届きます。</p>"
         "<h2>免責</h2><p>掲載データと計算結果は目安で、正確性・完全性を保証しません。利用による損害に責任を負いません。リンク先の内容は各事業者の責任です。</p>"
         '<h2>お問い合わせ</h2><p><a href="/contact.html">お問い合わせページ</a>をご利用ください。</p>'
-        "<p>制定日: 2026-12-22 / 最終改定日: 【要記入: No15】</p>",
+        "<p>制定日: 2026-12-22 / 最終改定日: 2026-12-24</p>",
         "privacy.html")
     contact = page(hub_site, "お問い合わせ", "くらしデータラボへのお問い合わせ（ご意見・誤りのご指摘・掲載データに関するご連絡）",
         "<h1>お問い合わせ</h1>"
         "<p>ご意見・誤りのご指摘・掲載データに関するご連絡は、下のフォームからお送りください。</p>"
         "<p>返信が必要な場合は、返信先のメールアドレスをご入力ください。</p>"
-        "<p>お返事までに【要記入: No13】かかることがあります。内容によってはお返事できない場合があります。</p>"
-        "<p>入力いただいた内容は、お問い合わせへの対応にのみ使い、法令に基づく場合を除き第三者に提供しません。【要記入: No14】</p>"
-        '<p>フォームはGoogleフォームを利用しており、送信内容はGoogle LLCのサーバーで処理されます。詳細は<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>'
-        '<p><a href="【要記入: No12】" rel="noopener" target="_blank">お問い合わせフォームを開く</a></p>',
+        "<p>お返事までに数日かかることがあります。内容によってはお返事できない場合があります。</p>"
+        "<p>入力いただいた内容は、お問い合わせへの対応にのみ使い、法令に基づく場合を除き第三者に提供しません。保存期間は対応完了後1年以内です。</p>"
+        '<p>フォームは本サイト内に設置しており、送信内容は本サイトのサーバーを経由して運営者にメールで届きます。詳細は<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>'
+        "<form method=\"post\" action=\"/contact-submit.php\" style=\"max-width:640px\">"
+        "<p><label>お名前（任意）<br><input type=\"text\" name=\"name\" maxlength=\"100\" autocomplete=\"name\" style=\"width:100%;min-height:44px;padding:.5rem\"></label></p>"
+        "<p><label>返信先メールアドレス（返信が必要な場合）<br><input type=\"email\" name=\"email\" maxlength=\"200\" autocomplete=\"email\" style=\"width:100%;min-height:44px;padding:.5rem\"></label></p>"
+        "<p><label>種別<br><select name=\"kind\" style=\"width:100%;min-height:44px;padding:.5rem\"><option>誤りのご指摘</option><option>掲載データに関するご連絡</option><option>ご意見・ご要望</option><option>その他</option></select></label></p>"
+        "<p><label>内容（必須）<br><textarea name=\"message\" required minlength=\"10\" maxlength=\"5000\" rows=\"8\" style=\"width:100%;padding:.5rem\"></textarea></label></p>"
+        "<p style=\"position:absolute;left:-9999px\" aria-hidden=\"true\"><label>ウェブサイト<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label></p>"
+        "<input type=\"hidden\" name=\"ts\" id=\"contact-ts\" value=\"\">"
+        "<p><button type=\"submit\" style=\"min-height:48px;padding:.6rem 2rem\">送信する</button></p>"
+        "<script>document.getElementById('contact-ts').value=Date.now();</script>"
+        "</form>",
         "contact.html")
     (DIST / "about.html").write_text(root_about, encoding="utf-8")
     (DIST / "privacy.html").write_text(root_privacy, encoding="utf-8")
@@ -2419,6 +2503,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
         (_um / ".htaccess").write_text('<FilesMatch "(?i)\\.(php[0-9]?|phtml|phar|inc|zip)$">\n' + _deny + '</FilesMatch>\n', encoding="utf-8")
         (_um / "data").mkdir(exist_ok=True)
         (_um / "data" / ".htaccess").write_text(_deny, encoding="utf-8")
+    (DIST / "contact-submit.php").write_text(CONTACT_PHP, encoding="utf-8")
     (DIST / "ads.txt").write_text("google.com, pub-\u3010\u8981\u8a18\u5165: No17\u3011, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     return 0
 
