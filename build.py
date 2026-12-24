@@ -949,69 +949,85 @@ def affiliate_block(slug, cap=3):
 
 
 # 離脱ポップアップ: トリガー=マウス上部離脱/滞在15秒+スクロール30%/下部90%到達、?pop=1で即時表示。
+# フリークエンシーは1セッションあたり最大2回（sessionStorageに表示回数を記録）。
+# 2回目は1回目を閉じた後に再度トリガー条件を満たしたときのみ表示する:
+# マウス上部離脱は再度の離脱イベント、滞在条件は閉じてから改めて15秒+30%スクロール、
+# 下部条件は一度90%未満へ戻ってから再度90%到達（閉じた直後の即時再表示を防ぐ）。
 # GA4計測はGTM用dataLayer.push＋gtag直接対応（GTM経由ではカスタムイベントトリガー→GA4イベントタグが必要）。
 EXIT_POPUP_JS = """<script>(function(){
-var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
+var KEY='kdl-exit-popup-shown-v2',MAX=2,pop=document.getElementById('kdl-pop');
 if(!pop)return;
 var force=/[?&]pop=1(&|$)/.test(location.search);
-try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
-var shown=false,start=Date.now(),shownAt=0,lastFocus=null,trigger='';
-function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+var count=0;
+try{count=parseInt(sessionStorage.getItem(KEY),10)||0;}catch(e){}
+if(!force&&count>=MAX)return;
+var open=false,start=Date.now(),at=0,lf=null,trigger='',armed=true;
+function mark(){try{sessionStorage.setItem(KEY,String(count));}catch(e){}}
 function track(name,params){
- params=params||{};params.page_path=location.pathname;
- try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
- try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
+params=params||{};params.page_path=location.pathname;
+try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
+try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
 }
 function show(t){
- if(shown)return;shown=true;mark();trigger=t||'manual';shownAt=Date.now();
- lastFocus=document.activeElement;
- pop.hidden=false;
- track('exit_popup_view',{trigger:trigger});
- var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+if(open)return;
+if(count>=MAX&&t!=='manual')return;
+open=true;count++;mark();trigger=t||'manual';at=Date.now();
+if(trigger==='bottom')armed=false;
+lf=document.activeElement;
+pop.hidden=false;
+track('exit_popup_view',{trigger:trigger,show_count:count});
+var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
 }
 function close(method){
- if(pop.hidden)return;
- pop.hidden=true;
- track('exit_popup_close',{close_method:method||'button',trigger:trigger,
-  dwell_seconds:shownAt?Math.round((Date.now()-shownAt)/100)/10:0});
- document.removeEventListener('keydown',onKey,true);
- if(lastFocus&&lastFocus.focus)lastFocus.focus();
+if(pop.hidden)return;
+pop.hidden=true;open=false;
+track('exit_popup_close',{close_method:method||'button',trigger:trigger,show_count:count,
+dwell_seconds:at?Math.round((Date.now()-at)/100)/10:0});
+document.removeEventListener('keydown',onKey,true);
+if(lf&&lf.focus)lf.focus();
+start=Date.now();
+if(scrollRatio()>=0.9)armed=false;
 }
 pop.querySelectorAll('a[href]').forEach(function(a){
- a.addEventListener('click',function(){
-  track('exit_popup_click',{trigger:trigger,link_url:a.href,
-   link_text:(a.textContent||'').trim().slice(0,100)});
- });
+a.addEventListener('click',function(){
+track('exit_popup_click',{trigger:trigger,show_count:count,link_url:a.href,
+link_text:(a.textContent||'').trim().slice(0,100)});
+});
 });
 function onKey(e){
- if(e.key==='Escape'){e.preventDefault();close('esc');return;}
- if(e.key!=='Tab')return;
- var f=pop.querySelectorAll('a[href],button');
- if(!f.length)return;
- var first=f[0],last=f[f.length-1];
- if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
- else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+if(e.key==='Escape'){e.preventDefault();close('esc');return;}
+if(e.key!=='Tab')return;
+var f=pop.querySelectorAll('a[href],button');
+if(!f.length)return;
+var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 }
 pop.querySelector('.kdl-pop-x').addEventListener('click',function(){close('button');});
 pop.querySelector('.kdl-pop-bg').addEventListener('click',function(){close('backdrop');});
 document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
 document.addEventListener('mouseout',function(e){
- if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
+if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
 });
 function scrollRatio(){
- var d=document.documentElement;
- var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
- if(h<=window.innerHeight)return 1;
- return (window.scrollY+window.innerHeight)/h;
+var d=document.documentElement;
+var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+if(h<=window.innerHeight)return 1;
+return (window.scrollY+window.innerHeight)/h;
 }
 function checkStay(){
- var r=scrollRatio();
- if(r>=0.9){show('bottom');return true;}
- if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
- return false;
+if(open||count>=MAX)return false;
+var r=scrollRatio();
+if(r<0.9)armed=true;
+if(r>=0.9&&armed){show('bottom');return true;}
+if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
+return false;
 }
 window.addEventListener('scroll',checkStay,{passive:true});
-var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+var timer=setInterval(function(){
+if(count>=MAX&&!open){clearInterval(timer);return;}
+checkStay();
+},1000);
 if(force)show('manual');
 })();</script>"""
 

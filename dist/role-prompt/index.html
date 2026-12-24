@@ -50,67 +50,79 @@ function run(){if(!V('expert')){out('<p>専門家の種類を入力してくだ�
 <p>データ出典: 自前の組み立て規則（前提条件をページ内に表示）</p>
 <p>生成文は下書きです。</p></footer>
 <div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/prompt-builder/">プロンプト組み立て</a></li><li><a href="/system-prompt-check/">システムプロンプト点検</a></li><li><a href="/few-shot-builder/">Few-shot組み立て</a></li></ul><a class="kdl-pop-cat" href="/category/ai/">AI活用の一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
-var KEY='kdl-exit-popup-shown-v2',pop=document.getElementById('kdl-pop');
+var KEY='kdl-exit-popup-shown-v2',MAX=2,pop=document.getElementById('kdl-pop');
 if(!pop)return;
 var force=/[?&]pop=1(&|$)/.test(location.search);
-try{if(!force&&sessionStorage.getItem(KEY))return;}catch(e){}
-var shown=false,start=Date.now(),shownAt=0,lastFocus=null,trigger='';
-function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+var count=0;
+try{count=parseInt(sessionStorage.getItem(KEY),10)||0;}catch(e){}
+if(!force&&count>=MAX)return;
+var open=false,start=Date.now(),at=0,lf=null,trigger='',armed=true;
+function mark(){try{sessionStorage.setItem(KEY,String(count));}catch(e){}}
 function track(name,params){
- params=params||{};params.page_path=location.pathname;
- try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
- try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
+params=params||{};params.page_path=location.pathname;
+try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
+try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
 }
 function show(t){
- if(shown)return;shown=true;mark();trigger=t||'manual';shownAt=Date.now();
- lastFocus=document.activeElement;
- pop.hidden=false;
- track('exit_popup_view',{trigger:trigger});
- var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+if(open)return;
+if(count>=MAX&&t!=='manual')return;
+open=true;count++;mark();trigger=t||'manual';at=Date.now();
+if(trigger==='bottom')armed=false;
+lf=document.activeElement;
+pop.hidden=false;
+track('exit_popup_view',{trigger:trigger,show_count:count});
+var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
 }
 function close(method){
- if(pop.hidden)return;
- pop.hidden=true;
- track('exit_popup_close',{close_method:method||'button',trigger:trigger,
-  dwell_seconds:shownAt?Math.round((Date.now()-shownAt)/100)/10:0});
- document.removeEventListener('keydown',onKey,true);
- if(lastFocus&&lastFocus.focus)lastFocus.focus();
+if(pop.hidden)return;
+pop.hidden=true;open=false;
+track('exit_popup_close',{close_method:method||'button',trigger:trigger,show_count:count,
+dwell_seconds:at?Math.round((Date.now()-at)/100)/10:0});
+document.removeEventListener('keydown',onKey,true);
+if(lf&&lf.focus)lf.focus();
+start=Date.now();
+if(scrollRatio()>=0.9)armed=false;
 }
 pop.querySelectorAll('a[href]').forEach(function(a){
- a.addEventListener('click',function(){
-  track('exit_popup_click',{trigger:trigger,link_url:a.href,
-   link_text:(a.textContent||'').trim().slice(0,100)});
- });
+a.addEventListener('click',function(){
+track('exit_popup_click',{trigger:trigger,show_count:count,link_url:a.href,
+link_text:(a.textContent||'').trim().slice(0,100)});
+});
 });
 function onKey(e){
- if(e.key==='Escape'){e.preventDefault();close('esc');return;}
- if(e.key!=='Tab')return;
- var f=pop.querySelectorAll('a[href],button');
- if(!f.length)return;
- var first=f[0],last=f[f.length-1];
- if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
- else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+if(e.key==='Escape'){e.preventDefault();close('esc');return;}
+if(e.key!=='Tab')return;
+var f=pop.querySelectorAll('a[href],button');
+if(!f.length)return;
+var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 }
 pop.querySelector('.kdl-pop-x').addEventListener('click',function(){close('button');});
 pop.querySelector('.kdl-pop-bg').addEventListener('click',function(){close('backdrop');});
 document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
 document.addEventListener('mouseout',function(e){
- if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
+if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
 });
 function scrollRatio(){
- var d=document.documentElement;
- var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
- if(h<=window.innerHeight)return 1;
- return (window.scrollY+window.innerHeight)/h;
+var d=document.documentElement;
+var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+if(h<=window.innerHeight)return 1;
+return (window.scrollY+window.innerHeight)/h;
 }
 function checkStay(){
- var r=scrollRatio();
- if(r>=0.9){show('bottom');return true;}
- if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
- return false;
+if(open||count>=MAX)return false;
+var r=scrollRatio();
+if(r<0.9)armed=true;
+if(r>=0.9&&armed){show('bottom');return true;}
+if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
+return false;
 }
 window.addEventListener('scroll',checkStay,{passive:true});
-var timer=setInterval(function(){if(shown||checkStay())clearInterval(timer);},1000);
+var timer=setInterval(function(){
+if(count>=MAX&&!open){clearInterval(timer);return;}
+checkStay();
+},1000);
 if(force)show('manual');
 })();</script>
 </body></html>
