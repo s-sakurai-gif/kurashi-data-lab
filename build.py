@@ -1214,7 +1214,7 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         _fr = ROOT / "adsense_fragments" / f"{slug}.html"
         if _fr.exists():
             body = body + _fr.read_text(encoding="utf-8")
-    summary = f'<p class="summary">{esc(desc)}</p>' if not path else ""
+    summary = f'<p class="summary">{esc(desc)}</p>' if slug and not path else ""
     if slug and not path and slug in FORTUNE_DATES:
         summary += (f'<p class="dates">公開日: {FORTUNE_DATES[slug][0]} / '
                     f'更新日: {FORTUNE_DATES[slug][1]}</p>')
@@ -2653,56 +2653,115 @@ def main():
             "drill": ("学習ドリル生成", "四則演算ドリルを自動生成"),
             "hyakumeizan": ("登山・百名山ガイド", "標高の高い百名山の一覧")}
     desc.update(DESC100)
-    categorized = [slug for _, subs in CATEGORIES for _, slugs in subs for slug in slugs]
-    rest = [slug for slug in built if slug not in categorized]
-    nav = "".join(f'<a href="#cat-{i}">{esc(name)}</a>' for i, (name, _) in enumerate(CATEGORIES))
-    sections = ""
-    for i, (name, subs) in enumerate(CATEGORIES):
-        sections += f'<section class="cat" id="cat-{i}"><h2>{esc(name)}</h2>'
-        for sub_name, slugs in subs:
-            items = "".join(
-                f'<li data-name="{esc(desc[slug][0])}" data-slug="{slug}"><a href="{slug}/">'
-                f'<strong>{esc(desc[slug][0])}</strong><span>{esc(desc[slug][1])}</span></a></li>'
-                for slug in slugs if slug in built)
-            if items:
-                sections += f'<h3>{esc(sub_name)}</h3><ul class="cards">{items}</ul>'
-        sections += "</section>"
-    if rest:
-        items = "".join(
-            f'<li data-name="{esc(desc[slug][0])}" data-slug="{slug}"><a href="{slug}/">'
-            f'<strong>{esc(desc[slug][0])}</strong><span>{esc(desc[slug][1])}</span></a></li>'
-            for slug in rest)
-        sections += f'<section class="cat"><h2>その他</h2><ul class="cards">{items}</ul></section>'
-    hub_css = ("<style>.catnav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}"
-               ".catnav a{border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;"
-               "color:var(--ink);background:#f0f2f2;min-height:44px;display:inline-flex;align-items:center;font-size:.94rem}"
-               ".catnav a:hover{background:#e3e6e6;text-decoration:none;color:var(--ink)}"
-               ".cat{margin-top:2.4rem}.cat>h2{font-size:1.35rem;border-bottom:2px solid #f3a847;padding-bottom:.4rem}"
-               ".cat h3{color:var(--sub);font-size:.98rem;letter-spacing:.04em;margin:1.3rem 0 .4rem}"
-               ".cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}"
+    # ---- TOPページ: カテゴリタブ＋カテゴリカード（keisan風の探しやすさ） ----
+    _hub_cat = {"living": "暮らし・住まい", "cooking": "料理・食", "weather-nature": "天気・防災・自然",
+                "travel": "旅行・おでかけ", "hobby": "エンタメ・趣味", "study": "学び・仕事",
+                "ai": "AI", "fortune": "占い", "calendar": "暦・時間", "society-data": "社会・経済データ",
+                "space-science": "宇宙・科学", "work": "仕事効率化ツール", "industry": "業界・実務ツール",
+                "prefecture": "都道府県別"}
+    _hub_icon = {"living": ("暮", "#c7511f"), "cooking": ("料", "#b12704"), "weather-nature": ("天", "#007185"),
+                 "travel": ("旅", "#067d62"), "hobby": ("趣", "#8a5a00"), "study": ("学", "#375623"),
+                 "ai": ("AI", "#5b3a8e"), "fortune": ("占", "#93336b"), "calendar": ("暦", "#7a4a12"),
+                 "society-data": ("社", "#2f5597"), "space-science": ("宇", "#1f3864"),
+                 "work": ("仕", "#005a6a"), "industry": ("業", "#595959"), "prefecture": ("県", "#806000")}
+    _cat_by_name = {name: subs for name, subs in CATEGORIES}
+    def _tool_name(slug):
+        return desc.get(slug, (_site_name(slug), ""))[0]
+    _tabs = ""
+    _sections = ""
+    for hub in TOP_HUBS:
+        subs = _cat_by_name.get(_hub_cat[hub], [])
+        # 代表ツール: サブカテゴリから順番に1件ずつ拾って偏りをなくす（最大10件）
+        reps, seen, total = [], set(), 0
+        pools = [[s for s in slugs if s in built] for _, slugs in subs]
+        total = len({s for pool in pools for s in pool})
+        while len(reps) < 10 and any(pools):
+            for pool in pools:
+                if pool and len(reps) < 10:
+                    s = pool.pop(0)
+                    if s not in seen:
+                        seen.add(s); reps.append(s)
+        icon, color = _hub_icon[hub]
+        label = HUB_LABELS[hub]
+        _tabs += (f'<a class="tab" href="#cat-{hub}"><span class="ic" style="background:{color}">{icon}</span>'
+                  f'{esc(label)}</a>')
+        pills = "".join(f'<li><a href="{s}/">{esc(_tool_name(s))}</a></li>' for s in reps)
+        sub_names = "／".join(esc(sn) for sn, slugs in subs if any(s in built for s in slugs))
+        _sections += (
+            f'<section class="kcard" id="cat-{hub}">'
+            f'<h2><span class="ic" style="background:{color}">{icon}</span>'
+            f'<a href="category/{hub}/">{esc(label)}</a>'
+            f'<span class="cnt">全{total}件</span></h2>'
+            + (f'<p class="subs">{sub_names}</p>' if sub_names else "")
+            + f'<ul class="pills">{pills}</ul>'
+            f'<p class="more"><a href="category/{hub}/">{esc(label)}の一覧を見る →</a></p></section>')
+    _search_data = json.dumps([[s, _tool_name(s)] for s in built], ensure_ascii=False, separators=(",", ":"))
+    hub_css = ("<style>"
+               ".lead{font-size:1.02rem;margin:.2rem 0 1rem}"
+               ".tabbar{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem .1rem;margin:0 -.1rem .4rem;"
+               "scrollbar-width:none;-webkit-overflow-scrolling:touch}"".tabbar::-webkit-scrollbar{display:none}"
+               ".tabbar .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:.45rem;min-height:48px;"
+               "padding:.5rem .9rem;border:1px solid var(--line);border-bottom:3px solid var(--line);"
+               "border-radius:8px 8px 0 0;background:#f0f2f2;color:var(--ink);font-weight:600;font-size:.95rem;white-space:nowrap}"
+               ".tabbar .tab:hover{background:#e3e6e6;text-decoration:none;color:var(--ink)}"
+               ".tabbar .tab.on{background:#fff;border-bottom-color:#f3a847}"
+               ".ic{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;"
+               "border-radius:6px;color:#fff;font-weight:700;font-size:.85rem;flex:0 0 auto}"
                "#hubq{width:100%;padding:.75rem 1rem;border:1px solid #888c8c;border-radius:999px;"
-               "font-size:1rem;min-height:48px;box-shadow:inset 0 1px 3px rgba(15,17,17,.08)}</style>")
-    hub_js = ("<script>const q=document.getElementById('hubq');"
-              "q.addEventListener('input',()=>{const kw=q.value.trim().toLowerCase();"
-              "document.querySelectorAll('.cards li').forEach(li=>{"
-              "li.style.display=(!kw||li.dataset.name.toLowerCase().includes(kw)||li.dataset.slug.includes(kw))?'':'none';});"
-              "document.querySelectorAll('.cat').forEach(sec=>{"
-              "const any=[...sec.querySelectorAll('.cards li')].some(li=>li.style.display!=='none');"
-              "sec.style.display=any?'':'none';});});</script>")
-    cat_cards = '<h2>カテゴリから探す</h2><ul class="cards">' + "".join(
-        f'<li><a href="category/{h}/"><strong>{esc(HUB_LABELS[h])}</strong>'
-        f'<span>{esc(next(x["H1"] for x in SEO_HUBS if x["hub"] == h))}</span></a></li>'
-        for h in TOP_HUBS) + "</ul>"
+               "font-size:1rem;min-height:48px;box-shadow:inset 0 1px 3px rgba(15,17,17,.08)}"
+               "#hubres{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}"
+               "#hubres:empty{margin:0}"
+               ".kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;margin-top:1rem}"
+               ".kcard{border:1px solid var(--line);border-radius:10px;padding:1rem 1.05rem;background:#fff;"
+               "scroll-margin-top:1rem;display:flex;flex-direction:column}"
+               ".kcard h2{display:flex;align-items:center;gap:.5rem;font-size:1.12rem;margin:0 0 .35rem;"
+               "padding:0;border:0}"
+               ".kcard h2 a{color:var(--ink)}.kcard h2 a:hover{color:#c7511f}"
+               ".kcard .cnt{margin-left:auto;color:var(--sub);font-size:.82rem;font-weight:400;white-space:nowrap}"
+               ".kcard .subs{color:var(--sub);font-size:.85rem;margin:0 0 .7rem}"
+               ".pills{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem}"
+               ".pills a,#hubres a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;"
+               "border:1px solid #b8d4dc;border-radius:999px;background:#f2f8fa;color:var(--accent-d);"
+               "font-size:.93rem;line-height:1.35}"
+               ".pills a:hover,#hubres a:hover{background:#e0eef3;text-decoration:none;color:#c7511f;border-color:#f3a847}"
+               ".kcard .more{margin:auto 0 0;padding-top:.85rem;font-weight:600}"
+               ".recent{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}"
+               ".recent a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;"
+               "border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.93rem}"
+               ".recent a:hover{border-color:#f3a847;text-decoration:none;color:#c7511f}"
+               ".recent .d{color:var(--sub);font-size:.82rem;margin-left:.4rem}"
+               "@media(max-width:640px){.kgrid{grid-template-columns:1fr}"
+               ".tabbar{margin:0 -.6rem .4rem;padding:.5rem .6rem}.pills a{font-size:.95rem}}"
+               "</style>")
+    hub_js = ("<script>(function(){var D=" + _search_data + ";"
+              "var q=document.getElementById('hubq'),r=document.getElementById('hubres');"
+              "q.addEventListener('input',function(){var kw=q.value.trim().toLowerCase();r.innerHTML='';"
+              "if(!kw)return;var n=0;"
+              "for(var i=0;i<D.length&&n<20;i++){"
+              "if(D[i][1].toLowerCase().indexOf(kw)>=0||D[i][0].indexOf(kw)>=0){"
+              "var li=document.createElement('li'),a=document.createElement('a');"
+              "a.href=D[i][0]+'/';a.textContent=D[i][1];li.appendChild(a);r.appendChild(li);n++;}}"
+              "if(!n){var li2=document.createElement('li');li2.textContent='見つかりませんでした。別の言葉でお試しください。';r.appendChild(li2);}});"
+              "var tabs=document.querySelectorAll('.tabbar .tab');"
+              "if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){"
+              "es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){"
+              "t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id);});}});},"
+              "{rootMargin:'-40% 0px -55% 0px'});"
+              "document.querySelectorAll('.kcard').forEach(function(s){ob.observe(s);});}"
+              "})();</script>")
     recent = sorted(built, key=lambda s: PAGE_LASTMOD.get(s, ""), reverse=True)[:10]
-    recent_html = "<h2>最近更新したページ</h2><ul>" + "".join(
-        f'<li><a href="{s}/">{esc(_site_name(s))}</a>（{esc(PAGE_LASTMOD.get(s, ""))}）</li>'
-        for s in recent) + "</ul>"
+    recent_html = ('<h2>最近更新したページ</h2><ul class="recent">' + "".join(
+        f'<li><a href="{s}/">{esc(_site_name(s))}<span class="d">{esc(PAGE_LASTMOD.get(s, ""))}</span></a></li>'
+        for s in recent) + "</ul>")
     body = ("<h1>くらしデータラボ</h1>"
-            + hub_css + cat_cards + recent_html
-            + '<h2>全ツール一覧</h2>'
-            + '<input id="hubq" type="search" placeholder="サイト名で検索（例: 割り勘、地震、QR）" aria-label="サイト検索">'
-            + f'<nav class="catnav" aria-label="カテゴリ">{nav}</nav>'
-            + sections + hub_js)
+            + hub_css
+            + f'<p class="lead">暮らし・仕事・占いまで、全{len(built)}の計算ツールとデータ早見表。'
+              '目的のカテゴリを選ぶか、キーワードで検索してください。</p>'
+            + '<input id="hubq" type="search" placeholder="ツール名で検索（例: 割り勘、地震、QR）" aria-label="ツール検索">'
+            + '<ul id="hubres" aria-live="polite"></ul>'
+            + f'<nav class="tabbar" aria-label="カテゴリ">{_tabs}</nav>'
+            + f'<div class="kgrid">{_sections}</div>'
+            + recent_html + hub_js)
     hub = page(hub_site, "暮らしのデータと計算ツール集",
                "家電の電気代、住宅ローン、防災備蓄、占いの早見表、AIの料金計算まで。暮らしと仕事で使う計算ツールと公的データを、出典と計算の前提を載せて公開しています。",
                body, "", full_title="暮らしのデータと計算ツール集 | くらしデータラボ")
