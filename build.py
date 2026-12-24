@@ -15,6 +15,8 @@ ROOT = Path(__file__).parent
 DATA, DIST = ROOT / "data", ROOT / "dist"
 BASE = "https://kurashidatalab.com"
 GTM_ID = "GTM-TQ5J6KHQ"  # set to GTM-XXXXXXX to enable Google Tag Manager (GA4 via GTM)
+ADSENSE_HEAD = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+                '?client=ca-pub-2861904565838264" crossorigin="anonymous"></script>')
 
 # 非公開ページ（2026-12-24）: 生成・一覧・カテゴリ・sitemap・llms.txt・関連リンク・
 # ポップアップ誘導・アフィリエイトから外し、既存URLはトップへ301する。
@@ -659,7 +661,8 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
             for i, (n, u) in enumerate(crumbs)]})
     if jsonld:
         graph.append(jsonld)
-    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False,
+                    separators=(",", ":"))
     gtm_head = (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
                 f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],"
                 f"j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src="
@@ -688,7 +691,7 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         f'<a href="{esc(u)}">{esc(n)}</a>' if i < len(crumbs) - 1 else esc(n)
         for i, (n, u) in enumerate(crumbs)) if len(crumbs) > 1 else ""
     return f"""<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">{gtm_head}
+<html lang="ja"><head><meta charset="utf-8">{gtm_head}{ADSENSE_HEAD}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">

@@ -257,7 +257,7 @@ def _tarot_form(cards):
 def _tarot_js(suit_text, rank_text):
     suit = json.dumps(suit_text, ensure_ascii=False, separators=(",", ":"))
     rank = json.dumps(rank_text, ensure_ascii=False, separators=(",", ":"))
-    return r"""
+    js = r"""
 let CARDS=[];
 const SUIT_TEXT=__SUIT__;
 const RANK_TEXT=__RANK__;
@@ -396,6 +396,8 @@ if(typeof document!=="undefined"){
   }
 }
 """.replace("__SUIT__", suit).replace("__RANK__", rank)
+    # ページ容量上限対策: 行頭インデントだけ落とす（文字列内の空白は行頭に無い）
+    return "\n".join(line.lstrip() for line in js.split("\n"))
 
 
 def _build_tarot(ctx):
