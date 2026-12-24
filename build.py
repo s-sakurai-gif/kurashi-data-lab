@@ -2504,7 +2504,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
         (_um / "data").mkdir(exist_ok=True)
         (_um / "data" / ".htaccess").write_text(_deny, encoding="utf-8")
     (DIST / "contact-submit.php").write_text(CONTACT_PHP, encoding="utf-8")
-    (DIST / "ads.txt").write_text("google.com, pub-\u3010\u8981\u8a18\u5165: No17\u3011, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    (DIST / "ads.txt").write_text("google.com, pub-2861904565838264, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     return 0
 
 
