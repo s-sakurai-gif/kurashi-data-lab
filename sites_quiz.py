@@ -25,7 +25,7 @@ border:1px solid var(--line,#ccc);background:#fff;color:inherit;padding:.6em 1.1
 .qz .qz-score{font-size:1.3rem;font-weight:700;text-align:center;margin:1rem 0}
 .qz details{margin-top:1.2rem}
 .qz details li{margin:.45rem 0;line-height:1.6}
-@media(prefers-color-scheme:dark){.qz button,.qz .qz-card{background:#1d242c}}
+
 """
 
 JS = r"""

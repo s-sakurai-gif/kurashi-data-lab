@@ -44,11 +44,7 @@ CSS = r"""
 .cr-block h3{margin-top:1rem}
 .cr-year td small{color:var(--sub)}
 .cr-count table{min-width:26rem}
-@media (prefers-color-scheme:dark){
-.cr-years a{background:#1d242c}
-.cr-ok{color:#8fd9a8;background:#12301e;border-color:#8fd9a8}
-.cr-prov{color:#ffd08a;background:#3a2a12;border-color:#ffd08a}
-}
+
 """
 
 

@@ -13,9 +13,7 @@ CSS = r"""
 background:var(--bg);color:var(--text);border-radius:var(--radius);
 font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
 font-size:16px;line-height:1.7;max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box}
-@media (prefers-color-scheme:dark){#rx{--bg:#14181d;--surface:#1d242c;--text:#e8ecef;
---text-sub:#a9b4bd;--accent:#7fb2ee;--accent-text:#0b1620;--border:#33404b;
---warn-bg:#3a2a12;--warn-text:#ffd08a;--error-bg:#3a1a18;--error-text:#ffb3ae}}
+
 #rx *{box-sizing:border-box}
 #rx h1{font-size:22px;line-height:1.4;margin:.4em 0 .6em;border:none;padding:0}
 #rx h2{font-size:18px;border:none;padding:0;margin:0}

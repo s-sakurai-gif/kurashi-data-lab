@@ -42,7 +42,7 @@ CSS = """
 .err{color:#b12704;font-size:.9rem;min-height:1.2em}
 .cp-badge{font-size:.8rem;font-weight:700;color:#0a5c2e;border:1px solid #0a5c2e;background:#e7f5ec;border-radius:999px;padding:0 .5rem}
 .cp-sum{font-weight:700;font-size:1.05rem}#chart{max-width:100%;height:auto;background:#fff;border:1px solid var(--line)}
-@media(prefers-color-scheme:dark){#chart{background:#1d242c}}
+
 """
 
 

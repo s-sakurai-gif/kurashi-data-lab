@@ -35,14 +35,14 @@ HIDDEN_SLUGS = frozenset({
 })
 
 CSS = (
- ":root{--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;"
+ ":root{color-scheme:light;--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;"
  "--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}"
  "*{box-sizing:border-box}"
  "body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;"
  "margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}"
  "a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}"
  "header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}"
- "header.site .brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}"
+ "header.site .brand{color:#fff;font-weight:700;font-size:1.15rem}"
  "header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}"
  "header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}"
  ".pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}"
@@ -2989,7 +2989,7 @@ h1{font-size:1.5rem;margin:0}h2{font-size:1.05rem;margin:2rem 0 .8rem;color:#c7d
 .dot.ok{background:#34d399;box-shadow:0 0 8px #34d39988}.dot.ng{background:#f87171;box-shadow:0 0 8px #f8717188}
 .site-name{font-weight:700;color:#e6edf7;flex:1}
 .badge{font-size:.72rem;background:#1d3a5f;color:#bae6fd;padding:.15rem .5rem;border-radius:999px;white-space:nowrap}
-.slug{color:#64748b;font-size:.8rem;margin:.4rem 0 0;font-family:ui-monospace,monospace}
+.slug{color:#94a3b8;font-size:.8rem;margin:.4rem 0 0;font-family:ui-monospace,monospace}
 .fresh{color:#8aa0bd;font-size:.82rem;margin:.3rem 0 0;word-break:break-all}
 .site-links{display:flex;gap:.9rem;margin-top:.7rem;font-size:.85rem;flex-wrap:wrap}
 .badge.aff{background:#064e3b;color:#6ee7b7}.badge.noaff{background:#5b1a1a;color:#fca5a5}
@@ -3009,7 +3009,7 @@ th{color:#8aa0bd;font-weight:600}
 ul.issues{list-style:none;margin:0;padding:0}ul.issues li{padding:.5rem 0;border-bottom:1px solid #1e2b45}
 .links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
 .links a{background:#16233c;border:1px solid #22355a;padding:.6rem 1rem;border-radius:.7rem;color:#e6edf7}
-footer{color:#64748b;font-size:.8rem;margin-top:2.5rem}
+footer{color:#94a3b8;font-size:.8rem;margin-top:2.5rem}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;flex-wrap:wrap;gap:.4rem}}
 """
     admin_js = """

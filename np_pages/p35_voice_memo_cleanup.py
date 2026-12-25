@@ -55,7 +55,7 @@ CSS = r"""
 .check input{width:1.3rem;height:1.3rem;flex:none}
 canvas.wave{width:100%;height:80px;border:1px solid var(--line);background:#fff;display:block}
 progress{width:100%;height:1.2rem}
-@media (prefers-color-scheme:dark){.tool{background:#1d242c}canvas.wave{background:#14181d}}
+
 """
 
 

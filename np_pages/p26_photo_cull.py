@@ -53,7 +53,7 @@ CSS = """
 .pc-sum{font-weight:700}dialog#viewer{max-width:min(92vw,60rem)}dialog#viewer img{max-width:100%;max-height:75vh}
 .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.4rem 1.2rem;margin:.8rem 0}
 .settings label{display:flex;flex-direction:column;gap:.2rem}.settings small{color:var(--sub)}
-@media(prefers-color-scheme:dark){.pc-card{background:#1d242c}.drop{background:#1d242c}}
+
 """
 
 

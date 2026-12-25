@@ -17,9 +17,7 @@ BODY = r"""
 background:var(--bg);color:var(--text);max-width:560px;margin:0 auto;padding:16px;border-radius:14px;
 font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
 font-size:16px;line-height:1.7;box-sizing:border-box;overflow-wrap:anywhere}
-@media (prefers-color-scheme:dark){.aid{--bg:#0f172a;--surface:#1e293b;--text:#f1f5f9;--text-sub:#cbd5e1;
---primary:#60a5fa;--primary-text:#0f172a;--accent:#fbbf24;--border:#475569;--bar-bg:#334155;--focus:#93c5fd;
---selected-bg:#1e3a8a;--badge-1-bg:#fbbf24;--badge-1-text:#111827;--badge-2-bg:#334155;--badge-2-text:#f1f5f9}}
+
 .aid *{box-sizing:border-box}
 .aid [hidden]{display:none!important}
 .aid section{animation:aidfade .2s ease}

@@ -47,7 +47,7 @@ CSS = """
 #stamp{max-width:240px;width:100%;height:auto;border:1px solid var(--line);
 background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px}
 .ik-sw{display:inline-block;width:1em;height:1em;border:1px solid #888;border-radius:3px;vertical-align:-.15em}
-@media(prefers-color-scheme:dark){.ik-note{background:#3a1a18}}
+
 """
 
 

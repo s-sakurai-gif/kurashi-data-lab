@@ -57,7 +57,7 @@ CSS = r"""
 .check input{width:1.3rem;height:1.3rem;flex:none}
 .svgwrap{border:1px solid var(--line);background:#fff;padding:.5rem;overflow:auto}
 .svgwrap svg{width:100%;height:auto;display:block}
-@media (prefers-color-scheme:dark){.tool{background:#1d242c}}
+
 """
 
 

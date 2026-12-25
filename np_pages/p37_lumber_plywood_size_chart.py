@@ -57,7 +57,7 @@ CSS = r"""
 .tabs button{min-height:44px}
 .tabs button[aria-selected=true]{font-weight:700;text-decoration:underline}
 #tbl-lumber tbody tr{cursor:pointer}
-@media (prefers-color-scheme:dark){.tool{background:#1d242c}}
+
 """
 
 

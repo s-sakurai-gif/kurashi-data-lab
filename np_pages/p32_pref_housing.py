@@ -49,8 +49,7 @@ CSS = """
 .ph-table th:nth-child(2),.ph-table td:nth-child(2){position:sticky;left:3em;background:#fff}
 .ph-rate{background:linear-gradient(to right,#cfe3f5 var(--w,0%),transparent var(--w,0%))}
 .ph-national{font-weight:700;background:#f2f6fa}
-@media(prefers-color-scheme:dark){.ph-table th:first-child,.ph-table td:first-child,
-.ph-table th:nth-child(2),.ph-table td:nth-child(2){background:#1d242c}.ph-national{background:#243040}}
+
 @media print{.tool .ph-controls,.tool button{display:none}.ph-table{font-size:.75rem}}
 """
 

@@ -76,7 +76,7 @@ CSS = r"""
 .plan .check{display:flex;gap:.5rem;align-items:flex-start;margin:.7rem 0}
 .plan .check input{width:1.3rem;height:1.3rem;flex:none}
 .badge{display:inline-block;background:#e7f5ec;color:#0a5c2e;border:1px solid #0a5c2e;border-radius:999px;padding:.05rem .55rem;font-size:.8rem;font-weight:700}
-@media (prefers-color-scheme:dark){.tool{background:#1d242c}.badge{background:#12301e;color:#8fd9a8}}
+
 """
 
 

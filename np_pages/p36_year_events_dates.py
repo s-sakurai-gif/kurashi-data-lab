@@ -51,7 +51,7 @@ CSS = r"""
 .note{color:var(--sub);font-size:.9rem}
 td.sel,th.sel{background:#fff4e5;font-weight:700}
 select{min-height:44px}
-@media (prefers-color-scheme:dark){.tool{background:#1d242c}td.sel,th.sel{background:#3a2a12}}
+
 """
 
 WDAY = "月火水木金土日"
