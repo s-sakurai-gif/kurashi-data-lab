@@ -1,0 +1,15 @@
+# ことわざクイズの作成
+
+> マナー・作法は一般的な基本です。主催者・会社ごとの案内を優先してください。
+
+## ページ
+
+- [ことわざクイズの作成](https://kurashidatalab.com/proverb-quiz/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前作成のクイズ問題（前提をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

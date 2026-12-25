@@ -156,7 +156,7 @@ CATEGORIES = [
  ("エンタメ・趣味", [
    ("本・映画・アニメ", ["books","ndl-new-books","aozora-new","anime","game-sale"]),
    ("音楽・スポーツ", ["chord","bpm-calc","mlb","marathon-pace","bike-gear","tire-size"]),
-   ("クイズ・雑学", ["kanji-quiz","country-quiz","periodic-table","birthstone-flower","on-this-day","wikipedia-ranking"]),
+   ("クイズ・雑学", ["kanji-quiz","country-quiz","periodic-table","birthstone-flower","on-this-day","wikipedia-ranking","lateral-thinking-quiz","ceremony-manners-quiz","prefecture-quiz","kanji-reading-quiz","proverb-quiz","trivia-quiz","mental-math-quiz","food-quiz","animal-quiz","business-manners-quiz"]),
  ]),
  ("学び・仕事", [
    ("学習・資格", ["shikaku","drill","lessons","reading-pace","researcher-x"]),
@@ -328,6 +328,16 @@ SEO_EXTRA = {
  "image-upscale": ("work-image", "小さい・ぼやけた画像を、2倍または4倍の大きさで細かく見えるように整えるサイトです。画像はお使いの端末の中だけで処理し、外部へは送りません。", ["image-compress", "remove-background", "banner-resize", "image-diff"]),
  "ai-tool-diagnosis": ("ai", "6つの質問に答えるだけで、あなたの回答と相性のよいAIツールを3つ紹介する診断です。所要時間は約1分。結果は回答との相性の目安で、ツールの優劣を決めるものではありません。", ["ai-usage-checklist", "prompt-builder", "image-prompt-builder", "ai-api-cost"]),
  "researcher-x": ("study", "生成AI、機械学習、経済、マーケティング、宇宙・天文学、気候変動の6分野から、参考になる有識者のXアカウントを分野ごとに最大10名、肩書きと選定理由つきで紹介します。", ["lessons", "shikaku", "reading-pace", "star-sky"]),
+ "lateral-thinking-quiz": ("hobby", "前提を疑って考える水平思考クイズ10問をその場で出題でき、答えと解説つき。問題と答えの一覧をコピーして、飲み会の幹事や授業の導入にもそのまま使えます。", ["trivia-quiz", "proverb-quiz", "kanji-quiz", "country-quiz"]),
+ "ceremony-manners-quiz": ("hobby", "入学式・卒業式・表彰式など、式典の場でやってはいけないことと正しい作法を10問のクイズで確認できます。問題と答えの一覧コピーで研修資料にも使えます。", ["business-manners-quiz", "manner", "kanji-numbers", "trivia-quiz"]),
+ "prefecture-quiz": ("hobby", "県庁所在地や地方区分など、都道府県の基本を問うクイズ10問です。答えと解説つきで、問題と答えの一覧をコピーして授業やアイスブレイクに使えます。", ["country-quiz", "municipality-code", "pref-power-spot", "trivia-quiz"]),
+ "kanji-reading-quiz": ("hobby", "雰囲気・相殺・凡例など、間違えやすい漢字の読み方を10問出題します。答えと解説つきで、問題と答えの一覧コピーで漢字テストの材料にもなります。", ["kanji-quiz", "kanji-numbers", "proverb-quiz", "drill"]),
+ "proverb-quiz": ("hobby", "猿も木から落ちる、急がば回れなど、ことわざの意味を問うクイズ10問です。答えと解説つきで、問題と答えの一覧をコピーして国語の授業にも使えます。", ["kanji-reading-quiz", "kanji-quiz", "trivia-quiz", "lateral-thinking-quiz"]),
+ "trivia-quiz": ("hobby", "出典の怪しい雑学は使わず、教科書レベルの確かな事実だけを集めた雑学クイズ10問です。答えと解説つきで、一覧コピーでアイスブレイクに使えます。", ["lateral-thinking-quiz", "animal-quiz", "food-quiz", "prefecture-quiz"]),
+ "mental-math-quiz": ("hobby", "足し算・引き算・掛け算・割り算をランダムに10問出題する暗算クイズです。再挑戦で新しい問題になり、出題した問題と答えの一覧コピーで計算ドリルにもなります。", ["drill", "trivia-quiz", "lateral-thinking-quiz", "kanji-reading-quiz"]),
+ "food-quiz": ("hobby", "料理用語・食材・世界の料理の基本を問うクイズ10問です。答えと解説つきで、問題と答えの一覧をコピーして食育やクイズ大会に使えます。", ["trivia-quiz", "animal-quiz", "seasonal-food", "cooking-measure"]),
+ "animal-quiz": ("hobby", "クジラやコウモリの分類など、動物の基本を問うクイズ10問です。答えと解説つきで、問題と答えの一覧をコピーして子ども向けの授業にも使えます。", ["trivia-quiz", "food-quiz", "aquarium", "pet-age"]),
+ "business-manners-quiz": ("hobby", "名刺交換・敬語・電話・訪問など、ビジネスマナーの基本を10問のクイズで確認できます。答えと解説つきで、一覧コピーで新入社員研修にも使えます。", ["ceremony-manners-quiz", "manner", "keigo-checker", "trivia-quiz"]),
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
@@ -2434,12 +2444,13 @@ import sites_new4
 import sites_new1
 import sites_new3
 import sites_new2
+import sites_quiz
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, *_NP_MODS):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

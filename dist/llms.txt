@@ -167,6 +167,16 @@
 - [星座・誕生石・誕生花早見](https://kurashidatalab.com/birthstone-flower/): 月ごとの誕生石・誕生花と星座の日付の目安
 - [今日は何の日](https://kurashidatalab.com/on-this-day/): 日本語版Wikipediaの日付ページから今日のできごと・誕生日・忌日
 - [Wikipedia閲覧数ランキング](https://kurashidatalab.com/wikipedia-ranking/): 日本語版Wikipediaの日別閲覧数上位記事
+- [水平思考クイズの作成](https://kurashidatalab.com/lateral-thinking-quiz/): 水平思考クイズ10問をその場で出題でき、問題と答えの一覧をコピーして幹事・授業用に使えます
+- [式典マナーNGクイズの作成](https://kurashidatalab.com/ceremony-manners-quiz/): 式典の場でやってはいけないこと・正しい作法を10問のクイズで確認でき、一覧コピーもできます
+- [都道府県クイズの作成](https://kurashidatalab.com/prefecture-quiz/): 県庁所在地や地方区分など都道府県クイズ10問を出題でき、問題と答えの一覧コピーもできます
+- [漢字の読みクイズの作成](https://kurashidatalab.com/kanji-reading-quiz/): 間違えやすい漢字の読みを10問出題でき、問題と答えの一覧コピーもできます
+- [ことわざクイズの作成](https://kurashidatalab.com/proverb-quiz/): ことわざの意味を問うクイズ10問を出題でき、問題と答えの一覧コピーもできます
+- [雑学クイズの作成](https://kurashidatalab.com/trivia-quiz/): 確かな事実だけの雑学クイズ10問を出題でき、問題と答えの一覧コピーもできます
+- [暗算クイズの作成](https://kurashidatalab.com/mental-math-quiz/): ランダム出題の暗算クイズ10問に挑戦でき、出題した問題と答えの一覧コピーもできます
+- [料理・食べ物クイズの作成](https://kurashidatalab.com/food-quiz/): 料理用語や食材の基本を問うクイズ10問を出題でき、問題と答えの一覧コピーもできます
+- [動物クイズの作成](https://kurashidatalab.com/animal-quiz/): 動物の分類や生態の基本を問うクイズ10問を出題でき、問題と答えの一覧コピーもできます
+- [ビジネスマナークイズの作成](https://kurashidatalab.com/business-manners-quiz/): 名刺交換や敬語などビジネスマナーの基本を10問出題でき、一覧コピーもできます
 - [写真からアイロンビーズの図案を作る](https://kurashidatalab.com/bead-pattern-maker/): 写真を選んで盤の大きさと色数を決めると、アイロンビーズの図案と色ごとの必要個数表を作れます。手持ち色の登録、PNG・PDF・CSV保存に対応し、画像は送信しません。
 
 ## 学び・仕事
