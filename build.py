@@ -931,6 +931,17 @@ def _ad_copy(slug, label):
     import zlib
     return variants[zlib.crc32(f"{slug}|{label}".encode()) % len(variants)]
 
+# A8リンククリック計測: affiliate_click（program_name / link_text / link_url / page_path）
+AFFILIATE_CLICK_JS = """<script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script>"""
+
 def affiliate_block(slug, cap=3):
     items=[i for i in AFFILIATE.get(slug,[]) if (slug,i[0]) not in REMOVE_X][:cap]
     if not items:
@@ -948,13 +959,13 @@ def affiliate_block(slug, cap=3):
         cards += ('<div class="ad-card">'
                   f'<p class="ad-head"><span class="pr-tag">PR</span>{esc(head)}</p>'
                   f'<p class="ad-body">{esc(body)}</p>'
-                  f'<p><a class="ad-cta" href="{esc(url)}" rel="nofollow sponsored" target="_blank">{esc(cta)}</a>'
+                  f'<p><a class="ad-cta" data-program="{esc(label)}" href="{esc(url)}" rel="nofollow sponsored" target="_blank">{esc(cta)}</a>'
                   f'<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat={esc(mat)}" alt=""></p>'
                   + (f'<p class="ad-shop">{esc(label)} — {esc(desc)}</p>' if copy else '') + '</div>')
     heading = "おすすめの商品・サービス（広告）" if has_product else "関連サービス（広告）"
     return (f'<h2>{heading}</h2>'
             '<p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p>'
-            f'<div class="ad-cards">{cards}</div>')
+            f'<div class="ad-cards">{cards}</div>' + AFFILIATE_CLICK_JS)
 
 
 

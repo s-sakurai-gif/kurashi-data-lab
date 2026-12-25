@@ -32,7 +32,15 @@ function calcFurusato(){const inc=num('ft-inc'),sp=$('ft-sp').checked,
  if(levy<=0){$('ft-r').textContent='この前提では住民税所得割が0円のため、控除の目安は算出できません。';return;}
  const limit=levy*0.20/(0.90-rate*1.021)+2000;
  $('ft-r').textContent=`自己負担2,000円で済む寄付額の上限の目安は約${fmt(limit)}円です（住民税所得割 約${fmt(levy)}円・所得税率${rate*100}%で試算）。`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>贈り物は、相手の暮らしに合う消えものから</p><p class="ad-body">食品や日用品などの消えものは、贈る相手を選ばず喜ばれやすい定番です。のしや配送日の指定ができるかも確認してみてください。</p><p><a class="ad-cta" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天でギフトを探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/wage-convert/">時給・月給・年収の換算</a></li><li><a href="/tax-discount/">税込・税抜・割引の計算</a></li><li><a href="/mortgage-calc/">住宅ローン返済額シミュレーター（元利均等）</a></li><li><a href="/subsidy-list/">補助金・助成金の公募一覧（締切順）</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>贈り物は、相手の暮らしに合う消えものから</p><p class="ad-body">食品や日用品などの消えものは、贈る相手を選ばず喜ばれやすい定番です。のしや配送日の指定ができるかも確認してみてください。</p><p><a class="ad-cta" data-program="楽天アフィリエイト" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天でギフトを探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/wage-convert/">時給・月給・年収の換算</a></li><li><a href="/tax-discount/">税込・税抜・割引の計算</a></li><li><a href="/mortgage-calc/">住宅ローン返済額シミュレーター（元利均等）</a></li><li><a href="/subsidy-list/">補助金・助成金の公募一覧（締切順）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 総務省の公表式の考え方に基づく自前の概算（概算である旨と前提をページ内に表示）</p>
 <p>概算です。正確な金額は自治体・税務署等の案内で確認してください。寄付を勧めるものではありません。</p></footer>

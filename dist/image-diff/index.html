@@ -70,7 +70,15 @@ async function runDiff(){const fa=$('fa').files[0],fb=$('fb').files[0];
 function dataUrlBlob(cv){const s=atob(cv.toDataURL('image/png').split(',')[1]);
  const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
  return new Blob([a],{type:'image/png'});}
-</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>Aiarty Image Enhancer</p><p class="ad-body">画像高画質化ソフト</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM" rel="nofollow sponsored" target="_blank">Aiarty Image Enhancerで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0A+AP7K9E+428G+HWPVM" alt=""></p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/sheet-diff/">シートの差分表示（追加・削除・変更を一覧）</a></li><li><a href="/first-view-compare/">ファーストビュー比較</a></li><li><a href="/screenshot-annotate/">スクショに番号・矢印・文字を入れる</a></li><li><a href="/color-match/">画像の色味そろえ</a></li><li><a href="/slide-layout-fixer/">スライドの文字サイズをそろえる（pptxの点検と整形）</a></li></ul></article></main>
+</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>Aiarty Image Enhancer</p><p class="ad-body">画像高画質化ソフト</p><p><a class="ad-cta" data-program="Aiarty Image Enhancer" href="https://px.a8.net/svt/ejp?a8mat=4BIW0A+AP7K9E+428G+HWPVM" rel="nofollow sponsored" target="_blank">Aiarty Image Enhancerで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0A+AP7K9E+428G+HWPVM" alt=""></p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/sheet-diff/">シートの差分表示（追加・削除・変更を一覧）</a></li><li><a href="/first-view-compare/">ファーストビュー比較</a></li><li><a href="/screenshot-annotate/">スクショに番号・矢印・文字を入れる</a></li><li><a href="/color-match/">画像の色味そろえ</a></li><li><a href="/slide-layout-fixer/">スライドの文字サイズをそろえる（pptxの点検と整形）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の画素比較ロジック（Canvas）（前提条件をページ内に表示）</p>
 <p>最大800pxに縮小して比較します。</p></footer>

@@ -23,7 +23,15 @@ function calcReading(){const total=num('rd-total'),done=num('rd-done'),
  days=Math.max(1,num('rd-days')),speed=Math.max(1,num('rd-speed'));
  const rest=Math.max(0,total-done),perDay=Math.ceil(rest/days);
  $('rd-r').textContent=`残り${fmt(rest)}ページ。1日あたり${perDay}ページ（1時間${speed}ページなら約${Math.ceil(perDay/speed*60)}分）で${days}日後に終わる計算です。`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>絶版で手に入らない本は、復刊リクエストという手も</p><p class="ad-body">古書で高騰している本や、図書館にもない本は、復刊のリクエストを出しておく方法があります。読みたい本のタイトルで探してみてください。</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM" rel="nofollow sponsored" target="_blank">復刊ドットコムで本を探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+AL1J0Y+37DC+5YJRM" alt=""></p><p class="ad-shop">復刊ドットコム — 絶版本・品切れ本の復刊リクエスト</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/yomiage-jikan/">原稿の読み上げ時間（文字数から3段階で計算）</a></li><li><a href="/text-tools/">文字数カウント・原稿用紙換算・読了時間</a></li><li><a href="/shikaku/">資格試験の日程・申込締切カレンダー</a></li><li><a href="/task-priority/">タスクの優先順位付け（影響・緊急・手間で点数順）</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>絶版で手に入らない本は、復刊リクエストという手も</p><p class="ad-body">古書で高騰している本や、図書館にもない本は、復刊のリクエストを出しておく方法があります。読みたい本のタイトルで探してみてください。</p><p><a class="ad-cta" data-program="復刊ドットコム" href="https://px.a8.net/svt/ejp?a8mat=4BIW04+AL1J0Y+37DC+5YJRM" rel="nofollow sponsored" target="_blank">復刊ドットコムで本を探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+AL1J0Y+37DC+5YJRM" alt=""></p><p class="ad-shop">復刊ドットコム — 絶版本・品切れ本の復刊リクエスト</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/yomiage-jikan/">原稿の読み上げ時間（文字数から3段階で計算）</a></li><li><a href="/text-tools/">文字数カウント・原稿用紙換算・読了時間</a></li><li><a href="/shikaku/">資格試験の日程・申込締切カレンダー</a></li><li><a href="/task-priority/">タスクの優先順位付け（影響・緊急・手間で点数順）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
 <p>難易度や復習時間は含みません。自分のペースに合わせて調整してください。</p></footer>

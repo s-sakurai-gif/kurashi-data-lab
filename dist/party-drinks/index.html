@@ -23,7 +23,15 @@ function calcParty(){const a=num('pd-a'),k=num('pd-k'),h=num('pd-h'),r=Math.min(
  const beer=Math.ceil(a*r*500*h/350),soft=Math.ceil((a*(1-r)*500+k*300)*h/500);
  const food=(a*450+k*250)/1000,ice=Math.ceil((a*500+k*300)*h/1000*0.3*2)/2;
  $('party-r').textContent=`ビール350ml缶換算 約${beer}本 / ソフトドリンク500ml 約${soft}本 / 料理 約${food.toFixed(1)}kg / 氷 約${ice.toFixed(1)}kg（予備は別途）`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>バーベキュー・集まりの道具は、人数から逆算して</p><p class="ad-body">コンロやテーブルは参加人数に合った大きさを選ぶと準備が楽になります。紙皿やカトラリーなどの消耗品も忘れずに。</p><p><a class="ad-cta" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天でアウトドア・パーティー用品を探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/bbq-amount/">BBQの食材・炭の量の計算（人数から）</a></li><li><a href="/warikan/">割り勘・端数調整の計算</a></li><li><a href="/pure-alcohol/">お酒の純アルコール量の計算</a></li><li><a href="/camp-supplies/">キャンプの燃料・薪・食材量の計算</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>バーベキュー・集まりの道具は、人数から逆算して</p><p class="ad-body">コンロやテーブルは参加人数に合った大きさを選ぶと準備が楽になります。紙皿やカトラリーなどの消耗品も忘れずに。</p><p><a class="ad-cta" data-program="楽天アフィリエイト" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天でアウトドア・パーティー用品を探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/bbq-amount/">BBQの食材・炭の量の計算（人数から）</a></li><li><a href="/warikan/">割り勘・端数調整の計算</a></li><li><a href="/pure-alcohol/">お酒の純アルコール量の計算</a></li><li><a href="/camp-supplies/">キャンプの燃料・薪・食材量の計算</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の計算ロジック（1人あたり飲み物・料理量の目安をページ内に明示）（前提条件をページ内に表示）</p>
 <p>量は目安です。参加者と料理内容に合わせて調整してください。お酒の量の判断は行いません。</p></footer>

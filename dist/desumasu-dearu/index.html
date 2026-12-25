@@ -73,7 +73,15 @@ function runStyle(){const t=$('text').value;
   +(changes.length?'<ul>'+changes.map(c=>'<li>'+eh(c[0])+' → '+eh(c[1])+'</li>').join('')+'</ul>':'<p>ありませんでした。</p>')
   +'<h3>要確認（'+review.length+'件）</h3>'
   +(review.length?'<ul>'+review.map(r=>'<li>'+eh(r[0])+'（'+eh(r[1])+'）</li>').join('')+'</ul>':'<p>ありませんでした。</p>');}
-</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>ココナラ</p><p class="ad-body">スキル・サービスの売買マーケット</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" rel="nofollow sponsored" target="_blank">ココナラで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" alt=""></p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/keigo-checker/">敬語チェッカー</a></li><li><a href="/hyoki-yure-check/">表記ゆれ検出</a></li><li><a href="/yasashii-nihongo/">やさしい日本語に直す（辞書の言い換えと指摘）</a></li><li><a href="/zenkaku-hankaku/">全角・半角をそろえる（表の項目ごとに選択）</a></li><li><a href="/report-writer/">月次・週次報告の文面作成（増減の事実を下書き）</a></li></ul></article></main>
+</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>ココナラ</p><p class="ad-body">スキル・サービスの売買マーケット</p><p><a class="ad-cta" data-program="ココナラ" href="https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" rel="nofollow sponsored" target="_blank">ココナラで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" alt=""></p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/keigo-checker/">敬語チェッカー</a></li><li><a href="/hyoki-yure-check/">表記ゆれ検出</a></li><li><a href="/yasashii-nihongo/">やさしい日本語に直す（辞書の言い換えと指摘）</a></li><li><a href="/zenkaku-hankaku/">全角・半角をそろえる（表の項目ごとに選択）</a></li><li><a href="/report-writer/">月次・週次報告の文面作成（増減の事実を下書き）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の文末規則表（前提条件をページ内に表示）</p>
 <p>動詞の活用変換は要確認として残します。</p></footer>

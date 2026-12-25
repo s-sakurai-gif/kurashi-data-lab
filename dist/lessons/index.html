@@ -28,7 +28,15 @@
 function filterPoi(){const q=document.getElementById('pq').value.trim();
  document.querySelectorAll('#poi-table tr').forEach((tr,i)=>{
   if(i===0)return;tr.style.display=tr.textContent.includes(q)?'':'none';});}
-</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>シアーミュージック</p><p class="ad-body">音楽教室の体験レッスン</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIW0A+A0SSGI+2UVW+6XHHE" rel="nofollow sponsored" target="_blank">シアーミュージックで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0A+A0SSGI+2UVW+6XHHE" alt=""></p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/coworking/">コワーキング・自習室マップ（主要都市）</a></li><li><a href="/library-museum/">図書館・博物館・水族館・動物園の検索</a></li><li><a href="/station-search/">駅名検索・駅名クイズ</a></li><li><a href="/camp/">キャンプ場ガイド（所在地と特徴の一覧）</a></li></ul></article></main>
+</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>シアーミュージック</p><p class="ad-body">音楽教室の体験レッスン</p><p><a class="ad-cta" data-program="シアーミュージック" href="https://px.a8.net/svt/ejp?a8mat=4BIW0A+A0SSGI+2UVW+6XHHE" rel="nofollow sponsored" target="_blank">シアーミュージックで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0A+A0SSGI+2UVW+6XHHE" alt=""></p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/coworking/">コワーキング・自習室マップ（主要都市）</a></li><li><a href="/library-museum/">図書館・博物館・水族館・動物園の検索</a></li><li><a href="/station-search/">駅名検索・駅名クイズ</a></li><li><a href="/camp/">キャンプ場ガイド（所在地と特徴の一覧）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: OpenStreetMap（ODbL）（ODbL）</p>
 <p>登録漏れ・閉業が反映されていない場合があります。</p></footer>

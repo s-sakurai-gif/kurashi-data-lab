@@ -23,7 +23,15 @@ function hm(h){const m=Math.round(h*60);return Math.floor(m/60)+'時間'+String(
 function calcHiking(){const walk=num('dist')/4+num('up')/600+num('down')/1200;
  const total=walk*(1+num('rest')/100);
  $('r').textContent=`行動時間の目安 約${hm(walk)} / 休憩込み 約${hm(total)} です`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>登山装備は、靴・ザック・雨具の3点から</p><p class="ad-body">靴は足に合うものを試し履きして選ぶのが一番大切です。ザックは日帰りか泊まりかで容量を、雨具は上下セパレートタイプを選ぶのがおすすめです。</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI" rel="nofollow sponsored" target="_blank">エルブレスで登山用品を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI" alt=""></p><p class="ad-shop">エルブレス — 登山・アウトドア用品の通販</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/hyakumeizan/">日本百名山の標高・所在地の一覧</a></li><li><a href="/weekly-weather/">都道府県別の週間天気（47地点・7日間）</a></li><li><a href="/star-sky/">星空指数と日の出・日の入り時刻</a></li><li><a href="/camp/">キャンプ場ガイド（所在地と特徴の一覧）</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>登山装備は、靴・ザック・雨具の3点から</p><p class="ad-body">靴は足に合うものを試し履きして選ぶのが一番大切です。ザックは日帰りか泊まりかで容量を、雨具は上下セパレートタイプを選ぶのがおすすめです。</p><p><a class="ad-cta" data-program="エルブレス" href="https://px.a8.net/svt/ejp?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI" rel="nofollow sponsored" target="_blank">エルブレスで登山用品を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0A+9KQ34I+4ABU+HXSGI" alt=""></p><p class="ad-shop">エルブレス — 登山・アウトドア用品の通販</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/hyakumeizan/">日本百名山の標高・所在地の一覧</a></li><li><a href="/weekly-weather/">都道府県別の週間天気（47地点・7日間）</a></li><li><a href="/star-sky/">星空指数と日の出・日の入り時刻</a></li><li><a href="/camp/">キャンプ場ガイド（所在地と特徴の一覧）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の目安式（ページ内に表示）（前提条件をページ内に表示）</p>
 <p>安全判断は行いません。公式案内を確認してください。</p></footer>

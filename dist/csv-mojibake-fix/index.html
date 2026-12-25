@@ -92,7 +92,15 @@ async function runMoji(){const mode=$('mode').value;
 function downloadSjis(){const{bytes,lost}=encodeSjis(mojiText);
  dl(mojiName+'_sjis.csv',new Blob([bytes],{type:'text/csv'}));
  if(lost)$('r').innerHTML+='<p>Shift_JISにない文字が'+lost+'字あり、「?」に置き換えました。UTF-8版の利用をおすすめします。</p>';}
-</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>ココナラ</p><p class="ad-body">スキル・サービスの売買マーケット</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" rel="nofollow sponsored" target="_blank">ココナラで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" alt=""></p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/text-tools/">文字数カウント・原稿用紙換算・読了時間</a></li><li><a href="/json-base64/">JSON整形・Base64変換</a></li><li><a href="/remove-duplicate-rows/">重複行の削除（残す行・消す行を行番号つきで確認）</a></li><li><a href="/table-join/">2つの表の突き合わせ（共通列で照合）</a></li><li><a href="/address-split/">住所の分割</a></li></ul></article></main>
+</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>ココナラ</p><p class="ad-body">スキル・サービスの売買マーケット</p><p><a class="ad-cta" data-program="ココナラ" href="https://px.a8.net/svt/ejp?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" rel="nofollow sponsored" target="_blank">ココナラで詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIXKI+28Z24Y+2PEO+1HL85U" alt=""></p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/text-tools/">文字数カウント・原稿用紙換算・読了時間</a></li><li><a href="/json-base64/">JSON整形・Base64変換</a></li><li><a href="/remove-duplicate-rows/">重複行の削除（残す行・消す行を行番号つきで確認）</a></li><li><a href="/table-join/">2つの表の突き合わせ（共通列で照合）</a></li><li><a href="/address-split/">住所の分割</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: ブラウザ標準のTextDecoderと自前変換（前提条件をページ内に表示）</p>
 <p>失われたバイトは戻せません。</p></footer>

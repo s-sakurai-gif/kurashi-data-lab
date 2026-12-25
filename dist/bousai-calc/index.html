@@ -34,7 +34,15 @@
 <script>
 function calcBousai(){const p=parseFloat(document.getElementById('bp').value)||0,d=parseFloat(document.getElementById('bd').value)||0;
  document.getElementById('bousai-r').textContent=`飲料水 ${3*p*d}L / 食料 ${3*p*d}食分 / 簡易トイレ ${5*p*d}回分 / カセットボンベ約${Math.ceil(p*d/6)}本`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>停電対策に、ポータブル電源という備え</p><p class="ad-body">スマホの充電や照明だけなら小型、冷蔵庫や医療機器まで考えるなら容量の大きいものを。使いたい家電の消費電力と、使用時間を目安に選んでください。</p><p><a class="ad-cta" href="https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI" rel="nofollow sponsored" target="_blank">Jackeryでポータブル電源を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI" alt=""></p><p class="ad-shop">Jackery ポータブル電源 — 停電・防災用のポータブル電源</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/evacuation-map/">避難場所の確認手順（ハザードマップ・公式情報への入口）</a></li><li><a href="/earthquake-japan/">直近の地震情報（気象庁の発表）</a></li><li><a href="/typhoon-track/">台風の発生状況まとめ（気象庁の台風情報）</a></li><li><a href="/power-supply/">電力の需給状況（でんき予報の公式ページへ）</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>停電対策に、ポータブル電源という備え</p><p class="ad-body">スマホの充電や照明だけなら小型、冷蔵庫や医療機器まで考えるなら容量の大きいものを。使いたい家電の消費電力と、使用時間を目安に選んでください。</p><p><a class="ad-cta" data-program="Jackery ポータブル電源" href="https://px.a8.net/svt/ejp?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI" rel="nofollow sponsored" target="_blank">Jackeryでポータブル電源を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW04+C6SKPE+4NJ4+5ZMCI" alt=""></p><p class="ad-shop">Jackery ポータブル電源 — 停電・防災用のポータブル電源</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/evacuation-map/">避難場所の確認手順（ハザードマップ・公式情報への入口）</a></li><li><a href="/earthquake-japan/">直近の地震情報（気象庁の発表）</a></li><li><a href="/typhoon-track/">台風の発生状況まとめ（気象庁の台風情報）</a></li><li><a href="/power-supply/">電力の需給状況（でんき予報の公式ページへ）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 内閣府・農林水産省等の家庭備蓄の案内（飲料水1人1日3L等）＋自前の換算目安（前提条件をページ内に表示）</p>
 <p>備蓄量は目安です。家族構成や持病等に合わせて調整してください。</p></footer>

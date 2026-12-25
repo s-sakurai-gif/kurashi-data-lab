@@ -24,7 +24,15 @@ function calcBakers(){const f=num('flour');const p=id=>num(id);
  const tot=f*(1+(p('water')+p('salt')+p('yeast')+p('sugar')+p('butter'))/100);
  $('r').textContent=`水 ${g('water')}g / 塩 ${g('salt')}g / イースト ${g('yeast')}g / 砂糖 ${g('sugar')}g`
   +` / 油脂 ${g('butter')}g / 生地の合計 約${tot.toFixed(1)}g（加水率 ${p('water')}％）`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>台所仕事が楽になる、キッチン用品の選び方</p><p class="ad-body">毎日使う調理器具は、洗いやすさと収納場所まで考えて選ぶと長く使えます。計量や下ごしらえを助ける小物からそろえるのもおすすめです。</p><p><a class="ad-cta" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天でキッチン用品を探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/cooking-measure/">料理の計量換算（大さじ・小さじ・ml・g）</a></li><li><a href="/rice-water/">炊飯の水加減の計算（合数から）</a></li><li><a href="/coffee-ratio/">コーヒーの粉と湯の比率の計算</a></li><li><a href="/unit-convert/">単位換算（長さ・重さ・温度・速度）</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>台所仕事が楽になる、キッチン用品の選び方</p><p class="ad-body">毎日使う調理器具は、洗いやすさと収納場所まで考えて選ぶと長く使えます。計量や下ごしらえを助ける小物からそろえるのもおすすめです。</p><p><a class="ad-cta" data-program="楽天アフィリエイト" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天でキッチン用品を探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/cooking-measure/">料理の計量換算（大さじ・小さじ・ml・g）</a></li><li><a href="/rice-water/">炊飯の水加減の計算（合数から）</a></li><li><a href="/coffee-ratio/">コーヒーの粉と湯の比率の計算</a></li><li><a href="/unit-convert/">単位換算（長さ・重さ・温度・速度）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の計算ロジック（粉=100％）（前提条件をページ内に表示）</p>
 <p>水分を含む材料の扱いはレシピに合わせてください。</p></footer>

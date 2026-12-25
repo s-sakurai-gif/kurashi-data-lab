@@ -22,7 +22,15 @@
 function calcFuel(){const d=num('dist'),e=num('eco')||1,p=num('price');const l=d/e;
  $('r').textContent=`燃料は約 ${l.toFixed(1)}L / 費用は約 ${Math.round(l*p).toLocaleString()}円`
   +`（1kmあたり約${(l*p/d).toFixed(1)}円）です`;}
-</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>車・通勤グッズは、使う場面から選ぶ</p><p class="ad-body">車内用品は車種への適合を、通勤グッズは持ち運びやすさを確認して選ぶのがおすすめです。消耗品は予備があると安心です。</p><p><a class="ad-cta" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天で車用品・通勤グッズを探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><h2>あわせて使うツール</h2><ul><li><a href="/gasoline-price/">ガソリン価格の全国平均と公表元</a></li><li><a href="/commuter-pass/">定期代と回数券の損益分岐の計算</a></li><li><a href="/tire-size/">タイヤサイズの外径・速度計誤差計算</a></li><li><a href="/electricity-cost/">家電の電気代の計算（消費電力・時間・単価から）</a></li><li><a href="/warikan/">割り勘・端数調整の計算</a></li></ul></article></main>
+</script><h2>おすすめの商品・サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>車・通勤グッズは、使う場面から選ぶ</p><p class="ad-body">車内用品は車種への適合を、通勤グッズは持ち運びやすさを確認して選ぶのがおすすめです。消耗品は予備があると安心です。</p><p><a class="ad-cta" data-program="楽天アフィリエイト" href="https://rpx.a8.net/svt/ejp?a8mat=25PCQX+8PRJO2+2HOM+6B70I" rel="nofollow sponsored" target="_blank">楽天で車用品・通勤グッズを探す</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=25PCQX+8PRJO2+2HOM+6B70I" alt=""></p><p class="ad-shop">楽天アフィリエイト — 楽天の商品・サービスを探す</p></div></div><script>(function(){
+document.addEventListener('click',function(e){
+var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
+if(!a)return;
+var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
+try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
+try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
+},true);
+})();</script><h2>あわせて使うツール</h2><ul><li><a href="/gasoline-price/">ガソリン価格の全国平均と公表元</a></li><li><a href="/commuter-pass/">定期代と回数券の損益分岐の計算</a></li><li><a href="/tire-size/">タイヤサイズの外径・速度計誤差計算</a></li><li><a href="/electricity-cost/">家電の電気代の計算（消費電力・時間・単価から）</a></li><li><a href="/warikan/">割り勘・端数調整の計算</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 自前の計算ロジック（前提条件をページ内に表示）</p>
 <p>燃費は走行条件で変わります。</p></footer>
