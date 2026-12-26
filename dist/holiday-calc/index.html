@@ -34,15 +34,7 @@ function calcBiz(){const s=new Date(document.getElementById('hs').value),e=new D
  let c=0;for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){const iso=d.toISOString().slice(0,10);
   if(d.getDay()>=1&&d.getDay()<=5&&!HOLIDAYS.has(iso))c++;}
  document.getElementById('biz-r').textContent=`営業日 ${c}日（土日・祝日を除く）`;}
-</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>じゃらんnet宿泊</p><p class="ad-body">宿泊・旅行の予約</p><p><a class="ad-cta" data-program="じゃらんnet宿泊" href="https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ" rel="nofollow sponsored" target="_blank">じゃらんnet宿泊で詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIXKI+276RBM+14CS+691UQ" alt=""></p></div></div><script>(function(){
-document.addEventListener('click',function(e){
-var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
-if(!a)return;
-var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
-try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
-try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
-},true);
-})();</script><h2>あわせて使うツール</h2><ul><li><a href="/wareki/">和暦・西暦・年齢・干支の換算</a></li><li><a href="/world-holidays/">世界の祝日カレンダー</a></li><li><a href="/rokuyo-calendar/">六曜・暦注カレンダー</a></li><li><a href="/kichijitsu/">吉日カレンダー 一粒万倍日・天赦日・寅の日を月ごとに調べる</a></li><li><a href="/due-date/">出産予定日・妊娠週数の計算（最終月経から）</a></li></ul></article></main>
+</script><h2>関連サービス（広告）</h2><p class="pr-note">【PR】以下は広告（アフィリエイトリンク）です。購入や申込みをすると運営者に報酬が入ることがあります。</p><div class="ad-cards"><div class="ad-card"><p class="ad-head"><span class="pr-tag">PR</span>じゃらんnet宿泊</p><p class="ad-body">宿泊・旅行の予約</p><p><a class="ad-cta" data-program="じゃらんnet宿泊" href="https://px.a8.net/svt/ejp?a8mat=4BIXKI+276RBM+14CS+691UQ" rel="nofollow sponsored" target="_blank">じゃらんnet宿泊で詳細を見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIXKI+276RBM+14CS+691UQ" alt=""></p></div></div><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="px.a8.net"]');if(!a)return;var p={program_name:a.dataset.program||'',link_text:a.textContent.trim().slice(0,100)};try{dataLayer.push(Object.assign({event:'affiliate_click'},p))}catch(x){}try{gtag('event','affiliate_click',p)}catch(x){}},true)</script><h2>あわせて使うツール</h2><ul><li><a href="/wareki/">和暦・西暦・年齢・干支の換算</a></li><li><a href="/world-holidays/">世界の祝日カレンダー</a></li><li><a href="/rokuyo-calendar/">六曜・暦注カレンダー</a></li><li><a href="/kichijitsu/">吉日カレンダー 一粒万倍日・天赦日・寅の日を月ごとに調べる</a></li><li><a href="/due-date/">出産予定日・妊娠週数の計算（最終月経から）</a></li></ul></article></main>
 <footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
 <p>データ出典: 内閣府「国民の祝日」CSV（出典を表示して利用）</p>
 <p>営業日は土日・祝日を除いた日数です。会社の休業日は含みません。</p></footer>

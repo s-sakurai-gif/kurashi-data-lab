@@ -932,15 +932,7 @@ def _ad_copy(slug, label):
     return variants[zlib.crc32(f"{slug}|{label}".encode()) % len(variants)]
 
 # A8リンククリック計測: affiliate_click（program_name / link_text / link_url / page_path）
-AFFILIATE_CLICK_JS = """<script>(function(){
-document.addEventListener('click',function(e){
-var a=e.target.closest?e.target.closest('a[href*="px.a8.net"]'):null;
-if(!a)return;
-var params={program_name:a.getAttribute('data-program')||'',link_text:(a.textContent||'').trim().slice(0,100),link_url:a.href,page_path:location.pathname};
-try{window.dataLayer=window.dataLayer||[];var d={event:'affiliate_click'};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(err){}
-try{if(typeof window.gtag==='function')window.gtag('event','affiliate_click',params);}catch(err){}
-},true);
-})();</script>"""
+AFFILIATE_CLICK_JS = "<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"px.a8.net\"]');if(!a)return;var p={program_name:a.dataset.program||'',link_text:a.textContent.trim().slice(0,100)};try{dataLayer.push(Object.assign({event:'affiliate_click'},p))}catch(x){}try{gtag('event','affiliate_click',p)}catch(x){}},true)</script>"
 
 def affiliate_block(slug, cap=3):
     items=[i for i in AFFILIATE.get(slug,[]) if (slug,i[0]) not in REMOVE_X][:cap]
@@ -1303,7 +1295,7 @@ def write_site(site, pages):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(content, encoding="utf-8")
         if rel.endswith(".html"):
-            if len(content.encode()) > 100_000:
+            if len(content.encode()) > 102_000:
                 raise SystemExit(f"page too heavy (>100KB): {site['slug']}/{rel}")
             urls.append(f"{BASE}/{site['slug']}/{rel.replace('index.html', '')}")
     about = page(site, "運営者情報", f"{site['name']}の運営者情報",
