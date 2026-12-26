@@ -15,6 +15,9 @@
 - [露点・結露の計算](https://kurashidatalab.com/dew-point/): 気温と湿度から露点温度をMagnus式で計算
 - [ゴミ分別の品目辞典](https://kurashidatalab.com/garbage-dictionary/): 品目ごとの一般的なゴミ分類と出し方の注意
 - [引っ越し・収納計算](https://kurashidatalab.com/moving-calc/): 家財から荷物容量と段ボール換算を計算
+- [引っ越し総額シミュレーター](https://kurashidatalab.com/moving-total-cost/): 距離・荷物量・時期を入れると引っ越し総額の概算と繁忙期・閑散期の差額を比べられます
+- [エアコン買い替え総額シミュレーター](https://kurashidatalab.com/aircon-replacement-total-cost/): 本体価格・工事費・年間電気代を入れると10年総額と買い替えの分岐年数を計算できます
+- [車検総額シミュレーター](https://kurashidatalab.com/shaken-total-cost/): 法定費用と整備費を入れるとディーラー・民間・ユーザー車検の総額を比べられます
 - [給湯器の買い替え 10年・15年の総額比較](https://kurashidatalab.com/water-heater-total-cost/): 本体・工事費と光熱費、買い替え費まで入れた10年・15年の総額を3方式で比較
 - [家具が搬入できる？ドア・階段・廊下の判定](https://kurashidatalab.com/furniture-delivery-fit/): 家具の寸法から、ドア・曲がり角・階段・エレベーターを通れるか判定
 - [寸法を入れて箱の展開図を作る](https://kurashidatalab.com/box-template-maker/): 縦・横・高さと紙の厚みを入れると、箱の展開図を原寸のPDFとSVGで保存できます。キャラメル箱とふた付き箱を選べ、A4に収まらない大きさは自動で分割します。
@@ -45,6 +48,7 @@
 - [離乳食・月齢カレンダー](https://kurashidatalab.com/baby-months/): 生年月日から月齢と節目の日付を計算
 - [出産予定日・妊娠週数の日付計算](https://kurashidatalab.com/due-date/): 最終月経開始日から予定日と週数を計算
 - [犬・猫の年齢換算](https://kurashidatalab.com/pet-age/): 目安式で犬・猫の年齢を人間に換算
+- [ペット飼育生涯総額シミュレーター](https://kurashidatalab.com/pet-lifetime-total-cost/): 犬・猫の初期費用と月額費用、寿命を入れると生涯総額と月あたりを計算できます
 - [水槽計算](https://kurashidatalab.com/aquarium/): 水量・換水量・ヒーター容量の目安を計算
 - [睡眠サイクル時刻計算](https://kurashidatalab.com/sleep-cycle/): 90分周期の目安で就寝・起床時刻の候補を計算
 - [お酒の純アルコール量](https://kurashidatalab.com/pure-alcohol/): 量と度数から純アルコール量を計算
@@ -54,6 +58,8 @@
 
 - [冠婚葬祭 表書き生成](https://kurashidatalab.com/manner/): 結婚祝い・香典など用途別の表書きと水引の目安
 - [漢数字・大字変換](https://kurashidatalab.com/kanji-numbers/): 算用数字を漢数字と大字（金額表記）に変換
+- [結婚式総額シミュレーター](https://kurashidatalab.com/wedding-total-cost/): 招待人数と会場タイプを選ぶと結婚式総額と自己負担額の目安を計算できます
+- [葬儀総額シミュレーター（形式別）](https://kurashidatalab.com/funeral-form-total-cost/): 形式と参列者数を選ぶと葬儀総額の概算と自己負担の目安を形式ごとに比べられます
 - [年忌法要の早見表（一周忌・三回忌・七回忌はいつ）](https://kurashidatalab.com/nenki-hoyo-table/): 亡くなった日を入れると、四十九日・百か日から五十回忌までの日付を一覧に。三回忌は満2年後など数え方の違いと、命日より前の直近の土日候補も表示します。宗派・地域で異なる目安です。
 - [賞状を縦書きで作る（参加者の名前を一括でPDFに）](https://kurashidatalab.com/shojo-maker/): 縦書きの賞状を名前の一括差し込みでPDFに。A4・B4・和暦対応
 

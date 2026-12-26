@@ -1,0 +1,15 @@
+# 葬儀総額シミュレーター（形式別）
+
+> 表示は概算です。実際の金額は見積もり・公式案内で確認してください。
+
+## ページ
+
+- [葬儀総額シミュレーター（形式別）](https://kurashidatalab.com/funeral-form-total-cost/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の計算式（初期値は仮置きの計算例）（前提をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

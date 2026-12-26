@@ -134,10 +134,10 @@ AI_ROBOTS = ("User-agent: *\nAllow: /\n\n"
 
 CATEGORIES = [
  ("暮らし・住まい", [
-   ("住まい・DIY", ["diy-calc","tsubo-tatami","curtain-size","lumen-tatami","detergent-amount","electricity-cost","dew-point","garbage-dictionary","moving-calc"]),
+   ("住まい・DIY", ["diy-calc","tsubo-tatami","curtain-size","lumen-tatami","detergent-amount","electricity-cost","dew-point","garbage-dictionary","moving-calc","moving-total-cost","aircon-replacement-total-cost","shaken-total-cost"]),
    ("お金・家計", ["tax-discount","warikan","furusato-tax","mortgage-calc","wage-convert","commuter-pass","gasoline-price","fuel-cost"]),
-   ("家族・ペット", ["anniversary-counter","baby-months","due-date","pet-age","aquarium","sleep-cycle","pure-alcohol"]),
-   ("冠婚葬祭・マナー", ["manner","kanji-numbers"]),
+   ("家族・ペット", ["anniversary-counter","baby-months","due-date","pet-age","pet-lifetime-total-cost","aquarium","sleep-cycle","pure-alcohol"]),
+   ("冠婚葬祭・マナー", ["manner","kanji-numbers","wedding-total-cost","funeral-form-total-cost"]),
  ]),
  ("料理・食", [
    ("料理の計算", ["cooking-measure","rice-water","bakers-percent","coffee-ratio","bbq-amount","party-drinks"]),
@@ -338,6 +338,13 @@ SEO_EXTRA = {
  "food-quiz": ("hobby", "料理用語・食材・世界の料理の基本を問うクイズ10問です。答えと解説つきで、問題と答えの一覧をコピーして食育やクイズ大会に使えます。", ["trivia-quiz", "animal-quiz", "seasonal-food", "cooking-measure"]),
  "animal-quiz": ("hobby", "クジラやコウモリの分類など、動物の基本を問うクイズ10問です。答えと解説つきで、問題と答えの一覧をコピーして子ども向けの授業にも使えます。", ["trivia-quiz", "food-quiz", "aquarium", "pet-age"]),
  "business-manners-quiz": ("hobby", "名刺交換・敬語・電話・訪問など、ビジネスマナーの基本を10問のクイズで確認できます。答えと解説つきで、一覧コピーで新入社員研修にも使えます。", ["ceremony-manners-quiz", "manner", "keigo-checker", "trivia-quiz"]),
+ "moving-total-cost": ("living", "距離・荷物量・時期を入れると、引っ越し総額の概算を閑散期と繁忙期で比べ、時期をずらした場合の差額を表示します。単価は仮置きの計算例で、見積もり金額に置き換えて使えます。", ["moving-calc", "moving-overlap-rent", "furniture-delivery-fit", "rent-vs-buy-total-cost"]),
+ "aircon-replacement-total-cost": ("living", "本体価格・工事費・年間消費電力量を入れると、今のエアコンを使い続けた場合と買い替えた場合の総額を比べ、初期費用の回収年数を表示します。電気代まで含めた判断材料です。", ["appliance-replacement-years", "electricity-cost", "water-heater-total-cost", "lumen-tatami"]),
+ "shaken-total-cost": ("living", "重量税・自賠責などの法定費用と整備費を入れると、ディーラー・民間整備工場・ユーザー車検の総額と差額を比べられます。見積もりの内訳確認に使えます。", ["car-ownership-vs-carshare", "fuel-cost", "gasoline-price", "tire-size"]),
+ "funeral-form-total-cost": ("living", "直葬・家族葬・一般葬の形式と参列者数を選ぶと、葬儀総額の概算と香典収入を差し引いた自己負担の目安を形式ごとに比べられます。初期値は仮置きの計算例です。", ["funeral-estimate", "manner", "kanji-numbers", "warikan"]),
+ "wedding-total-cost": ("living", "招待人数と会場タイプを選ぶと、結婚式総額の概算とご祝儀を差し引いた自己負担額の目安を表示します。人数を変えた場合の負担の変化も確かめられます。", ["manner", "anniversary-counter", "warikan", "kanji-numbers"]),
+ "pet-lifetime-total-cost": ("living", "犬・猫の初期費用と月額費用、想定寿命を入れると、飼育の生涯総額と月あたり換算を表示します。医療費の備えも分けて入れられる概算シミュレーターです。", ["pet-age", "aquarium", "vet-dose", "anniversary-counter"]),
+
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
@@ -2448,12 +2455,13 @@ import sites_new1
 import sites_new3
 import sites_new2
 import sites_quiz
+import sites_total
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, *_NP_MODS):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

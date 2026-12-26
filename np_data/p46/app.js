@@ -102,7 +102,7 @@
       $('r').innerHTML = '<p>行を追加するか、サンプルを入れてください。</p>';
     } else {
       var html = '<p class="sa-summary">' + s.count + '件 ／ 年間 ' + yen(s.annualTotal) +
-        '（月あたり ' + yen(s.monthlyTotal) + '）';
+        '（月あたり ' + yen(s.monthlyTotal) + ' ／ 10年続けると ' + yen(s.annualTotal * 10) + '）';
       if (s.trialCount) html += ' ／ うち無料体験中 ' + s.trialCount + '件（体験後の年間 ' + yen(s.trialAnnual) + '）';
       html += '</p>';
       if (s.sorted.length) {
