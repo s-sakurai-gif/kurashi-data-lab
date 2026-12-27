@@ -57,10 +57,23 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 
 <div class="card"><h2>はじめに</h2>
 <label>商品の詳細情報はまとまっていますか？
-<select id="q-ready"><option value="">選択してください</option>
+<select id="q-ready" style="display:none"><option value="">選択してください</option>
 <option value="ready">まとまっている（下の入力欄に直接書く）</option>
 <option value="partial">一部だけまとまっている</option>
 <option value="none">まとまっていない（質問に答えて作る）</option></select></label>
+<div id="q1-choices">
+<button type="button" class="q1-btn" data-v="ready" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">まとまっている（入力欄に直接書く）</button>
+<button type="button" class="q1-btn" data-v="partial" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">一部だけまとまっている（質問で補う）</button>
+<button type="button" class="q1-btn" data-v="none" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">まとまっていない（質問に答えて作る）</button>
+</div>
+<div id="step-ui" style="display:none">
+<p class="note" id="step-progress-label"></p>
+<div style="background:#eee;border-radius:999px;height:10px;overflow:hidden;margin:.4rem 0 1rem">
+<div id="step-bar" style="background:#f3a847;height:10px;width:0%"></div></div>
+<h3 id="step-q" style="font-size:1.2rem"></h3>
+<div id="step-choices"></div>
+<p><button type="button" id="step-back">← 戻る</button></p>
+</div>
 <div id="guided" style="display:none">
 <p class="note">すべてプルダウンで答えられます。分かる範囲で選んで「入力欄に反映する」を押してください。</p>
 <div class="row">
@@ -105,7 +118,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <p class="note" id="g-msg"></p>
 </div></div>
 
-<div class="card"><h2>入力</h2>
+<div class="card" id="input-card" style="display:none"><h2>入力</h2>
 <label>商品名<input id="f-name" type="text"></label>
 <label>商品情報（説明テキスト。LP URLの場合は先に診断作成ツールの取得結果等を貼る）
 <textarea id="f-product"></textarea></label>
@@ -533,5 +546,56 @@ function aiInit(){
   }).catch(function(e){$('ai-status').textContent='通信エラー: '+e;});
  };
 }
-document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();aiInit();});
+
+var STEP_QS=[
+ ['g-type','商品タイプはどれですか？'],['g-price','価格帯はどれくらいですか？'],
+ ['g-pay','支払い方法は？'],['g-age','ターゲットの年代は？'],['g-sex','ターゲットの性別は？'],
+ ['g-pain','一番の悩みは？'],['g-depth','悩みの深さは？'],['g-tried','すでに試したことは？'],
+ ['g-diff','差別化の軸は？'],['g-proof','証拠（実績・お客様の声）はありますか？'],
+ ['g-bonus','特典はありますか？'],['g-deadline','実在する締切はありますか？'],
+ ['g-decider','購入を決める人は？'],['g-fame','売り手の知名度は？'],['g-refund','返金・保証は？']
+];
+var stepIdx=0;
+function showStep(){
+ var total=STEP_QS.length;
+ $('step-progress-label').textContent='質問 '+(stepIdx+1)+' / '+total+'（残り '+(total-stepIdx-1)+' 問）';
+ $('step-bar').style.width=Math.round((stepIdx+1)/total*100)+'%';
+ $('step-q').textContent=STEP_QS[stepIdx][1];
+ var sel=$(STEP_QS[stepIdx][0]);
+ var box=$('step-choices');box.innerHTML='';
+ Array.prototype.forEach.call(sel.options,function(opt){
+  var b=document.createElement('button');
+  b.type='button';b.textContent=opt.textContent;
+  b.style.cssText='display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem;min-height:56px';
+  if(sel.value===opt.value)b.style.background='#fdeeda';
+  b.onclick=function(){
+   sel.value=opt.value;
+   if(stepIdx<total-1){stepIdx++;showStep();}
+   else{
+    $('step-ui').style.display='none';
+    $('input-card').style.display='block';
+    $('g-apply').click();
+    $('input-card').scrollIntoView({behavior:'smooth'});
+   }
+  };
+  box.appendChild(b);
+ });
+ $('step-back').style.display=stepIdx===0?'none':'inline-block';
+}
+function efoInit(){
+ Array.prototype.forEach.call(document.querySelectorAll('.q1-btn'),function(b){
+  b.onclick=function(){
+   $('q-ready').value=b.getAttribute('data-v');
+   $('q1-choices').style.display='none';
+   if(b.getAttribute('data-v')==='ready'){
+    $('input-card').style.display='block';
+    $('input-card').scrollIntoView({behavior:'smooth'});
+   }else{
+    stepIdx=0;$('step-ui').style.display='block';showStep();
+   }
+  };
+ });
+ $('step-back').onclick=function(){if(stepIdx>0){stepIdx--;showStep();}};
+}
+document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();aiInit();efoInit();});
 </script></body></html>
