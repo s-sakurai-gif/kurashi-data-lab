@@ -264,6 +264,7 @@
 - [料金表ビルダー](https://kurashidatalab.com/pricing-table-builder/): 税込計算付き料金表をHTML等で生成
 - [ページ表示速度の診断](https://kurashidatalab.com/page-speed-check/): PSIへの案内と原因の言い換え・見立て
 - [古い表現チェッカー](https://kurashidatalab.com/kigen-kire-check/): 期限切れ・古い表現を行番号付きで一覧化
+- [診断コンテンツ作成ツール](https://kurashidatalab.com/shindan-maker/): 質問と結果を入れるだけでタイプ診断を作成。単体HTMLでダウンロードして自分のサイトに置けます
 - [llms.txt・robots.txt・sitemap.xml を作って書き出す](https://kurashidatalab.com/llms-txt-maker/): サイト名・URL・説明とページ一覧から llms.txt・robots.txt・sitemap.xml を生成。AI向けクローラーへの方針も選べます。
 
 ### 画像・バナー

@@ -1,0 +1,15 @@
+# 診断コンテンツ作成ツール
+
+> 結果文の適法性は判定しません。公開前にご自身で確認してください。
+
+## ページ
+
+- [診断コンテンツ作成ツール](https://kurashidatalab.com/shindan-maker/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前作成の診断生成ロジック（加点方式・分岐方式）（前提をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
