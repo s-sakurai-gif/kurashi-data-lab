@@ -2519,6 +2519,7 @@ import sites_stats
 import sites_mail
 import sites_shindan
 import sites_matching
+import sites_lpstep
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
@@ -3301,7 +3302,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 <style>{admin_css}</style></head><body>
 <div class="layout">
 <aside><div class="logo">くらし<span>データ</span>ラボ</div><p class="sub">Admin Console</p>
-<nav><a class="active" href="./">ダッシュボード</a><a href="../">サイトトップ</a>
+<nav><a class="active" href="./">ダッシュボード</a><a href="lp-stepmail/">LP＋ステップメール生成</a><a href="../">サイトトップ</a>
 <a href="{ga}" target="_blank" rel="noopener">GA4</a>
 <a href="{sc}" target="_blank" rel="noopener">Search Console</a>
 <a href="https://github.com/s-sakurai-gif/kurashi-data-lab/actions" target="_blank" rel="noopener">GitHub Actions</a>
@@ -3338,6 +3339,9 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
     (DIST / "admin").mkdir(exist_ok=True)
     (DIST / "admin" / "index.html").write_text(admin_html, encoding="utf-8")
     print("built admin/index.html")
+    (DIST / "admin" / "lp-stepmail").mkdir(parents=True, exist_ok=True)
+    (DIST / "admin" / "lp-stepmail" / "index.html").write_text(sites_lpstep.HTML, encoding="utf-8")
+    print("built admin/lp-stepmail/index.html")
     _deny = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n"
     _basic = ("AuthType Basic\nAuthName \"kurashidatalab admin\"\n"
               "AuthUserFile /home/xs623186/kurashidatalab.com/public_html/admin/.htpasswd\n"
