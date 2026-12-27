@@ -44,6 +44,13 @@ CTA前に教育コンテンツを挟まない（挟んでCVR -9.83ptの事例。
 年代・属性で出し分ける（セグメント配信でROAS 213%改善の事例。D2Cは診断回答別で代替）。</p>
 <p><strong>機械チェック</strong>: 件名35文字、CTA1つ、送信者表示の有無、締切入力なしでの期限文言、
 NG表現、カテゴリ別法務警告（健康・美容は薬機法等）。落ちた箇所は印を付けて渡します。</p>
+<p><strong>実案件データから取り込んだ型</strong>: オファーは先に出す（診断・教育より先に結論と特典）／
+配信は共感だけで終わらせず「今買う理由」を作る／配信を増やすと遷移率は上がってもCVRは下がる（週2回以下）／
+結果→原因→解決策の順で書く／追撃QAは段階開示（初回は絞り、回答後に拡張）／
+特典は寸止め＋ロックインで設計し、コース全体で持たせる／季節×記念日の訴求は掘り起こしに有効。</p>
+<p><strong>Muse連携</strong>: 生成後に「Muse用プロンプトを保存」で依頼文を書き出し、
+Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込み欄に貼ると反映＋再チェックできます。
+考察・文面生成のAIはMuseを使います。</p>
 <p><strong>使い方</strong>: 下の質問に答える → 生成する → CSVを配信ツールへ取り込み、LP一式をXserverへアップロード。
 メール送信・同意記録・配信停止は配信ツール側が持ちます。</p>
 </div>
@@ -196,14 +203,44 @@ function generate(){
   +'\n配信停止は配信ツールの停止リンクから行えます。';
  lastMails=PLANS[d.level].map(function(p,i){
   var obj=OBJECTIONS[i%OBJECTIONS.length];
-  var subject=(name+'｜'+p[1]).slice(0,35);
-  var body='こんにちは、'+val('f-from')+'です。\n\n'
-   +'【問題提起】'+(target||'今の悩み')+'、そのままにしていませんか。\n\n'
-   +'【深掘り】「'+obj+'」と感じるのは自然です。多くの方がここで止まります。\n\n'
-   +'【解決】'+name+'は、'+(diff||'従来のやり方とは違う形')+'で進められます。'
-   +(proof&&/事例|声|証拠/.test(p[1])?'\n\n'+proof:'')
-   +(offer&&/締切|販売|案内/.test(p[1])?'\n\n'+offer:'')
-   +'\n\n詳しくはこちら: '+(cta||'【申込先URL未入力】')+footer;
+  var kind=/お礼|予告/.test(p[1])?'welcome':/共感/.test(p[1])?'empathy':/原因/.test(p[1])?'cause'
+   :/解決|考え方|基準|違い/.test(p[1])?'solution':/事例|声/.test(p[1])?'proof'
+   :/質問/.test(p[1])?'qa':/締切|販売開始|案内|最後/.test(p[1])?'close':'offer';
+  var subjects={welcome:'登録ありがとうございます｜'+name,
+   empathy:(target?target.split('。')[0]:'その悩み')+'、放置していませんか',
+   cause:'うまくいかない原因は、やり方かもしれません',
+   solution:name+'が選ばれる理由',
+   proof:'実際に使った方の声・事例',
+   qa:'よくある質問にお答えします',
+   close:offer?'締切が近づいています':'最後のご案内です',
+   offer:name+'のご案内'};
+  var subject=subjects[kind].slice(0,35);
+  var head='こんにちは、'+val('f-from')+'です。\n\n';
+  var bodies={
+   welcome:head+'ご登録ありがとうございます。\n\nまず結論からお伝えします。'
+    +name+'は、'+(diff||'従来のやり方とは違う形')+'で進められます。'
+    +(offer?'\n\n'+offer:'')+'\n\nこれから、悩みの原因と解決の考え方を順にお伝えします。',
+   empathy:head+(target||'今の悩み')+'。\n\n「'+obj+'」と感じるのは自然です。'
+    +'ただ、放置すると損が積み重なります。まずは原因を知ることが先決です。',
+   cause:head+'うまくいかないのは、努力不足ではありません。\n\n原因はやり方にあります。'
+    +'結果だけを見て対策を変えても、原因が同じなら結果も同じです。'
+    +'\n\n【要記入】この商品で特定できる原因を具体的に書いてください。',
+   solution:head+'解決の考え方はシンプルです。\n\n'+name+'は'+(diff||'【要確認】競合との違い')
+    +'。選ぶときの基準は「続けられるか」「証拠があるか」「保証があるか」の3つです。',
+   proof:head+(proof?proof:'【要記入】事例・お客様の声を出典付きで書いてください。'
+    +'入力に無い数字・声は作りません。')
+    +'\n\n「'+obj+'」という不安への答えも、事例の中にあります。',
+   qa:head+'よくある質問にお答えします。\n\nQ. '+obj+'のでは？\nA. '
+    +(obj==='高い'?'価格は'+val('f-price')+'円（'+val('f-pay')+'）です。'
+     :obj==='解約・返品できるか不安'?'返金・保証は「'+val('f-refund')+'」です。'
+     :'【要記入】具体的な回答を書いてください。')
+    +'\n\n他の質問はLPのFAQにまとめています。',
+   close:head+(offer?offer+'\n\n':'')+'ご検討ありがとうございました。\n\n'
+    +'「'+obj+'」という点が残っている場合は、LPのFAQで確認できます。'
+    +(offer?'':'\n\n期限の無いご案内です。必要なタイミングでご覧ください。'),
+   offer:head+name+'のご案内です。\n\n'+(diff||'')+(offer?'\n\n'+offer:'')
+  };
+  var body=bodies[kind]+'\n\n詳しくはこちら: '+(cta||'【申込先URL未入力】')+footer;
   return {no:i+1,day:p[0],purpose:p[1],why:p[2],obj:obj,subject:subject,
    pre:p[1]+'についてお伝えします',body:body,
    ctaText:'詳しく見る',ctaUrl:cta};
@@ -224,26 +261,111 @@ function generate(){
  var faqs=OBJECTIONS.slice(0,8).map(function(o){
   return '<h3>Q. '+esc(o)+'のでは？</h3><p>A. '+esc(faqAns[o]||'【要記入】回答を書いてください。')+'</p>';
  }).join('');
+ var color=val('f-color')||'#f3a847';
+ var priceNum=+val('f-price')||0;
+ var priceFmt=priceNum?priceNum.toLocaleString('ja-JP')+'円':'【要記入】価格';
+ var checksList=['今のやり方では限界を感じている','何から始めればいいか分からない',
+  '失敗したくないので、証拠を見てから決めたい','続けられるか不安で一歩が踏み出せない'];
+ var lpCss='*{box-sizing:border-box}body{font-family:"Hiragino Kaku Gothic ProN",sans-serif;'
+  +'margin:0;color:#222;line-height:1.8;background:#fff}'
+  +'.wrap{max-width:760px;margin:0 auto;padding:0 1rem}'
+  +'.fv{background:linear-gradient(160deg,'+color+'22,#fff 70%);padding:2.2rem 0 1.6rem;text-align:center}'
+  +'.badge{display:inline-block;background:'+color+';color:#222;font-weight:700;'
+  +'padding:.25rem 1rem;border-radius:999px;font-size:.85rem}'
+  +'h1{font-size:1.9rem;line-height:1.4;margin:.8rem 0 .4rem}'
+  +'.sub{font-size:1.05rem;color:#444;margin:.4rem 0 1.2rem}'
+  +'.cta{display:block;max-width:440px;margin:1rem auto;background:'+color+';color:#222;'
+  +'font-weight:800;font-size:1.15rem;padding:1rem;border-radius:999px;text-decoration:none;'
+  +'box-shadow:0 6px 18px '+color+'66}'
+  +'.cta small{display:block;font-size:.8rem;font-weight:600}'
+  +'.trust{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}'
+  +'.trust span{border:1px solid #ddd;border-radius:999px;padding:.2rem .8rem;font-size:.85rem;background:#fff}'
+  +'section{padding:2rem 0}h2{font-size:1.45rem;text-align:center;line-height:1.45;margin:0 0 1rem}'
+  +'h2 .hl{background:linear-gradient(transparent 62%,'+color+'88 62%)}'
+  +'.alt{background:#faf7f2}'
+  +'.check{list-style:none;padding:0}.check li{background:#fff;border:1px solid #eee;'
+  +'border-radius:12px;padding:.8rem 1rem .8rem 2.6rem;margin:.5rem 0;position:relative}'
+  +'.check li:before{content:"✓";position:absolute;left:1rem;color:'+color+';font-weight:800}'
+  +'.steps{display:grid;gap:.8rem}.step{background:#fff;border:1px solid #eee;border-radius:14px;padding:1rem}'
+  +'.step b{color:'+color+'}'
+  +'table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #e5e5e5;'
+  +'padding:.7rem;text-align:left}th{background:'+color+'33}'
+  +'.ph{border:2px dashed #bbb;border-radius:12px;padding:2rem;text-align:center;color:#777;background:#fff}'
+  +'.price{background:#fff;border:2px solid '+color+';border-radius:16px;padding:1.4rem;text-align:center}'
+  +'.price .num{font-size:2rem;font-weight:800}'
+  +'details{background:#fff;border:1px solid #eee;border-radius:12px;padding:.9rem 1rem;margin:.5rem 0}'
+  +'summary{font-weight:700;cursor:pointer}'
+  +'.sticky{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;padding:.6rem;'
+  +'border-top:1px solid #eee}.sticky a{margin:0 auto}'
+  +'footer{padding:2rem 0 7rem;text-align:center;color:#666;font-size:.9rem}'
+  +'@media(max-width:560px){h1{font-size:1.55rem}}';
  lastLp='<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">'
   +'<meta name="viewport" content="width=device-width,initial-scale=1">'
-  +'<title>'+esc(name)+'</title><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;'
-  +'padding:1rem;line-height:1.8}h1{font-size:1.7rem}.cta{display:inline-block;background:'
-  +esc(val('f-color'))+';color:#222;font-weight:700;padding:.8rem 1.6rem;border-radius:999px;'
-  +'text-decoration:none}.ph{border:2px dashed #bbb;padding:2rem;text-align:center;color:#777}</style></head><body>'
-  +'<h1>'+esc(target||name)+'</h1><p>'+esc(why.need)+'</p>'
-  +'<p><a class="cta" href="'+esc(cta)+'">詳しく見る</a></p>'
-  +'<h2>こんな悩みはありませんか</h2><p>'+esc(target)+'</p>'
-  +'<h2>原因</h2><p>'+esc(target||'この悩み')+'の原因は、やり方の問題であることが多いです。'
-  +'【要記入】原因を具体的に特定し、結果→原因→解決策の順で書いてください（抽象→具体）。</p>'
-  +'<h2>解決策: '+esc(name)+'</h2><p>'+esc(why.me)+'</p>'
-  +'<h2>証拠</h2>'+(proof?'<p>'+esc(proof)+'</p>':'<div class="ph">証拠・お客様の声の差し替え枠（入力に無い数字・声は作りません）</div>')
-  +'<h2>中身・使い方</h2><p>'+esc(val('f-product'))+'</p>'
-  +'<h2>価格・特典・保証</h2><p>'+esc(val('f-price'))+'円（'+esc(val('f-pay'))+'）'
-  +(offer?'<br>'+esc(offer):'')+'</p>'
-  +'<h2>よくある質問</h2>'+faqs
-  +'<p><a class="cta" href="'+esc(cta)+'">申し込む</a></p>'
+  +'<title>'+esc(name)+'</title><style>'+lpCss+'</style></head><body>'
+  // FV: オファー先出し（診断・教育より先に結論と特典）
+  +'<header class="fv"><div class="wrap">'
+  +'<span class="badge">'+esc(target?target.split('。')[0]:'対象者')+'の方へ</span>'
+  +'<h1>'+esc(name)+'</h1>'
+  +'<p class="sub">'+esc(diff||'従来のやり方とは違う、新しい選択肢。')+'</p>'
+  +(offer?'<p><strong>'+esc(offer)+'</strong></p>':'')
+  +'<a class="cta" href="'+esc(cta)+'">詳しく見る<small>まずは内容を確認するだけでもOK</small></a>'
+  +'<div class="trust"><span>価格 '+esc(priceFmt)+'</span><span>'+esc(val('f-pay'))+'</span>'
+  +'<span>返金・保証: '+esc(val('f-refund'))+'</span>'
+  +(proof?'<span>'+esc(proof.slice(0,30))+'</span>':'')+'</div>'
+  +'</div></header>'
+  // 問題提起チェックリスト
+  +'<section><div class="wrap"><h2>こんな<span class="hl">悩み</span>はありませんか？</h2>'
+  +'<p>'+esc(target)+'</p><ul class="check">'
+  +checksList.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')
+  +'</ul><p>ひとつでも当てはまるなら、このページはあなたのためのものです。</p></div></section>'
+  // 原因
+  +'<section class="alt"><div class="wrap"><h2>うまくいかない<span class="hl">本当の原因</span></h2>'
+  +'<p>結果だけを見て対策を変えても、原因が同じなら結果も同じです。'
+  +'多くの場合、問題は努力不足ではなく「やり方」にあります。</p>'
+  +'<p>【要記入】この商品で特定できる原因を具体的に書いてください（結果→原因→解決策の順）。</p>'
+  +'</div></section>'
+  // 解決策・仕組み3ステップ
+  +'<section><div class="wrap"><h2>解決策は<span class="hl">'+esc(name)+'</span></h2>'
+  +'<p>'+esc(why.me)+'</p><div class="steps">'
+  +'<div class="step"><b>STEP 1</b><h3>現状を知る</h3><p>今の状態と原因を把握します。</p></div>'
+  +'<div class="step"><b>STEP 2</b><h3>仕組みに沿って進める</h3><p>'+esc(val('f-product')||'【要記入】商品の中身・使い方')+'</p></div>'
+  +'<div class="step"><b>STEP 3</b><h3>結果を確認する</h3><p>変化を数字・実感で確認しながら続けられます。</p></div>'
+  +'</div></div></section>'
+  // 比較表（選ぶ理由）
+  +'<section class="alt"><div class="wrap"><h2>他と<span class="hl">比べて</span>どう違う？</h2>'
+  +'<table><tr><th></th><th>'+esc(name)+'</th><th>一般的なやり方</th></tr>'
+  +'<tr><td>進め方</td><td>'+esc(diff||'【要確認】違い')+'</td><td>自己流・属人的</td></tr>'
+  +'<tr><td>証拠</td><td>'+esc(proof||'【要記入】実績・声')+'</td><td>根拠が示されないことが多い</td></tr>'
+  +'<tr><td>保証</td><td>'+esc(val('f-refund'))+'</td><td>なし・不明瞭なことが多い</td></tr>'
+  +'<tr><td>価格</td><td>'+esc(priceFmt)+'（'+esc(val('f-pay'))+'）</td><td>【要記入】比較対象の総額</td></tr>'
+  +'</table></div></section>'
+  // 証拠
+  +'<section><div class="wrap"><h2>利用者の<span class="hl">声・実績</span></h2>'
+  +(proof?'<p>'+esc(proof)+'</p>'
+   :'<div class="ph">お客様の声・実績の差し替え枠<br>（入力に無い数字・声は作りません。出典と、当てはまる人の割合を添えてください）</div>')
+  +'</div></section>'
+  // 価格・特典・保証
+  +'<section class="alt"><div class="wrap"><h2>価格・特典・保証</h2>'
+  +'<div class="price"><div class="num">'+esc(priceFmt)+'</div>'
+  +'<p>'+esc(val('f-pay'))+(val('f-pay')==='月額・定期'?'（総額・契約期間・解約方法は特商法表記をご確認ください）':'')+'</p>'
+  +(offer?'<p><strong>'+esc(offer)+'</strong></p>':'')
+  +'<p>返金・保証: '+esc(val('f-refund'))+'</p>'
+  +'<a class="cta" href="'+esc(cta)+'">申し込む</a></div></div></section>'
+  // 追撃QA（FAQアコーディオン・段階開示）
+  +'<section><div class="wrap"><h2>よくある<span class="hl">質問</span></h2>'
+  +OBJECTIONS.slice(0,8).map(function(o){
+    return '<details><summary>Q. '+esc(o)+'のでは？</summary><p>A. '
+     +esc(faqAns[o]||'【要記入】回答を書いてください。')+'</p></details>';
+   }).join('')
+  +'</div></section>'
+  // 最終CTA
+  +'<section class="alt"><div class="wrap" style="text-align:center">'
+  +'<h2>'+esc(why.now)+'</h2>'
+  +'<a class="cta" href="'+esc(cta)+'">今すぐ詳しく見る</a></div></section>'
   +'<footer><p><a href="tokushoho.html">特定商取引法に基づく表記</a> / '
-  +'<a href="privacy.html">プライバシーポリシー</a> / お問い合わせ: '+esc(val('f-contact'))+'</p></footer>'
+  +'<a href="privacy.html">プライバシーポリシー</a> / お問い合わせ: '+esc(val('f-contact'))+'</p>'
+  +'<p>'+esc(val('f-seller'))+'</p></footer>'
+  +'<div class="sticky"><a class="cta" href="'+esc(cta)+'">詳しく見る</a></div>'
   +'</body></html>';
  var checks=[];
  lastMails.forEach(function(m){
@@ -276,7 +398,13 @@ function generate(){
   +'<button id="dl-lp">LP index.htmlを保存</button>'
   +'<button id="dl-toku">tokushoho.htmlを保存</button>'
   +'<button id="dl-priv">privacy.htmlを保存</button>'
-  +'<button id="dl-thanks">thanks.htmlを保存</button></p>'
+  +'<button id="dl-thanks">thanks.htmlを保存</button>'
+  +'<button id="dl-prompt">Muse用プロンプトを保存</button></p>'
+  +'<div class="card"><h3>Museの出力を取り込む</h3>'
+  +'<p class="note">Muse用プロンプトをこのチャット（Muse）に貼って生成させ、'
+  +'返ってきた ---MAIL n--- 形式の出力を下に貼ると、各通の件名・本文に反映して機械チェックを再実行します。</p>'
+  +'<textarea id="import-box" placeholder="---MAIL 1---&#10;件名: ...&#10;本文: ..."></textarea>'
+  +'<p><button id="do-import">取り込んで再チェック</button></p><p class="note" id="import-msg"></p></div>'
   +lastMails.map(function(m){
     return '<div class="card"><strong>'+m.no+'通目（'+m.day+'日後）'+esc(m.purpose)+'</strong>'
      +'<p class="note">担当: '+esc(m.why)+' / 消す買わない理由: '+esc(m.obj)+'</p>'
@@ -304,6 +432,46 @@ function generate(){
   '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>登録ありがとうございました</title></head><body>'
   +'<h1>登録ありがとうございました</h1><p>確認メールをお送りしました。</p>'
   +'<!-- GA4・広告コンバージョンタグ設置枠 --></body></html>','text/html;charset=utf-8');};
+ $('dl-prompt').onclick=function(){
+  var prompt='# LP＋ステップメール文面生成の依頼\n\n'
+   +'あなたはMuseです。以下の入力とルールで、ステップメール全通とLP各セクションの本文を生成してください。\n'   +'LPはオファー先出し（結論と特典を最初に）、問題提起チェックリスト→原因→解決策3ステップ→比較表→証拠→価格→追撃QA8問の構成です。\n\n'
+   +'## 入力\n- 商品名: '+name+'\n- カテゴリ: '+cat+'\n- 価格: '+val('f-price')+'円（'+val('f-pay')+'）\n'
+   +'- ターゲット: '+target+'\n- 差別化: '+diff+'\n- 証拠: '+(proof||'（なし。数字・声を作らない）')+'\n'
+   +'- 特典・締切: '+(offer||'（なし。期限文言を出さない）')+'\n- 申込先URL: '+cta+'\n\n'
+   +'## 売る理由（3WHY）\n- 必要性: '+why.need+'\n- 選ぶ理由: '+why.me+'\n- 今買う理由: '+why.now+'\n\n'
+   +'## ルール\n- 難易度: '+d.label+'\n- 本文はPAS（問題提起→深掘り→解決）。結果→原因→解決策の順\n'
+   +'- 1通CTA1つ、件名35文字以内、大事な語は冒頭20文字\n'
+   +'- 入力に無い数字・％・順位・お客様の声・期限を作らない\n'
+   +'- コピーは抽象→具体。共感だけで終わらせず、各通に「今買う理由」か次の行動を入れる\n'
+   +'- 追撃QA（FAQ）は量を惜しまない。温度感の高い質問を先頭に\n'
+   +'- 健康・美容カテゴリは薬機法の禁止表現を避ける。収益保証・治るとする表現は禁止\n\n'
+   +'## 通ごとの目的\n'+lastMails.map(function(m){
+     return m.no+'通目（'+m.day+'日後）: '+m.purpose+' / 担当: '+m.why+' / 消す買わない理由: '+m.obj;
+    }).join('\n')
+   +'\n\n## 出力形式（厳守）\n各通を次の形式で出力してください。本文末尾の送信者表示は不要です（ツールが付けます）。\n'
+   +'---MAIL 1---\n件名: （35文字以内）\n本文: （本文。CTAリンクは「詳しくはこちら: '+cta+'」を1回だけ）\n'
+   +'---MAIL 2---\n（以下同様）\n';
+  download('claude-prompt.md',prompt,'text/markdown;charset=utf-8');
+ };
+ $('do-import').onclick=function(){
+  var text=val('import-box');
+  var parts=text.split(/---MAIL\s+(\d+)---/).slice(1);
+  var applied=0;
+  for(var i=0;i<parts.length;i+=2){
+   var no=+parts[i],chunk=parts[i+1]||'';
+   var sm=chunk.match(/件名:\s*(.+)/),bm=chunk.match(/本文:\s*([\s\S]*)/);
+   var mail=lastMails[no-1];
+   if(mail&&sm&&bm){
+    mail.subject=sm[1].trim().slice(0,35);
+    mail.body=bm[1].trim()+footer;
+    applied++;
+   }
+  }
+  var bad=lastMails.filter(function(m){return m.subject.length>35;}).length;
+  $('import-msg').textContent=applied+'通を取り込みました。件名35文字超: '+bad+'通。'
+   +'CSV保存ボタンで最新版を書き出せます。画面の各通表示は再生成で更新されます。';
+ };
+
 }
 
 function guidedInit(){
