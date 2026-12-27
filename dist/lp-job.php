@@ -57,5 +57,15 @@ if ($action === 'create') {
     $j['status'] = 'done'; $j['completed'] = time();
     $j['mock_url'] = 'https://kurashidatalab.com/admin/lp-stepmail/mock/' . $id . '/';
     file_put_contents($f, json_encode($j, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    $notify = $j['inputs']['f-notify'] ?? '';
+    if ($notify && filter_var($notify, FILTER_VALIDATE_EMAIL)) {
+        $subject = 'LPモックアップが完成しました';
+        $text = "LP＋ステップメールの生成が完了しました。\n\n"
+            . "LPモックアップ: " . $j['mock_url'] . "\n"
+            . "ステップメール原稿: " . $j['mock_url'] . "stepmail.md\n\n"
+            . "※モックアップはBasic認証で保護されています。\nくらしデータラボ管理ツール";
+        $headers = "From: noreply@kurashidatalab.com\r\nContent-Type: text/plain; charset=UTF-8";
+        @mail($notify, '=?UTF-8?B?' . base64_encode($subject) . '?=', $text, $headers);
+    }
     echo json_encode(['id' => $id, 'status' => 'done', 'mock_url' => $j['mock_url']]);
 } else { fail(400, 'unknown action'); }

@@ -160,7 +160,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <label>ブランド色<input id="f-color" type="color" value="#f3a847"></label>
 <label>トーン<select id="f-tone"><option>丁寧</option><option>親しみ</option><option>専門的</option></select></label>
 </div>
-<p><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><p class="note" id="ai-status"></p>
+<p><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><label>完成通知メールアドレス<input id="f-notify" type="email" placeholder="you@example.com"></label><p class="note" id="ai-status"></p>
 </div>
 
 <div id="result"></div>
@@ -573,7 +573,7 @@ function aiInit(){
   var inputs={};
   ['f-name','f-product','f-cat','f-price','f-pay','f-method','f-cta','f-target','f-decider',
    'f-understand','f-fame','f-refund','f-diff','f-proof','f-offer','f-ng','f-seller','f-address',
-   'f-contact','f-from','f-color','f-tone'].forEach(function(id){inputs[id]=val(id);});
+   'f-contact','f-from','f-color','f-tone','f-notify'].forEach(function(id){inputs[id]=val(id);});
   $('ai-status').textContent='AIに依頼中…';
   fetch('/lp-job.php?action=create',{method:'POST',
    headers:{'Content-Type':'application/json','X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'},
