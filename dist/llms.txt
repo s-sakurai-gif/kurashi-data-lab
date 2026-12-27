@@ -197,6 +197,39 @@
 - [原稿用紙に文章を流し込んで印刷](https://kurashidatalab.com/genkou-yoshi-pdf/): 縦書き原稿用紙に禁則処理をして配置し、PDFとPNGで保存
 - [学年別漢字配当表（小1〜小6）一覧](https://kurashidatalab.com/kanji-by-school-grade/): 小学校で習う漢字1,026字を学年別に一覧にしました。字を入れて何年生で習うか調べられ、都道府県名に用いる20字の絞り込み、印刷用の一覧と書き取りシートの作成もできます。
 
+### 統計・データ分析
+
+- [偏差値計算](https://kurashidatalab.com/deviation-score/): 点数・平均点・標準偏差を入れると偏差値と上位何%かが分かります
+- [標準偏差・分散計算](https://kurashidatalab.com/std-dev-variance/): 数値のリストを貼ると平均・分散・標準偏差（標本／母集団）を計算します
+- [平均・中央値・最頻値計算](https://kurashidatalab.com/mean-median-mode/): 数値リストから平均・中央値・最頻値・範囲をまとめて計算します
+- [信頼区間計算（平均）](https://kurashidatalab.com/confidence-interval-mean/): 標本平均・標準偏差・人数から、母平均の信頼区間を計算します
+- [信頼区間計算（比率・CV率）](https://kurashidatalab.com/confidence-interval-proportion/): 成功数と母数から、比率の信頼区間をWilson法で計算します
+- [必要サンプル数計算（平均の差）](https://kurashidatalab.com/sample-size-mean/): 見分けたい平均の差と標準偏差から、必要な人数を計算します
+- [t検定（2群の平均差）](https://kurashidatalab.com/t-test-two-sample/): 2群の平均・標準偏差・人数から、平均の差が有意かを判定します
+- [カイ2乗検定（独立性）](https://kurashidatalab.com/chi-square-test/): クロス集計表を貼ると、2つの項目に関連があるかを判定します
+- [相関係数計算（ピアソン）](https://kurashidatalab.com/correlation-coefficient/): 2列のデータを貼ると相関係数と有意性を計算します
+- [単回帰分析（予測式）](https://kurashidatalab.com/linear-regression/): 2列のデータから回帰直線の式と予測値を計算します
+- [移動平均計算](https://kurashidatalab.com/moving-average/): 時系列データを貼ると移動平均でならした推移を表示します
+- [指数平滑法による需要予測](https://kurashidatalab.com/exponential-smoothing/): 時系列データと平滑化係数から、次期の予測値を計算します
+- [ポアソン分布計算](https://kurashidatalab.com/poisson-distribution/): 平均発生回数から、回数ごとの確率と累積確率を計算します
+- [二項分布計算](https://kurashidatalab.com/binomial-distribution/): 試行回数と成功確率から、成功回数の確率を計算します
+- [正規分布の確率計算](https://kurashidatalab.com/normal-distribution-probability/): 平均と標準偏差から、区間に入る確率と上位%を計算します
+- [標準正規分布表（z値→確率）](https://kurashidatalab.com/standard-normal-table/): z値を入れると累積確率と上側確率を表示し、早見表も載せています
+- [パーセント点計算（正規分布）](https://kurashidatalab.com/normal-percentile/): 平均・標準偏差と上位%から、その境目の値を計算します
+- [zスコア・標準化計算](https://kurashidatalab.com/z-score-standardize/): 値を平均と標準偏差で標準化し、異なる単位同士を比べられます
+- [変動係数計算](https://kurashidatalab.com/coefficient-of-variation/): 平均と標準偏差から、規模の違うデータの散らばりを比べます
+- [加重平均計算](https://kurashidatalab.com/weighted-average/): 値と重み（人数・数量）を入れると加重平均を計算します
+- [幾何平均・調和平均計算](https://kurashidatalab.com/geometric-harmonic-mean/): 成長率の平均や速度の平均に使う、幾何平均と調和平均を計算します
+- [百分位数・四分位数計算](https://kurashidatalab.com/percentile-quartile/): 実データから四分位数・中央値・任意のパーセンタイルを計算します
+- [ベイズ更新計算（事後確率）](https://kurashidatalab.com/bayes-update/): 事前確率と検査の精度から、結果を受けた後の確率を計算します
+- [期待値計算](https://kurashidatalab.com/expected-value/): 結果と確率の一覧から期待値と標準偏差を計算します
+- [アンケート標本誤差計算](https://kurashidatalab.com/survey-margin-of-error/): 回答者数から、調査結果の誤差範囲と必要回答者数を計算します
+- [フィッシャー正確検定（2×2表）](https://kurashidatalab.com/fisher-exact-test/): 人数の少ない2×2表でも、割合の差を正確に判定します
+- [効果量計算（Cohenのd）](https://kurashidatalab.com/effect-size-cohens-d/): 平均の差を標準偏差で割り、差の実質的な大きさを測ります
+- [検出力計算](https://kurashidatalab.com/statistical-power/): 人数と効果量から、差を見分けられる確率（検出力）を計算します
+- [スピアマン順位相関計算](https://kurashidatalab.com/spearman-rank-correlation/): 順位の関係の強さを測り、外れ値に強い相関を計算します
+- [一元配置分散分析（ANOVA）](https://kurashidatalab.com/one-way-anova/): 3群以上の平均の差をまとめて判定します
+
 ### 仕事・開発ツール
 
 - [文字ツール集](https://kurashidatalab.com/text-tools/): 文字数・原稿用紙換算・読了時間

@@ -160,6 +160,7 @@ CATEGORIES = [
  ]),
  ("学び・仕事", [
    ("学習・資格", ["shikaku","drill","lessons","reading-pace","researcher-x"]),
+   ("統計・データ分析", ["deviation-score","std-dev-variance","mean-median-mode","confidence-interval-mean","confidence-interval-proportion","sample-size-mean","t-test-two-sample","chi-square-test","correlation-coefficient","linear-regression","moving-average","exponential-smoothing","poisson-distribution","binomial-distribution","normal-distribution-probability","standard-normal-table","normal-percentile","z-score-standardize","coefficient-of-variation","weighted-average","geometric-harmonic-mean","percentile-quartile","bayes-update","expected-value","survey-margin-of-error","fisher-exact-test","effect-size-cohens-d","statistical-power","spearman-rank-correlation","one-way-anova"]),
    ("仕事・開発ツール", ["text-tools","json-base64","regex-tester","qr-code","password-gen","color-code","image-print-size","paper-envelope","depth-of-field","npm-trend","pypi-trend","github-trending","url-mock"]),
  ]),
  ("仕事効率化ツール", [
@@ -345,6 +346,36 @@ SEO_EXTRA = {
  "wedding-total-cost": ("living", "招待人数と会場タイプを選ぶと、結婚式総額の概算とご祝儀を差し引いた自己負担額の目安を表示します。人数を変えた場合の負担の変化も確かめられます。", ["manner", "anniversary-counter", "warikan", "kanji-numbers"]),
  "pet-lifetime-total-cost": ("living", "犬・猫の初期費用と月額費用、想定寿命を入れると、飼育の生涯総額と月あたり換算を表示します。医療費の備えも分けて入れられる概算シミュレーターです。", ["pet-age", "aquarium", "vet-dose", "anniversary-counter"]),
 
+ "deviation-score": ("work-analytics", "点数・平均点・標準偏差を入れると偏差値と上位何%かが分かります。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["std-dev-variance", "mean-median-mode", "one-way-anova", "ab-test-checker"]),
+ "std-dev-variance": ("work-analytics", "数値のリストを貼ると平均・分散・標準偏差（標本／母集団）を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["mean-median-mode", "confidence-interval-mean", "deviation-score", "ab-test-checker"]),
+ "mean-median-mode": ("work-analytics", "数値リストから平均・中央値・最頻値・範囲をまとめて計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["confidence-interval-mean", "confidence-interval-proportion", "std-dev-variance", "ab-test-checker"]),
+ "confidence-interval-mean": ("work-analytics", "標本平均・標準偏差・人数から、母平均の信頼区間を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["confidence-interval-proportion", "sample-size-mean", "mean-median-mode", "ab-test-checker"]),
+ "confidence-interval-proportion": ("work-analytics", "成功数と母数から、比率の信頼区間をWilson法で計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["sample-size-mean", "t-test-two-sample", "confidence-interval-mean", "ab-test-checker"]),
+ "sample-size-mean": ("work-analytics", "見分けたい平均の差と標準偏差から、必要な人数を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["t-test-two-sample", "chi-square-test", "confidence-interval-proportion", "ab-test-checker"]),
+ "t-test-two-sample": ("work-analytics", "2群の平均・標準偏差・人数から、平均の差が有意かを判定します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["chi-square-test", "correlation-coefficient", "sample-size-mean", "ab-test-checker"]),
+ "chi-square-test": ("work-analytics", "クロス集計表を貼ると、2つの項目に関連があるかを判定します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["correlation-coefficient", "linear-regression", "t-test-two-sample", "ab-test-checker"]),
+ "correlation-coefficient": ("work-analytics", "2列のデータを貼ると相関係数と有意性を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["linear-regression", "moving-average", "chi-square-test", "ab-test-checker"]),
+ "linear-regression": ("work-analytics", "2列のデータから回帰直線の式と予測値を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["moving-average", "exponential-smoothing", "correlation-coefficient", "ab-test-checker"]),
+ "moving-average": ("work-analytics", "時系列データを貼ると移動平均でならした推移を表示します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["exponential-smoothing", "poisson-distribution", "linear-regression", "ab-test-checker"]),
+ "exponential-smoothing": ("work-analytics", "時系列データと平滑化係数から、次期の予測値を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["poisson-distribution", "binomial-distribution", "moving-average", "ab-test-checker"]),
+ "poisson-distribution": ("work-analytics", "平均発生回数から、回数ごとの確率と累積確率を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["binomial-distribution", "normal-distribution-probability", "exponential-smoothing", "ab-test-checker"]),
+ "binomial-distribution": ("work-analytics", "試行回数と成功確率から、成功回数の確率を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["normal-distribution-probability", "standard-normal-table", "poisson-distribution", "ab-test-checker"]),
+ "normal-distribution-probability": ("work-analytics", "平均と標準偏差から、区間に入る確率と上位%を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["standard-normal-table", "normal-percentile", "binomial-distribution", "ab-test-checker"]),
+ "standard-normal-table": ("work-analytics", "z値を入れると累積確率と上側確率を表示し、早見表も載せています。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["normal-percentile", "z-score-standardize", "normal-distribution-probability", "ab-test-checker"]),
+ "normal-percentile": ("work-analytics", "平均・標準偏差と上位%から、その境目の値を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["z-score-standardize", "coefficient-of-variation", "standard-normal-table", "ab-test-checker"]),
+ "z-score-standardize": ("work-analytics", "値を平均と標準偏差で標準化し、異なる単位同士を比べられます。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["coefficient-of-variation", "weighted-average", "normal-percentile", "ab-test-checker"]),
+ "coefficient-of-variation": ("work-analytics", "平均と標準偏差から、規模の違うデータの散らばりを比べます。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["weighted-average", "geometric-harmonic-mean", "z-score-standardize", "ab-test-checker"]),
+ "weighted-average": ("work-analytics", "値と重み（人数・数量）を入れると加重平均を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["geometric-harmonic-mean", "percentile-quartile", "coefficient-of-variation", "ab-test-checker"]),
+ "geometric-harmonic-mean": ("work-analytics", "成長率の平均や速度の平均に使う、幾何平均と調和平均を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["percentile-quartile", "bayes-update", "weighted-average", "ab-test-checker"]),
+ "percentile-quartile": ("work-analytics", "実データから四分位数・中央値・任意のパーセンタイルを計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["bayes-update", "expected-value", "geometric-harmonic-mean", "ab-test-checker"]),
+ "bayes-update": ("work-analytics", "事前確率と検査の精度から、結果を受けた後の確率を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["expected-value", "survey-margin-of-error", "percentile-quartile", "ab-test-checker"]),
+ "expected-value": ("work-analytics", "結果と確率の一覧から期待値と標準偏差を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["survey-margin-of-error", "fisher-exact-test", "bayes-update", "ab-test-checker"]),
+ "survey-margin-of-error": ("work-analytics", "回答者数から、調査結果の誤差範囲と必要回答者数を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["fisher-exact-test", "effect-size-cohens-d", "expected-value", "ab-test-checker"]),
+ "fisher-exact-test": ("work-analytics", "人数の少ない2×2表でも、割合の差を正確に判定します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["effect-size-cohens-d", "statistical-power", "survey-margin-of-error", "ab-test-checker"]),
+ "effect-size-cohens-d": ("work-analytics", "平均の差を標準偏差で割り、差の実質的な大きさを測ります。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["statistical-power", "spearman-rank-correlation", "fisher-exact-test", "ab-test-checker"]),
+ "statistical-power": ("work-analytics", "人数と効果量から、差を見分けられる確率（検出力）を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["spearman-rank-correlation", "one-way-anova", "effect-size-cohens-d", "ab-test-checker"]),
+ "spearman-rank-correlation": ("work-analytics", "順位の関係の強さを測り、外れ値に強い相関を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["one-way-anova", "deviation-score", "statistical-power", "ab-test-checker"]),
+ "one-way-anova": ("work-analytics", "3群以上の平均の差をまとめて判定します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["deviation-score", "std-dev-variance", "spearman-rank-correlation", "ab-test-checker"]),
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
@@ -2456,12 +2487,13 @@ import sites_new3
 import sites_new2
 import sites_quiz
 import sites_total
+import sites_stats
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, *_NP_MODS):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, sites_stats, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

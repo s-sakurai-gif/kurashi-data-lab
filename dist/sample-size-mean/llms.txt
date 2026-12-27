@@ -1,0 +1,15 @@
+# 必要サンプル数計算（平均の差）
+
+> 近似計算を含みます。正式な解析では専用ソフトでも確認してください。
+
+## ページ
+
+- [必要サンプル数計算（平均の差）](https://kurashidatalab.com/sample-size-mean/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前の統計計算（公式と前提をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
