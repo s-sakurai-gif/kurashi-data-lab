@@ -269,8 +269,101 @@ function generate(){
  $('sd-output').style.display='block';
  startPlay();
 }
+function productName(title){
+ var t=(title||'').split(/[|｜\-–—:：]/)[0].trim();
+ return t.length>=2&&t.length<=40?t:'この商品';
+}
+function generateFromLp(data){
+ var name=productName(data.title);
+ var heads=(data.headings||[]).filter(function(h){return h.length>=4&&h.length<=60;});
+ var pains=heads.filter(function(h){return /悩|困|不安|失敗|できない|つらい|面倒|損|後悔/.test(h);});
+ var benefits=heads.filter(function(h){return /できる|解決|改善|簡単|無料|安心|サポート|実績|選ばれ/.test(h);});
+ seq={q:0,r:0};
+ var r1=newResult('今すぐ始めるのが合うタイプ',
+  name+'の内容は、今のあなたの状況に合っています。まずは公式ページで詳細を確認してください。'
+  +(benefits[0]?'（'+benefits[0]+'）':''));
+ var r2=newResult('比較してから決めるタイプ',
+  '条件を比べながら決めたいタイプです。'+name+'の料金・条件を他と比べて、納得してから始めてください。');
+ var r3=newResult('情報収集から始めるタイプ',
+  'まずは情報収集が合うタイプです。'+name+'の公式ページで、内容と注意点を落ち着いて確認してください。');
+ function q(text,opts){var qq=newQuestion(text,opts.map(function(o){return o[0];}));
+  qq.options.forEach(function(o,i){o.to=[opts[i][1]];});return qq;}
+ var painQ=pains[0]?('「'+pains[0]+'」という悩みに当てはまりますか？')
+  :(name+'を使いたい理由に一番近いのは？');
+ model={v:1,mode:'score',title:name+' あなたに合うか診断',
+  intro:'5つの質問で、'+name+'があなたに合うかを診断します。',
+  ctaText:(data.ctas&&data.ctas[0])||'公式ページで詳しく見る',ctaUrl:data.url,
+  results:[r1,r2,r3],
+  questions:[
+   q(painQ,[['強く当てはまる','R1'],['少し当てはまる','R2'],['あまり当てはまらない','R3']]),
+   q('始める時期の希望は？',[['できるだけ早く始めたい','R1'],['条件が合えば始めたい','R2'],['まだ決めていない','R3']]),
+   q('決めるときに一番大事なのは？',[['手軽さ・始めやすさ','R1'],['料金と条件の納得感','R2'],['評判や事例の確認','R3']]),
+   q('これまでの経験は？',[['似たものを使って不満があった','R1'],['使ったことはある','R2'],['初めてでよく分からない','R3']]),
+   q('今の気持ちに一番近いのは？',[['早く解決したい','R1'],['失敗したくない','R2'],['もう少し調べたい','R3']])
+  ]};
+ render();generate();
+}
+function loadOcr(){
+ return new Promise(function(resolve,reject){
+  if(window.Tesseract){resolve();return;}
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+ });
+}
+function generateFromText(text){
+ var lines=text.split('\n').map(function(s){return s.trim();})
+  .filter(function(s){return s.length>=2;});
+ generateFromLp({title:lines[0]||'',headings:lines,ctas:[],url:''});
+}
 document.addEventListener('DOMContentLoaded',function(){
  sample();render();
+ $('sd-ocr-run').onclick=function(){
+  var files=$('sd-ocr-files').files,st=$('sd-ocr-status');
+  if(!files.length){st.textContent='画像ファイルを選んでください。';return;}
+  st.textContent='読み取り準備中…（初回は辞書の読み込みに時間がかかります）';
+  loadOcr().then(function(){
+   var texts=[],i=0;
+   function next(){
+    if(i>=files.length){
+     $('sd-ocr-text').value=texts.join('\n');
+     st.textContent='読み取り完了。文章を確認・修正してから診断を作ってください。';
+     return;
+    }
+    st.textContent='読み取り中… '+(i+1)+' / '+files.length+'枚目';
+    Tesseract.recognize(files[i],'jpn+eng').then(function(r){
+     texts.push(r.data.text.replace(/([぀-ヿ一-鿿])[ \t　]+(?=[぀-ヿ一-鿿])/g,'$1'));
+     i++;next();
+    }).catch(function(){st.textContent='読み取れませんでした。文字が大きく写る画像でお試しください。';});
+   }
+   next();
+  }).catch(function(){st.textContent='読み取り機能を読み込めませんでした。通信環境を確認してください。';});
+ };
+ $('sd-ocr-generate').onclick=function(){
+  var t=$('sd-ocr-text').value.trim();
+  if(!t){$('sd-ocr-status').textContent='先に画像を読み取るか、文章を入れてください。';return;}
+  generateFromText(t);
+  $('sd-ocr-status').textContent='生成しました。下の編集欄で文面を直してから使ってください。';
+ };
+ $('sd-ocr-copy').onclick=function(){
+  var t=$('sd-ocr-text');
+  t.select();document.execCommand('copy');
+  $('sd-ocr-status').textContent='コピーしました。';
+ };
+ $('sd-lp-generate').onclick=function(){
+  var url=$('sd-lp-url').value.trim(),st=$('sd-lp-status');
+  if(!/^https?:\/\//.test(url)){st.textContent='http:// または https:// で始まるURLを入力してください。';return;}
+  st.textContent='ページを読み取っています…';
+  fetch('/lp-fetch.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+   body:'url='+encodeURIComponent(url)})
+  .then(function(r){return r.json();})
+  .then(function(d){
+   if(!d.ok){st.textContent=d.error||'読み取れませんでした。';return;}
+   generateFromLp(d);
+   st.textContent='生成しました。下の編集欄で文面を直してから使ってください。';
+  })
+  .catch(function(){st.textContent='読み取れませんでした。時間をおいてお試しください。';});
+ };
  $('sd-mode').addEventListener('change',function(){model.mode=this.value;render();});
  [['sd-title','title'],['sd-intro','intro'],['sd-cta-text','ctaText'],['sd-cta-url','ctaUrl']]
  .forEach(function(p){$(p[0]).addEventListener('input',function(){model[p[1]]=this.value;});});
@@ -299,13 +392,33 @@ document.addEventListener('DOMContentLoaded',function(){
 
 BODY = """
 <h1>診断コンテンツ作成ツール（無料）</h1>
-<p>質問・選択肢・結果を入れるだけで、タイプ診断コンテンツを作れます。
-試し遊びで動きを確認し、完成したら単体HTMLファイルをダウンロードして、
-自分のサイトやLPに置くだけで公開できます。結果画面のボタンから
-メール登録・LINE登録ページへ誘導する形にもできます。</p>
-<p class="sd"><span class="note">入力した内容はこの端末の中だけで処理し、送信しません（利用状況の集計は別です）。
+<p>LPのURLを入れるだけで、診断コンテンツの下書きを自動生成できます。
+質問・選択肢・結果は自由に編集でき、試し遊びで動きを確認したら
+単体HTMLファイルをダウンロードして、自分のサイトやLPに置くだけで公開できます。
+結果画面のボタンからメール登録・LINE登録ページへ誘導する形にもできます。</p>
+<p class="sd"><span class="note">URL自動生成では、入力したURLのページをサーバーで読み取ります（内容は保存しません）。
+編集欄に入力した内容と画像はこの端末の中だけで処理し、送信しません（OCRの辞書読み込みと利用状況の集計は別です）。
 個人情報・秘密情報は書かないでください。</span></p>
 <div class="sd">
+<h2>LPのURLから自動生成</h2>
+<p class="note">商品・サービスのLP URLを入れると、ページの見出しを読み取って診断の下書きを自動で作ります。
+生成後は下の編集欄で自由に直せます。読み取った内容は保存しません。
+自分のLP、または利用を許可されたページのURLを使ってください。</p>
+<label>LPのURL<input type="url" id="sd-lp-url" placeholder="https://example.com/lp"></label>
+<p><button type="button" class="main" id="sd-lp-generate">URLから診断を作る</button>
+<span class="note" id="sd-lp-status" aria-live="polite"></span></p>
+<h2>画像から読み取る（OCR）</h2>
+<p class="note">LPのスクリーンショットなどの画像を選ぶと、この端末の中で文字を読み取って文書化します。
+画像は送信しません。読み取った文章は直してから診断生成に使えます。</p>
+<label>画像ファイル（PNG・JPEG・WebP、複数可）
+<input type="file" id="sd-ocr-files" accept="image/png,image/jpeg,image/webp" multiple></label>
+<p><button type="button" class="main" id="sd-ocr-run">画像を読み取る</button>
+<span class="note" id="sd-ocr-status" aria-live="polite"></span></p>
+<label>読み取った文章（編集できます）
+<textarea id="sd-ocr-text" placeholder="OCR結果がここに入ります"></textarea></label>
+<p><button type="button" id="sd-ocr-generate">この文章から診断を作る</button>
+<button type="button" id="sd-ocr-copy">文章をコピー</button></p>
+<h2>診断の編集</h2>
 <label>診断の方式
 <select id="sd-mode">
 <option value="score">加点方式（タイプ診断）: 選択肢ごとに結果へ加点し、合計が最も多い結果を出す</option>
