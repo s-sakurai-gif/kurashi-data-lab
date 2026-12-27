@@ -120,17 +120,17 @@ def esc(x):
 
 
 # A8.net affiliate links (partnered 2026-12-21, site: くらしデータラボ)
-AI_ROBOTS = ("User-agent: *\nAllow: /\n\n"
-             "User-agent: GPTBot\nAllow: /\n\n"
-             "User-agent: OAI-SearchBot\nAllow: /\n\n"
-             "User-agent: ChatGPT-User\nAllow: /\n\n"
-             "User-agent: ClaudeBot\nAllow: /\n\n"
-             "User-agent: Claude-SearchBot\nAllow: /\n\n"
-             "User-agent: Claude-User\nAllow: /\n\n"
-             "User-agent: Claude-Web\nAllow: /\n\n"
-             "User-agent: PerplexityBot\nAllow: /\n\n"
-             "User-agent: Google-Extended\nAllow: /\n\n"
-             "User-agent: CCBot\nAllow: /\n\n")
+AI_ROBOTS = ("User-agent: *\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: GPTBot\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: ChatGPT-User\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: ClaudeBot\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: Claude-SearchBot\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: Claude-User\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: Claude-Web\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: PerplexityBot\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: Google-Extended\nAllow: /\nDisallow: /admin/\n\n"
+             "User-agent: CCBot\nAllow: /\nDisallow: /admin/\n\n")
 
 CATEGORIES = [
  ("暮らし・住まい", [
@@ -1218,6 +1218,25 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
                 jsonld = {"@graph": [jsonld, _faq_ld]}
             else:
                 jsonld = _faq_ld
+    if slug and not path and "FAQPage" not in str(jsonld):
+        _name = _site_name(slug)
+        _pairs = [(f"{_name}では何ができますか？", desc),
+                  ("結果を使うときの注意点は？",
+                   "前提条件や入力値によって結果は変わります。ページ内の出典と前提を確認し、"
+                   "重要な判断では公式情報でもあわせて確認してください。")]
+        if "よくある質問" not in body:
+            body = body + "<h2>よくある質問</h2>" + "".join(
+                f"<h3>{esc(_q)}</h3><p>{esc(_a)}</p>" for _q, _a in _pairs)
+        _faq_ld = {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": _q,
+             "acceptedAnswer": {"@type": "Answer", "text": _a}}
+            for _q, _a in _pairs]}
+        if isinstance(jsonld, dict) and "@graph" in jsonld:
+            jsonld = {"@graph": jsonld["@graph"] + [_faq_ld]}
+        elif jsonld:
+            jsonld = {"@graph": [jsonld, _faq_ld]}
+        else:
+            jsonld = _faq_ld
     # h1は1つだけ（2つ目以降はh2へ）
     _seen = [0]
     def _demote(m):
@@ -1227,7 +1246,8 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         return m.group(0).replace("<h1", "<h2", 1).replace("</h1>", "</h2>")
     body = re.sub(r"<h1[^>]*>.*?</h1>", _demote, body, flags=re.S)
     # altのない画像に空altを付ける
-    body = re.sub(r"<img(?![^>]*alt=)", '<img alt=""', body)
+    body = re.sub(r"<img(?![^>]*\balt=)", '<img alt=""', body)
+    body = re.sub(r"<img(?![^>]*\\bloading=)", '<img loading="lazy" decoding="async"', body)
     if not full_title:
         full_title = title if title.endswith("| くらしデータラボ") else f"{title} | {site['name']}"
     url = f"{BASE}/{slug}/{path}" if slug else f"{BASE}/{path}"
@@ -1253,6 +1273,11 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
             for i, (n, u) in enumerate(crumbs)]})
+    if slug and not path:
+        graph.append({"@type": "SoftwareApplication", "name": _site_name(slug),
+                      "description": desc, "url": url, "applicationCategory": "UtilitiesApplication",
+                      "operatingSystem": "Web", "inLanguage": "ja",
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}})
     if jsonld:
         graph.append(jsonld)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False,
@@ -1286,7 +1311,7 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
         for i, (n, u) in enumerate(crumbs)) if len(crumbs) > 1 else ""
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">{gtm_head}{ADSENSE_HEAD}
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
