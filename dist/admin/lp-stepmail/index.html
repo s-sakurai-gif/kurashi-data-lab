@@ -22,6 +22,82 @@ button.main{background:#f3a847;border:0}
 <p class="note">メールは送りません。LP一式とステップメール原稿（CSV）を作るだけです。
 配信は配信ツールで行ってください。入力に無い数字・お客様の声・期限は生成しません。</p>
 
+
+<div class="card"><h2>仕様説明（アウトプットの作り方）</h2>
+<p><strong>作る順番</strong>: ①売る理由3つ（3WHY）を1文ずつ確定 → ②買わない理由12個を列挙 →
+③難易度判定で通数決定 → ④LP生成 → ⑤ステップメール生成 → ⑥機械チェック＋法務チェック一覧。</p>
+<p><strong>3WHY</strong>: 必要性（Why You＝なぜあなたに必要か）／選ぶ理由（Why Me＝競合と比べてなぜこの商品か、1文で言える差）／
+今買う理由（Why Now＝実在する締切・特典・季節）。どれかが弱いと他が強くても買われにくく、弱い理由は画面に出します。</p>
+<p><strong>難易度と通数</strong>: 価格・理解の難しさ・決める人・知名度・保証の合計点で判定。
+低＝6通/7日（すぐ売る）、中＝12通/21日（教育→販売期間）、高＝14通/30日（売らない6通→違い3通→相談案内→ブレイクアップ）。
+本文はPAS（問題提起→深掘り→解決）、1通CTA1つ、件名35文字以内、情報:売り込み＝7:3目安。</p>
+<p><strong>LP構成</strong>: ファーストビュー（必要性の見出し＋CTA）→問題提起→原因→解決策（選ぶ理由）→証拠→
+中身・使い方→価格・特典・保証→FAQ（残りの買わない理由を全部消す）→締切（実在する場合のみ）→CTA繰り返し→特商法/プライバシー。
+入力に無い数字・お客様の声・期限は生成しません。証拠が無ければ差し替え枠になります。</p>
+<p><strong>施策データの根拠（業界知見）</strong>:
+追撃QAは量を惜しまない（4問→8問でCVR 142%改善した事例。FAQは最低3問、高単価・来店系は8問）／
+CTA前に教育コンテンツを挟まない（挟んでCVR -9.83ptの事例。教育はステップメール側で）／
+配信は週2回以下（過剰配信で翌月CVR 66%低下の事例）／
+結果だけでなく原因を訴求する（原因訴求追加でCVR 291%改善の事例）／
+コピーは抽象→具体（「頑張らない」→「運動なしで」でCTR×登録率156%改善の事例）／
+特典はコース全体で設計（単品無料特典で顧客単価が半減した事例）／
+年代・属性で出し分ける（セグメント配信でROAS 213%改善の事例。D2Cは診断回答別で代替）。</p>
+<p><strong>機械チェック</strong>: 件名35文字、CTA1つ、送信者表示の有無、締切入力なしでの期限文言、
+NG表現、カテゴリ別法務警告（健康・美容は薬機法等）。落ちた箇所は印を付けて渡します。</p>
+<p><strong>使い方</strong>: 下の質問に答える → 生成する → CSVを配信ツールへ取り込み、LP一式をXserverへアップロード。
+メール送信・同意記録・配信停止は配信ツール側が持ちます。</p>
+</div>
+
+<div class="card"><h2>はじめに</h2>
+<label>商品の詳細情報はまとまっていますか？
+<select id="q-ready"><option value="">選択してください</option>
+<option value="ready">まとまっている（下の入力欄に直接書く）</option>
+<option value="partial">一部だけまとまっている</option>
+<option value="none">まとまっていない（質問に答えて作る）</option></select></label>
+<div id="guided" style="display:none">
+<p class="note">すべてプルダウンで答えられます。分かる範囲で選んで「入力欄に反映する」を押してください。</p>
+<div class="row">
+<label>商品タイプ<select id="g-type"><option>物販（単品）</option><option>物販（定期・サブスク）</option>
+<option>オンライン講座</option><option>個別相談・説明会</option><option>来店サービス</option>
+<option>情報商材</option><option>BtoBサービス</option><option>その他</option></select></label>
+<label>価格帯<select id="g-price"><option value="3000">3千円未満</option><option value="8000">3千〜1万円</option>
+<option value="30000">1万〜5万円</option><option value="80000">5万〜10万円</option>
+<option value="300000">10万円以上</option></select></label>
+<label>支払い<select id="g-pay"><option>一括</option><option>分割</option><option>月額・定期</option></select></label>
+</div>
+<div class="row">
+<label>ターゲット年代<select id="g-age"><option>20代</option><option>30代</option><option>40代</option>
+<option>50代以上</option><option>幅広い</option><option>法人・事業者</option></select></label>
+<label>性別<select id="g-sex"><option>女性中心</option><option>男性中心</option><option>男女とも</option></select></label>
+<label>悩みの種類<select id="g-pain"><option>見た目・体型</option><option>健康・体調</option>
+<option>お金・収入</option><option>仕事・スキル</option><option>時間・効率</option><option>人間関係</option>
+<option>学習・教育</option><option>集客・売上</option><option>その他</option></select></label>
+</div>
+<div class="row">
+<label>悩みの深さ<select id="g-depth"><option>今すぐ解決したい</option><option>気になっている</option>
+<option>まだ自覚が薄い</option></select></label>
+<label>すでに試したこと<select id="g-tried"><option>いろいろ試して失敗した</option>
+<option>少し試した</option><option>まだ何もしていない</option></select></label>
+<label>差別化の軸<select id="g-diff"><option>価格が安い</option><option>手軽さ・続けやすさ</option>
+<option>専門性・実績</option><option>サポートの厚さ</option><option>限定性・希少性</option>
+<option>まだ決まっていない</option></select></label>
+</div>
+<div class="row">
+<label>証拠（実績・声）<select id="g-proof"><option>ある</option><option>少しある</option><option>ない</option></select></label>
+<label>特典<select id="g-bonus"><option>ある</option><option>作れる</option><option>ない</option></select></label>
+<label>締切・期限<select id="g-deadline"><option>実在する締切がある</option><option>ない</option></select></label>
+</div>
+<div class="row">
+<label>決める人<select id="g-decider"><option>本人だけ</option><option>家族の同意が要る</option>
+<option>決裁者・稟議が要る</option></select></label>
+<label>売り手の知名度<select id="g-fame"><option>知られている</option><option>一部で知られている</option>
+<option>無名</option></select></label>
+<label>返金・保証<select id="g-refund"><option>あり</option><option>条件つき</option><option>なし</option></select></label>
+</div>
+<p><button id="g-apply" type="button">入力欄に反映する</button></p>
+<p class="note" id="g-msg"></p>
+</div></div>
+
 <div class="card"><h2>入力</h2>
 <label>商品名<input id="f-name" type="text"></label>
 <label>商品情報（説明テキスト。LP URLの場合は先に診断作成ツールの取得結果等を貼る）
@@ -215,5 +291,36 @@ function generate(){
   +'<h1>登録ありがとうございました</h1><p>確認メールをお送りしました。</p>'
   +'<!-- GA4・広告コンバージョンタグ設置枠 --></body></html>','text/html;charset=utf-8');};
 }
-document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;});
+
+function guidedInit(){
+ $('q-ready').onchange=function(){
+  $('guided').style.display=(this.value==='none'||this.value==='partial')?'block':'none';
+ };
+ $('g-apply').onclick=function(){
+  var type=val('g-type');
+  var catMap={'物販（単品）':'物販','物販（定期・サブスク）':'物販','オンライン講座':'教育・講座',
+   '個別相談・説明会':'その他','来店サービス':'医療・美容','情報商材':'情報商材',
+   'BtoBサービス':'BtoBサービス','その他':'その他'};
+  $('f-cat').value=catMap[type]||'その他';
+  $('f-price').value=val('g-price');
+  $('f-pay').value=type==='物販（定期・サブスク）'?'月額・定期':val('g-pay');
+  $('f-method').value=type==='個別相談・説明会'?'個別相談・説明会→販売':
+   (+val('g-price')>=30000?'無料オファー→販売':'LPで直接購入');
+  $('f-target').value=val('g-age')+'・'+val('g-sex')+'。悩みは'+val('g-pain')+'（'+val('g-depth')+'）。'
+   +'すでに試したこと: '+val('g-tried')+'。【要記入】具体的な悩みを1〜2文で補ってください。';
+  $('f-diff').value=val('g-diff')==='まだ決まっていない'
+   ?'【要確認】差別化の軸が未定です。競合と比べて1文で言える差を決めてください。'
+   :'差別化の軸は「'+val('g-diff')+'」。【要記入】競合名と違いを1文で補ってください。';
+  $('f-proof').value=val('g-proof')==='ない'?'':'【要記入】実績の数字・お客様の声を出典付きで貼ってください。';
+  $('f-offer').value=(val('g-bonus')!=='ない'?'特典: 【要記入】':'')
+   +(val('g-deadline')==='実在する締切がある'?' 締切: 【要記入】実在する日時':'');
+  $('f-decider').value=val('g-decider');
+  $('f-fame').value=val('g-fame');
+  $('f-refund').value=val('g-refund');
+  $('f-understand').value=(type==='オンライン講座'||type==='BtoBサービス'||type==='情報商材')
+   ?'説明が要る':'見れば分かる';
+  $('g-msg').textContent='反映しました。【要記入】の箇所を埋めてから生成してください。商品名・申込先URL・販売者情報は手入力が必要です。';
+ };
+}
+document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();});
 </script></body></html>
