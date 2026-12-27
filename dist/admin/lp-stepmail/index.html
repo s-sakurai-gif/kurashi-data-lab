@@ -160,7 +160,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <label>ブランド色<input id="f-color" type="color" value="#f3a847"></label>
 <label>トーン<select id="f-tone"><option>丁寧</option><option>親しみ</option><option>専門的</option></select></label>
 </div>
-<p><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><label>完成通知メールアドレス<input id="f-notify" type="email" placeholder="you@example.com"></label><p class="note" id="ai-status"></p>
+<p><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><label>完成通知メールアドレス<input id="f-notify" type="email" placeholder="you@example.com"></label><p class="note" id="ai-status"></p><div id="ai-result" style="display:none;border:2px solid #f3a847;border-radius:12px;padding:16px;margin-top:12px"><strong>生成結果（Webで受け取れます）</strong><div id="ai-result-links" style="margin-top:8px;line-height:2"></div></div><p class="note">生成IDで結果を確認: <input id="f-jobid" type="text" placeholder="生成ID" style="width:220px"> <button type="button" id="job-check">確認する</button></p>
 </div>
 
 <div id="result"></div>
@@ -568,7 +568,35 @@ function guidedInit(){
  };
 }
 
+function aiPoll(id){
+ $('ai-status').textContent='生成中です（ID: '+id+'）。このページを閉じても、再訪時に結果を表示します…';
+ var timer=setInterval(function(){
+  fetch('/lp-job.php?action=status&id='+id,{headers:{'X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'}})
+  .then(function(r){return r.json();})
+  .then(function(st){
+   if(st.status==='done'){
+    clearInterval(timer);
+    $('ai-status').textContent='完成しました（ID: '+id+'）';
+    $('ai-result').style.display='block';
+    $('ai-result-links').innerHTML=
+     '<a href="'+st.mock_url+'" target="_blank" rel="noopener">LPモックアップを開く</a><br>'
+     +'<a href="'+st.mock_url+'stepmail.html" target="_blank" rel="noopener">ステップメール原稿をWebで開く（コピーボタン付き）</a><br>'
+     +'<a href="'+st.mock_url+'stepmail.md" target="_blank" rel="noopener">ステップメール原稿（Markdown）</a>'
+     +(st.mail_sent===true?'<br><span class="note">完成通知メールを送信しました</span>':'')
+     +(st.mail_sent===false?'<br><span class="note">完成通知メールは送信できませんでした（迷惑メールフォルダもご確認ください）</span>':'');
+   }
+  }).catch(function(){});
+ },8000);
+}
 function aiInit(){
+ var last=null;
+ try{last=localStorage.getItem('lp-job-id');}catch(e){}
+ if(last){aiPoll(last);}
+ $('job-check').onclick=function(){
+  var id=val('f-jobid'); if(!id){return;}
+  try{localStorage.setItem('lp-job-id',id);}catch(e){}
+  aiPoll(id);
+ };
  $('ai-run').onclick=function(){
   var inputs={};
   ['f-name','f-product','f-cat','f-price','f-pay','f-method','f-cta','f-target','f-decider',
@@ -581,18 +609,8 @@ function aiInit(){
   .then(function(r){return r.json();})
   .then(function(j){
    if(!j.id){$('ai-status').textContent='依頼に失敗しました: '+(j.error||'不明');return;}
-   $('ai-status').textContent='依頼を受け付けました（ID: '+j.id+'）。Museが生成中です。数分お待ちください…';
-   var timer=setInterval(function(){
-    fetch('/lp-job.php?action=status&id='+j.id,{headers:{'X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'}})
-    .then(function(r){return r.json();})
-    .then(function(st){
-     if(st.status==='done'){
-      clearInterval(timer);
-      $('ai-status').innerHTML='完成しました: <a href="'+st.mock_url+'" target="_blank" rel="noopener">'
-       +'LPモックアップを開く</a>（ステップメール原稿も同じフォルダの stepmail.md）';
-     }
-    }).catch(function(){});
-   },10000);
+   try{localStorage.setItem('lp-job-id',j.id);}catch(e){}
+   aiPoll(j.id);
   }).catch(function(e){$('ai-status').textContent='通信エラー: '+e;});
  };
 }
