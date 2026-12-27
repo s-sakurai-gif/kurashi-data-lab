@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQ5J6KHQ');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2861904565838264" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>メール到達率診断（SPF・DKIM・DMARCチェック） | くらしデータラボ</title>
+<meta name="description" content="ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="メール到達率診断（SPF・DKIM・DMARCチェック） | くらしデータラボ">
+<meta property="og:description" content="ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。">
+<meta property="og:url" content="https://kurashidatalab.com/mail-deliverability-check/">
+<meta property="og:site_name" content="くらしデータラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://kurashidatalab.com/og/work-analytics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kurashidatalab.com/mail-deliverability-check/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"くらしデータラボ","url":"https://kurashidatalab.com/","inLanguage":"ja","publisher":{"@type":"Organization","name":"くらしデータラボ","url":"https://kurashidatalab.com/"}},{"@type":"WebPage","name":"メール到達率診断（SPF・DKIM・DMARCチェック） | くらしデータラボ","description":"ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。","url":"https://kurashidatalab.com/mail-deliverability-check/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"くらしデータラボ","url":"https://kurashidatalab.com/"},"publisher":{"@type":"Organization","name":"くらしデータラボ","url":"https://kurashidatalab.com/"},"about":"ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"くらしデータラボ","item":"https://kurashidatalab.com/"},{"@type":"ListItem","position":2,"name":"計測・分析","item":"https://kurashidatalab.com/category/work-analytics/"},{"@type":"ListItem","position":3,"name":"メール到達率診断（SPF・DKIM・DMARC）","item":"https://kurashidatalab.com/mail-deliverability-check/"}]}]}</script>
+<style>:root{color-scheme:light;--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}header.site{background:#131921;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}header.site .brand{color:#fff;font-weight:700;font-size:1.15rem}header.site .brand:hover{color:#fff;text-decoration:none;outline:1px solid #fff;outline-offset:3px}header.site nav{font-size:.9rem;color:#ccc}header.site nav a{color:#fff}.pr{margin:0;font-size:.78rem;color:#f3a847;border:1px solid #f3a847;border-radius:4px;padding:.1rem .45rem}main{max-width:62rem;margin:0 auto;padding:1rem}article{background:var(--card);border-radius:var(--radius);padding:1.4rem 1.6rem 1.8rem;box-shadow:0 1px 2px rgba(15,17,17,.08)}h1{font-size:1.55rem;line-height:1.35;margin:.2rem 0 .7rem;font-weight:700}h2{font-size:1.18rem;margin:1.8rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-weight:700}h3{font-size:1.02rem;margin:1.3rem 0 .45rem;font-weight:700}p{margin:.55rem 0}.summary{color:var(--sub);font-size:1.02rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#f0f2f2;font-weight:700}.twrap{overflow-x:auto;margin:.7rem 0}label{display:inline-block;margin:.25rem 0;font-weight:600;font-size:.95rem}input,select,textarea{padding:.55rem .7rem;margin:.2rem 0;min-height:44px;font-size:1rem;border:1px solid #888c8c;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:3px solid #c7e8ee;border-color:var(--accent)}input[type=checkbox],input[type=radio]{min-height:auto;width:1.15rem;height:1.15rem;vertical-align:-.2rem}button{padding:.55rem 1.4rem;min-height:44px;min-width:44px;cursor:pointer;font-size:.98rem;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);box-shadow:0 2px 5px rgba(213,217,217,.5)}button:hover{background:var(--btn-h)}button:active{background:#f0b800}.result{font-weight:700;font-size:1.2rem;display:block;margin:.7rem 0;color:#b12704}#r{margin:.8rem 0}#r:empty{margin:0}.cards{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.8rem}.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.95rem 1.05rem;color:var(--ink);height:100%;transition:box-shadow .15s}.cards a:hover{text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14)}.cards strong{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--accent)}.cards a:hover strong{color:#c7511f;text-decoration:underline}.cards span{color:var(--sub);font-size:.92rem}footer.site{margin-top:2rem;background:#232f3e;color:#ddd;padding:1.4rem 1rem;text-align:center;font-size:.88rem}footer.site a{color:#fff}footer.site p{margin:.35rem 0}ul,ol{padding-left:1.4rem}li{margin:.25rem 0}@media(max-width:640px){main{padding:.6rem}article{padding:1.1rem 1rem 1.4rem}h1{font-size:1.35rem}input,select{width:100%}input[type=checkbox],input[type=radio]{width:1.15rem}}.kdl-pop[hidden]{display:none}.kdl-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}.kdl-pop-bg{position:absolute;inset:0;background:rgba(15,17,17,.55)}.kdl-pop-card{position:relative;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(15,17,17,.28);width:100%;max-width:30rem;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem}.kdl-pop-card h2{margin:0 2.6rem .35rem 0;border:0;padding:0;font-size:1.25rem;color:#131921}.kdl-pop-lead{color:var(--sub);font-size:.94rem;margin:.2rem 0 .9rem}.kdl-pop-x{position:absolute;top:.55rem;right:.55rem;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:999px;background:#f0f2f2;border:1px solid var(--line);font-size:1.35rem;line-height:1;box-shadow:none}.kdl-pop-x:hover{background:#e3e6e6}.kdl-pop-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem}.kdl-pop-list a{display:flex;align-items:center;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.75rem 1rem;color:var(--ink);font-weight:600}.kdl-pop-list a:hover{border-color:#f3a847;text-decoration:none;box-shadow:0 2px 8px rgba(15,17,17,.14);color:var(--ink)}.kdl-pop-cat{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;background:var(--btn);border:1px solid #fcd200;border-radius:999px;color:var(--ink);font-weight:700;padding:.65rem 1.2rem;box-shadow:0 2px 5px rgba(213,217,217,.5)}.kdl-pop-cat:hover{background:var(--btn-h);color:var(--ink);text-decoration:none}.pr-tag{display:inline-block;background:#f3a847;color:#131921;font-size:.72rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;margin-right:.4rem}.pr-note{color:var(--sub);font-size:.88rem}.ad-cards{display:grid;gap:.8rem;margin:.6rem 0 1.2rem}.ad-card{border:1px solid var(--line);border-radius:8px;padding:1rem}.ad-head{font-weight:700;margin:.1rem 0 .3rem}.ad-body{color:var(--sub);font-size:.94rem;margin:.2rem 0 .7rem}.ad-cta{display:inline-flex;align-items:center;min-height:44px;background:var(--btn);border-radius:999px;color:var(--ink);font-weight:700;padding:.5rem 1.3rem}.ad-cta:hover{background:var(--btn-h);text-decoration:none}.ad-shop{color:var(--sub);font-size:.82rem;margin:.4rem 0 0}.kdl-pop-note{color:var(--sub);font-size:.82rem;text-align:center;margin:.75rem 0 0}@media(max-width:640px){.kdl-pop{padding:.6rem;align-items:flex-end}.kdl-pop-card{max-width:none;padding:1.2rem 1rem 1rem;border-radius:14px 14px 10px 10px}}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ5J6KHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず"><a href="https://kurashidatalab.com/">くらしデータラボ</a> / <a href="https://kurashidatalab.com/category/work-analytics/">計測・分析</a> / メール到達率診断（SPF・DKIM・DMARC）</nav></header>
+<main><article><p class="summary">ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。</p>
+<h1>メール到達率診断（SPF・DKIM・DMARCチェック）</h1>
+<p>ドメインを入れると、送信ドメイン認証（SPF・DKIM・DMARC）とMXレコードを
+DNSから照会して、設定の有無と改善候補を表示します。メルマガや営業メールが
+迷惑メールに入る、届かない、といったときの最初の確認に使えます。</p>
+<div class="md">
+<label>診断するドメイン
+<input id="md-domain" type="text" placeholder="例: example.co.jp" autocomplete="off"></label>
+<label>DKIMセレクタ（分からない場合は送信サービスの管理画面で確認）
+<input id="md-selector" type="text" value="google" autocomplete="off"></label>
+<button id="md-run" type="button">診断する</button>
+<div class="md-out" id="md-out" aria-live="polite">
+<p class="md-note">結果はここに表示されます。よくあるセレクタ: Google Workspace「google」、
+Microsoft 365「selector1」「selector2」、レンタルサーバーは各社の管理画面で確認してください。</p>
+</div>
+
+<h2>テスト送信（受信確認）</h2>
+<p>当サイトから、診断対象ドメインのアドレスへ固定文面のテストメールを1通送ります。
+受信できるか、迷惑メールに入らないか、ヘッダーの Authentication-Results を確認する材料にしてください。
+悪用防止のため、宛先は診断対象ドメインのアドレスのみ、送信は同一IPから1時間に3通までです。</p>
+<form method="post" action="/mail-test-send.php">
+<label>宛先メールアドレス（診断対象ドメインのもの）
+<input id="md-recipient" name="recipient" type="email" required placeholder="例: postmaster@example.co.jp"></label>
+<input type="hidden" name="domain" id="md-test-domain" value="">
+<input type="hidden" name="ts" id="md-ts" value="">
+<label style="display:none">ウェブサイト<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<button type="submit">テストメールを送る</button>
+</form>
+<p class="md-note">自分の送信システムの認証を確認する場合は、普段の送信元からGmailアドレス宛てに送り、
+受信メールの「メッセージのソースを表示」で spf=pass / dkim=pass / dmarc=pass を確認するのが確実です。</p>
+
+<h2>使い方</h2>
+<p>ドメインとDKIMセレクタを入れて「診断する」を押してください。SPFは送信元サーバーの宣言、
+DKIMは電子署名の公開鍵、DMARCは認証に失敗したメールの扱い指示とレポート受信先です。
+3つがそろって初めて、受信側が「本物の送信者か」を判断できます。</p>
+
+<h2>出典と前提</h2>
+<p>DNS照会はブラウザからCloudflare / GoogleのDNS over HTTPSへ行います。入力したドメイン名は
+照会のために両社のDNSへ送信されます。テスト送信の宛先アドレスは送信処理のためだけに使い、
+保存しません（送信回数の制限用にIPアドレスのハッシュを一時的に保持します）。
+スコアと改善候補は一般的な設定基準に基づく目安で、到達を保証するものではありません。
+DNSレコードの変更は、利用中のDNS・送信サービスの管理画面で行ってください。更新日: 2026年12月27日。</p>
+</div>
+<noscript><p>診断にはJavaScriptが必要です。</p></noscript>
+<style>
+.md{max-width:760px;margin:0 auto}
+.md label{display:block;font-weight:600;font-size:.92rem;margin:.7rem 0}
+.md input{width:100%;min-height:46px;font:inherit;padding:.45rem .6rem;margin-top:.25rem;
+border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;color:inherit}
+.md button{min-height:46px;font:inherit;font-weight:700;padding:.5rem 1.2rem;border-radius:999px;
+border:0;background:#f3a847;color:#222;cursor:pointer}
+.md .md-out{border:2px solid #f3a847;border-radius:12px;padding:1rem 1.1rem;background:#fff;margin:1rem 0}
+.md .md-score{font-size:1.6rem;font-weight:800}
+.md table{width:100%;border-collapse:collapse;margin:.8rem 0}
+.md th,.md td{border:1px solid var(--line,#ccc);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.md code{word-break:break-all;font-size:.85rem}
+.md .ok{color:#137333;font-weight:700}.md .warn{color:#b06000;font-weight:700}
+.md .ng{color:#b3261e;font-weight:700}
+.md .md-note{color:var(--sub,#555);font-size:.9rem;line-height:1.7}
+.md textarea{width:100%;min-height:120px;font:inherit;padding:.5rem;border:1px solid var(--line,#ccc);border-radius:8px}
+</style><script>
+function $(id){return document.getElementById(id);}
+function cleanDomain(s){
+  s=(s||'').trim().toLowerCase();
+  s=s.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/^www\./,'');
+  if(s.indexOf('@')>=0)s=s.split('@').pop();
+  return s.replace(/\.$/,'');
+}
+function doh(name,type){
+  var q='name='+encodeURIComponent(name)+'&type='+type;
+  return fetch('https://cloudflare-dns.com/dns-query?'+q,{headers:{'accept':'application/dns-json'}})
+    .then(function(r){if(!r.ok)throw new Error('doh');return r.json();})
+    .catch(function(){
+      return fetch('https://dns.google/resolve?'+q).then(function(r){return r.json();});
+    });
+}
+function txts(json){
+  var out=[];
+  (json.Answer||[]).forEach(function(a){
+    if(a.type===16)out.push(a.data.replace(/^"|"$/g,'').replace(/" "/g,''));
+  });
+  return out;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function row(name,mark,detail){
+  return '<tr><th>'+name+'</th><td class="'+mark[0]+'">'+mark[1]+'</td><td>'+detail+'</td></tr>';
+}
+var lastReport='';
+function diagnose(){
+  var domain=cleanDomain($('md-domain').value);
+  var selector=($('md-selector').value||'google').trim().toLowerCase();
+  var out=$('md-out');
+  if(!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)){
+    out.innerHTML='<p class="ng">ドメインの形式を確認してください（例: example.co.jp）。</p>';return;
+  }
+  $('md-domain').value=domain;
+  out.innerHTML='<p>DNSを照会しています…</p>';
+  Promise.all([
+    doh(domain,'TXT'), doh('_dmarc.'+domain,'TXT'),
+    doh(selector+'._domainkey.'+domain,'TXT'), doh(domain,'MX')
+  ]).then(function(res){
+    var score=0, rows=[], fixes=[], lines=[];
+    // SPF
+    var spfs=txts(res[0]).filter(function(t){return /^v=spf1(\s|$)/i.test(t);});
+    if(spfs.length===0){
+      rows.push(row('SPF',['ng','未設定'],'SPFレコードが見つかりません。送信元を宣言できないため、迷惑メール判定されやすくなります。'));
+      fixes.push('SPFレコードを追加する（例: v=spf1 include:（利用中の送信サービスの指定） ~all）');
+      lines.push('SPF: 未設定');
+    }else if(spfs.length>1){
+      score+=10;
+      rows.push(row('SPF',['ng','複数あり'],'SPFレコードが'+spfs.length+'件あります。複数あると認証エラー（permerror）になります。1件に統合してください。'));
+      fixes.push('SPFレコードを1件に統合する');
+      lines.push('SPF: 複数レコードあり（要統合）');
+    }else{
+      var spf=spfs[0], pts=30, notes=[];
+      if(/(^|\s)\+all(\s|$)/.test(spf)){pts-=20;notes.push('+all は誰でも送信を許可する設定で危険です。-all か ~all に変えてください。');}
+      else if(/(^|\s)\?all(\s|$)/.test(spf)){pts-=10;notes.push('?all（中立）は効果が弱い設定です。~all か -all を検討してください。');}
+      else if(/(^|\s)~all(\s|$)/.test(spf)){notes.push('~all（ソフトフェイル）です。運用が安定したら -all への強化を検討できます。');}
+      else if(/(^|\s)-all(\s|$)/.test(spf)){notes.push('-all（ハードフェイル）の強い設定です。送信元の漏れがないか確認してください。');}
+      else{pts-=5;notes.push('all の指定がありません。末尾に ~all か -all を付けるのが一般的です。');}
+      var lookups=(spf.match(/(^|\s)[+\-~?]?(include:|a[:\s]|mx[:\s]|ptr[:\s]|exists:|redirect=)/g)||[]).length;
+      if(lookups>10){pts-=10;notes.push('DNS参照を伴う指定が約'+lookups+'件あり、上限10件を超えると認証エラーになります。');}
+      if(/(^|\s)ptr[:\s]/.test(spf)){pts-=5;notes.push('ptr の使用は非推奨です。');}
+      score+=Math.max(pts,0);
+      rows.push(row('SPF',[pts>=25?'ok':'warn',pts>=25?'設定あり':'要確認'],
+        '<code>'+esc(spf)+'</code><br>'+notes.map(esc).join('<br>')));
+      lines.push('SPF: '+spf);
+    }
+    // DKIM
+    var dkims=txts(res[2]).filter(function(t){return /v=DKIM1|k=rsa|p=/.test(t);});
+    if(dkims.length===0){
+      rows.push(row('DKIM',['ng','未確認'],'セレクタ「'+esc(selector)+'」のDKIMレコードが見つかりません。セレクタ名が違う可能性もあります（送信サービスの管理画面で確認してください）。'));
+      fixes.push('DKIMを有効化し、セレクタ名を確認する（Google Workspaceは google、Microsoft 365は selector1/selector2 が多い）');
+      lines.push('DKIM('+selector+'): 未確認');
+    }else{
+      var dkim=dkims[0], dpts=30, dnotes=[];
+      var pm=dkim.match(/p=([A-Za-z0-9+/=]*)/);
+      if(!pm||pm[1]===''){dpts=0;dnotes.push('公開鍵（p=）が空です。鍵が失効している状態です。');}
+      else{
+        var bits=Math.round(pm[1].length*6/8)*8;
+        if(pm[1].length<200){dpts-=10;dnotes.push('鍵長が短い可能性があります（1024bit未満の目安）。2048bitへの更新を検討してください。');}
+        else dnotes.push('公開鍵が公開されています（長さの目安: 約'+bits+'bit相当）。');
+      }
+      if(/t=y/.test(dkim)){dpts-=5;dnotes.push('テストモード（t=y）が付いています。本番運用では外してください。');}
+      score+=Math.max(dpts,0);
+      rows.push(row('DKIM',[dpts>=25?'ok':'warn',dpts>=25?'設定あり':'要確認'],
+        'セレクタ: <code>'+esc(selector)+'._domainkey.'+esc(domain)+'</code><br>'+dnotes.map(esc).join('<br>')));
+      lines.push('DKIM('+selector+'): 設定あり');
+    }
+    // DMARC
+    var dmarcs=txts(res[1]).filter(function(t){return /^v=DMARC1/i.test(t);});
+    if(dmarcs.length===0){
+      rows.push(row('DMARC',['ng','未設定'],'DMARCレコードが見つかりません。なりすまし対策と、認証失敗時の扱いの指示ができません。'));
+      fixes.push('DMARCレコードを追加する（まず v=DMARC1; p=none; rua=mailto:（レポート受信アドレス） から）');
+      lines.push('DMARC: 未設定');
+    }else{
+      var dm=dmarcs[0], mpts=30, mnotes=[];
+      var pol=(dm.match(/p=(none|quarantine|reject)/i)||[])[1];
+      if(pol==='none'){mpts-=10;mnotes.push('p=none（監視のみ）です。レポートで問題がないことを確認したら quarantine → reject へ段階的に強化してください。');}
+      else if(pol==='quarantine'){mpts-=3;mnotes.push('p=quarantine です。安定したら reject を検討できます。');}
+      else if(pol==='reject'){mnotes.push('p=reject の最も強い設定です。送信元の漏れがあると正規メールも拒否されます。');}
+      if(!/rua=/.test(dm)){mpts-=5;mnotes.push('集計レポートの受信先（rua）がありません。設定すると認証状況を把握できます。');}
+      var pct=(dm.match(/pct=(\d+)/)||[])[1];
+      if(pct&&Number(pct)<100){mpts-=3;mnotes.push('適用割合 pct='+pct+' です。100未満では一部にしか適用されません。');}
+      score+=Math.max(mpts,0);
+      rows.push(row('DMARC',[mpts>=25?'ok':'warn',mpts>=25?'設定あり':'要確認'],
+        '<code>'+esc(dm)+'</code><br>'+mnotes.map(esc).join('<br>')));
+      lines.push('DMARC: '+dm);
+    }
+    // MX
+    var mxs=(res[3].Answer||[]).filter(function(a){return a.type===15;})
+      .map(function(a){return a.data.replace(/\.$/,'');});
+    if(mxs.length===0){
+      rows.push(row('MX',['warn','未設定'],'MXレコードがありません。受信専用でないドメインなら問題ありませんが、返信を受け取る場合は必要です。'));
+      lines.push('MX: 未設定');
+    }else{
+      score+=10;
+      rows.push(row('MX',['ok','設定あり'],'<code>'+mxs.map(esc).join('<br>')+'</code>'));
+      lines.push('MX: '+mxs.join(', '));
+    }
+    var grade=score>=90?'良好':score>=70?'概ね良好':score>=40?'改善の余地あり':'要対策';
+    lastReport='メール到達率診断: '+domain+'（セレクタ: '+selector+'）\nスコア: '+score+'/100（'+grade+'）\n'
+      +lines.join('\n')+(fixes.length?'\n改善候補:\n- '+fixes.join('\n- '):'');
+    out.innerHTML='<p>診断スコア: <span class="md-score">'+score+' / 100</span>（'+grade+'）</p>'
+      +'<div class="twrap"><table><tr><th>項目</th><th>状態</th><th>内容</th></tr>'+rows.join('')+'</table></div>'
+      +(fixes.length?'<h3>改善候補</h3><ul><li>'+fixes.map(esc).join('</li><li>')+'</li></ul>':'')
+      +'<p class="md-note">スコアはこのページ独自の目安です。実際の到達率は送信内容・リストの質・送信実績でも変わります。'
+      +'DNSの変更は反映まで時間がかかる場合があります。</p>'
+      +'<h3>診断結果のコピー</h3><textarea id="md-report" readonly>'+esc(lastReport)+'</textarea>';
+    var rc=$('md-recipient');
+    if(rc&&!rc.value)rc.placeholder='例: postmaster@'+domain;
+    var hd=$('md-test-domain'); if(hd)hd.value=domain;
+  }).catch(function(){
+    out.innerHTML='<p class="ng">DNS照会に失敗しました。時間をおいて再度お試しください。</p>';
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  $('md-run').addEventListener('click',diagnose);
+  var ts=$('md-ts'); if(ts)ts.value=Date.now();
+});
+</script><h2>あわせて使うツール</h2><ul><li><a href="/tracking-tag-check/">計測タグの確認（HTMLソースからタグを一覧）</a></li><li><a href="/utm-rule-check/">UTM規則のチェック（書き方のばらつきを一覧）</a></li><li><a href="/ab-test-checker/">ABテストの有意差を判定</a></li><li><a href="/anomaly-alert/">日ごとの数字の異常値判定</a></li></ul></article></main>
+<footer class="site"><p><a href="/about.html">運営者情報</a> / <a href="/privacy.html">プライバシーポリシー</a> / <a href="/contact.html">お問い合わせ</a></p>
+<p>データ出典: Cloudflare / Google DNS over HTTPSによるDNS照会（照会先と前提をページ内に表示）</p>
+<p>スコアは目安です。DNS変更は利用中のDNS・送信サービスの管理画面で行ってください。</p></footer>
+<div class="kdl-pop" id="kdl-pop" hidden><div class="kdl-pop-bg"></div><div class="kdl-pop-card" role="dialog" aria-modal="true" aria-labelledby="kdl-pop-title" aria-label="おすすめの記事"><button type="button" class="kdl-pop-x" aria-label="閉じる">×</button><h2 id="kdl-pop-title">おすすめの記事</h2><p class="kdl-pop-lead">こちらもあわせてどうぞ。</p><ul class="kdl-pop-list"><li><a href="/tracking-tag-check/">計測タグの確認（HTMLソースからタグを一覧）</a></li><li><a href="/utm-rule-check/">UTM規則のチェック（書き方のばらつきを一覧）</a></li><li><a href="/ab-test-checker/">ABテストの有意差を判定</a></li></ul><a class="kdl-pop-cat" href="/category/work-analytics/">計測・分析の一覧を見る</a><p class="kdl-pop-note">広告・PRを含みます</p></div></div><script>(function(){
+var KEY='kdl-exit-popup-shown-v2',MAX=2,pop=document.getElementById('kdl-pop');
+if(!pop)return;
+var force=/[?&]pop=1(&|$)/.test(location.search);
+var count=0;
+try{count=parseInt(sessionStorage.getItem(KEY),10)||0;}catch(e){}
+if(!force&&count>=MAX)return;
+var open=false,start=Date.now(),at=0,lf=null,trigger='',armed=true;
+function mark(){try{sessionStorage.setItem(KEY,String(count));}catch(e){}}
+function track(name,params){
+params=params||{};params.page_path=location.pathname;
+try{window.dataLayer=window.dataLayer||[];var d={event:name};for(var k in params)d[k]=params[k];window.dataLayer.push(d);}catch(e){}
+try{if(typeof window.gtag==='function')window.gtag('event',name,params);}catch(e){}
+}
+function show(t){
+if(open)return;
+if(count>=MAX&&t!=='manual')return;
+open=true;count++;mark();trigger=t||'manual';at=Date.now();
+if(trigger==='bottom')armed=false;
+lf=document.activeElement;
+pop.hidden=false;
+track('exit_popup_view',{trigger:trigger,show_count:count});
+var x=pop.querySelector('.kdl-pop-x');if(x)x.focus();
+}
+function close(method){
+if(pop.hidden)return;
+pop.hidden=true;open=false;
+track('exit_popup_close',{close_method:method||'button',trigger:trigger,show_count:count,
+dwell_seconds:at?Math.round((Date.now()-at)/100)/10:0});
+document.removeEventListener('keydown',onKey,true);
+if(lf&&lf.focus)lf.focus();
+start=Date.now();
+if(scrollRatio()>=0.9)armed=false;
+}
+pop.querySelectorAll('a[href]').forEach(function(a){
+a.addEventListener('click',function(){
+track('exit_popup_click',{trigger:trigger,show_count:count,link_url:a.href,
+link_text:(a.textContent||'').trim().slice(0,100)});
+});
+});
+function onKey(e){
+if(e.key==='Escape'){e.preventDefault();close('esc');return;}
+if(e.key!=='Tab')return;
+var f=pop.querySelectorAll('a[href],button');
+if(!f.length)return;
+var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
+pop.querySelector('.kdl-pop-x').addEventListener('click',function(){close('button');});
+pop.querySelector('.kdl-pop-bg').addEventListener('click',function(){close('backdrop');});
+document.addEventListener('keydown',function(e){if(!pop.hidden)onKey(e);},true);
+document.addEventListener('mouseout',function(e){
+if(!e.relatedTarget&&e.clientY<=8)show('mouse_leave');
+});
+function scrollRatio(){
+var d=document.documentElement;
+var h=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0);
+if(h<=window.innerHeight)return 1;
+return (window.scrollY+window.innerHeight)/h;
+}
+function checkStay(){
+if(open||count>=MAX)return false;
+var r=scrollRatio();
+if(r<0.9)armed=true;
+if(r>=0.9&&armed){show('bottom');return true;}
+if(Date.now()-start>=15000&&r>=0.3){show('time_scroll');return true;}
+return false;
+}
+window.addEventListener('scroll',checkStay,{passive:true});
+var timer=setInterval(function(){
+if(count>=MAX&&!open){clearInterval(timer);return;}
+checkStay();
+},1000);
+if(force)show('manual');
+})();</script>
+</body></html>

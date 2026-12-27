@@ -168,7 +168,7 @@ CATEGORIES = [
    ("画像・バナー", ["banner-resize", "remove-background", "image-compress", "image-to-text", "line-richmenu-maker", "favicon-maker", "ogp-image-maker", "color-match", "logo-clearspace-check", "qr-code-maker", "photo-product-description", "image-diff", "screenshot-annotate", "gif-maker", "alt-text-generator", "image-upscale"]),
    ("文章・コピー", ["yasashii-nihongo", "yakkiho-keihyoho-check", "headline-ideas", "yomiage-jikan", "keigo-checker", "summary-maker", "title-description-checker", "desumasu-dearu", "hyoki-yure-check", "line-emoji-adjust", "competitor-copy-analysis", "survey-free-text-sorter", "email-subject-ab", "ja-translate-localize", "ad-text-fit"]),
    ("データ・シート", ["table-to-image", "csv-mojibake-fix", "remove-duplicate-rows", "zenkaku-hankaku", "address-split", "date-format-unify", "table-join", "pdf-table-to-sheet", "sheet-diff", "formula-to-japanese", "formula-maker", "meibo-nayose", "outlier-missing-check", "graph-chooser", "unused-columns-sheets"]),
-   ("計測・分析", ["weekly-numbers-reader", "ab-test-checker", "sample-size-calculator", "sales-goal-funnel", "utm-link-builder", "utm-rule-check", "tracking-tag-check", "funnel-chart", "seasonality-check", "payback-period", "report-writer", "anomaly-alert"]),
+   ("計測・分析", ["weekly-numbers-reader", "ab-test-checker", "sample-size-calculator", "sales-goal-funnel", "utm-link-builder", "utm-rule-check", "tracking-tag-check", "funnel-chart", "seasonality-check", "payback-period", "report-writer", "anomaly-alert", "mail-deliverability-check"]),
    ("CS運用", ["line-test-script", "line-haishin-check", "line-block-rate-finder", "step-delivery-timeline", "inquiry-classifier", "reply-draft", "chatbot-script-maker", "line-shindan-scenario", "line-friend-link-check", "line-send-time", "segment-ideas", "coupon-max-discount", "cancel-reason-ranking", "handover-sheet"]),
    ("資料・会議・業務", ["gijiroku-seikei", "slide-summary", "slide-layout-fixer", "pdf-merge-split", "mitsumori-pdf", "contract-key-points", "task-priority", "schedule-poll", "survey-question-rewriter", "internal-glossary-maker", "folder-seiri", "batch-rename", "screen-recording-manual", "mane-build-draft"]),
  ]),
@@ -376,6 +376,7 @@ SEO_EXTRA = {
  "statistical-power": ("work-analytics", "人数と効果量から、差を見分けられる確率（検出力）を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["spearman-rank-correlation", "one-way-anova", "effect-size-cohens-d", "ab-test-checker"]),
  "spearman-rank-correlation": ("work-analytics", "順位の関係の強さを測り、外れ値に強い相関を計算します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["one-way-anova", "deviation-score", "statistical-power", "ab-test-checker"]),
  "one-way-anova": ("work-analytics", "3群以上の平均の差をまとめて判定します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["deviation-score", "std-dev-variance", "spearman-rank-correlation", "ab-test-checker"]),
+ "mail-deliverability-check": ("work-analytics", "ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。", ["tracking-tag-check", "utm-rule-check", "ab-test-checker", "anomaly-alert"]),
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
@@ -2488,12 +2489,13 @@ import sites_new2
 import sites_quiz
 import sites_total
 import sites_stats
+import sites_mail
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, sites_stats, *_NP_MODS):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, sites_stats, sites_mail, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)
@@ -2654,6 +2656,78 @@ if (!mb_send_mail($config['to'], $subject, $body, $headers)) {
 $hits[] = $now;
 @file_put_contents($rateFile, json_encode($hits), LOCK_EX);
 done(200, '送信しました', 'お問い合わせありがとうございました。内容を確認のうえ、必要に応じて返信します。');
+"""
+
+MAIL_TEST_PHP = r"""<?php
+// メール到達率診断のテスト送信。悪用防止:
+// - 宛先は診断対象ドメインのアドレスのみ（第三者への送信不可）
+// - 件名・本文は固定（利用者の入力は本文に入れない）
+// - ハニーポット、表示直後の送信拒否、同一IP 1時間3通まで
+declare(strict_types=1);
+mb_internal_encoding('UTF-8');
+function done(int $code, string $title, string $msg): void {
+    http_response_code($code);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('X-Robots-Tag: noindex');
+    echo '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
+       . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+       . '<title>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . ' | くらしデータラボ</title></head><body>'
+       . '<main style="max-width:640px;margin:2rem auto;padding:0 1rem;font-family:sans-serif">'
+       . '<h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>'
+       . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</p>'
+       . '<p><a href="/mail-deliverability-check/">診断ページへ戻る</a> / <a href="/">ホームへ</a></p>'
+       . '</main></body></html>';
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    done(405, '送信できませんでした', '診断ページのフォームから送信してください。');
+}
+if (!empty($_POST['website'])) {
+    done(200, '送信しました', 'テストメールを送信しました。受信トレイと迷惑メールフォルダをご確認ください。');
+}
+$ts = (int)($_POST['ts'] ?? 0);
+if ($ts > 0 && (microtime(true) * 1000 - $ts) < 3000) {
+    done(400, '送信できませんでした', '少し時間をおいてから、もう一度送信してください。');
+}
+$domain = strtolower(trim((string)($_POST['domain'] ?? '')));
+$recipient = trim(str_replace(["\r", "\n"], '', (string)($_POST['recipient'] ?? '')));
+if (!preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $domain)
+    || !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+    done(400, '送信できませんでした', '先に診断を実行し、宛先メールアドレスの形式をご確認ください。');
+}
+$recipientDomain = strtolower(substr(strrchr($recipient, '@'), 1));
+if ($recipientDomain !== $domain
+    && substr($recipientDomain, -strlen('.' . $domain)) !== '.' . $domain) {
+    done(400, '送信できませんでした', '宛先は診断対象ドメイン（' . $domain . '）のアドレスのみ指定できます。');
+}
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$rateFile = sys_get_temp_dir() . '/kdl_mailtest_' . hash('sha256', $ip) . '.json';
+$now = time();
+$hits = [];
+if (is_file($rateFile)) {
+    $hits = json_decode((string)file_get_contents($rateFile), true) ?: [];
+}
+$hits = array_values(array_filter($hits, fn($t) => $t > $now - 3600));
+if (count($hits) >= 3) {
+    done(429, '送信できませんでした', '送信回数が上限に達しました。1時間ほどおいてからお試しください。');
+}
+$subject = '[くらしデータラボ] メール到達率診断 テストメール';
+$body = "これは、くらしデータラボのメール到達率診断から送信されたテストメールです。\n"
+      . "診断対象ドメイン: {$domain}\n"
+      . "送信日時: " . date('Y-m-d H:i:s') . "\n\n"
+      . "確認ポイント:\n"
+      . "1. 受信トレイに届いたか、迷惑メールに入っていないか\n"
+      . "2. メールヘッダーの Authentication-Results で spf / dkim / dmarc の結果\n"
+      . "3. 届かない場合は、受信側のフィルタやMXレコードの設定\n\n"
+      . "心当たりがない場合は、このメールを破棄してください。返信は不要です。\n";
+$headers = "From: noreply@kurashidatalab.com\r\n"
+         . "Content-Type: text/plain; charset=UTF-8\r\n";
+if (!mb_send_mail($recipient, $subject, $body, $headers)) {
+    done(500, '送信できませんでした', '送信処理でエラーが発生しました。時間をおいてお試しください。');
+}
+$hits[] = $now;
+@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+done(200, '送信しました', 'テストメールを送信しました。受信トレイと迷惑メールフォルダをご確認ください。');
 """
 
 def main():
@@ -2860,14 +2934,15 @@ def main():
         "<li>Google AdSense: 広告掲載ページ。広告配信と効果測定。IPアドレス、閲覧URL、端末情報、広告Cookie。</li>"
         ""
         "<li>jsDelivr（予備: unpkg）: 画像拡大ツールのみ。AI部品の配信。IPアドレス、端末情報。画像は送りません。</li>"
+        "<li>Cloudflare / Google（DNS over HTTPS）: メール到達率診断のみ。DNS照会のため、入力したドメイン名が送信されます。</li>"
         "</ul>"
         "<h2>入力値の扱い</h2>"
-        "<p>計算ツールの入力値は、ブラウザ内で処理され送信されません。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録され、過去30日分が保持されます。</p>"
+        "<p>計算ツールの入力値は、ブラウザ内で処理され送信されません。メール到達率診断のテスト送信で入力した宛先アドレスは、テストメールの送信処理のためだけに使い、保存しません（送信回数の制限用にIPアドレスのハッシュを一時的に保持します）。サーバーには、アクセスログ（IPアドレスなど）が運営環境の仕様で記録され、過去30日分が保持されます。</p>"
         "<h2>お問い合わせの取扱い</h2>"
         "<p>お問い合わせでいただいた内容は、対応のためにのみ使い、法令に基づく場合を除き第三者に提供しません。保存期間は対応完了後1年以内です。お問い合わせフォームは本サイト内に設置しており、送信内容は本サイトのサーバーを経由して運営者にメールで届きます。</p>"
         "<h2>免責</h2><p>掲載データと計算結果は目安で、正確性・完全性を保証しません。利用による損害に責任を負いません。リンク先の内容は各事業者の責任です。</p>"
         '<h2>お問い合わせ</h2><p><a href="/contact.html">お問い合わせページ</a>をご利用ください。</p>'
-        "<p>制定日: 2026-12-22 / 最終改定日: 2026-12-24</p>",
+        "<p>制定日: 2026-12-22 / 最終改定日: 2026-12-27</p>",
         "privacy.html")
     contact = page(hub_site, "お問い合わせ", "くらしデータラボへのお問い合わせ（ご意見・誤りのご指摘・掲載データに関するご連絡）",
         "<h1>お問い合わせ</h1>"
@@ -3165,6 +3240,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
         (_um / "data").mkdir(exist_ok=True)
         (_um / "data" / ".htaccess").write_text(_deny, encoding="utf-8")
     (DIST / "contact-submit.php").write_text(CONTACT_PHP, encoding="utf-8")
+    (DIST / "mail-test-send.php").write_text(MAIL_TEST_PHP, encoding="utf-8")
     (DIST / "ads.txt").write_text("google.com, pub-2861904565838264, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     return 0
 

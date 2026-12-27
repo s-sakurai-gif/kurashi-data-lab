@@ -336,6 +336,7 @@
 - [投資対効果の試算](https://kurashidatalab.com/payback-period/): 回収期間・ROI・NPVと累計損益を試算
 - [レポート文面作成](https://kurashidatalab.com/report-writer/): 指標表から増減の事実だけの報告文を作成
 - [異常値の通知](https://kurashidatalab.com/anomaly-alert/): 日次データの最新値が異常かどうかを判定
+- [メール到達率診断（SPF・DKIM・DMARC）](https://kurashidatalab.com/mail-deliverability-check/): ドメインのSPF・DKIM・DMARC・MXを照会して到達率の診断スコアと改善候補を表示します
 
 ### CS運用
 

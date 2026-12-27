@@ -1,0 +1,15 @@
+# メール到達率診断（SPF・DKIM・DMARC）
+
+> スコアは目安です。DNS変更は利用中のDNS・送信サービスの管理画面で行ってください。
+
+## ページ
+
+- [メール到達率診断（SPF・DKIM・DMARC）](https://kurashidatalab.com/mail-deliverability-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: Cloudflare / Google DNS over HTTPSによるDNS照会（照会先と前提をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます
