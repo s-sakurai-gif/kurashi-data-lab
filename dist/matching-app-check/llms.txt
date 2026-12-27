@@ -1,0 +1,15 @@
+# マッチングアプリ危険サイン診断
+
+> 目安であり、相手の正体を断定するものではありません。
+
+## ページ
+
+- [マッチングアプリ危険サイン診断](https://kurashidatalab.com/matching-app-check/): トップページ
+- [運営者情報](https://kurashidatalab.com/about.html)
+- [プライバシーポリシー](https://kurashidatalab.com/privacy.html)
+
+## 出典・運営
+
+- データ出典: 自前作成の危険サイン判定ルール（前提をページ内に表示）
+- 運営: くらしデータラボ（https://kurashidatalab.com/）
+- 広告・PRを含みます

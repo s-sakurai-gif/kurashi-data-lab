@@ -156,7 +156,7 @@ CATEGORIES = [
  ("エンタメ・趣味", [
    ("本・映画・アニメ", ["books","ndl-new-books","aozora-new","anime","game-sale"]),
    ("音楽・スポーツ", ["chord","bpm-calc","mlb","marathon-pace","bike-gear","tire-size"]),
-   ("クイズ・雑学", ["kanji-quiz","country-quiz","periodic-table","birthstone-flower","on-this-day","wikipedia-ranking","lateral-thinking-quiz","ceremony-manners-quiz","prefecture-quiz","kanji-reading-quiz","proverb-quiz","trivia-quiz","mental-math-quiz","food-quiz","animal-quiz","business-manners-quiz"]),
+   ("クイズ・雑学", ["kanji-quiz","country-quiz","periodic-table","birthstone-flower","on-this-day","wikipedia-ranking","lateral-thinking-quiz","ceremony-manners-quiz","prefecture-quiz","kanji-reading-quiz","proverb-quiz","trivia-quiz","mental-math-quiz","food-quiz","animal-quiz","business-manners-quiz","matching-app-check"]),
  ]),
  ("学び・仕事", [
    ("学習・資格", ["shikaku","drill","lessons","reading-pace","researcher-x"]),
@@ -378,6 +378,7 @@ SEO_EXTRA = {
  "one-way-anova": ("work-analytics", "3群以上の平均の差をまとめて判定します。入力すると結果と解釈をその場で表示し、判断材料として使えます。計算はブラウザ内で完結し、入力値は送信しません。", ["deviation-score", "std-dev-variance", "spearman-rank-correlation", "ab-test-checker"]),
  "mail-deliverability-check": ("work-analytics", "ドメインのSPF・DKIM・DMARC・MXレコードをDNSから照会し、メール到達率の診断スコアと改善候補を表示します。テスト送信で受信確認もできます。", ["tracking-tag-check", "utm-rule-check", "ab-test-checker", "anomaly-alert"]),
  "shindan-maker": ("work-site", "質問・選択肢・結果を入れるだけでタイプ診断コンテンツを作れます。加点方式と分岐方式に対応し、試し遊びと単体HTMLダウンロード、結果画面から登録ページへの誘導ボタンが付きます。", ["thanks-page-maker", "faq-maker", "form-order-planner", "mail-deliverability-check"]),
+ "matching-app-check": ("fortune", "マッチングアプリ相手のプロフィール文とやり取りを貼り付け、写真・行動チェックを入れると、サクラ・業者・なりすましの可能性を示す危険サインを点数化します。入力は送信・保存しません。", ["yume-uranai", "tarot", "shindan-maker"]),
 }
 for _slug, (_hub, _desc, _rel) in SEO_EXTRA.items():
     SEO_PAGES.setdefault(_slug, {"title": None, "desc": _desc, "h1": None, "hub": _hub, "related": _rel})
@@ -2492,12 +2493,13 @@ import sites_total
 import sites_stats
 import sites_mail
 import sites_shindan
+import sites_matching
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
 SITES100, DESC100 = [], {}
 for _mod in (sites100_a, sites100_b, sites100_c, sites100_d, sites200_a, sites200_b, sites200_c, sites200_d, sites_ai, sites_niche_a, sites_niche_b,
-             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, sites_stats, sites_mail, sites_shindan, *_NP_MODS):
+             sites_fortune_1, sites_fortune_2, sites_fortune_3, sites_fortune_4, sites_fortune_5, sites_fortune_6, sites_pref, sites_new4, sites_new1, sites_new3, sites_new2, sites_quiz, sites_total, sites_stats, sites_mail, sites_shindan, sites_matching, *_NP_MODS):
     _sites, _desc = _mod.register(_CTX)
     SITES100 += _sites
     DESC100.update(_desc)

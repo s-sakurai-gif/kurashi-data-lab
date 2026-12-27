@@ -183,6 +183,7 @@
 - [料理・食べ物クイズの作成](https://kurashidatalab.com/food-quiz/): 料理用語や食材の基本を問うクイズ10問を出題でき、問題と答えの一覧コピーもできます
 - [動物クイズの作成](https://kurashidatalab.com/animal-quiz/): 動物の分類や生態の基本を問うクイズ10問を出題でき、問題と答えの一覧コピーもできます
 - [ビジネスマナークイズの作成](https://kurashidatalab.com/business-manners-quiz/): 名刺交換や敬語などビジネスマナーの基本を10問出題でき、一覧コピーもできます
+- [マッチングアプリ危険サイン診断](https://kurashidatalab.com/matching-app-check/): プロフィール文とやり取りからサクラ・業者の危険サインを点数化
 - [写真からアイロンビーズの図案を作る](https://kurashidatalab.com/bead-pattern-maker/): 写真を選んで盤の大きさと色数を決めると、アイロンビーズの図案と色ごとの必要個数表を作れます。手持ち色の登録、PNG・PDF・CSV保存に対応し、画像は送信しません。
 
 ## 学び・仕事
