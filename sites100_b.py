@@ -530,7 +530,11 @@ function calcFurusato(){const inc=num('ft-inc'),sp=$('ft-sp').checked,
          "住宅ローン控除・医療費控除・調整控除・所得金額調整控除等は含みません。実際の上限は前後します。",
          "社会保険料は入力した割合で仮定しています。源泉徴収票の社会保険料等の金額に合わせて調整してください。",
          "正確な金額は自治体・税務署・勤務先の案内や確定申告の計算で確認してください。制度・控除額は法改正で変わります。"],
-        js)
+        js,
+        extra=('<p class="notice" role="note" style="border:2px solid #b45309;background:#fffbeb;'
+               'padding:12px;border-radius:8px;font-weight:bold">'
+               '2026年分の控除額の改正を反映していないため、実際の上限はこれより低い場合があります。'
+               '寄付の前に、公的な案内か寄付先サイトの最新の計算で確認してください</p>'))
 
 
 # ---------------- 36 mortgage-calc ----------------
