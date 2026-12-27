@@ -147,7 +147,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <label>ブランド色<input id="f-color" type="color" value="#f3a847"></label>
 <label>トーン<select id="f-tone"><option>丁寧</option><option>親しみ</option><option>専門的</option></select></label>
 </div>
-<p><button class="main" id="run">生成する</button></p>
+<p><button class="main" id="run">生成する（即時・ルールベース）</button><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><p class="note" id="ai-status"></p>
 </div>
 
 <div id="result"></div>
@@ -504,5 +504,34 @@ function guidedInit(){
   $('g-msg').textContent='反映しました。【要記入】の箇所を埋めてから生成してください。商品名・申込先URL・販売者情報は手入力が必要です。';
  };
 }
-document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();});
+
+function aiInit(){
+ $('ai-run').onclick=function(){
+  var inputs={};
+  ['f-name','f-product','f-cat','f-price','f-pay','f-method','f-cta','f-target','f-decider',
+   'f-understand','f-fame','f-refund','f-diff','f-proof','f-offer','f-ng','f-seller','f-address',
+   'f-contact','f-from','f-color','f-tone'].forEach(function(id){inputs[id]=val(id);});
+  $('ai-status').textContent='AIに依頼中…';
+  fetch('/lp-job.php?action=create',{method:'POST',
+   headers:{'Content-Type':'application/json','X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'},
+   body:JSON.stringify({inputs:inputs})})
+  .then(function(r){return r.json();})
+  .then(function(j){
+   if(!j.id){$('ai-status').textContent='依頼に失敗しました: '+(j.error||'不明');return;}
+   $('ai-status').textContent='依頼を受け付けました（ID: '+j.id+'）。Museが生成中です。数分お待ちください…';
+   var timer=setInterval(function(){
+    fetch('/lp-job.php?action=status&id='+j.id,{headers:{'X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'}})
+    .then(function(r){return r.json();})
+    .then(function(st){
+     if(st.status==='done'){
+      clearInterval(timer);
+      $('ai-status').innerHTML='完成しました: <a href="'+st.mock_url+'" target="_blank" rel="noopener">'
+       +'LPモックアップを開く</a>（ステップメール原稿も同じフォルダの stepmail.md）';
+     }
+    }).catch(function(){});
+   },10000);
+  }).catch(function(e){$('ai-status').textContent='通信エラー: '+e;});
+ };
+}
+document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();aiInit();});
 </script></body></html>

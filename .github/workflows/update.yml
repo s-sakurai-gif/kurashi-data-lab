@@ -230,6 +230,6 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$XSERVER_SSH_KEY" > ~/.ssh/xserver_deploy
           chmod 600 ~/.ssh/xserver_deploy
-          rsync -az --delete \
+          rsync -az --delete --exclude 'admin/lp-stepmail/mock/' \
             -e "ssh -p 10022 -i ~/.ssh/xserver_deploy -o StrictHostKeyChecking=accept-new" \
             dist/ xs623186@xs623186.xsrv.jp:/home/xs623186/kurashidatalab.com/public_html/

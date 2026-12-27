@@ -154,7 +154,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <label>ブランド色<input id="f-color" type="color" value="#f3a847"></label>
 <label>トーン<select id="f-tone"><option>丁寧</option><option>親しみ</option><option>専門的</option></select></label>
 </div>
-<p><button class="main" id="run">生成する</button></p>
+<p><button class="main" id="run">生成する（即時・ルールベース）</button><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><p class="note" id="ai-status"></p>
 </div>
 
 <div id="result"></div>
@@ -511,6 +511,38 @@ function guidedInit(){
   $('g-msg').textContent='反映しました。【要記入】の箇所を埋めてから生成してください。商品名・申込先URL・販売者情報は手入力が必要です。';
  };
 }
-document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();});
+
+function aiInit(){
+ $('ai-run').onclick=function(){
+  var inputs={};
+  ['f-name','f-product','f-cat','f-price','f-pay','f-method','f-cta','f-target','f-decider',
+   'f-understand','f-fame','f-refund','f-diff','f-proof','f-offer','f-ng','f-seller','f-address',
+   'f-contact','f-from','f-color','f-tone'].forEach(function(id){inputs[id]=val(id);});
+  $('ai-status').textContent='AIに依頼中…';
+  fetch('/lp-job.php?action=create',{method:'POST',
+   headers:{'Content-Type':'application/json','X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'},
+   body:JSON.stringify({inputs:inputs})})
+  .then(function(r){return r.json();})
+  .then(function(j){
+   if(!j.id){$('ai-status').textContent='依頼に失敗しました: '+(j.error||'不明');return;}
+   $('ai-status').textContent='依頼を受け付けました（ID: '+j.id+'）。Museが生成中です。数分お待ちください…';
+   var timer=setInterval(function(){
+    fetch('/lp-job.php?action=status&id='+j.id,{headers:{'X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'}})
+    .then(function(r){return r.json();})
+    .then(function(st){
+     if(st.status==='done'){
+      clearInterval(timer);
+      $('ai-status').innerHTML='完成しました: <a href="'+st.mock_url+'" target="_blank" rel="noopener">'
+       +'LPモックアップを開く</a>（ステップメール原稿も同じフォルダの stepmail.md）';
+     }
+    }).catch(function(){});
+   },10000);
+  }).catch(function(e){$('ai-status').textContent='通信エラー: '+e;});
+ };
+}
+document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();aiInit();});
 </script></body></html>
 """
+
+JOB_PHP = "<?php\n// LP+stepmail AI job queue. Muse polls pending jobs, generates LP/mockup, uploads result.\n// Auth: shared token (sha256 hash below). Jobs stored outside public_html.\nheader('Content-Type: application/json; charset=utf-8');\nheader('X-Robots-Tag: noindex, nofollow');\n$TOKEN_HASH = 'f1f32e22fd44b1a703be2eddf2de7b1c1a8d5f5ce804a506e15932e556e3427d';\n$base = dirname(__DIR__) . '/lp-jobs';\nif (!is_dir($base)) { @mkdir($base, 0700, true); }\nfunction fail($code, $msg) { http_response_code($code); echo json_encode(['error' => $msg]); exit; }\n$token = $_SERVER['HTTP_X_JOB_TOKEN'] ?? '';\nif (!hash_equals($TOKEN_HASH, hash('sha256', $token))) { fail(403, 'forbidden'); }\n$action = $_GET['action'] ?? '';\n$raw = file_get_contents('php://input');\nif (strlen($raw) > 1200000) { fail(413, 'too large'); }\n$body = json_decode($raw, true);\nif ($action === 'create') {\n    if (!is_array($body) || empty($body['inputs'])) { fail(400, 'inputs required'); }\n    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';\n    $rl = $base . '/rl_' . md5($ip) . '.json';\n    $now = time(); $hits = [];\n    if (is_file($rl)) { $hits = json_decode(file_get_contents($rl), true) ?: []; }\n    $hits = array_values(array_filter($hits, function($t) use ($now) { return $t > $now - 3600; }));\n    if (count($hits) >= 20) { fail(429, 'rate limit'); }\n    $hits[] = $now; file_put_contents($rl, json_encode($hits), LOCK_EX);\n    $id = bin2hex(random_bytes(8));\n    $job = ['id' => $id, 'status' => 'pending', 'created' => $now, 'inputs' => $body['inputs']];\n    file_put_contents($base . '/' . $id . '.json', json_encode($job, JSON_UNESCAPED_UNICODE), LOCK_EX);\n    echo json_encode(['id' => $id, 'status' => 'pending']);\n} elseif ($action === 'pending') {\n    $out = [];\n    foreach (glob($base . '/*.json') ?: [] as $f) {\n        if (strpos(basename($f), 'rl_') === 0) { continue; }\n        $j = json_decode(file_get_contents($f), true);\n        if ($j && ($j['status'] ?? '') === 'pending') { $out[] = $j; }\n    }\n    echo json_encode(['jobs' => $out], JSON_UNESCAPED_UNICODE);\n} elseif ($action === 'status') {\n    $id = preg_replace('/[^a-f0-9]/', '', $_GET['id'] ?? '');\n    $f = $base . '/' . $id . '.json';\n    if (!$id || !is_file($f)) { fail(404, 'not found'); }\n    $j = json_decode(file_get_contents($f), true);\n    echo json_encode(['id' => $id, 'status' => $j['status'] ?? 'unknown',\n        'mock_url' => $j['mock_url'] ?? null]);\n} elseif ($action === 'complete') {\n    $id = preg_replace('/[^a-f0-9]/', '', $body['id'] ?? '');\n    $f = $base . '/' . $id . '.json';\n    if (!$id || !is_file($f)) { fail(404, 'not found'); }\n    $html = $body['html'] ?? '';\n    if (!$html || strlen($html) > 1000000) { fail(400, 'html required'); }\n    $dir = __DIR__ . '/admin/lp-stepmail/mock/' . $id;\n    if (!is_dir($dir)) { mkdir($dir, 0755, true); }\n    file_put_contents($dir . '/index.html', $html, LOCK_EX);\n    if (!empty($body['mails_md'])) {\n        file_put_contents($dir . '/stepmail.md', $body['mails_md'], LOCK_EX);\n    }\n    $j = json_decode(file_get_contents($f), true);\n    $j['status'] = 'done'; $j['completed'] = time();\n    $j['mock_url'] = 'https://kurashidatalab.com/admin/lp-stepmail/mock/' . $id . '/';\n    file_put_contents($f, json_encode($j, JSON_UNESCAPED_UNICODE), LOCK_EX);\n    echo json_encode(['id' => $id, 'status' => 'done', 'mock_url' => $j['mock_url']]);\n} else { fail(400, 'unknown action'); }\n"
+JOB_TOKEN = 'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'
