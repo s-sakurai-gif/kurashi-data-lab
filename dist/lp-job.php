@@ -107,8 +107,10 @@ if ($action === 'create') {
     $dir = __DIR__ . '/admin/lp-stepmail/mock/' . $id;
     if (!is_dir($dir)) { mkdir($dir, 0755, true); }
     file_put_contents($dir . '/index.html', $html, LOCK_EX);
+    file_put_contents($dir . '/.htaccess',
+        "AddCharset UTF-8 .md .html\n", LOCK_EX);
     if (!empty($body['mails_md'])) {
-        file_put_contents($dir . '/stepmail.md', $body['mails_md'], LOCK_EX);
+        file_put_contents($dir . '/stepmail.md', "\xEF\xBB\xBF" . $body['mails_md'], LOCK_EX);
         file_put_contents($dir . '/stepmail.html', mails_html($body['mails_md']), LOCK_EX);
     }
     $j = json_decode(file_get_contents($f), true);
