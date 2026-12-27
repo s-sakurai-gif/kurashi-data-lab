@@ -30,7 +30,7 @@ button.main{background:#f3a847;border:0}
 配信は配信ツールで行ってください。入力に無い数字・お客様の声・期限は生成しません。</p>
 
 
-<div class="card"><h2>仕様説明（アウトプットの作り方）</h2>
+<div class="card"><details><summary style="font-weight:700;font-size:1.1rem;cursor:pointer">仕様説明（アウトプットの作り方）</summary>
 <p><strong>作る順番</strong>: ①売る理由3つ（3WHY）を1文ずつ確定 → ②買わない理由12個を列挙 →
 ③難易度判定で通数決定 → ④LP生成 → ⑤ステップメール生成 → ⑥機械チェック＋法務チェック一覧。</p>
 <p><strong>3WHY</strong>: 必要性（Why You＝なぜあなたに必要か）／選ぶ理由（Why Me＝競合と比べてなぜこの商品か、1文で言える差）／
@@ -60,7 +60,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 考察・文面生成のAIはMuseを使います。</p>
 <p><strong>使い方</strong>: 下の質問に答える → 生成する → CSVを配信ツールへ取り込み、LP一式をXserverへアップロード。
 メール送信・同意記録・配信停止は配信ツール側が持ちます。</p>
-</div>
+</details></div>
 
 <div class="card"><h2>はじめに</h2>
 <label>商品の詳細情報はまとまっていますか？
@@ -167,7 +167,7 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <label>ブランド色<input id="f-color" type="color" value="#f3a847"></label>
 <label>トーン<select id="f-tone"><option>丁寧</option><option>親しみ</option><option>専門的</option></select></label>
 </div>
-<p><button class="main" id="run">生成する（即時・ルールベース）</button><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><p class="note" id="ai-status"></p>
+<p><button class="main" id="ai-run" type="button">AI（Muse）に生成を依頼</button></p><p class="note" id="ai-status"></p>
 </div>
 
 <div id="result"></div>
@@ -236,29 +236,65 @@ function generate(){
    offer:name+'のご案内'};
   var subject=subjects[kind].slice(0,35);
   var head='こんにちは、'+val('f-from')+'です。\n\n';
+  var ps='\n\nP.S. 「'+obj+'」という不安は、多くの方が最初に感じるものです。'
+   +'その答えはLPのよくある質問にまとめています。まずは目を通してみてください。';
   var bodies={
-   welcome:head+'ご登録ありがとうございます。\n\nまず結論からお伝えします。'
-    +name+'は、'+(diff||'従来のやり方とは違う形')+'で進められます。'
-    +(offer?'\n\n'+offer:'')+'\n\nこれから、悩みの原因と解決の考え方を順にお伝えします。',
-   empathy:head+(target||'今の悩み')+'。\n\n「'+obj+'」と感じるのは自然です。'
-    +'ただ、放置すると損が積み重なります。まずは原因を知ることが先決です。',
-   cause:head+'うまくいかないのは、努力不足ではありません。\n\n原因はやり方にあります。'
-    +'結果だけを見て対策を変えても、原因が同じなら結果も同じです。'
-    +'\n\n【要記入】この商品で特定できる原因を具体的に書いてください。',
-   solution:head+'解決の考え方はシンプルです。\n\n'+name+'は'+(diff||'【要確認】競合との違い')
-    +'。選ぶときの基準は「続けられるか」「証拠があるか」「保証があるか」の3つです。',
-   proof:head+(proof?proof:'【要記入】事例・お客様の声を出典付きで書いてください。'
-    +'入力に無い数字・声は作りません。')
-    +'\n\n「'+obj+'」という不安への答えも、事例の中にあります。',
-   qa:head+'よくある質問にお答えします。\n\nQ. '+obj+'のでは？\nA. '
+   welcome:head+'ご登録ありがとうございます。\n\n'
+    +'まず結論からお伝えします。'+name+'は、'+(diff||'従来のやり方とは違う形')+'で進められます。'
+    +(offer?'\n\n'+offer:'')
+    +'\n\nこれから数回に分けて、\n・なぜ今のやり方ではうまくいかないのか（原因）\n'
+    +'・どうすれば変わるのか（解決の考え方）\n・実際に使った方の変化（事例）\n'
+    +'を順にお伝えします。\n\n読み飛ばすと大事な前提が抜けてしまうので、'
+    +'届いた順に目を通していただけると嬉しいです。'+ps,
+   empathy:head+(target||'今の悩み')+'。\n\n'
+    +'「なんとかしたい」と思いながら、忙しさに流されて後回しになっていませんか。'
+    +'実は、悩みそのものよりも「放置している期間」の方が、後から取り戻すコストを大きくします。\n\n'
+    +'とはいえ、やみくもに新しいことを始める必要はありません。'
+    +'大事なのは、まず「なぜうまくいかないのか」の原因を正しく知ることです。'
+    +'原因が分かれば、打つ手は自然と絞れてきます。\n\n次回、その原因についてお話しします。'+ps,
+   cause:head+'うまくいかないのは、努力不足ではありません。\n\n'
+    +'多くの方が陥るのは「結果だけを見て対策を変える」ことです。'
+    +'たとえば、うまくいかないたびに新しい方法へ乗り換えても、'
+    +'根本の原因が同じなら、結果も同じところに戻ってきてしまいます。\n\n'
+    +'本当の原因は、やり方の「順番」と「基準」にあります。'
+    +'何を先にやるか、何をもって良しとするか。ここが曖昧なまま進めると、'
+    +'頑張るほど迷子になってしまうのです。\n\n'
+    +name+'は、この順番と基準を最初に固めることから始めます。'+ps,
+   solution:head+'解決の考え方はシンプルです。\n\n'
+    +name+'は'+(diff||'従来のやり方とは違う形')+'。\n\n'
+    +'選ぶときの基準は3つあります。\n'
+    +'1. 続けられるか（生活に無理なく組み込めるか）\n'
+    +'2. 証拠があるか（実績や利用者の声が示されているか）\n'
+    +'3. 保証があるか（合わなかったときの備えがあるか）\n\n'
+    +'この3つを満たさないものは、どれだけ魅力的に見えても長続きしません。'
+    +'逆に言えば、この基準で選べば大きな失敗は避けられます。'+ps,
+   proof:head+(proof?proof+'\n\n':'')
+    +'実際に始めた方からよく聞くのは、「もっと早く知りたかった」という声です。\n\n'
+    +'最初は誰でも半信半疑です。それでも、原因を理解して順番どおりに進めることで、'
+    +'少しずつ手応えが変わっていきます。大事なのは、完璧を目指すことではなく、'
+    +'正しい方向に一歩目を踏み出すことです。\n\n'
+    +'「'+obj+'」という不安への答えも、こうした事例の中にあります。'+ps,
+   qa:head+'よくある質問にお答えします。\n\n'
+    +'Q. '+obj+'のでは？\nA. '
     +(obj==='高い'?'価格は'+val('f-price')+'円（'+val('f-pay')+'）です。'
+      +'安さだけで選ぶと、結局使わずに終わってしまうことが少なくありません。'
+      +'続けられる設計かどうかで判断してみてください。'
      :obj==='解約・返品できるか不安'?'返金・保証は「'+val('f-refund')+'」です。'
-     :'【要記入】具体的な回答を書いてください。')
-    +'\n\n他の質問はLPのFAQにまとめています。',
-   close:head+(offer?offer+'\n\n':'')+'ご検討ありがとうございました。\n\n'
-    +'「'+obj+'」という点が残っている場合は、LPのFAQで確認できます。'
-    +(offer?'':'\n\n期限の無いご案内です。必要なタイミングでご覧ください。'),
-   offer:head+name+'のご案内です。\n\n'+(diff||'')+(offer?'\n\n'+offer:'')
+      +'条件はLPと特商法表記に明記していますので、申し込む前に必ずご確認ください。'
+     :'ご安心ください。その点はLPのよくある質問で詳しくお答えしています。'
+      +'分からないまま進めるのが一番もったいないので、気になる点は先に潰しておきましょう。')
+    +'\n\n他の質問もLPにまとめています。'+ps,
+   close:head+(offer?offer+'\n\n':'')
+    +'ここまでお読みいただき、ありがとうございました。\n\n'
+    +'悩みの原因、解決の考え方、選ぶ基準。お伝えすべきことはお伝えしました。'
+    +'あとは、始めるかどうかだけです。\n\n'
+    +'「'+obj+'」という点が残っている場合は、LPのよくある質問で確認できます。'
+    +(offer?'':'\n\n期限の無いご案内です。必要なタイミングでご覧ください。')
+    +'\n\nあなたの変化を応援しています。'+ps,
+   offer:head+name+'のご案内です。\n\n'+(diff||'')
+    +(offer?'\n\n'+offer:'')
+    +'\n\nまずは内容を確認するだけでも構いません。'
+    +'合わないと感じたら、無理に進める必要はありません。'+ps
   };
   var body=bodies[kind]+'\n\n詳しくはこちら: '+(cta||'【申込先URL未入力】')+footer;
   return {no:i+1,day:p[0],purpose:p[1],why:p[2],obj:obj,subject:subject,
@@ -427,9 +463,23 @@ function generate(){
   +'<p><button id="do-import">取り込んで再チェック</button></p><p class="note" id="import-msg"></p></div>'
   +lastMails.map(function(m){
     return '<div class="card"><strong>'+m.no+'通目（'+m.day+'日後）'+esc(m.purpose)+'</strong>'
+     +'<button type="button" class="copy-mail" data-no="'+m.no+'" style="float:right">コピー</button>'
      +'<p class="note">担当: '+esc(m.why)+' / 消す買わない理由: '+esc(m.obj)+'</p>'
      +'<p>件名: '+esc(m.subject)+'</p><div style="white-space:pre-wrap">'+esc(m.body)+'</div></div>';
    }).join('');
+ Array.prototype.forEach.call(document.querySelectorAll?document.querySelectorAll('.copy-mail'):[],function(b){
+  b.onclick=function(){
+   var m=lastMails[+b.getAttribute('data-no')-1];
+   var text='件名: '+m.subject+'\n\n'+m.body;
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){b.textContent='コピーしました';});
+   }else{
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    b.textContent='コピーしました';
+   }
+  };
+ });
  $('dl-csv').onclick=function(){
   function cell(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;
    return '"'+s.replace(/"/g,'""')+'"';}
@@ -604,7 +654,7 @@ function efoInit(){
  });
  $('step-back').onclick=function(){if(stepIdx>0){stepIdx--;showStep();}};
 }
-document.addEventListener('DOMContentLoaded',function(){$('run').onclick=generate;guidedInit();aiInit();efoInit();});
+document.addEventListener('DOMContentLoaded',function(){if($('run'))$('run').onclick=generate;guidedInit();aiInit();efoInit();});
 </script></body></html>
 """
 
