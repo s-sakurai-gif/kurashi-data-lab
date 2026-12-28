@@ -2938,6 +2938,15 @@ def main():
     _search_data = json.dumps([[s, _tool_name(s)] for s in built], ensure_ascii=False, separators=(",", ":"))
     hub_css = ("<style>"
                ".lead{font-size:1.02rem;margin:.2rem 0 1rem}"
+               ".lpbnr{position:relative;overflow:hidden;border-radius:16px;margin:0 0 1.1rem;padding:1.6rem 1.5rem;color:#fff;text-decoration:none;display:block;background:linear-gradient(120deg,#1b2340 0%,#3a2a6b 45%,#b35c12 100%);box-shadow:0 10px 28px rgba(27,35,64,.28)}"
+               ".lpbnr:hover{text-decoration:none;color:#fff;filter:brightness(1.06)}"
+               ".lpbnr .glow{position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-150px;background:radial-gradient(circle,rgba(243,168,71,.55),rgba(243,168,71,0) 70%)}"
+               ".lpbnr .ring{position:absolute;width:220px;height:220px;border-radius:50%;right:70px;bottom:-150px;border:2px solid rgba(255,255,255,.22)}"
+               ".lpbnr .bdg{position:relative;display:inline-block;background:#f3a847;color:#3a2403;font-weight:800;font-size:.85rem;padding:.28rem .8rem;border-radius:999px;letter-spacing:.06em}"
+               ".lpbnr h2{position:relative;color:#fff;font-size:1.65rem;line-height:1.35;margin:.7rem 0 .45rem;border:0;padding:0}"
+               ".lpbnr p{position:relative;color:#f2ecff;margin:0 0 1rem;font-size:1rem;max-width:36em}"
+               ".lpbnr .cta{position:relative;display:inline-flex;align-items:center;min-height:50px;background:#fff;color:#8a4a08;font-weight:800;padding:.7rem 1.5rem;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}"
+               "@media(max-width:640px){.lpbnr{padding:1.25rem 1.1rem}.lpbnr h2{font-size:1.35rem}}"
                ".tabbar{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem .1rem;margin:0 -.1rem .4rem;"
                "scrollbar-width:none;-webkit-overflow-scrolling:touch}"".tabbar::-webkit-scrollbar{display:none}"
                ".tabbar .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:.45rem;min-height:48px;"
@@ -2997,6 +3006,13 @@ def main():
             + hub_css
             + f'<p class="lead">暮らし・仕事・占いまで、全{len(built)}の計算ツールとデータ早見表。'
               '目的のカテゴリを選ぶか、キーワードで検索してください。</p>'
+            + ('<a class="lpbnr" href="https://kurashidatalab.com/admin/lp-stepmail/">'
+               '<span class="glow"></span><span class="ring"></span>'
+               '<span class="bdg">無料で使えます</span>'
+               '<h2>LP＋ステップメールをAIが自動生成</h2>'
+               '<p>商品情報を入れるだけで、訴求設計からキーヴィジュアル入りのLPモックアップと、'
+               '教育として成立するステップメール原稿まで完成します。</p>'
+               '<span class="cta">無料で生成してみる →</span></a>')
             + '<input id="hubq" type="search" placeholder="ツール名で検索（例: 割り勘、地震、QR）" aria-label="ツール検索">'
             + '<ul id="hubres" aria-live="polite"></ul>'
             + f'<nav class="tabbar" aria-label="カテゴリ">{_tabs}</nav>'
