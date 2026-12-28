@@ -3006,7 +3006,7 @@ def main():
             + hub_css
             + f'<p class="lead">暮らし・仕事・占いまで、全{len(built)}の計算ツールとデータ早見表。'
               '目的のカテゴリを選ぶか、キーワードで検索してください。</p>'
-            + ('<a class="lpbnr" href="https://kurashidatalab.com/admin/lp-stepmail/">'
+            + ('<a class="lpbnr" href="https://kurashidatalab.com/lp-stepmail/">'
                '<span class="glow"></span><span class="ring"></span>'
                '<span class="bdg">無料で使えます</span>'
                '<h2>LP＋ステップメールをAIが自動生成</h2>'
