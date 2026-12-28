@@ -55,7 +55,7 @@ $token = $_SERVER['HTTP_X_JOB_TOKEN'] ?? '';
 if (!hash_equals($TOKEN_HASH, hash('sha256', $token))) { fail(403, 'forbidden'); }
 $action = $_GET['action'] ?? '';
 $raw = file_get_contents('php://input');
-if (strlen($raw) > 1200000) { fail(413, 'too large'); }
+if (strlen($raw) > 3500000) { fail(413, 'too large'); }
 $body = json_decode($raw, true);
 if ($action === 'create') {
     if (!is_array($body) || empty($body['inputs'])) { fail(400, 'inputs required'); }
@@ -103,7 +103,7 @@ if ($action === 'create') {
     $f = $base . '/' . $id . '.json';
     if (!$id || !is_file($f)) { fail(404, 'not found'); }
     $html = $body['html'] ?? '';
-    if (!$html || strlen($html) > 1000000) { fail(400, 'html required'); }
+    if (!$html || strlen($html) > 2500000) { fail(400, 'html required'); }
     $dir = __DIR__ . '/admin/lp-stepmail/mock/' . $id;
     if (!is_dir($dir)) { mkdir($dir, 0755, true); }
     file_put_contents($dir . '/index.html', $html, LOCK_EX);
