@@ -571,17 +571,20 @@ function guidedInit(){
 function aiPoll(id){
  $('ai-status').textContent='生成中です（ID: '+id+'）。このページを閉じても、再訪時に結果を表示します…';
  var timer=setInterval(function(){
-  fetch('/lp-job.php?action=status&id='+id,{headers:{'X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'}})
+  fetch('/lp-job.php?action=status&id='+id,{credentials:'same-origin',headers:{'X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'}})
   .then(function(r){return r.json();})
   .then(function(st){
    if(st.status==='done'){
     clearInterval(timer);
     $('ai-status').textContent='完成しました（ID: '+id+'）';
     $('ai-result').style.display='block';
+    var lpUrl=window.LP_MEMBER?('/lp-job.php?action=result&id='+id):st.mock_url;
+    var mailUrl=window.LP_MEMBER?('/lp-job.php?action=result_mails&id='+id):(st.mock_url+'stepmail.html');
+    var mdUrl=window.LP_MEMBER?('/lp-job.php?action=result_mails_md&id='+id):(st.mock_url+'stepmail.md');
     $('ai-result-links').innerHTML=
-     '<a href="'+st.mock_url+'" target="_blank" rel="noopener">LPモックアップを開く</a><br>'
-     +'<a href="'+st.mock_url+'stepmail.html" target="_blank" rel="noopener">ステップメール原稿をWebで開く（コピーボタン付き）</a><br>'
-     +'<a href="'+st.mock_url+'stepmail.md" target="_blank" rel="noopener">ステップメール原稿（Markdown）</a>'
+     '<a href="'+lpUrl+'" target="_blank" rel="noopener">LPモックアップを開く</a><br>'
+     +'<a href="'+mailUrl+'" target="_blank" rel="noopener">ステップメール原稿をWebで開く（コピーボタン付き）</a><br>'
+     +'<a href="'+mdUrl+'" target="_blank" rel="noopener">ステップメール原稿（Markdown）</a>'
      +(st.mail_sent===true?'<br><span class="note">完成通知メールを送信しました</span>':'')
      +(st.mail_sent===false?'<br><span class="note">完成通知メールは送信できませんでした（迷惑メールフォルダもご確認ください）</span>':'');
    }
@@ -603,7 +606,7 @@ function aiInit(){
    'f-understand','f-fame','f-refund','f-diff','f-proof','f-offer','f-ng','f-seller','f-address',
    'f-contact','f-from','f-color','f-tone','f-notify'].forEach(function(id){inputs[id]=val(id);});
   $('ai-status').textContent='AIに依頼中…';
-  fetch('/lp-job.php?action=create',{method:'POST',
+  fetch('/lp-job.php?action=create',{method:'POST',credentials:'same-origin',
    headers:{'Content-Type':'application/json','X-Job-Token':'f3c908e196d6893cf442a25f19159ca90654f8a5dcccdc4f'},
    body:JSON.stringify({inputs:inputs})})
   .then(function(r){return r.json();})

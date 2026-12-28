@@ -11,11 +11,19 @@ function send_notify($j) {
     $notify = $j['inputs']['f-notify'] ?? '';
     if (!$notify || !filter_var($notify, FILTER_VALIDATE_EMAIL)) { return null; }
     $subject = 'LPモックアップが完成しました';
-    $text = "LP＋ステップメールの生成が完了しました。\n\n"
-        . "LPモックアップ: " . $j['mock_url'] . "\n"
-        . "ステップメール原稿（Web）: " . $j['mock_url'] . "stepmail.html\n"
-        . "ステップメール原稿（Markdown）: " . $j['mock_url'] . "stepmail.md\n\n"
-        . "※モックアップはBasic認証で保護されています。\nくらしデータラボ管理ツール";
+    if (!empty($j['owner'])) {
+        $text = "LP＋ステップメールの生成が完了しました。\n\n"
+            . "結果の確認（ログインが必要です）: https://kurashidatalab.com/lp-stepmail/\n"
+            . "LPモックアップ: https://kurashidatalab.com/lp-job.php?action=result&id=" . $j['id'] . "\n"
+            . "ステップメール原稿: https://kurashidatalab.com/lp-job.php?action=result_mails&id=" . $j['id'] . "\n\n"
+            . "くらしデータラボ";
+    } else {
+        $text = "LP＋ステップメールの生成が完了しました。\n\n"
+            . "LPモックアップ: " . $j['mock_url'] . "\n"
+            . "ステップメール原稿（Web）: " . $j['mock_url'] . "stepmail.html\n"
+            . "ステップメール原稿（Markdown）: " . $j['mock_url'] . "stepmail.md\n\n"
+            . "※モックアップはBasic認証で保護されています。\nくらしデータラボ管理ツール";
+    }
     $headers = "From: noreply@kurashidatalab.com\r\n"
         . "Reply-To: noreply@kurashidatalab.com\r\n"
         . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
@@ -52,8 +60,27 @@ function mails_html($md) {
         . '</body></html>';
 }
 $token = $_SERVER['HTTP_X_JOB_TOKEN'] ?? '';
-if (!hash_equals($TOKEN_HASH, hash('sha256', $token))) { fail(403, 'forbidden'); }
+$token_ok = hash_equals($TOKEN_HASH, hash('sha256', $token));
+function session_email() {
+    $ubase = dirname(__DIR__) . '/lp-users';
+    $tok = $_COOKIE['lp_session'] ?? '';
+    if (!$tok || !preg_match('/^[a-f0-9]{64}$/', $tok)) { return null; }
+    $f = $ubase . '/s_' . hash('sha256', $tok) . '.json';
+    if (!is_file($f)) { return null; }
+    $s = json_decode(file_get_contents($f), true);
+    if (!$s || ($s['exp'] ?? 0) < time()) { return null; }
+    return $s['email'] ?? null;
+}
+$member = session_email();
 $action = $_GET['action'] ?? '';
+// pending/complete/resend_mail: token only. create/status/result*: token or member session.
+if (in_array($action, ['pending', 'complete', 'resend_mail'], true) && !$token_ok) {
+    fail(403, 'forbidden');
+}
+if (in_array($action, ['create', 'status', 'result', 'result_mails', 'result_mails_md', 'result_file'], true)
+    && !$token_ok && !$member) {
+    fail(401, 'login required');
+}
 $raw = file_get_contents('php://input');
 if (strlen($raw) > 9000000) { fail(413, 'too large'); }
 $body = json_decode($raw, true);
@@ -67,7 +94,10 @@ if ($action === 'create') {
     if (count($hits) >= 20) { fail(429, 'rate limit'); }
     $hits[] = $now; file_put_contents($rl, json_encode($hits), LOCK_EX);
     $id = bin2hex(random_bytes(8));
-    $job = ['id' => $id, 'status' => 'pending', 'created' => $now, 'inputs' => $body['inputs']];
+    $inputs = $body['inputs'];
+    if ($member && empty($inputs['f-notify'])) { $inputs['f-notify'] = $member; }
+    $job = ['id' => $id, 'status' => 'pending', 'created' => $now, 'inputs' => $inputs,
+        'owner' => $member];
     file_put_contents($base . '/' . $id . '.json', json_encode($job, JSON_UNESCAPED_UNICODE), LOCK_EX);
     echo json_encode(['id' => $id, 'status' => 'pending']);
 } elseif ($action === 'pending') {
@@ -83,6 +113,7 @@ if ($action === 'create') {
     $f = $base . '/' . $id . '.json';
     if (!$id || !is_file($f)) { fail(404, 'not found'); }
     $j = json_decode(file_get_contents($f), true);
+    if (!$token_ok && (($j['owner'] ?? null) !== $member)) { fail(403, 'forbidden'); }
     echo json_encode(['id' => $id, 'status' => $j['status'] ?? 'unknown',
         'mock_url' => $j['mock_url'] ?? null,
         'mail_sent' => $j['mail_sent'] ?? null,
@@ -135,4 +166,41 @@ if ($action === 'create') {
     file_put_contents($f, json_encode($j, JSON_UNESCAPED_UNICODE), LOCK_EX);
     echo json_encode(['id' => $id, 'status' => 'done', 'mock_url' => $j['mock_url'],
         'mail_sent' => $j['mail_sent'], 'images' => $saved_images]);
+} elseif (in_array($action, ['result', 'result_mails', 'result_mails_md', 'result_file'], true)) {
+    $id = preg_replace('/[^a-f0-9]/', '', $_GET['id'] ?? '');
+    $f = $base . '/' . $id . '.json';
+    if (!$id || !is_file($f)) { fail(404, 'not found'); }
+    $j = json_decode(file_get_contents($f), true);
+    if (!$token_ok && (($j['owner'] ?? null) !== $member)) { fail(403, 'forbidden'); }
+    $dir = __DIR__ . '/admin/lp-stepmail/mock/' . $id;
+    header_remove('Content-Type');
+    if ($action === 'result_file') {
+        $name = basename((string)($_GET['name'] ?? ''));
+        if (!preg_match('/^[A-Za-z0-9._-]+\.(png|jpg|jpeg|webp)$/i', $name)
+            || !is_file($dir . '/' . $name)) { fail(404, 'not found'); }
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        $mime = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg',
+            'webp' => 'image/webp'][$ext];
+        header('Content-Type: ' . $mime);
+        header('Cache-Control: private, max-age=3600');
+        readfile($dir . '/' . $name);
+    } elseif ($action === 'result_mails_md') {
+        if (!is_file($dir . '/stepmail.md')) { fail(404, 'not found'); }
+        header('Content-Type: text/plain; charset=utf-8');
+        readfile($dir . '/stepmail.md');
+    } else {
+        $file = $action === 'result' ? 'index.html' : 'stepmail.html';
+        if (!is_file($dir . '/' . $file)) { fail(404, 'not ready'); }
+        $html = file_get_contents($dir . '/' . $file);
+        // Rewrite relative image references to the authenticated file endpoint.
+        $html = preg_replace_callback(
+            '/(src|href)="(?!https?:|data:|#|\/)([A-Za-z0-9._-]+\.(?:png|jpg|jpeg|webp))"/i',
+            function($m) use ($id) {
+                return $m[1] . '="/lp-job.php?action=result_file&id=' . $id
+                    . '&name=' . $m[2] . '"';
+            }, $html);
+        header('Content-Type: text/html; charset=utf-8');
+        header('Cache-Control: private, no-store');
+        echo $html;
+    }
 } else { fail(400, 'unknown action'); }
