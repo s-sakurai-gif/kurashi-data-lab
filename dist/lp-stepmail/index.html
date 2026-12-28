@@ -130,11 +130,13 @@ Museに貼って文面を生成させ、---MAIL n---形式の出力を取り込�
 <select id="q-ready" style="display:none"><option value="">選択してください</option>
 <option value="ready">まとまっている（下の入力欄に直接書く）</option>
 <option value="partial">一部だけまとまっている</option>
-<option value="none">まとまっていない（質問に答えて作る）</option></select></label>
+<option value="none">まとまっていない（質問に答えて作る）</option>
+<option value="omakase">おまかせ（AIが最もらしく補って作る）</option></select></label>
 <div id="q1-choices">
 <button type="button" class="q1-btn" data-v="ready" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">まとまっている（入力欄に直接書く）</button>
 <button type="button" class="q1-btn" data-v="partial" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">一部だけまとまっている（質問で補う）</button>
 <button type="button" class="q1-btn" data-v="none" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">まとまっていない（質問に答えて作る）</button>
+<button type="button" class="q1-btn" data-v="omakase" style="display:block;width:100%;text-align:left;padding:1rem;margin:.5rem 0;font-size:1.05rem">おまかせ（分かる範囲だけ書く。不足分はAIが最もらしく補います）</button>
 </div>
 <div id="step-ui" style="display:none">
 <p class="note" id="step-progress-label"></p>
@@ -674,7 +676,7 @@ function aiInit(){
   var inputs={};
   ['f-name','f-product','f-cat','f-price','f-pay','f-method','f-cta','f-target','f-decider',
    'f-understand','f-fame','f-refund','f-diff','f-proof','f-offer','f-ng','f-seller','f-address',
-   'f-contact','f-from','f-color','f-tone','f-notify'].forEach(function(id){inputs[id]=val(id);});
+   'f-contact','f-from','f-color','f-tone','f-notify','q-ready'].forEach(function(id){inputs[id]=val(id);});
   $('ai-status').textContent='AIに依頼中…';
   fetch('/lp-job.php?action=create',{method:'POST',credentials:'same-origin',
    headers:{'Content-Type':'application/json','X-Job-Token':''},
@@ -728,7 +730,7 @@ function efoInit(){
   b.onclick=function(){
    $('q-ready').value=b.getAttribute('data-v');
    $('q1-choices').style.display='none';
-   if(b.getAttribute('data-v')==='ready'){
+   if(b.getAttribute('data-v')==='ready'||b.getAttribute('data-v')==='omakase'){
     $('input-card').style.display='block';
     $('input-card').scrollIntoView({behavior:'smooth'});
    }else{
