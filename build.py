@@ -3358,6 +3358,8 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
     (DIST / "mail-test-send.php").write_text(MAIL_TEST_PHP, encoding="utf-8")
     (DIST / "lp-fetch.php").write_text(LP_FETCH_PHP, encoding="utf-8")
     (DIST / "lp-job.php").write_text(sites_lpstep.JOB_PHP, encoding="utf-8")
+    (DIST / "lp-banner.php").write_text(sites_lpstep.BANNER_PHP, encoding="utf-8")
+    (DIST / "admin" / "lp-stepmail" / "lp-assets.css").write_text(sites_lpstep.LP_ASSETS_CSS, encoding="utf-8")
     (DIST / "ads.txt").write_text("google.com, pub-2861904565838264, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     return 0
 

@@ -55,7 +55,7 @@ $token = $_SERVER['HTTP_X_JOB_TOKEN'] ?? '';
 if (!hash_equals($TOKEN_HASH, hash('sha256', $token))) { fail(403, 'forbidden'); }
 $action = $_GET['action'] ?? '';
 $raw = file_get_contents('php://input');
-if (strlen($raw) > 3500000) { fail(413, 'too large'); }
+if (strlen($raw) > 9000000) { fail(413, 'too large'); }
 $body = json_decode($raw, true);
 if ($action === 'create') {
     if (!is_array($body) || empty($body['inputs'])) { fail(400, 'inputs required'); }
@@ -107,6 +107,21 @@ if ($action === 'create') {
     $dir = __DIR__ . '/admin/lp-stepmail/mock/' . $id;
     if (!is_dir($dir)) { mkdir($dir, 0755, true); }
     file_put_contents($dir . '/index.html', $html, LOCK_EX);
+    $saved_images = [];
+    if (!empty($body['images']) && is_array($body['images'])) {
+        $total = 0;
+        foreach (array_slice($body['images'], 0, 10) as $img) {
+            $name = basename((string)($img['name'] ?? ''));
+            $name = preg_replace('/[^A-Za-z0-9._-]/', '_', $name);
+            if (!preg_match('/\.(png|jpg|jpeg|webp)$/i', $name)) { continue; }
+            $data = base64_decode((string)($img['data_base64'] ?? ''), true);
+            if ($data === false || strlen($data) > 2000000) { continue; }
+            $total += strlen($data);
+            if ($total > 5000000) { break; }
+            file_put_contents($dir . '/' . $name, $data, LOCK_EX);
+            $saved_images[] = $name;
+        }
+    }
     file_put_contents($dir . '/.htaccess',
         "AddCharset UTF-8 .md .html\n", LOCK_EX);
     if (!empty($body['mails_md'])) {
@@ -119,5 +134,5 @@ if ($action === 'create') {
     $j['mail_sent'] = send_notify($j);
     file_put_contents($f, json_encode($j, JSON_UNESCAPED_UNICODE), LOCK_EX);
     echo json_encode(['id' => $id, 'status' => 'done', 'mock_url' => $j['mock_url'],
-        'mail_sent' => $j['mail_sent']]);
+        'mail_sent' => $j['mail_sent'], 'images' => $saved_images]);
 } else { fail(400, 'unknown action'); }
