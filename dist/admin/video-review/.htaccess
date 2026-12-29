@@ -1,4 +1,7 @@
 # api=reviews のときだけBasic認証を免除し、index.php側のトークン照合で守る
+AuthType Basic
+AuthName "kurashidatalab admin"
+AuthUserFile /home/xs623186/kurashidatalab.com/public_html/admin/.htpasswd
 SetEnvIf Query_String "(^|&)api=reviews(&|$)" API_REVIEWS=1
 <RequireAny>
     Require env API_REVIEWS
