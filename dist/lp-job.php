@@ -31,32 +31,70 @@ function send_notify($j) {
         '-fnoreply@kurashidatalab.com');
 }
 function mails_html($md) {
+    // Display spec (2026-12-30): schedule table (timing/subject list) always visible;
+    // each mail body hidden behind a toggle (details/summary), opened on click.
     $esc = htmlspecialchars($md, ENT_QUOTES, 'UTF-8');
     $parts = preg_split('/^##\s+/m', $esc);
     $body = '';
     foreach ($parts as $i => $part) {
         $part = trim($part);
         if ($part === '') { continue; }
-        if ($i === 0) { $body .= '<h1>' . nl2br($part) . '</h1>'; continue; }
+        if ($i === 0) {
+            $lines = explode("\n", $part, 2);
+            $body .= '<h1>' . trim(str_replace('# ', '', $lines[0])) . '</h1>';
+            $memo = trim($lines[1] ?? '');
+            if ($memo !== '') {
+                $body .= '<details class="memo"><summary>設計メモ（配信者向け）</summary>'
+                    . '<pre>' . $memo . '</pre></details>';
+            }
+            $body .= '<p class="tools"><button type="button" onclick="toggleAll(true)">すべて開く</button> '
+                . '<button type="button" onclick="toggleAll(false)">すべて閉じる</button></p>';
+            continue;
+        }
         $lines = explode("\n", $part, 2);
         $title = trim($lines[0]);
         $text = trim($lines[1] ?? '');
-        $body .= '<section><h2>' . $title . '</h2>'
+        if (strpos($title, '配信スケジュール') !== false) {
+            $rows = '';
+            foreach (explode("\n", $text) as $row) {
+                $row = trim($row);
+                if ($row === '' || preg_match('/^\|[\s:\-\|]+\|$/', $row)) { continue; }
+                $cells = array_map('trim', explode('|', trim($row, '|')));
+                $tag = ($rows === '') ? 'th' : 'td';
+                $rows .= '<tr><' . $tag . '>' . implode('</' . $tag . '><' . $tag . '>', $cells)
+                    . '</' . $tag . '></tr>';
+            }
+            $body .= '<section class="schedule"><h2>' . $title . '</h2>'
+                . '<div class="tblwrap"><table>' . $rows . '</table></div></section>';
+            continue;
+        }
+        $body .= '<details class="mail"><summary>' . $title . '</summary>'
             . '<button type="button" onclick="copyMail(this)">この通をコピー</button>'
-            . '<pre>' . $text . '</pre></section>';
+            . '<pre>' . $text . '</pre></details>';
     }
     return '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<meta name="robots" content="noindex,nofollow"><title>ステップメール原稿</title>'
-        . '<style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.8}'
-        . 'section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}'
-        . 'pre{white-space:pre-wrap;font-family:inherit}button{padding:8px 16px;border-radius:8px;cursor:pointer}</style>'
+        . '<style>body{font-family:sans-serif;max-width:860px;margin:0 auto;padding:20px;line-height:1.8;color:#222}'
+        . 'h1{font-size:22px;line-height:1.5}h2{font-size:18px}'
+        . 'details.mail,details.memo{border:1px solid #ddd;border-radius:12px;padding:4px 16px;margin:12px 0;background:#fff}'
+        . 'details.mail summary,details.memo summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:outside}'
+        . 'details.mail summary:hover,details.memo summary:hover{color:#b3540a}'
+        . 'details[open]{border-color:#c9a86a}'
+        . 'pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 16px}'
+        . 'button{padding:8px 16px;border-radius:8px;cursor:pointer;border:1px solid #bbb;background:#f7f3ea}'
+        . '.tools{margin:16px 0}'
+        . '.schedule{margin:20px 0}.tblwrap{overflow-x:auto}'
+        . 'table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}'
+        . 'th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}'
+        . 'th{background:#f7f3ea;white-space:nowrap}td:first-child,td:nth-child(2){white-space:nowrap}</style>'
         . '</head><body>' . $body
-        . '<script>function copyMail(b){var t=b.parentNode.querySelector("h2").textContent+"\\n\\n"'
-        . '+b.parentNode.querySelector("pre").textContent;'
+        . '<script>function copyMail(b){var d=b.closest("details");'
+        . 'var t=d.querySelector("summary").textContent+"\n\n"+d.querySelector("pre").textContent;'
         . 'if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";});}'
         . 'else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);'
-        . 'ta.select();document.execCommand("copy");ta.remove();b.textContent="コピーしました";}}</script>'
+        . 'ta.select();document.execCommand("copy");ta.remove();b.textContent="コピーしました";}}'
+        . 'function toggleAll(open){document.querySelectorAll("details.mail").forEach(function(d){d.open=open;});}</script>'
         . '</body></html>';
 }
 $token = $_SERVER['HTTP_X_JOB_TOKEN'] ?? '';
@@ -74,7 +112,7 @@ function session_email() {
 $member = session_email();
 $action = $_GET['action'] ?? '';
 // pending/complete/resend_mail: token only. create/status/result*: token or member session.
-if (in_array($action, ['pending', 'complete', 'resend_mail'], true) && !$token_ok) {
+if (in_array($action, ['pending', 'complete', 'resend_mail', 'knowledge'], true) && !$token_ok) {
     fail(403, 'forbidden');
 }
 if (in_array($action, ['create', 'status', 'result', 'result_mails', 'result_mails_md', 'result_file'], true)
@@ -202,5 +240,32 @@ if ($action === 'create') {
         header('Content-Type: text/html; charset=utf-8');
         header('Cache-Control: private, no-store');
         echo $html;
+    }
+} elseif ($action === 'knowledge') {
+    $ind = $_GET['industry'] ?? '';
+    $kn = json_decode(@file_get_contents(__DIR__ . '/admin/lp-review/knowledge.json'), true);
+    $initial = $kn['industries'] ?? [];
+    $data = json_decode(@file_get_contents(dirname(__DIR__) . '/lp-review-data.json'), true);
+    $reviews = $data['reviews'] ?? [];
+    $by = [];
+    foreach ($reviews as $r) {
+        $k = $r['industry'] ?? 'その他';
+        if (!isset($by[$k])) $by[$k] = ['n' => 0, 'sum' => 0, 'good' => [], 'fix' => [], 'next' => []];
+        $by[$k]['n']++; $by[$k]['sum'] += ($r['avg'] ?? 0);
+        if (($r['avg'] ?? 0) >= 4 && trim($r['good'] ?? '') !== '') $by[$k]['good'][] = $r['good'];
+        if (($r['avg'] ?? 0) <= 3 && trim($r['fix'] ?? '') !== '') $by[$k]['fix'][] = $r['fix'];
+        if (trim($r['next'] ?? '') !== '') $by[$k]['next'][] = $r['next'];
+    }
+    foreach ($by as $k => $v) {
+        $by[$k]['avg'] = $v['n'] ? round($v['sum'] / $v['n'], 2) : null;
+        $by[$k]['weight'] = round($v['n'] / ($v['n'] + 5), 2);
+        unset($by[$k]['sum']);
+        foreach (['good','fix','next'] as $kk) $by[$k][$kk] = array_slice(array_reverse($by[$k][$kk]), 0, 10);
+    }
+    if ($ind !== '') {
+        echo json_encode(['industry' => $ind, 'initial' => $initial[$ind] ?? null,
+            'learned' => $by[$ind] ?? ['n' => 0, 'weight' => 0]], JSON_UNESCAPED_UNICODE);
+    } else {
+        echo json_encode(['initial' => $initial, 'learned' => $by], JSON_UNESCAPED_UNICODE);
     }
 } else { fail(400, 'unknown action'); }

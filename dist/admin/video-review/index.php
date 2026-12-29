@@ -10,21 +10,6 @@ function load_data($f) {
     return is_array($d) ? $d : [];
 }
 $reviews = load_data($dataFile);
-// 評価データ取得API (sync_reviews.py用)。Basic認証は .htaccess で api=reviews 時のみ免除し、
-// ここでトークン(sha256ハッシュのみ保持)を照合する。平文トークンはリポジトリに置かない。
-if (($_GET['api'] ?? '') === 'reviews') {
-    $tokenHash = 'edc3a034b734bff71ce31e1619658735291ee1d87d8eab57fb2f657fc3729621';
-    $given = $_SERVER['HTTP_X_REVIEW_TOKEN'] ?? ($_GET['token'] ?? '');
-    header('Content-Type: application/json; charset=UTF-8');
-    header('Cache-Control: no-store');
-    if (!hash_equals($tokenHash, hash('sha256', (string)$given))) {
-        http_response_code(403);
-        echo json_encode(['error' => 'forbidden']);
-        exit;
-    }
-    echo json_encode(['count' => count($reviews), 'reviews' => $reviews], JSON_UNESCAPED_UNICODE);
-    exit;
-}
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $axes = ['fun' => '面白さ', 'clear' => '分かりやすさ', 'tempo' => 'テンポ', 'contrast' => '素材の対比', 'sound' => '音・SE'];
