@@ -3318,7 +3318,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 <style>{admin_css}</style></head><body>
 <div class="layout">
 <aside><div class="logo">くらし<span>データ</span>ラボ</div><p class="sub">Admin Console</p>
-<nav><a class="active" href="./">ダッシュボード</a><a href="lp-stepmail/">LP＋ステップメール生成</a><a href="../">サイトトップ</a>
+<nav><a class="active" href="./">ダッシュボード</a><a href="lp-stepmail/">LP＋ステップメール生成</a><a href="video-review/">動画評価・PDCA</a><a href="../">サイトトップ</a>
 <a href="{ga}" target="_blank" rel="noopener">GA4</a>
 <a href="{sc}" target="_blank" rel="noopener">Search Console</a>
 <a href="https://github.com/s-sakurai-gif/kurashi-data-lab/actions" target="_blank" rel="noopener">GitHub Actions</a>
