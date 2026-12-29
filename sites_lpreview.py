@@ -168,6 +168,13 @@ ul{margin:4px 0 10px;padding-left:20px}li{margin:3px 0;font-size:14px}
 <?php if ($view === 'knowledge'): ?>
 <p class="note">初期ナレッジ（Claude Code側ナレッジから抽出した型）に、評価から学習した法則を重ねます。
 学習の効き weight = 評価数/(評価数+5)。評価が少ない業種は参考程度に留め、生成時は初期ナレッジを優先します。</p>
+<?php $common = $knowledge['common'] ?? null; if ($common): ?>
+<section class="card"><h2>共通型（全業種）<span class="badge ind">業種別型と矛盾する場合は業種別を優先</span></h2>
+<?php foreach (['appeal' => '訴求', 'structure' => '構成', 'design' => 'デザイン', 'cta' => 'CTA', 'kv' => 'KV被写体', 'mail' => 'ステップメール', 'avoid' => '避けること'] as $kk => $kl): if (!empty($common[$kk])): ?>
+<b><?= h($kl) ?></b><ul><?php foreach ((array)$common[$kk] as $item): ?><li><?= h($item) ?></li><?php endforeach; ?></ul>
+<?php endif; endforeach; ?>
+</section>
+<?php endif; ?>
 <?php foreach ($INDUSTRIES as $ind): $k = $knowledge['industries'][$ind] ?? null; $l = $learned[$ind] ?? null; ?>
 <section class="card"><h2><?= h($ind) ?>
 <?php if ($l): ?><span class="badge ind">評価<?= $l['n'] ?>件</span> <span class="weight">weight <?= $l['weight'] ?></span>
@@ -179,7 +186,7 @@ ul{margin:4px 0 10px;padding-left:20px}li{margin:3px 0;font-size:14px}
 <?php if ($l['fix']): ?><b>低評価の直す点</b><ul><?php foreach ($l['fix'] as $g): ?><li><?= h($g) ?></li><?php endforeach; ?></ul><?php endif; ?>
 <?php if ($l['next']): ?><b>次に活かすこと</b><ul><?php foreach ($l['next'] as $g): ?><li><?= h($g) ?></li><?php endforeach; ?></ul><?php endif; ?>
 <?php endif; ?>
-<?php if ($k): foreach (['appeal' => '効く訴求', 'structure' => '構成の型', 'design' => 'デザイン・KV', 'cta' => 'CTA', 'mail' => 'ステップメール', 'avoid' => '避けること'] as $kk => $kl): if (!empty($k[$kk])): ?>
+<?php if ($k): foreach (['appeal' => '訴求', 'structure' => '構成', 'design' => 'デザイン', 'cta' => 'CTA', 'kv' => 'KV被写体', 'mail' => 'ステップメール', 'avoid' => '避けること'] as $kk => $kl): if (!empty($k[$kk])): ?>
 <b><?= h($kl) ?></b><ul><?php foreach ((array)$k[$kk] as $item): ?><li><?= h($item) ?></li><?php endforeach; ?></ul>
 <?php endif; endforeach; ?>
 <p class="note">根拠: <?= h($k['source'] ?? '') ?></p>

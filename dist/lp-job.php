@@ -112,7 +112,7 @@ function session_email() {
 $member = session_email();
 $action = $_GET['action'] ?? '';
 // pending/complete/resend_mail: token only. create/status/result*: token or member session.
-if (in_array($action, ['pending', 'complete', 'resend_mail', 'knowledge'], true) && !$token_ok) {
+if (in_array($action, ['pending', 'complete', 'resend_mail', 'knowledge', 'optins'], true) && !$token_ok) {
     fail(403, 'forbidden');
 }
 if (in_array($action, ['create', 'status', 'result', 'result_mails', 'result_mails_md', 'result_file'], true)
@@ -268,4 +268,27 @@ if ($action === 'create') {
     } else {
         echo json_encode(['initial' => $initial, 'learned' => $by], JSON_UNESCAPED_UNICODE);
     }
+} elseif ($action === 'optins') {
+    // Opt-in list export for PDCA sheet sync (token only). Never returns pass_hash.
+    $ubase = dirname(__DIR__) . '/lp-users';
+    $jobs_by = [];
+    foreach (glob($base . '/*.json') ?: [] as $f) {
+        if (strpos(basename($f), 'rl_') === 0) { continue; }
+        $j = json_decode(file_get_contents($f), true);
+        $owner = $j['owner'] ?? null;
+        if (!$owner) { continue; }
+        if (!isset($jobs_by[$owner])) { $jobs_by[$owner] = ['count' => 0, 'last' => 0]; }
+        $jobs_by[$owner]['count']++;
+        $jobs_by[$owner]['last'] = max($jobs_by[$owner]['last'], $j['created'] ?? 0);
+    }
+    $out = [];
+    foreach (glob($ubase . '/u_*.json') ?: [] as $f) {
+        $u = json_decode(file_get_contents($f), true);
+        if (!$u || empty($u['email'])) { continue; }
+        $jb = $jobs_by[$u['email']] ?? ['count' => 0, 'last' => 0];
+        $out[] = ['email' => $u['email'], 'created' => $u['created'] ?? null,
+            'jobs' => $jb['count'], 'last_job' => $jb['last'] ?: null];
+    }
+    usort($out, function($a, $b) { return ($a['created'] ?? 0) <=> ($b['created'] ?? 0); });
+    echo json_encode(['count' => count($out), 'optins' => $out], JSON_UNESCAPED_UNICODE);
 } else { fail(400, 'unknown action'); }
