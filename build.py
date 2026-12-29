@@ -2520,6 +2520,7 @@ import sites_mail
 import sites_shindan
 import sites_matching
 import sites_lpstep
+import sites_lpreview
 import importlib as _il, pkgutil as _pu, np_pages as _np_pkg
 _NP_MODS = [_il.import_module('np_pages.' + _m.name) for _m in sorted(_pu.iter_modules(_np_pkg.__path__), key=lambda x: x.name)]
 _CTX = {"page": page, "esc": esc, "load_snap": load_snap, "snap_note": snap_note}
@@ -3318,7 +3319,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 <style>{admin_css}</style></head><body>
 <div class="layout">
 <aside><div class="logo">くらし<span>データ</span>ラボ</div><p class="sub">Admin Console</p>
-<nav><a class="active" href="./">ダッシュボード</a><a href="lp-stepmail/">LP＋ステップメール生成</a><a href="video-review/">動画評価・PDCA</a><a href="../">サイトトップ</a>
+<nav><a class="active" href="./">ダッシュボード</a><a href="lp-stepmail/">LP＋ステップメール生成</a><a href="lp-review/">LP評価・PDCA</a><a href="video-review/">動画評価・PDCA</a><a href="../">サイトトップ</a>
 <a href="{ga}" target="_blank" rel="noopener">GA4</a>
 <a href="{sc}" target="_blank" rel="noopener">Search Console</a>
 <a href="https://github.com/s-sakurai-gif/kurashi-data-lab/actions" target="_blank" rel="noopener">GitHub Actions</a>
@@ -3380,6 +3381,19 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
     print("built lp-auth.php + lp-stepmail/index.html (member)")
     (DIST / "lp-banner.php").write_text(sites_lpstep.BANNER_PHP, encoding="utf-8")
     (DIST / "admin" / "lp-stepmail" / "lp-assets.css").write_text(sites_lpstep.LP_ASSETS_CSS, encoding="utf-8")
+    (DIST / "admin" / "lp-review").mkdir(parents=True, exist_ok=True)
+    (DIST / "admin" / "lp-review" / "index.php").write_text(sites_lpreview.REVIEW_PHP, encoding="utf-8")
+    _kn = Path(__file__).parent / "lp_industry_knowledge.json"
+    if _kn.exists():
+        (DIST / "admin" / "lp-review" / "knowledge.json").write_text(_kn.read_text(encoding="utf-8"), encoding="utf-8")
+    print("built admin/lp-review/index.php")
+    _vr = Path(__file__).parent / "video_review"
+    if _vr.exists():
+        (DIST / "admin" / "video-review").mkdir(parents=True, exist_ok=True)
+        for _f in ("index.php", "videos.json"):
+            if (_vr / _f).exists():
+                (DIST / "admin" / "video-review" / _f).write_text((_vr / _f).read_text(encoding="utf-8"), encoding="utf-8")
+        print("built admin/video-review (videos/ excluded from rsync delete)")
     (DIST / "ads.txt").write_text("google.com, pub-2861904565838264, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     return 0
 
