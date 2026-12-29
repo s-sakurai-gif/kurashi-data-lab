@@ -4,7 +4,7 @@
   "no": 1,
   "title": "ポケットWiFi vs 光回線 2年総額",
   "theme": "ポケットWiFi vs 光回線",
-  "file": "videos/01.mp4",
+  "file": "videos/01_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "通信・優先度A・v4"
  },
@@ -13,7 +13,7 @@
   "no": 2,
   "title": "フリーランス vs 正社員 年収",
   "theme": "フリーランス売上 vs 正社員年収",
-  "file": "videos/02.mp4",
+  "file": "videos/02_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "仕事・優先度A・v4"
  },
@@ -22,7 +22,7 @@
   "no": 3,
   "title": "中古車 vs 新車 5年総額",
   "theme": "中古車 vs 新車",
-  "file": "videos/03.mp4",
+  "file": "videos/03_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "車・優先度B・v4"
  },
@@ -31,7 +31,7 @@
   "no": 4,
   "title": "購入 vs 賃貸 10年総額",
   "theme": "購入ローン vs 賃貸家賃",
-  "file": "videos/04.mp4",
+  "file": "videos/04_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "住まい・優先度A・v4"
  },
@@ -40,7 +40,7 @@
   "no": 5,
   "title": "引っ越し最安業者 vs 地元業者",
   "theme": "最安業者 vs 地元業者",
-  "file": "videos/05.mp4",
+  "file": "videos/05_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "住まい・優先度A・v4"
  },
@@ -49,7 +49,7 @@
   "no": 6,
   "title": "自炊弁当 vs コンビニ 月額",
   "theme": "自炊弁当 vs コンビニ",
-  "file": "videos/06.mp4",
+  "file": "videos/06_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度B・v4"
  },
@@ -58,7 +58,7 @@
   "no": 7,
   "title": "サブスク無料ハシゴ vs 定額 年額",
   "theme": "無料ハシゴ vs 定額プラン",
-  "file": "videos/07.mp4",
+  "file": "videos/07_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度B・v4"
  },
@@ -67,7 +67,7 @@
   "no": 8,
   "title": "中古スマホ vs 新品 3年総額",
   "theme": "中古スマホ vs 新品",
-  "file": "videos/08.mp4",
+  "file": "videos/08_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "通信・優先度B・v4"
  },
@@ -76,7 +76,7 @@
   "no": 9,
   "title": "光回線乗り換え vs そのまま 2年総額",
   "theme": "乗り換え vs そのまま",
-  "file": "videos/09.mp4",
+  "file": "videos/09_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "通信・優先度A・v4"
  },
@@ -85,7 +85,7 @@
   "no": 10,
   "title": "スマホ無保険 vs 保険加入 3年総額",
   "theme": "無保険 vs 保険加入",
-  "file": "videos/10.mp4",
+  "file": "videos/10_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "通信・優先度B・v4"
  },
@@ -94,7 +94,7 @@
   "no": 11,
   "title": "カーシェア vs 車所有 5年総額",
   "theme": "カーシェア vs 車所有",
-  "file": "videos/11.mp4",
+  "file": "videos/11_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "車・優先度A・v4"
  },
@@ -103,7 +103,7 @@
   "no": 12,
   "title": "電車通勤 vs 車通勤 年額",
   "theme": "電車定期 vs 車通勤",
-  "file": "videos/12.mp4",
+  "file": "videos/12_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度B・v4"
  },
@@ -112,7 +112,7 @@
   "no": 13,
   "title": "実家暮らし vs 一人暮らし 年額",
   "theme": "実家暮らし vs 一人暮らし",
-  "file": "videos/13.mp4",
+  "file": "videos/13_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "住まい・優先度A・v4"
  },
@@ -121,7 +121,7 @@
   "no": 14,
   "title": "マンション vs 戸建て 10年総額",
   "theme": "マンション vs 戸建て",
-  "file": "videos/14.mp4",
+  "file": "videos/14_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "住まい・優先度B・v4"
  },
@@ -130,7 +130,7 @@
   "no": 15,
   "title": "中古マンション vs 新築 10年総額",
   "theme": "中古マンション vs 新築",
-  "file": "videos/15.mp4",
+  "file": "videos/15_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "住まい・優先度B・v4"
  },
@@ -139,7 +139,7 @@
   "no": 16,
   "title": "ポイント還元 vs 現金払い 年額",
   "theme": "ポイント派 vs 現金派",
-  "file": "videos/16.mp4",
+  "file": "videos/16_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "お金・優先度B・v4"
  },
@@ -148,7 +148,7 @@
   "no": 17,
   "title": "自宅トレ vs ジム 年額",
   "theme": "自宅トレ vs ジム",
-  "file": "videos/17.mp4",
+  "file": "videos/17_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "健康・優先度B・v4"
  },
@@ -157,7 +157,7 @@
   "no": 18,
   "title": "自宅コーヒー vs カフェ 年額",
   "theme": "自宅コーヒー vs カフェ",
-  "file": "videos/18.mp4",
+  "file": "videos/18_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度B・v4"
  },
@@ -166,7 +166,7 @@
   "no": 19,
   "title": "外食 vs 宅配 月額",
   "theme": "外食 vs 宅配",
-  "file": "videos/19.mp4",
+  "file": "videos/19_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度C・v4"
  },
@@ -175,7 +175,7 @@
   "no": 20,
   "title": "コインランドリー vs 乾燥機 3年総額",
   "theme": "コインランドリー vs 乾燥機購入",
-  "file": "videos/20.mp4",
+  "file": "videos/20_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "家電・優先度B・v4"
  },
@@ -184,7 +184,7 @@
   "no": 21,
   "title": "エアコンこまめ消し vs つけっぱなし 夏",
   "theme": "こまめ消し vs つけっぱなし",
-  "file": "videos/21.mp4",
+  "file": "videos/21_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "家電・優先度B・季節ネタ・v4"
  },
@@ -193,7 +193,7 @@
   "no": 22,
   "title": "電気乗り換え vs 大手 年額",
   "theme": "乗り換え vs 大手電力",
-  "file": "videos/22.mp4",
+  "file": "videos/22_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度A・v4"
  },
@@ -202,7 +202,7 @@
   "no": 23,
   "title": "LCC vs 大手航空 往復総額",
   "theme": "LCC vs 大手航空",
-  "file": "videos/23.mp4",
+  "file": "videos/23_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "旅行・優先度B・v4"
  },
@@ -211,7 +211,7 @@
   "no": 24,
   "title": "高速バス vs 新幹線",
   "theme": "高速バス vs 新幹線",
-  "file": "videos/24.mp4",
+  "file": "videos/24_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "旅行・優先度B・v4"
  },
@@ -220,7 +220,7 @@
   "no": 25,
   "title": "民泊 vs ホテル 3泊総額",
   "theme": "民泊 vs ホテル",
-  "file": "videos/25.mp4",
+  "file": "videos/25_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "旅行・優先度B・v4"
  },
@@ -229,7 +229,7 @@
   "no": 26,
   "title": "通信教育 vs 塾 年額",
   "theme": "通信教育 vs 塾",
-  "file": "videos/26.mp4",
+  "file": "videos/26_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "教育・優先度B・v4"
  },
@@ -238,7 +238,7 @@
   "no": 27,
   "title": "英語アプリ vs 英会話教室 年額",
   "theme": "英語アプリ vs 英会話教室",
-  "file": "videos/27.mp4",
+  "file": "videos/27_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "教育・優先度C・v4"
  },
@@ -247,7 +247,7 @@
   "no": 28,
   "title": "ペット貯金 vs ペット保険 5年総額",
   "theme": "貯金派 vs 保険派",
-  "file": "videos/28.mp4",
+  "file": "videos/28_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "生活・優先度B・v4"
  },
@@ -256,7 +256,7 @@
   "no": 29,
   "title": "結婚式なし vs あり 総額",
   "theme": "式なし vs 式あり",
-  "file": "videos/29.mp4",
+  "file": "videos/29_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "人生・優先度A・v4"
  },
@@ -265,12 +265,12 @@
   "no": 30,
   "title": "副業月10万 vs 残業月5万 年額換算",
   "theme": "副業収入 vs 残業代",
-  "file": "videos/30.mp4",
+  "file": "videos/30_v4.mp4",
   "status": "評価待ち（v4実写背景）",
   "note": "仕事・優先度A・v4"
  },
  {
-  "file": "videos/sim.mp4",
+  "file": "videos/sim_v1.mp4",
   "id": "sim",
   "no": "試作",
   "note": "透過素材版。素材系統は猫×猫のため新ルールでは要作り直し候補・v4",
