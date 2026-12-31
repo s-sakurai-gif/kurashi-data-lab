@@ -122,7 +122,16 @@ if (in_array($action, ['create', 'status', 'result', 'result_mails', 'result_mai
 $raw = file_get_contents('php://input');
 if (strlen($raw) > 9000000) { fail(413, 'too large'); }
 $body = json_decode($raw, true);
-if ($action === 'create') {
+if ($action === 'pending_count') {
+    // Public, count only (event-driven wake check). No personal data / inputs.
+    $n = 0;
+    foreach (glob($base . '/*.json') ?: [] as $f) {
+        if (strpos(basename($f), 'rl_') === 0) { continue; }
+        $j = json_decode(file_get_contents($f), true);
+        if ($j && ($j['status'] ?? '') === 'pending') { $n++; }
+    }
+    echo json_encode(['count' => $n]);
+} elseif ($action === 'create') {
     if (!is_array($body) || empty($body['inputs'])) { fail(400, 'inputs required'); }
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
     $rl = $base . '/rl_' . md5($ip) . '.json';
