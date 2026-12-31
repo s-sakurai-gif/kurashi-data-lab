@@ -147,6 +147,16 @@ if ($action === 'pending_count') {
         'owner' => $member];
     file_put_contents($base . '/' . $id . '.json', json_encode($job, JSON_UNESCAPED_UNICODE), LOCK_EX);
     echo json_encode(['id' => $id, 'status' => 'pending']);
+} elseif ($action === 'public_status') {
+    // Counts only, no personal data. Hook detector polls this (no secret needed).
+    $pending = 0;
+    foreach (glob($base . '/*.json') ?: [] as $f) {
+        if (strpos(basename($f), 'rl_') === 0) { continue; }
+        $j = json_decode(file_get_contents($f), true);
+        if ($j && ($j['status'] ?? '') === 'pending') { $pending++; }
+    }
+    $members = count(glob(dirname(__DIR__) . '/lp-users/u_*.json') ?: []);
+    echo json_encode(['pending' => $pending, 'members' => $members]);
 } elseif ($action === 'pending') {
     $out = [];
     foreach (glob($base . '/*.json') ?: [] as $f) {
