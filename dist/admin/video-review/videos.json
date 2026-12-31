@@ -22,9 +22,9 @@
   "no": 3,
   "title": "中古車 vs 新車 5年総額",
   "theme": "中古車 vs 新車",
-  "file": "videos/03_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "車・優先度B・v6"
+  "file": "videos/03_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "車・優先度B・v7"
  },
  {
   "id": "v04",
@@ -49,27 +49,27 @@
   "no": 6,
   "title": "自炊弁当 vs コンビニ 月額",
   "theme": "自炊弁当 vs コンビニ",
-  "file": "videos/06_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "生活・優先度B・v6"
+  "file": "videos/06_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "生活・優先度B・v7"
  },
  {
   "id": "v07",
   "no": 7,
   "title": "サブスク無料ハシゴ vs 定額 年額",
   "theme": "無料ハシゴ vs 定額プラン",
-  "file": "videos/07_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "生活・優先度B・v6"
+  "file": "videos/07_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "生活・優先度B・v7"
  },
  {
   "id": "v08",
   "no": 8,
   "title": "中古スマホ vs 新品 3年総額",
   "theme": "中古スマホ vs 新品",
-  "file": "videos/08_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "通信・優先度B・v6"
+  "file": "videos/08_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "通信・優先度B・v7"
  },
  {
   "id": "v09",
@@ -85,9 +85,9 @@
   "no": 10,
   "title": "スマホ無保険 vs 保険加入 3年総額",
   "theme": "無保険 vs 保険加入",
-  "file": "videos/10_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "通信・優先度B・v6"
+  "file": "videos/10_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "通信・優先度B・v7"
  },
  {
   "id": "v11",
@@ -103,9 +103,9 @@
   "no": 12,
   "title": "電車通勤 vs 車通勤 年額",
   "theme": "電車定期 vs 車通勤",
-  "file": "videos/12_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "生活・優先度B・v6"
+  "file": "videos/12_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "生活・優先度B・v7"
  },
  {
   "id": "v13",
@@ -121,72 +121,72 @@
   "no": 14,
   "title": "マンション vs 戸建て 10年総額",
   "theme": "マンション vs 戸建て",
-  "file": "videos/14_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "住まい・優先度B・v6"
+  "file": "videos/14_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "住まい・優先度B・v7"
  },
  {
   "id": "v15",
   "no": 15,
   "title": "中古マンション vs 新築 10年総額",
   "theme": "中古マンション vs 新築",
-  "file": "videos/15_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "住まい・優先度B・v6"
+  "file": "videos/15_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "住まい・優先度B・v7"
  },
  {
   "id": "v16",
   "no": 16,
   "title": "ポイント還元 vs 現金払い 年額",
   "theme": "ポイント派 vs 現金派",
-  "file": "videos/16_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "お金・優先度B・v6"
+  "file": "videos/16_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "お金・優先度B・v7"
  },
  {
   "id": "v17",
   "no": 17,
   "title": "自宅トレ vs ジム 年額",
   "theme": "自宅トレ vs ジム",
-  "file": "videos/17_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "健康・優先度B・v6"
+  "file": "videos/17_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "健康・優先度B・v7"
  },
  {
   "id": "v18",
   "no": 18,
   "title": "自宅コーヒー vs カフェ 年額",
   "theme": "自宅コーヒー vs カフェ",
-  "file": "videos/18_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "生活・優先度B・v6"
+  "file": "videos/18_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "生活・優先度B・v7"
  },
  {
   "id": "v19",
   "no": 19,
   "title": "外食 vs 宅配 月額",
   "theme": "外食 vs 宅配",
-  "file": "videos/19_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "生活・優先度C・v6"
+  "file": "videos/19_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "生活・優先度C・v7"
  },
  {
   "id": "v20",
   "no": 20,
   "title": "コインランドリー vs 乾燥機 3年総額",
   "theme": "コインランドリー vs 乾燥機購入",
-  "file": "videos/20_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "家電・優先度B・v6"
+  "file": "videos/20_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "家電・優先度B・v7"
  },
  {
   "id": "v21",
   "no": 21,
   "title": "エアコンこまめ消し vs つけっぱなし 夏",
   "theme": "こまめ消し vs つけっぱなし",
-  "file": "videos/21_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "家電・優先度B・季節ネタ・v6"
+  "file": "videos/21_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "家電・優先度B・季節ネタ・v7"
  },
  {
   "id": "v22",
@@ -202,54 +202,54 @@
   "no": 23,
   "title": "LCC vs 大手航空 往復総額",
   "theme": "LCC vs 大手航空",
-  "file": "videos/23_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "旅行・優先度B・v6"
+  "file": "videos/23_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "旅行・優先度B・v7"
  },
  {
   "id": "v24",
   "no": 24,
   "title": "高速バス vs 新幹線",
   "theme": "高速バス vs 新幹線",
-  "file": "videos/24_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "旅行・優先度B・v6"
+  "file": "videos/24_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "旅行・優先度B・v7"
  },
  {
   "id": "v25",
   "no": 25,
   "title": "民泊 vs ホテル 3泊総額",
   "theme": "民泊 vs ホテル",
-  "file": "videos/25_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "旅行・優先度B・v6"
+  "file": "videos/25_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "旅行・優先度B・v7"
  },
  {
   "id": "v26",
   "no": 26,
   "title": "通信教育 vs 塾 年額",
   "theme": "通信教育 vs 塾",
-  "file": "videos/26_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "教育・優先度B・v6"
+  "file": "videos/26_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "教育・優先度B・v7"
  },
  {
   "id": "v27",
   "no": 27,
   "title": "英語アプリ vs 英会話教室 年額",
   "theme": "英語アプリ vs 英会話教室",
-  "file": "videos/27_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "教育・優先度C・v6"
+  "file": "videos/27_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "教育・優先度C・v7"
  },
  {
   "id": "v28",
   "no": 28,
   "title": "ペット貯金 vs ペット保険 5年総額",
   "theme": "貯金派 vs 保険派",
-  "file": "videos/28_v6.mp4",
-  "status": "評価待ち（v6）",
-  "note": "生活・優先度B・v6"
+  "file": "videos/28_v7.mp4",
+  "status": "評価待ち（v7）",
+  "note": "生活・優先度B・v7"
  },
  {
   "id": "v29",
