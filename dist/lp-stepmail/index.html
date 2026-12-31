@@ -21,17 +21,98 @@ button.main{background:#f3a847;border:0}
 <h1>LP＋ステップメール生成（無料）</h1>
 <p class="note">メールは送りません。LP一式とステップメール原稿（CSV）を作るだけです。
 配信は配信ツールで行ってください。入力に無い数字・お客様の声・期限は生成しません。</p>
-<div id="auth-gate" class="card">
-<h2 style="margin-top:0">無料会員登録・ログイン</h2>
-<p>メールアドレスを入力すると、ログイン用パスワードをメールで発行します。登録・利用は無料です。</p>
-<p><strong>生成は、メールアドレスを入力して依頼したときに開始します。完成したら入力したメールアドレスへ通知します。</strong></p>
+<style>
+.lp-landing{--ink:#17233b;--accent:#f3722c;--paper:#fff8f0;color:var(--ink)}
+.lp-fv{background:var(--ink);color:#fff;border-radius:16px;padding:2rem 1.4rem;margin:1rem 0}
+.lp-fv .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:.15rem .8rem;font-size:.85rem}
+.lp-fv h2{font-size:1.9rem;line-height:1.35;margin:.7rem 0 .4rem}
+.lp-fv p{margin:.4rem 0}
+.lp-fv .get{background:#fff;color:var(--ink);border-radius:12px;padding:1rem;margin-top:1.1rem}
+.lp-fv .get label{margin-top:0}
+.lp-fv button.main{background:var(--accent);color:#fff;width:100%;font-size:1.1rem;padding:.9rem;border-radius:12px}
+.lp-micro{font-size:.85rem;color:#555;text-align:center;margin:.5rem 0 0}
+.lp-sec{margin:2.2rem 0}
+.lp-sec h2{font-size:1.45rem;border-bottom:3px solid var(--accent);padding-bottom:.3rem}
+.lp-check{list-style:none;padding:0}
+.lp-check li{padding:.45rem 0 .45rem 1.7rem;position:relative;border-bottom:1px solid #eee}
+.lp-check li:before{content:"✓";position:absolute;left:.2rem;color:var(--accent);font-weight:700}
+.lp-steps{display:grid;gap:.8rem}
+.lp-step{border:1px solid #e5ddcf;background:var(--paper);border-radius:12px;padding:1rem}
+.lp-step b.num{display:inline-block;background:var(--ink);color:#fff;border-radius:50%;width:1.7rem;height:1.7rem;text-align:center;line-height:1.7rem;margin-right:.5rem}
+.lp-faq details{border-bottom:1px solid #ddd;padding:.7rem 0}
+.lp-faq summary{font-weight:700;cursor:pointer}
+.lp-final{background:var(--paper);border:2px solid var(--accent);border-radius:16px;padding:1.6rem 1.2rem;text-align:center;margin:2.2rem 0}
+.lp-final button.main{background:var(--accent);color:#fff;font-size:1.1rem;padding:.9rem 1.6rem;border-radius:12px;width:100%}
+@media(min-width:700px){.lp-steps{grid-template-columns:1fr 1fr 1fr}.lp-fv h2{font-size:2.3rem}}
+</style>
+<div id="auth-gate" class="lp-landing">
+<section class="lp-fv">
+<span class="badge">無料で使えます</span>
+<h2>商品の情報を入れるだけで、<br>LPとステップメール一式ができあがる。</h2>
+<p>「売れるLPの構成」と「教育して売るステップメール」を、実案件で使われてきた設計ロジックでAIが自動生成します。コピーライターに頼む前に、まず叩き台を手に入れてください。</p>
+<div class="get">
 <label>メールアドレス<input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email"></label>
-<p><button class="main" id="auth-register" type="button">パスワードを発行して登録する</button></p>
-<hr>
+<p><button class="main" id="auth-register" type="button">無料でLP＋ステップメールを作る</button></p>
+<p class="lp-micro">メールアドレスだけで登録完了（パスワードをメールで発行）／クレジットカード不要／勧誘メールなし</p>
+<p class="note" id="auth-msg"></p>
+</div>
+</section>
+
+<section class="lp-sec">
+<h2>こんな悩み、ありませんか？</h2>
+<ul class="lp-check">
+<li>商品はあるのに、LPを書く手が止まっている</li>
+<li>ステップメールを何通・どんな順番で送ればいいか分からない</li>
+<li>外注すると数十万円かかる。でも自分で書くと売れる気がしない</li>
+<li>特典やFAQまで含めた「一式」を考えるのが重い</li>
+</ul>
+<p>このツールは、その「一式」をまとめて生成します。情報がまとまっていなくても大丈夫。「おまかせ」を選べば、分かる範囲だけ書いて、不足分はAIが最もらしく補います。</p>
+</section>
+
+<section class="lp-sec">
+<h2>登録すると、何が手に入る？</h2>
+<ul class="lp-check">
+<li><b>LPモックアップ</b>：キーヴィジュアル画像・バナー付き、競合に見劣りしない構成（オファー先出し→問題提起→原因→解決策→比較表→価格→FAQ→最終CTA）</li>
+<li><b>ステップメール原稿一式</b>：商品の難易度に応じて6〜14通。配信スケジュール表付き、各通にコピーボタン</li>
+<li><b>買わない理由を消す設計</b>：「高い」「合うか不安」「今じゃない」などをFAQと各通に割り当てて潰す構成</li>
+<li><b>完成通知メール</b>：生成が終わったらメールでお知らせ。結果はログインして何度でも見られます</li>
+</ul>
+<p class="note">生成物は下書きです。実績数字・お客様の声・期限は捏造しません。公開・配信前に事実と法令適合をご確認ください。ステップメールの配信自体は、お使いの配信ツールで行ってください。</p>
+</section>
+
+<section class="lp-sec">
+<h2>使い方は3ステップ</h2>
+<div class="lp-steps">
+<div class="lp-step"><b class="num">1</b><b>メールアドレスで登録</b><p>パスワードがメールで届きます。名前・電話番号・カード登録は不要です。</p></div>
+<div class="lp-step"><b class="num">2</b><b>商品の情報を入れる</b><p>質問に答えるだけ。まとまっていなければ「おまかせ」でOKです。</p></div>
+<div class="lp-step"><b class="num">3</b><b>完成を受け取る</b><p>数分で生成完了。LPとステップメール原稿をそのままコピーして使えます。</p></div>
+</div>
+</section>
+
+<section class="lp-sec lp-faq">
+<h2>よくある質問</h2>
+<details><summary>本当に無料ですか？あとから請求されませんか？</summary><p>現在は無料で提供しています。クレジットカードの登録自体が不要なので、勝手に請求されることはありません。</p></details>
+<details><summary>登録すると勧誘メールが来ますか？</summary><p>パスワード発行と生成完了の通知以外、営業メールは送りません。</p></details>
+<details><summary>商品情報がまだ固まっていなくても使えますか？</summary><p>使えます。最初の質問で「おまかせ」を選ぶと、分かる範囲の入力だけでAIが不足分を補って生成します。叩き台を見ながら固めていく使い方を想定しています。</p></details>
+<details><summary>生成されたLPはそのまま公開できますか？</summary><p>構成とコピーの叩き台として使えます。価格・特典・実績など事実に関わる部分と、特定商取引法・景品表示法・薬機法などへの適合は、公開前にご自身でご確認ください。</p></details>
+<details><summary>ステップメールは自動で配信されますか？</summary><p>配信はしません。原稿一式（配信スケジュール表付き）を出力するので、お使いの配信ツールに取り込んでください。</p></details>
+<details><summary>パスワードを忘れたら？</summary><p>下のログイン欄から再発行できます。新しいパスワードがメールで届きます。</p></details>
+</section>
+
+<section class="lp-final">
+<h2 style="margin-top:0">まずは1本、作ってみてください。</h2>
+<p>メールアドレスを入れるだけ。LPとステップメール一式の叩き台が、数分で手に入ります。</p>
+<p><button class="main" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.getElementById('auth-email').focus();},600);">無料でLP＋ステップメールを作る</button></p>
+<p class="lp-micro">クレジットカード不要／勧誘メールなし／登録はメールアドレスのみ</p>
+</section>
+
+<div class="card">
+<h2 style="margin-top:0">登録済みの方はこちら</h2>
 <label>パスワード<input id="auth-pass" type="password" autocomplete="current-password"></label>
 <p><button class="main" id="auth-login" type="button">ログイン</button>
 <button id="auth-reset" type="button">パスワード再発行</button></p>
-<p class="note" id="auth-msg"></p>
+<p class="note">ログイン・再発行には、上のメールアドレス欄も入力してください。</p>
+</div>
 </div>
 <div id="member-bar" class="card" style="display:none">
 <span id="member-email"></span> でログイン中

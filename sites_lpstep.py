@@ -692,17 +692,98 @@ re = _re_mod
 AUTH_PHP = '<?php\n// LP+stepmail member auth. Email -> generated password mailed to user. Free membership.\n// Users/sessions stored as JSON outside public_html (lp-users/, 0700). Passwords: password_hash only.\n// Session cookie: random token, only sha256 hash stored server-side. HttpOnly/Secure/SameSite=Lax.\nheader(\'Content-Type: application/json; charset=utf-8\');\nheader(\'X-Robots-Tag: noindex, nofollow\');\nheader(\'Cache-Control: no-store\');\n$ubase = dirname(__DIR__) . \'/lp-users\';\nif (!is_dir($ubase)) { @mkdir($ubase, 0700, true); }\n$LOGIN_URL = \'https://kurashidatalab.com/lp-stepmail/\';\nfunction fail($code, $msg) { http_response_code($code); echo json_encode([\'error\' => $msg], JSON_UNESCAPED_UNICODE); exit; }\nfunction ok($data) { echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }\nfunction user_file($email) { global $ubase; return $ubase . \'/u_\' . hash(\'sha256\', $email) . \'.json\'; }\nfunction load_user($email) {\n    $f = user_file($email);\n    if (!is_file($f)) { return null; }\n    return json_decode(file_get_contents($f), true);\n}\nfunction save_user($u) {\n    file_put_contents(user_file($u[\'email\']), json_encode($u, JSON_UNESCAPED_UNICODE), LOCK_EX);\n    @chmod(user_file($u[\'email\']), 0600);\n}\nfunction rate_limit($kind, $max) {\n    global $ubase;\n    $ip = $_SERVER[\'REMOTE_ADDR\'] ?? \'unknown\';\n    $f = $ubase . \'/rl_\' . $kind . \'_\' . md5($ip) . \'.json\';\n    $now = time(); $hits = [];\n    if (is_file($f)) { $hits = json_decode(file_get_contents($f), true) ?: []; }\n    $hits = array_values(array_filter($hits, function($t) use ($now) { return $t > $now - 3600; }));\n    if (count($hits) >= $max) { fail(429, \'試行回数が多すぎます。しばらく待ってからお試しください。\'); }\n    $hits[] = $now; file_put_contents($f, json_encode($hits), LOCK_EX);\n}\nfunction gen_password() {\n    $chars = \'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789\';\n    $pw = \'\';\n    for ($i = 0; $i < 12; $i++) { $pw .= $chars[random_int(0, strlen($chars) - 1)]; }\n    return $pw;\n}\nfunction send_mail($to, $subject, $text) {\n    $headers = "From: noreply@kurashidatalab.com\\r\\n"\n        . "Reply-To: noreply@kurashidatalab.com\\r\\n"\n        . "MIME-Version: 1.0\\r\\nContent-Type: text/plain; charset=UTF-8";\n    return @mail($to, \'=?UTF-8?B?\' . base64_encode($subject) . \'?=\', $text, $headers,\n        \'-fnoreply@kurashidatalab.com\');\n}\nfunction session_email() {\n    global $ubase;\n    $tok = $_COOKIE[\'lp_session\'] ?? \'\';\n    if (!$tok || !preg_match(\'/^[a-f0-9]{64}$/\', $tok)) { return null; }\n    $f = $ubase . \'/s_\' . hash(\'sha256\', $tok) . \'.json\';\n    if (!is_file($f)) { return null; }\n    $s = json_decode(file_get_contents($f), true);\n    if (!$s || ($s[\'exp\'] ?? 0) < time()) { @unlink($f); return null; }\n    return $s[\'email\'] ?? null;\n}\nfunction issue_session($email) {\n    global $ubase;\n    $tok = bin2hex(random_bytes(32));\n    $exp = time() + 30 * 24 * 3600;\n    $f = $ubase . \'/s_\' . hash(\'sha256\', $tok) . \'.json\';\n    file_put_contents($f, json_encode([\'email\' => $email, \'exp\' => $exp]), LOCK_EX);\n    @chmod($f, 0600);\n    setcookie(\'lp_session\', $tok, [\'expires\' => $exp, \'path\' => \'/\',\n        \'secure\' => true, \'httponly\' => true, \'samesite\' => \'Lax\']);\n}\nfunction drop_sessions($email, $keep_hash = null) {\n    global $ubase;\n    foreach (glob($ubase . \'/s_*.json\') ?: [] as $f) {\n        if ($keep_hash && basename($f) === \'s_\' . $keep_hash . \'.json\') { continue; }\n        $s = json_decode(file_get_contents($f), true);\n        if ($s && ($s[\'email\'] ?? \'\') === $email) { @unlink($f); }\n    }\n}\n\n$action = $_GET[\'action\'] ?? \'\';\n$raw = file_get_contents(\'php://input\');\nif (strlen($raw) > 20000) { fail(413, \'too large\'); }\n$body = json_decode($raw, true) ?: [];\n$email = strtolower(trim((string)($body[\'email\'] ?? \'\')));\n\nif ($action === \'me\') {\n    $me = session_email();\n    ok([\'logged_in\' => $me !== null, \'email\' => $me]);\n}\n// All state-changing actions: POST only (with SameSite=Lax cookie = CSRF mitigation).\nif (($_SERVER[\'REQUEST_METHOD\'] ?? \'\') !== \'POST\') { fail(405, \'POST only\'); }\n\n$GENERIC = \'メールアドレスが正しければ、パスワードを記載したメールを送信します。受信トレイ（迷惑メールフォルダ含む）をご確認ください。\';\n\nif ($action === \'register\') {\n    rate_limit(\'register\', 5);\n    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {\n        $u = load_user($email);\n        if ($u) {\n            // Already registered: do NOT overwrite password (account-takeover guard).\n            // Send guidance mail only; password reissue is via action=reset.\n            send_mail($email, \'LP＋ステップメール生成ツール 登録について\',\n                "このメールアドレスは既に登録されています。\\n\\nログイン: " . $LOGIN_URL . "\\n"\n                . "パスワードをお忘れの場合は、ログイン画面の「パスワード再発行」から新しいパスワードを発行してください。\\n\\n"\n                . "※心当たりがない場合はこのメールを破棄してください。\\nくらしデータラボ");\n        } else {\n            $pw = gen_password();\n            save_user([\'email\' => $email, \'pass_hash\' => password_hash($pw, PASSWORD_DEFAULT),\n                \'created\' => time()]);\n            send_mail($email, \'LP＋ステップメール生成ツール パスワード発行\',\n                "会員登録ありがとうございます。ログイン用パスワードを発行しました。\\n\\n"\n                . "ログインURL: " . $LOGIN_URL . "\\nメールアドレス: " . $email . "\\nパスワード: " . $pw . "\\n\\n"\n                . "ログイン後、パスワードは変更できます。このメールは大切に保管してください。\\n"\n                . "※心当たりがない場合はこのメールを破棄してください。\\nくらしデータラボ");\n        }\n    }\n    ok([\'message\' => $GENERIC]);\n} elseif ($action === \'reset\') {\n    rate_limit(\'reset\', 5);\n    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {\n        $u = load_user($email);\n        if ($u) {\n            $pw = gen_password();\n            $u[\'pass_hash\'] = password_hash($pw, PASSWORD_DEFAULT);\n            save_user($u);\n            drop_sessions($email);\n            send_mail($email, \'LP＋ステップメール生成ツール パスワード再発行\',\n                "新しいパスワードを発行しました。以前のパスワードは無効です。\\n\\n"\n                . "ログインURL: " . $LOGIN_URL . "\\nメールアドレス: " . $email . "\\nパスワード: " . $pw . "\\n\\n"\n                . "※心当たりがない場合は、ログイン後にパスワードを変更してください。\\nくらしデータラボ");\n        }\n    }\n    ok([\'message\' => $GENERIC]);\n} elseif ($action === \'login\') {\n    rate_limit(\'login\', 20);\n    $pw = (string)($body[\'password\'] ?? \'\');\n    $u = filter_var($email, FILTER_VALIDATE_EMAIL) ? load_user($email) : null;\n    // Dummy verify keeps timing similar for unknown emails.\n    $hash = $u[\'pass_hash\'] ?? \'$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG\';\n    if (!$u || !password_verify($pw, $hash)) {\n        fail(401, \'メールアドレスまたはパスワードが正しくありません。\');\n    }\n    issue_session($email);\n    ok([\'logged_in\' => true, \'email\' => $email]);\n} elseif ($action === \'logout\') {\n    global $ubase;\n    $tok = $_COOKIE[\'lp_session\'] ?? \'\';\n    if ($tok && preg_match(\'/^[a-f0-9]{64}$/\', $tok)) {\n        @unlink($ubase . \'/s_\' . hash(\'sha256\', $tok) . \'.json\');\n    }\n    setcookie(\'lp_session\', \'\', [\'expires\' => time() - 3600, \'path\' => \'/\',\n        \'secure\' => true, \'httponly\' => true, \'samesite\' => \'Lax\']);\n    ok([\'logged_in\' => false]);\n} elseif ($action === \'change_password\') {\n    rate_limit(\'change\', 10);\n    $me = session_email();\n    if (!$me) { fail(401, \'ログインが必要です。\'); }\n    $u = load_user($me);\n    $cur = (string)($body[\'current\'] ?? \'\');\n    $new = (string)($body[\'new\'] ?? \'\');\n    if (!$u || !password_verify($cur, $u[\'pass_hash\'])) {\n        fail(401, \'現在のパスワードが正しくありません。\');\n    }\n    if (strlen($new) < 8 || strlen($new) > 200) {\n        fail(400, \'新しいパスワードは8文字以上にしてください。\');\n    }\n    $u[\'pass_hash\'] = password_hash($new, PASSWORD_DEFAULT);\n    save_user($u);\n    $tok = $_COOKIE[\'lp_session\'] ?? \'\';\n    drop_sessions($me, $tok ? hash(\'sha256\', $tok) : null);\n    ok([\'message\' => \'パスワードを変更しました。\']);\n} else {\n    fail(400, \'unknown action\');\n}\n'
 
 _AUTH_UI = """
-<div id="auth-gate" class="card">
-<h2 style="margin-top:0">無料会員登録・ログイン</h2>
-<p>メールアドレスを入力すると、ログイン用パスワードをメールで発行します。登録・利用は無料です。</p>
-<p><strong>生成は、メールアドレスを入力して依頼したときに開始します。完成したら入力したメールアドレスへ通知します。</strong></p>
+<style>
+.lp-landing{--ink:#17233b;--accent:#f3722c;--paper:#fff8f0;color:var(--ink)}
+.lp-fv{background:var(--ink);color:#fff;border-radius:16px;padding:2rem 1.4rem;margin:1rem 0}
+.lp-fv .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:.15rem .8rem;font-size:.85rem}
+.lp-fv h2{font-size:1.9rem;line-height:1.35;margin:.7rem 0 .4rem}
+.lp-fv p{margin:.4rem 0}
+.lp-fv .get{background:#fff;color:var(--ink);border-radius:12px;padding:1rem;margin-top:1.1rem}
+.lp-fv .get label{margin-top:0}
+.lp-fv button.main{background:var(--accent);color:#fff;width:100%;font-size:1.1rem;padding:.9rem;border-radius:12px}
+.lp-micro{font-size:.85rem;color:#555;text-align:center;margin:.5rem 0 0}
+.lp-sec{margin:2.2rem 0}
+.lp-sec h2{font-size:1.45rem;border-bottom:3px solid var(--accent);padding-bottom:.3rem}
+.lp-check{list-style:none;padding:0}
+.lp-check li{padding:.45rem 0 .45rem 1.7rem;position:relative;border-bottom:1px solid #eee}
+.lp-check li:before{content:"✓";position:absolute;left:.2rem;color:var(--accent);font-weight:700}
+.lp-steps{display:grid;gap:.8rem}
+.lp-step{border:1px solid #e5ddcf;background:var(--paper);border-radius:12px;padding:1rem}
+.lp-step b.num{display:inline-block;background:var(--ink);color:#fff;border-radius:50%;width:1.7rem;height:1.7rem;text-align:center;line-height:1.7rem;margin-right:.5rem}
+.lp-faq details{border-bottom:1px solid #ddd;padding:.7rem 0}
+.lp-faq summary{font-weight:700;cursor:pointer}
+.lp-final{background:var(--paper);border:2px solid var(--accent);border-radius:16px;padding:1.6rem 1.2rem;text-align:center;margin:2.2rem 0}
+.lp-final button.main{background:var(--accent);color:#fff;font-size:1.1rem;padding:.9rem 1.6rem;border-radius:12px;width:100%}
+@media(min-width:700px){.lp-steps{grid-template-columns:1fr 1fr 1fr}.lp-fv h2{font-size:2.3rem}}
+</style>
+<div id="auth-gate" class="lp-landing">
+<section class="lp-fv">
+<span class="badge">無料で使えます</span>
+<h2>商品の情報を入れるだけで、<br>LPとステップメール一式ができあがる。</h2>
+<p>「売れるLPの構成」と「教育して売るステップメール」を、実案件で使われてきた設計ロジックでAIが自動生成します。コピーライターに頼む前に、まず叩き台を手に入れてください。</p>
+<div class="get">
 <label>メールアドレス<input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email"></label>
-<p><button class="main" id="auth-register" type="button">パスワードを発行して登録する</button></p>
-<hr>
+<p><button class="main" id="auth-register" type="button">無料でLP＋ステップメールを作る</button></p>
+<p class="lp-micro">メールアドレスだけで登録完了（パスワードをメールで発行）／クレジットカード不要／勧誘メールなし</p>
+<p class="note" id="auth-msg"></p>
+</div>
+</section>
+
+<section class="lp-sec">
+<h2>こんな悩み、ありませんか？</h2>
+<ul class="lp-check">
+<li>商品はあるのに、LPを書く手が止まっている</li>
+<li>ステップメールを何通・どんな順番で送ればいいか分からない</li>
+<li>外注すると数十万円かかる。でも自分で書くと売れる気がしない</li>
+<li>特典やFAQまで含めた「一式」を考えるのが重い</li>
+</ul>
+<p>このツールは、その「一式」をまとめて生成します。情報がまとまっていなくても大丈夫。「おまかせ」を選べば、分かる範囲だけ書いて、不足分はAIが最もらしく補います。</p>
+</section>
+
+<section class="lp-sec">
+<h2>登録すると、何が手に入る？</h2>
+<ul class="lp-check">
+<li><b>LPモックアップ</b>：キーヴィジュアル画像・バナー付き、競合に見劣りしない構成（オファー先出し→問題提起→原因→解決策→比較表→価格→FAQ→最終CTA）</li>
+<li><b>ステップメール原稿一式</b>：商品の難易度に応じて6〜14通。配信スケジュール表付き、各通にコピーボタン</li>
+<li><b>買わない理由を消す設計</b>：「高い」「合うか不安」「今じゃない」などをFAQと各通に割り当てて潰す構成</li>
+<li><b>完成通知メール</b>：生成が終わったらメールでお知らせ。結果はログインして何度でも見られます</li>
+</ul>
+<p class="note">生成物は下書きです。実績数字・お客様の声・期限は捏造しません。公開・配信前に事実と法令適合をご確認ください。ステップメールの配信自体は、お使いの配信ツールで行ってください。</p>
+</section>
+
+<section class="lp-sec">
+<h2>使い方は3ステップ</h2>
+<div class="lp-steps">
+<div class="lp-step"><b class="num">1</b><b>メールアドレスで登録</b><p>パスワードがメールで届きます。名前・電話番号・カード登録は不要です。</p></div>
+<div class="lp-step"><b class="num">2</b><b>商品の情報を入れる</b><p>質問に答えるだけ。まとまっていなければ「おまかせ」でOKです。</p></div>
+<div class="lp-step"><b class="num">3</b><b>完成を受け取る</b><p>数分で生成完了。LPとステップメール原稿をそのままコピーして使えます。</p></div>
+</div>
+</section>
+
+<section class="lp-sec lp-faq">
+<h2>よくある質問</h2>
+<details><summary>本当に無料ですか？あとから請求されませんか？</summary><p>現在は無料で提供しています。クレジットカードの登録自体が不要なので、勝手に請求されることはありません。</p></details>
+<details><summary>登録すると勧誘メールが来ますか？</summary><p>パスワード発行と生成完了の通知以外、営業メールは送りません。</p></details>
+<details><summary>商品情報がまだ固まっていなくても使えますか？</summary><p>使えます。最初の質問で「おまかせ」を選ぶと、分かる範囲の入力だけでAIが不足分を補って生成します。叩き台を見ながら固めていく使い方を想定しています。</p></details>
+<details><summary>生成されたLPはそのまま公開できますか？</summary><p>構成とコピーの叩き台として使えます。価格・特典・実績など事実に関わる部分と、特定商取引法・景品表示法・薬機法などへの適合は、公開前にご自身でご確認ください。</p></details>
+<details><summary>ステップメールは自動で配信されますか？</summary><p>配信はしません。原稿一式（配信スケジュール表付き）を出力するので、お使いの配信ツールに取り込んでください。</p></details>
+<details><summary>パスワードを忘れたら？</summary><p>下のログイン欄から再発行できます。新しいパスワードがメールで届きます。</p></details>
+</section>
+
+<section class="lp-final">
+<h2 style="margin-top:0">まずは1本、作ってみてください。</h2>
+<p>メールアドレスを入れるだけ。LPとステップメール一式の叩き台が、数分で手に入ります。</p>
+<p><button class="main" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.getElementById('auth-email').focus();},600);">無料でLP＋ステップメールを作る</button></p>
+<p class="lp-micro">クレジットカード不要／勧誘メールなし／登録はメールアドレスのみ</p>
+</section>
+
+<div class="card">
+<h2 style="margin-top:0">登録済みの方はこちら</h2>
 <label>パスワード<input id="auth-pass" type="password" autocomplete="current-password"></label>
 <p><button class="main" id="auth-login" type="button">ログイン</button>
 <button id="auth-reset" type="button">パスワード再発行</button></p>
-<p class="note" id="auth-msg"></p>
+<p class="note">ログイン・再発行には、上のメールアドレス欄も入力してください。</p>
+</div>
 </div>
 <div id="member-bar" class="card" style="display:none">
 <span id="member-email"></span> でログイン中
