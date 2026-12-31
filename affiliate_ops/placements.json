@@ -4346,6 +4346,69 @@
    "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29Y+4AST5E+5MMG+BX3J6",
    "desc": "買い替え時に探せる中古・リユース家電",
    "approved_date": "2026-12-29"
+  },
+  {
+   "slug": "copier-lease-vs-buy",
+   "label": "PC WRAP",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29V+5GH5HU+4U56+60H7M",
+   "desc": "3年保証付き中古PC（ノート・デスクトップ）の専門店",
+   "approved_date": "2026-12-29"
+  },
+  {
+   "slug": "household-spending-ranking",
+   "label": "ガス屋の窓口",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29V+5H2L3M+3SDQ+5YJRM",
+   "desc": "ガス料金プランの比較・切り替え相談",
+   "approved_date": "2026-12-29"
+  },
+  {
+   "slug": "car-ownership-vs-carshare",
+   "label": "オリコで乗ーる",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29V+5HO0PE+4JVQ+5YJRM",
+   "desc": "定額で車に乗れるカーリース・サブスク",
+   "approved_date": "2026-12-29"
+  },
+  {
+   "slug": "household-spending-ranking",
+   "label": "エネピ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29Y+49LXXU+2W92+NTJWY",
+   "desc": "ガス料金の比較・見直し",
+   "approved_date": "2026-12-29"
+  },
+  {
+   "slug": "rent-vs-buy-total-cost",
+   "label": "トランクルーム .Rコンテナ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ327+F8CC0I+3YJ4+5YJRM",
+   "desc": "引っ越し・住み替え時の荷物保管用トランクルーム",
+   "approved_date": "2026-12-30"
+  },
+  {
+   "slug": "rent-vs-buy-total-cost",
+   "label": "家具通販 KuHoN",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ327+F1SKCY+5HR6+5YRHE",
+   "desc": "新居向け家具を探す（商品おすすめ）",
+   "approved_date": "2026-12-30"
+  },
+  {
+   "slug": "rent-vs-buy-total-cost",
+   "label": "挨拶状ドットコム",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ327+FHV9OY+1IEW+15ORS2",
+   "desc": "引っ越し挨拶はがきの印刷",
+   "approved_date": "2026-12-30"
+  },
+  {
+   "slug": "subscription-audit-ics",
+   "label": "アルカナエナジー",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ327+FAQ2FM+5HNU+5YJRM",
+   "desc": "電気料金プランの見直し",
+   "approved_date": "2026-12-30"
+  },
+  {
+   "slug": "household-spending-ranking",
+   "label": "ガスチョイス",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BJ327+FBWXN6+3SPO+ZQFQA",
+   "desc": "ガス料金プランの比較",
+   "approved_date": "2026-12-30"
   }
  ]
 }
