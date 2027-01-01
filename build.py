@@ -34,6 +34,16 @@ HIDDEN_SLUGS = frozenset({
     "url-mock",
 })
 
+# AdSense再申請対応(2027-01-02, 運営者承認): 占いの派生ページはURLを残したまま
+# noindex,follow + canonicalを親ページへ寄せ、sitemap/llms/カテゴリ一覧から外す。
+def fortune_parent(slug):
+    if not slug or slug in ("yume-uranai","numerology","kyusei","tarot","kichijitsu","yakudoshi"): return None
+    for pre,parent in (("lifepath-","numerology"),("kyusei-","kyusei"),("tarot-","tarot"),
+                       ("yume-","yume-uranai"),("kichijitsu-2","kichijitsu"),("yakudoshi-2","yakudoshi")):
+        if slug.startswith(pre): return parent
+    return None
+def is_noindex(slug): return fortune_parent(slug) is not None
+
 CSS = (
  ":root{color-scheme:light;--ink:#0f1111;--sub:#565959;--line:#d5d9d9;--accent:#007185;--accent-d:#005a6a;"
  "--btn:#ffd814;--btn-h:#f7ca00;--bg:#eaeded;--card:#fff;--radius:8px}"
@@ -460,7 +470,7 @@ def related_block(slug):
     spec = SEO_PAGES.get(slug)
     if not spec or not spec.get("related"):
         return ""
-    lis = "".join(f'<li><a href="/{esc(r)}/">{esc(_site_name(r))}</a></li>' for r in spec["related"] if r not in HIDDEN_SLUGS)
+    lis = "".join(f'<li><a href="/{esc(r)}/">{esc(_site_name(r))}</a></li>' for r in spec["related"] if r not in HIDDEN_SLUGS and not is_noindex(r))
     return f'<h2>あわせて使うツール</h2><ul>{lis}</ul>'
 
 
@@ -1086,6 +1096,7 @@ if(force)show('manual');
 })();</script>"""
 
 def exit_popup(slug, path, hub):
+    return ""  # 2027-01-02 運営者承認で自動表示を停止(指示書v3 4-2前倒し)。戻す場合はこの行を消す。
     """離脱防止ポップアップ。おすすめ（関連ツール3件）＋カテゴリへの内部リンクのみ。
     ツールページ／カテゴリページ／ホームに付け、about・privacy・404には付けない。"""
     if slug and not path:
@@ -1314,7 +1325,7 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
 <link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="robots" content="{'noindex,follow' if is_noindex(slug) else 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1'}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -1325,7 +1336,7 @@ def page(site, title, desc, body, path, jsonld=None, hub=None, full_title=None, 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{esc(f'{BASE}/{path}' if slug and path in ('about.html', 'privacy.html') else url)}">
+<link rel="canonical" href="{esc(f'{BASE}/{fortune_parent(slug)}/' if is_noindex(slug) else (f'{BASE}/{path}' if slug and path in ('about.html', 'privacy.html') else url))}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>{gtm_body}
 <header class="site"><a class="brand" href="/">くらしデータラボ</a><nav aria-label="パンくず">{crumb_html}</nav>{('<p class="pr">広告・PRを含みます</p>' if slug and not path and AFFILIATE.get(slug) else '')}</header>
@@ -2543,7 +2554,7 @@ TOP_HUBS = ["living","cooking","weather-nature","travel","hobby","study","ai","f
 WORK_SUBHUBS = ["work-site","work-image","work-text","work-data","work-analytics","work-line","work-office"]
 
 def hub_tools(hub, built):
-    return [s for s in built if SEO_PAGES.get(s, {}).get("hub") == hub]
+    return [s for s in built if SEO_PAGES.get(s, {}).get("hub") == hub and not is_noindex(s)]
 
 def category_body(hub, built, desc):
     meta = next(h for h in SEO_HUBS if h["hub"] == hub)
@@ -2936,7 +2947,7 @@ def main():
             + (f'<p class="subs">{sub_names}</p>' if sub_names else "")
             + f'<ul class="pills">{pills}</ul>'
             f'<p class="more"><a href="category/{hub}/">{esc(label)}の一覧を見る →</a></p></section>')
-    _search_data = json.dumps([[s, _tool_name(s)] for s in built], ensure_ascii=False, separators=(",", ":"))
+    _search_data = json.dumps([[s, _tool_name(s)] for s in built if not is_noindex(s)], ensure_ascii=False, separators=(",", ":"))
     hub_css = ("<style>"
                ".lead{font-size:1.02rem;margin:.2rem 0 1rem}"
                ".lpbnr{position:relative;overflow:hidden;border-radius:16px;margin:0 0 1.1rem;padding:1.6rem 1.5rem;color:#fff;text-decoration:none;display:block;background:linear-gradient(120deg,#1b2340 0%,#3a2a6b 45%,#b35c12 100%);box-shadow:0 10px 28px rgba(27,35,64,.28)}"
@@ -3153,7 +3164,7 @@ def main():
             shutil.copy(_f, DIST / "og" / _f.name)
     sitemap_entries = [(f"{BASE}/", today), (f"{BASE}/about.html", today), (f"{BASE}/privacy.html", today), (f"{BASE}/contact.html", today)]
     sitemap_entries += [(f"{BASE}/category/{m['hub']}/", SEO_REVIEW_DATE) for m in SEO_HUBS]
-    sitemap_entries += [(f"{BASE}/{slug}/", PAGE_LASTMOD.get(slug, today)) for slug in built]
+    sitemap_entries += [(f"{BASE}/{slug}/", PAGE_LASTMOD.get(slug, today)) for slug in built if not is_noindex(slug)]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_entries)
@@ -3167,13 +3178,13 @@ def main():
     for _cat, _subs in CATEGORIES:
         _cat_lines = []
         for _sub, _slugs in _subs:
-            _items = [f"- [{desc[sl][0]}]({BASE}/{sl}/): {desc[sl][1]}" for sl in _slugs if sl in built]
+            _items = [f"- [{desc[sl][0]}]({BASE}/{sl}/): {desc[sl][1]}" for sl in _slugs if sl in built and not is_noindex(sl)]
             if _items:
                 _cat_lines += [f"### {_sub}", ""] + _items + [""]
-                _seen.update(sl for sl in _slugs if sl in built)
+                _seen.update(sl for sl in _slugs if sl in built and not is_noindex(sl))
         if _cat_lines:
             llms_lines += [f"## {_cat}", ""] + _cat_lines
-    _rest = [sl for sl in built if sl not in _seen]
+    _rest = [sl for sl in built if sl not in _seen and not is_noindex(sl)]
     if _rest:
         llms_lines += ["## その他", ""] + [f"- [{desc[sl][0]}]({BASE}/{sl}/): {desc[sl][1]}" for sl in _rest] + [""]
     (DIST / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
