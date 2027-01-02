@@ -3,8 +3,6 @@
 # (see MANUAL_STEPS.md). Until then this only refreshes snapshots and verifies the build.
 name: update-data
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: "17 */2 * * *"   # bikeshare snapshot every 2h (Cloudflare Pages free: 500 builds/month)
     - cron: "23 18 * * *"    # books diff daily 03:23 JST
@@ -232,8 +230,6 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$XSERVER_SSH_KEY" > ~/.ssh/xserver_deploy
           chmod 600 ~/.ssh/xserver_deploy
-          rsync -az --delete --exclude 'admin/lp-stepmail/mock/' --exclude 'admin/video-review/videos/' \
+          rsync -az --delete --exclude 'admin/.htpasswd' --exclude 'admin/lp-stepmail/mock/' --exclude 'admin/video-review/videos/' \
             -e "ssh -p 10022 -i ~/.ssh/xserver_deploy -o StrictHostKeyChecking=accept-new" \
             dist/ xs623186@xs623186.xsrv.jp:/home/xs623186/kurashidatalab.com/public_html/
-          rsync -az -e "ssh -p 10022 -i ~/.ssh/xserver_deploy -o StrictHostKeyChecking=accept-new" \
-            dist/admin/video-review/videos/ xs623186@xs623186.xsrv.jp:/home/xs623186/kurashidatalab.com/public_html/admin/video-review/videos/

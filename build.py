@@ -3404,7 +3404,10 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
               "Require valid-user\n"
               "<FilesMatch \"^\\.ht\">\n" + _deny + "</FilesMatch>\n")
     (DIST / "admin" / ".htaccess").write_text(_basic, encoding="utf-8")
-    (DIST / "admin" / ".htpasswd").write_text("admin:$apr1$SL6.efr6$yc0D.FGy5rqVlEi8zktRZ1\n", encoding="utf-8")
+    # .htpasswd is NOT generated here: the hash must not live in the public repo.
+    # The server-side admin/.htpasswd is preserved by the deploy rsync exclude;
+    # remove any stale copy from dist so Actions cannot recommit it.
+    (DIST / "admin" / ".htpasswd").unlink(missing_ok=True)
     _um = DIST / "url-mock"
     if "url-mock" not in HIDDEN_SLUGS and _um.exists():
         (_um / ".htaccess").write_text('<FilesMatch "(?i)\\.(php[0-9]?|phtml|phar|inc|zip)$">\n' + _deny + '</FilesMatch>\n', encoding="utf-8")
